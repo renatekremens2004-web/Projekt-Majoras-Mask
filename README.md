@@ -12,9 +12,15 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## Der dritte Jongleur · Tag 3
+
+[Test 62 (BPS)](patches/Dritter-Bruder-Tag-3-Test62.bps) enthält die Quest bis Tag 3. Vormittags liegt der Bruder in der großen Suite des Gasthofs. Ran Mori folgt dort ihrem bestehenden Tagesablauf. Um 11:30 Uhr wirft der Bruder Link aus dem Zimmer. Wer danach an die Tür tritt, kann nach dem Gespräch wieder hinein. Ab 12:30 Uhr öffnet sich die Tür auch, wenn Link beim Rauswurf nicht anwesend war. Nach der Übergabe der Antidepressiva bleibt die Suite von diesem Ereignis frei.
+
+[Spielaufnahme zu Tag 3 (MP4)](patches/Dritter-Bruder-Tag-3-Test62.mp4) zeigt den Rauswurf, die verschlossene Tür und die Rückkehr in die Suite. Die Aufnahme beginnt kurz vor 11:30 Uhr mit dem normalen Kamerawinkel des Spiels.
+
 ## Der dritte Jongleur · Tag 1 und 2
 
-[Test 61 (BPS)](patches/Dritter-Bruder-Tag-1-und-2-Test61.bps) ist der aktuelle Patch für die oben genannte PAL-Revision. Nach der Rettung von Koume kann Link die Antidepressiva bei Kotake abholen. Nach ihrem Dialog hält Link die Pillendose in der regulären Item-Erhaltanimation hoch.
+[Test 61 (BPS)](patches/Dritter-Bruder-Tag-1-und-2-Test61.bps) enthält die beiden ersten Tage für dieselbe PAL-Revision. Nach der Rettung von Koume kann Link die Antidepressiva bei Kotake abholen. Nach ihrem Dialog hält Link die Pillendose in der regulären Item-Erhaltanimation hoch.
 
 - [Kotakes Übergabe in Test 61 (MP4)](patches/Antidepressiva-Erhalt-Test61.mp4)
 - [Link erreicht den Bruder zu Fuß in der Milchbar in Test 61 (MP4)](patches/Milchbar-Normaler-Zugang-Test61.mp4)
