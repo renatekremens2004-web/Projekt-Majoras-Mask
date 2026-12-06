@@ -14,6 +14,8 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 ## Visitor als Takkuri
 
+[Test 76 (BPS)](patches/Takkuri-Visitor-Vorraete-Test76.bps) beschränkt den Diebstahl des Visitors auf Rubine, Bomben und Pfeile. Schwerter und Flaschen bleiben bei Link.
+
 [Test 75 (BPS)](patches/Takkuri-Visitor-Cockpit-Test75.bps) setzt den Visitor samt Steuerhebel tiefer ins Cockpit. Bei Steilkurven und Sturzflügen verdeckt die Außenhülle seinen Unterkörper. [Spielaufnahme (MP4)](media/Takkuri-Visitor-Cockpit-Test75.mp4).
 
 [Test 74 (BPS)](patches/Takkuri-Visitor-Test74.bps) ersetzt den Takkuri vor der Romani-Ranch durch den Visitor in seiner fliegenden Untertasse. Der Visitor übernimmt das Flug- und Diebstahlverhalten des Takkuri. Beim erfolgreichen Diebstahl erklingt einer seiner Item-Aufnahmesounds aus der europäischen Version von South Park Rally. [Spielaufnahme (MP4)](media/Takkuri-Visitor-Test74.mp4).
