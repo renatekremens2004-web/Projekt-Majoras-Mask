@@ -1,13 +1,13 @@
 # Tiefenkammer
 
-Die Tiefenkammer wird beim Betreten als eigene Szene geladen. Der Eingang liegt in einem gemauerten Brunnen auf der neuen Insel bei Lulu am Kap der Zoras. Vom Wasser führt der flache Uferhang zur Treppe am Brunnen. Thaddäus gelangt mit einem Sprung in den Schacht. In den anderen Formen erscheint ein Hinweis auf die Maske und Link landet wieder vor dem Brunnen.
+Die Tiefenkammer wird beim Betreten als eigene Szene geladen. Der Eingang liegt in einem gemauerten Brunnen auf der neuen Insel bei Lulu am Kap der Zoras. Vom Wasser führt der flache Uferhang zur Treppe am Brunnen. Thaddäus gelangt durch den offenen Schacht im freien Fall in die Tiefenkammer. In den anderen Formen erscheint ein Hinweis auf die Maske und Link landet wieder vor dem Brunnen.
 
-- [Patch mit Brunneninsel und Tentakelkampf (BPS)](../patches/Tiefenkammer-Brunneninsel.bps)
-- [Spielaufnahme von Lulu bis zum Rückwarp (MP4)](../media/Tiefenkammer-Brunneninsel.mp4)
+- [Patch mit Brunneninsel und Tentakelkampf (BPS)](../patches/Tiefenkammer-Brunneninsel-Korrektur.bps)
+- [Spielaufnahme von Lulu bis zum Rückwarp (MP4)](../media/Tiefenkammer-Brunneninsel-Korrektur.mp4)
 
-Der Oktopus dreht sich beim Verfolgen zu Thaddäus. Das Spiel berechnet Zwischenposen aus den vorberechneten Modellen. Beim Ausholen hebt der Oktopus einen oder beide Vorderarme. Die Trefferprüfung folgt den Armen beim seitlichen Hieb und beim beidarmigen Schlag. Der seitliche Hieb kostet drei Viertel eines Herzens, der beidarmige Schlag ein volles Herz. Der Oktopus bleibt mit fünf Flossentreffern besiegbar.
+Der Oktopus dreht sich beim Verfolgen zu Thaddäus. Das Spiel berechnet Zwischenposen aus den vorberechneten Modellen. Beim Ausholen hebt der Oktopus einen oder beide Vorderarme. Die Verformung wird entlang der Arme zwischen benachbarten Gelenken gemischt. Die Trefferprüfung folgt den Armen beim seitlichen Hieb und beim beidarmigen Schlag. Der seitliche Hieb kostet drei Viertel eines Herzens, der beidarmige Schlag ein volles Herz. Der Oktopus bleibt mit fünf Flossentreffern besiegbar.
 
-Mit dem letzten Wasser endet das Ablassgeräusch. Danach erscheinen der Herzcontainer und der originale Bosswarp, der Thaddäus auf die Brunneninsel zurückbringt.
+Ein kurzer Wasserschwall markiert den Beginn des Ablassens. Sobald die Kammer trocken ist, stoppt das Spiel noch laufende Wassergeräusche. Danach erscheinen der Herzcontainer und der originale Bosswarp, der Thaddäus auf die Brunneninsel zurückbringt.
 
 Der Raumtest enthält einen schmalen Fallschacht und eine breite Felskammer mit N64-Wasser. Unterwassernebel und Beleuchtung greifen beim Abtauchen. Die Kollision reicht bis zum Boden der Kammer.
 
