@@ -12,6 +12,10 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## Visitor auf der Romani-Ranch
+
+[Test 70 (BPS)](patches/Visitor-Romani-Ranch-Test70.bps) ersetzt die acht Angreifer der Ranch-Verteidigung durch die Visitor. Sie laufen auf den bestehenden Routen und nutzen den originalen Gang aus der europäischen South-Park-ROM. Das Modell hat 250 Dreiecke und nutzt mit Textur und Animation rund 31 KiB gemeinsam für alle Angreifer. Die Zwischensequenzen verwenden weiterhin ihre eigenen Figuren.
+
 ## Jabu-Jabu an der Schädelküste
 
 [Test 69 (BPS)](patches/Jabu-Jabu-Schaedelkueste-Test69.bps) ergänzt Jabu-Jabu auf dem Meeresgrund der Schädelküste. Er öffnet sein Maul, wenn Link näherkommt. Als Thaddäus kann Link hineintauchen. Der rot eingefärbte Mundraum führt durch den Rachen in eine einzelne Magenkammer. Der Rückweg führt durch dasselbe Maul zurück ins Meer.
