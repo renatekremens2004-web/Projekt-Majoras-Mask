@@ -14,6 +14,8 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 ## Visitor auf der Romani-Ranch
 
+[Test 71 (BPS)](patches/Romani-Visitor-Cutscene-Test71.bps) zeigt die drei Visitor auch in Romanis erster Rückblende. Die Alien-Nahaufnahme bleibt Teil der originalen Kamerafahrt und zeigt das Gesicht des vorderen Visitors.
+
 [Test 70 (BPS)](patches/Visitor-Romani-Ranch-Test70.bps) ersetzt die acht Angreifer der Ranch-Verteidigung durch die Visitor. Sie laufen auf den bestehenden Routen und nutzen den originalen Gang aus der europäischen South-Park-ROM. Das Modell hat 250 Dreiecke und nutzt mit Textur und Animation rund 31 KiB gemeinsam für alle Angreifer. Die Zwischensequenzen verwenden weiterhin ihre eigenen Figuren.
 
 ## Jabu-Jabu an der Schädelküste
