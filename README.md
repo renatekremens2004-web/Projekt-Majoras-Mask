@@ -12,6 +12,10 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## Visitor als Takkuri
+
+[Test 74 (BPS)](patches/Takkuri-Visitor-Test74.bps) ersetzt den Takkuri vor der Romani-Ranch durch den Visitor in seiner fliegenden Untertasse. Der Visitor übernimmt das Flug- und Diebstahlverhalten des Takkuri. Beim erfolgreichen Diebstahl erklingt einer seiner Item-Aufnahmesounds aus der europäischen Version von South Park Rally. [Spielaufnahme (MP4)](media/Takkuri-Visitor-Test74.mp4).
+
 ## UFO-Wrack in der Schädelbucht
 
 [Test 73 (BPS)](patches/UFO-Wrack-Schaedelbucht-Test73.bps) gibt dem schwarzen UFO-Wrack einen ausgeprägteren Kabinenaufbau. Es liegt schräg im Sand südwestlich von Jabu-Jabu und hat eine feste Kollision.
