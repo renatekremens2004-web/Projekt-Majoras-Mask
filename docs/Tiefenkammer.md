@@ -10,6 +10,10 @@ Der Test basiert auf Test 77 und der europäischen Revision 1. Er belegt die Sze
 
 Die Tiefsee-Fassung verwendet dunklere Fels- und Wassertexturen, blaugrünen Unterwassernebel und zerklüftete Wandrippen. Dadurch bleiben die entfernten Wände lange im Dunkeln. Erst beim Sinken zeichnen sich die Konturen der Kammer und der Boden ab.
 
+- [Vergrößerter Raumtest (BPS)](../patches/Tiefenkammer-Abgrund-Raumtest.bps)
+- [Aufnahme vom Fallschacht bis zum Grund (MP4)](../media/Tiefenkammer-Abgrund-Raumtest.mp4)
 - [Tiefsee-Raumtest (BPS)](../patches/Tiefenkammer-Tiefsee-Raumtest.bps)
 - [Aufnahme der Tiefsee-Fassung (MP4)](../media/Tiefenkammer-Tiefsee-Raumtest.mp4)
 - [Erster Raumtest (BPS)](../patches/Tiefenkammer-Raumtest.bps)
+
+Im vergrößerten Raumtest liegt der Absprung etwa 1.500 N64-Einheiten über der Wasseroberfläche. An der Wasserlinie ist der Schacht etwa 260 Einheiten breit. Die Kammer öffnet sich erst unter Wasser und erreicht ungefähr 5.200 Einheiten Breite und 2.400 Einheiten Tiefe. Der Raumtest verwendet eigene N64-Geometrie. Als Referenz dienen die Proportionen des R50-Modells und die fünf Ansichten vom Schachteinstieg bis zum Blick vom Boden nach oben.
