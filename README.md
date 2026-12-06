@@ -14,6 +14,8 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 ## Visitor als Takkuri
 
+[Test 77 (BPS)](patches/Takkuri-Visitor-Taja-Test77.bps) ersetzt Tajas deutschen Hinweis zum Visitor durch „Ich habe absolut keine Ahnung was das ist.“
+
 [Test 76 (BPS)](patches/Takkuri-Visitor-Vorraete-Test76.bps) beschränkt den Diebstahl des Visitors auf Rubine, Bomben und Pfeile. Schwerter und Flaschen bleiben bei Link.
 
 [Test 75 (BPS)](patches/Takkuri-Visitor-Cockpit-Test75.bps) setzt den Visitor samt Steuerhebel tiefer ins Cockpit. Bei Steilkurven und Sturzflügen verdeckt die Außenhülle seinen Unterkörper. [Spielaufnahme (MP4)](media/Takkuri-Visitor-Cockpit-Test75.mp4).
