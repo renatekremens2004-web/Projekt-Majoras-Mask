@@ -12,6 +12,10 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## UFO-Wrack in der Schädelbucht
+
+[Test 72 (BPS)](patches/UFO-Wrack-Schaedelbucht-Test72.bps) ergänzt das schwarze UFO-Wrack auf einem tieferen Sandabschnitt südwestlich von Jabu-Jabu. Etwa die Hälfte der beschädigten Hülle ragt schräg aus dem Sand. Die Kabine ist breiter und höher skaliert, damit sie zu den Visitorn passt. Das Wrack ist Teil der Raumgeometrie und hat eine feste Kollision.
+
 ## Visitor auf der Romani-Ranch
 
 [Test 71 (BPS)](patches/Romani-Visitor-Cutscene-Test71.bps) zeigt die drei Visitor auch in Romanis erster Rückblende. Die Alien-Nahaufnahme bleibt Teil der originalen Kamerafahrt und zeigt das Gesicht des vorderen Visitors.
