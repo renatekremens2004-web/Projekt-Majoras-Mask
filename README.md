@@ -12,6 +12,10 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## Bomber-Notizbuch
+
+[Test 65 (BPS)](patches/Bomber-Notizbuch-Test65.bps) ergänzt eine 21. Personenzeile. Nach dem ersten Gespräch mit dem dritten Jongleur zeigt sie seine Aufenthalte am Waschplatz, in der Milchbar und in der großen Suite sowie das Wiedersehen mit seinen Brüdern nach Hilfe am ersten Abend. Das Notizbuch führt Ran, Conan und die beiden Rennbahn-Brüder Waluigi und Wawaluigi mit neuen Porträts. In den Spieltexten heißt Anju überall Ran. In den Gesprächen über Kafei ist von Shinichi die Rede.
+
 ## Der dritte Jongleur · Tag 3
 
 [Test 64 (BPS)](patches/Dritter-Bruder-Tag-3-Test64.bps) enthält die Quest bis Tag 3. In allen vier Spielsprachen heißt Gorman jetzt Luigi, auch im Bomber-Notizbuch. Wenn Link den Bruder nach dem Fund anspricht, fordert Taja ihn auf, die Okarina zu benutzen. Vormittags liegt der Bruder in der großen Suite des Gasthofs. Ran Mori folgt dort ihrem bestehenden Tagesablauf. Um 11:30 Uhr wirft der Bruder Link aus dem Zimmer. Wer danach an die Tür tritt, kann nach dem Gespräch wieder hinein. Ab 12:30 Uhr öffnet sich die Tür auch, wenn Link beim Rauswurf nicht anwesend war. Nach der Übergabe der Antidepressiva bleibt die Suite von diesem Ereignis frei.
