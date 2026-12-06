@@ -12,6 +12,12 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## Uhri die Uhr
+
+[Test 68 (BPS)](patches/Uhri-die-Uhr-Test68.bps) enthält Uhris deutschen Dialog und seinen Ablauf über alle drei Tage. Am ersten Tag läuft er um 15 Uhr von Tingle durch Süd-Unruhstadt zum Waschplatz und kommt um 16 Uhr an. Am zweiten Tag kann Link dort das Gespräch mit Ran belauschen, wenn sie auf der Bank sitzt. In den ersten beiden Nächten steht Uhri in der Milchbar. Am dritten Tag erscheint er abhängig von der Jongleur-Quest vor dem Gasthof und später auf der Romani-Ranch.
+
+Uhris Gang und seine Gesprächsbewegungen stammen aus der europäischen Diddy-Kong-Racing-ROM. T.T. ist dort über animierte Modellpunkte umgesetzt. Da Uhri keine Aufgabe oder Belohnung vergibt, hat er keinen Eintrag im Bomber-Notizbuch.
+
 ## Bomber-Notizbuch
 
 [Test 67 (BPS)](patches/Bomber-Notizbuch-Test67.bps) zeigt Ran und Conan mit überarbeiteten Porträts im Notizbuch.
