@@ -14,7 +14,7 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 ## UFO-Wrack in der Schädelbucht
 
-[Test 72 (BPS)](patches/UFO-Wrack-Schaedelbucht-Test72.bps) ergänzt das schwarze UFO-Wrack auf einem tieferen Sandabschnitt südwestlich von Jabu-Jabu. Etwa die Hälfte der beschädigten Hülle ragt schräg aus dem Sand. Die Kabine ist breiter und höher skaliert, damit sie zu den Visitorn passt. Das Wrack ist Teil der Raumgeometrie und hat eine feste Kollision.
+[Test 73 (BPS)](patches/UFO-Wrack-Schaedelbucht-Test73.bps) gibt dem schwarzen UFO-Wrack einen ausgeprägteren Kabinenaufbau. Es liegt schräg im Sand südwestlich von Jabu-Jabu und hat eine feste Kollision.
 
 ## Visitor auf der Romani-Ranch
 
