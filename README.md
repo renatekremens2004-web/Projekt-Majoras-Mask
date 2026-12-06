@@ -14,7 +14,7 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 ## Der dritte Jongleur · Tag 3
 
-[Test 63 (BPS)](patches/Dritter-Bruder-Tag-3-Test63.bps) enthält die Quest bis Tag 3. Wenn Link den Bruder nach dem Fund anspricht, fordert Taja ihn auf, die Okarina zu benutzen. Vormittags liegt der Bruder in der großen Suite des Gasthofs. Ran Mori folgt dort ihrem bestehenden Tagesablauf. Um 11:30 Uhr wirft der Bruder Link aus dem Zimmer. Wer danach an die Tür tritt, kann nach dem Gespräch wieder hinein. Ab 12:30 Uhr öffnet sich die Tür auch, wenn Link beim Rauswurf nicht anwesend war. Nach der Übergabe der Antidepressiva bleibt die Suite von diesem Ereignis frei.
+[Test 64 (BPS)](patches/Dritter-Bruder-Tag-3-Test64.bps) enthält die Quest bis Tag 3. In allen vier Spielsprachen heißt Gorman jetzt Luigi, auch im Bomber-Notizbuch. Wenn Link den Bruder nach dem Fund anspricht, fordert Taja ihn auf, die Okarina zu benutzen. Vormittags liegt der Bruder in der großen Suite des Gasthofs. Ran Mori folgt dort ihrem bestehenden Tagesablauf. Um 11:30 Uhr wirft der Bruder Link aus dem Zimmer. Wer danach an die Tür tritt, kann nach dem Gespräch wieder hinein. Ab 12:30 Uhr öffnet sich die Tür auch, wenn Link beim Rauswurf nicht anwesend war. Nach der Übergabe der Antidepressiva bleibt die Suite von diesem Ereignis frei.
 
 [Spielaufnahme zu Tag 3 (MP4)](patches/Dritter-Bruder-Tag-3-Test62.mp4) zeigt den Rauswurf, die verschlossene Tür und die Rückkehr in die Suite. Die Aufnahme beginnt kurz vor 11:30 Uhr mit dem normalen Kamerawinkel des Spiels.
 
