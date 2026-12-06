@@ -10,6 +10,8 @@ Der Test basiert auf Test 77 und der europäischen Revision 1. Er belegt die Sze
 
 Die Tiefsee-Fassung verwendet dunklere Fels- und Wassertexturen, blaugrünen Unterwassernebel und zerklüftete Wandrippen. Dadurch bleiben die entfernten Wände lange im Dunkeln. Erst beim Sinken zeichnen sich die Konturen der Kammer und der Boden ab.
 
+- [Raumtest mit Magnapinna und Musik (BPS)](../patches/Tiefenkammer-Magnapinna-Raumtest.bps)
+- [Aufnahme mit Magnapinna und Musik (MP4)](../media/Tiefenkammer-Magnapinna-Raumtest.mp4)
 - [Raumtest mit direktem Fall (BPS)](../patches/Tiefenkammer-Freier-Fall-Raumtest.bps)
 - [Aufnahme vom direkten Fall bis zum Grund (MP4)](../media/Tiefenkammer-Freier-Fall-Raumtest.mp4)
 - [Vergrößerter Raumtest mit grünem Unterwasserlicht (BPS)](../patches/Tiefenkammer-Gruenlicht-Raumtest.bps)
@@ -25,3 +27,7 @@ Im vergrößerten Raumtest liegt der Absprung etwa 1.500 N64-Einheiten über der
 Der neuere Lichttest verwendet das trübe Grün der Ölplattform-Referenz und lokal begrenzte helle Bereiche an Fels und Boden. Das Raumlayout entspricht dem vergrößerten Raumtest.
 
 Die Fassung mit direktem Fall rendert 696 Raumdreiecke einschließlich der Wasserfläche. Raum- und Szenendaten belegen zusammen 59.516 Bytes vor zusätzlichen Laufzeitdaten. Der Emulator-Test läuft mit 8 MiB RDRAM.
+
+Im Magnapinna-Test schwebt ein einzelner Tintenfisch in der Ferne. Die Fassung reduziert das Modell auf 2.377 Dreiecke und übernimmt die Originalbewegung aus dem Rig in 20 vorberechneten Posen. Im Schacht ist die Musik aus. Sobald Thaddäus eingetaucht ist, startet `magnapinna.mp3` als ADPCM-Stream von der Cartridge. Der Rückweg führt aus der Szene zurück an die Schädelküste.
+
+Das Modell „Magnapinna Squid“ stammt von dotflare und steht unter CC BY 4.0. Für den Raumtest wurden Geometrie, Texturauflösung und Animation für N64 angepasst. [Modell](https://sketchfab.com/3d-models/magnapinna-squid-be2b90cc7e2f436bb7a689a45aa256c1) · [dotflare](https://sketchfab.com/Dotflare) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
