@@ -14,6 +14,8 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 ## Bomber-Notizbuch
 
+[Test 67 (BPS)](patches/Bomber-Notizbuch-Test67.bps) zeigt Ran und Conan mit überarbeiteten Porträts im Notizbuch.
+
 [Test 66 (BPS)](patches/Bomber-Notizbuch-Test66.bps) zeigt Waluigi und Wawaluigi freigestellt nebeneinander. [Bilder aller Einträge des dritten Jongleurs](patches/Bomber-Notizbuch-Dritter-Jongleur-Alle-Eintraege-Test66.png).
 
 [Test 65 (BPS)](patches/Bomber-Notizbuch-Test65.bps) ergänzt eine 21. Personenzeile. Nach dem ersten Gespräch mit dem dritten Jongleur zeigt sie seine Aufenthalte am Waschplatz, in der Milchbar und in der großen Suite sowie das Wiedersehen mit seinen Brüdern nach Hilfe am ersten Abend. Das Notizbuch führt Ran, Conan und die beiden Rennbahn-Brüder Waluigi und Wawaluigi mit neuen Porträts. In den Spieltexten heißt Anju überall Ran. In den Gesprächen über Kafei ist von Shinichi die Rede.
