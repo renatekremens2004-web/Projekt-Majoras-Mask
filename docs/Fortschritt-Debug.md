@@ -11,4 +11,20 @@ Einen eigenen Debug-Spielstand öffnen. Während des Spiels die Schultertasten h
 
 Die Tempelprofile entsprechen der Ankunft. Das jeweilige Bossspiel setzt den Tempelgegenstand voraus. Die Herzanzahl ist ein Richtwert für einen normalen Spielverlauf. Die Debug-Sprünge lassen den laufenden Dreitageszyklus und seine Questereignisse bestehen.
 
-[Debug-Patch für die europäische Rev 1](../patches/Majoras-Merz-Fortschritt-DEBUG.bps)
+## Uhrzeit und Ausrüstung in V2
+
+Für die Uhrzeit **L + R + Z** halten und das Steuerkreuz einmal antippen. Rechts stellt die Uhr eine Stunde vor, links eine Stunde zurück. Oben stellt sie sechs Stunden vor, unten sechs Stunden zurück. Das funktioniert im Spiel außerhalb des Pausenmenüs.
+
+| Ziel | Herzen | Besonderheit beim Debug-Sprung |
+|---|---:|---|
+| Süd-Unruhstadt | 3 | Frühes Stadtprofil |
+| Dämmerwaldtempel / Odolwa | 4 | Bogen beim Boss |
+| Pic-Hibernia-Tempel / Goht | 7 | Feuerpfeile beim Boss |
+| Schädelbuchttempel / Gyorg | 10 | Thaddäus-Form, Eispfeile beim Boss |
+| Romani-Ranch / Tiefenkammer | 10 | Ausrüstung der Schädelbucht-Phase |
+| Felsenturmtempel / Twinmold | 14 | Lichtpfeile und Riesenmaske beim Boss |
+| Majora | 20 | Alle 24 Masken einschließlich Ark, sechs Flaschen |
+
+Die Profile enthalten auch Nebenquest-Belohnungen. Bei Tauschgegenständen, die sich einen Inventarplatz teilen, wählt das Profil einen zum Fortschritt passenden Gegenstand.
+
+[Fortschritt-Debug V2 für die europäische Rev 1 (BPS)](../patches/Majoras-Merz-Fortschritt-DEBUG-V2.bps)

@@ -12,6 +12,10 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## Fortschritt-Debug
+
+[Debug-Patch V2 herunterladen (BPS)](patches/Majoras-Merz-Fortschritt-DEBUG-V2.bps) · [Steuerung, Ziele und Ausrüstung](docs/Fortschritt-Debug.md)
+
 ## Visitor als Takkuri
 
 [Test 77 (BPS)](patches/Takkuri-Visitor-Taja-Test77.bps) ersetzt Tajas deutschen Hinweis zum Visitor durch „Ich habe absolut keine Ahnung was das ist.“
