@@ -1,0 +1,1 @@
+PASS 432 schedule/dialog cases; stack restored. Native room loading tested separately in emulator.

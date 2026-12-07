@@ -1,0 +1,1 @@
+PASS: unrelated DMA files unchanged; prior room actors retained; unique messages; exact BPS target; ROM remains 64 MiB.

@@ -18,11 +18,12 @@ for s in mesh.findall('c:source',ns):
  arrays[s.attrib['id']]=[nums[i:i+stride] for i in range(0,len(nums),stride)]
 positions=next(a for n,a in arrays.items() if n.endswith('positions'))
 uv=next(a for n,a in arrays.items() if n.endswith('map-0'))
+normals=next(a for n,a in arrays.items() if n.endswith('normals'))
 tri=mesh.find('c:triangles',ns)
 inputs={i.attrib['semantic']:int(i.attrib['offset']) for i in tri.findall('c:input',ns)}
 stride=max(inputs.values())+1
 indices=list(map(int,tri.find('c:p',ns).text.split()))
-points=[(indices[i+inputs['VERTEX']],indices[i+inputs['TEXCOORD']]) for i in range(0,len(indices),stride)]
+points=[(indices[i+inputs['VERTEX']],indices[i+inputs['TEXCOORD']],indices[i+inputs['NORMAL']]) for i in range(0,len(indices),stride)]
 faces=[tuple(points[i:i+3]) for i in range(0,len(points),3)]
 data=bytearray()
 def add(b):
@@ -32,16 +33,17 @@ empty=img[:,:,3]<128
 near=distance_transform_edt(empty,return_distances=False,return_indices=True)
 img[empty,:3]=img[near[0][empty],near[1][empty],:3]
 tex=add(b''.join(pack('>H',(int(r)>>3)<<11|(int(g)>>3)<<6|(int(b)>>3)<<1|1) for row in img for r,g,b,a in row))
-cmds=[(0xe7000000,0),(0xe3001001,0),(0xd9f9c9ff,0),(0xfa000000,0xffffffff),(0xfb000000,0xffffffff),
+cmds=[(0xe7000000,0),(0xe3001001,0),(0xd9f9c9ff,0),(0xd9ffffff,0x00020000),(0xfa000000,0xffffffff),(0xfb000000,0xffffffff),
  (0xfc127fff,0xfffff239),(0xd7000002,0xffffffff),
  (0xfd100000,0x0b000000|tex),(0xe2001e01,0),(0xf9000000,0x80),
  (0xf5100000,0x07094250),(0xe6000000,0),(0xf3000000,0x073ff100),
  (0xe7000000,0),(0xf5101000,0x00094250),(0xf2000000,0x0007c07c)]
 for vertices,triangles in batches(faces):
  raw=bytearray()
- for vi,ui in vertices:
+ for vi,ui,ni in vertices:
   x,y,z=positions[vi];s,t=uv[ui]
-  raw+=pack('>3hH2h4B',round(1550+y*170),round(70+z*170),round(-x*215),0,round(s*1024),round((1-t)*1024),255,255,255,255)
+  nx,ny,nz=normals[ni];normal=np.array([ny/170,nz/170,-nx/215]);normal/=np.linalg.norm(normal)
+  raw+=pack('>3hH2h4B',round(1550+y*170),round(70+z*170),round(-x*215),0,round((1-s)*1024),round((1-t)*1024),*(round(float(n)*127)&255 for n in normal),255)
  v=add(raw)
  cmds.append((0x01000000|len(vertices)<<12|len(vertices)<<1,0x0b000000|v))
  for i in range(0,len(triangles),2):
