@@ -22,7 +22,7 @@ MESSAGES={
  'ikana':(0x2a86,'Endlich ein Ort, an dem alle still sind. Weil sie tot sind.\nUnd selbst die schaffen es nicht, mich in Ruhe zu lassen.\nSechs Orte. Drei Tage. Überall derselbe Mist. Ich hätte einfach zu Hause bleiben sollen.')}
 # scene, scene DMA, room DMA, coordinates, angle, halfday/mode
 LOC=[(0x6c,1531,1532,(1190,100,-790),180,128,0),(0x22,1277,1278,(-5200,69,1450),0,64,1),
- (0x45,1379,1380,(-70,61,-1220),180,32,2),(0,1158,1159,(-70,61,-1220),180,32,2),
+ (0x45,1379,1380,(0,61,-1100),180,32,2),(0,1158,1159,(0,61,-1100),180,32,2),
  (0x50,1438,1439,(-620,8,800),180,16,3),(0x5a,1467,1468,(-620,8,800),180,16,3),
  (0x37,1351,1352,(1200,80,4400),0,8,4),(0x13,1186,1187,(-230,-371,4600),0,4,5)]
 source=(ROOT/'base.z64').read_bytes();r=romio.Rom(source);code=bytearray(r.read(49))
