@@ -12,6 +12,10 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## Joko und Klaas – Modellprobe
+
+[Größenvergleich, Kopfdetails, MP4 und Blender-/OBJ-Dateien](docs/Joko-Klaas-Modellprobe.md)
+
 ## Bernd das Brot
 
 [Sechs Auftritte, Dialoge, HD-Demos und aktuelle Zusatzpatches](docs/Bernd.md)
