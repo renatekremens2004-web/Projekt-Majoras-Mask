@@ -1,0 +1,32 @@
+import sys,json,hashlib
+from pathlib import Path
+from struct import *
+ROOT=Path(sys.argv[2]) if len(sys.argv)>2 else Path('/tmp/jokla')
+SOURCE=Path(sys.argv[1]) if len(sys.argv)>1 else Path('/tmp/bernd/test.z64')
+import romio
+from helpers import headers
+romio.DMA_OFFSET=0x1a8d0
+src=SOURCE.read_bytes();dst=(ROOT/'test.z64').read_bytes();a=romio.Rom(src);b=romio.Rom(dst);m=json.loads((ROOT/'metadata.json').read_text())
+for ss,rs,_,_,loc in m['locations']:
+ x=a.read(rs);y=b.read(rs)
+ old=[(n,p&0xffffff)for off,op,n,p in headers(x)if op==1];new=[(n,p&0xffffff)for off,op,n,p in headers(y)if op==1]
+ assert len(old)==len(new)
+ for(n,p),(nn,pp)in zip(old,new):
+  assert nn==n+2 and x[p:p+n*16]==y[pp:pp+n*16]
+ print('Room',rs,'all native/prior actor entries preserved; 2 added')
+ # Object banks never changed.
+ assert [(n,x[p&0xffffff:(p&0xffffff)+n*2])for _,op,n,p in headers(x)if op==11]==[(n,y[p&0xffffff:(p&0xffffff)+n*2])for _,op,n,p in headers(y)if op==11]
+def messages(r):
+ idx=r.read(46);raw=r.read(41);entries=[]
+ for i in range(0,len(idx)-7,8):
+  id,_,p=unpack_from('>HHI',idx,i)
+  if id==65535:break
+  entries.append((id,p&0xffffff))
+ return {id:raw[p:entries[i+1][1]if i+1<len(entries)else len(raw)]for i,(id,p)in enumerate(entries)}
+x=messages(a);y=messages(b)
+# Existing IDs retain their bytes, allowing only old trailing alignment to change on final row.
+for id,d in x.items():assert y[id].rstrip(b'\x00')==d.rstrip(b'\x00'),hex(id)
+assert set(y)-set(x)==set(m['ids'])
+print('All',len(x),'existing German message IDs byte-preserved;',len(m['ids']),'new IDs')
+assert romio.apply_bps(src,(ROOT/'Joko-Klaas-Tag1-Update.bps').read_bytes())==dst
+print('Update BPS byte-exact. Target MD5',hashlib.md5(dst).hexdigest(),'SHA256',hashlib.sha256(dst).hexdigest())

@@ -12,6 +12,12 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## Joko und Klaas – Tag 1
+
+[Komplettpatch für die unveränderte PAL-Revision 1](patches/Joko-Klaas-Tag1-Komplettpatch.bps) · [MP4s direkt als ZIP herunterladen](media/Joko-Klaas-Tag1-MP4.zip) · [Ablauf, Dialoge und Tests](docs/Joko-Klaas-Tag1.md)
+
+Beide stehen morgens auf dem Hauptplatz. Klaas setzt die ursprüngliche Bombenmaske auf, und nach dem Knall findet Link die beiden auf der Termina-Ebene. Ohne dieses Gespräch folgen Hotel und Milchbar. Die neuen Dialoge verwenden die Rechtschreibung vor 1996. [Kleines Update für die letzte Bernd-ROM mit Sumpf-Fix](patches/Joko-Klaas-Tag1-Update.bps).
+
 ## Joko und Klaas – Modellprobe
 
 [Größenvergleich, Kopfdetails, MP4 und Blender-/OBJ-Dateien](docs/Joko-Klaas-Modellprobe.md)

@@ -1,0 +1,183 @@
+from pathlib import Path
+from struct import *
+from collections import defaultdict
+from PIL import Image
+import sys,json,re,argparse
+import romio,helpers as u
+from helpers import headers,polygon_floor,batches,tri_bits
+from yaz import encode
+from export_bps import BpsWriter
+p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument('original',type=Path);p.add_argument('output',type=Path);args=p.parse_args()
+TOOL=Path(__file__).resolve().parent;ASSETS=TOOL.parent.parent/'assets/Joko-Klaas-Modellprobe'
+ROOT=args.output.resolve();ROOT.mkdir(parents=True,exist_ok=True)
+BASE=0x80e00000;ACTOR=0x2b;SLOT=1568
+romio.DMA_OFFSET=0x1a8d0
+source=args.baseline.read_bytes();r=romio.Rom(source);clean=romio.Rom(args.original.read_bytes());code=bytearray(r.read(49))
+
+def place(slot,data,grow=True):
+ data=bytes(data);rawlen=len(data);old=r.entries[slot]
+ compressed=rawlen>50000 and slot not in (41,46,49)
+ if compressed:
+  original=data;data=encode(data);data=data.ljust((len(data)+15)&~15,b"\x00");assert romio.decode_yaz0(data)==original
+ ranges=sorted((e[2],e[3]or e[2]+e[1]-e[0]) for i,e in enumerate(r.entries)if e[2]not in(0xffffffff,0)and i!=slot)
+ merged=[]
+ for a,b in ranges:
+  if merged and a<=merged[-1][1]:merged[-1]=(merged[-1][0],max(b,merged[-1][1]))
+  else:merged.append((a,b))
+ at=None
+ if old[2]!=0xffffffff and old[3]==0:
+  end=next((a for a,b in ranges if a>old[2]),len(r.data))
+  if old[2]+len(data)<=end:at=old[2]
+ if at is None:
+  for (_,left),(right,_) in zip(merged,merged[1:]+[(len(r.data),len(r.data))]):
+   left=(left+15)&~15
+   if right-left>=len(data):
+    match=re.search(b'\x00{'+str(len(data)+16).encode()+b',}',r.data[left:right])
+    if match:at=(left+match.start()+15)&~15;break
+ assert at is not None,('no gap',len(data))
+ v=(r.virtual_end+4095)&~4095 if grow else old[0]
+ if grow:r.virtual_end=v+rawlen
+ r.entries[slot]=(v,v+rawlen,at,at+len(data) if compressed else 0);pack_into('>4I',r.data,romio.DMA_OFFSET+slot*16,*r.entries[slot]);r.data[at:at+len(data)]=data
+ return v,v+rawlen
+LINES=[
+(0,'Okay, Klaas. Wir haben hier exakt drei Tage Zeit, um den Untergang dieser Welt zu verhindern.\nIch möchte, daß du dich ein einziges Mal in deinem Leben konzentrierst!'),
+(1,'Jo, keine Sorge, Joko. Ich bin die Konzentration in Person.'),
+(0,'DREI TAGE hab ich gesagt!!\nWir müssen zuerst herausfinden, wie wir das Horror-Kid stoppen.'),
+(1,'Vielleicht kann uns ja diese Maske hier helfen.'),
+(0,'KLAAS, SETZ DIE BOMBENMASKE AB!\nDIE IST JA GEMEINGEFÄHRLICH!\nWO HAST DU DIE ÜBERHAUPT HER??'),
+(1,"Hab ich so 'ner Oma abgekauft. Hat mich nur all unsere Rubine gekostet.\nHier, ich zeig dir, wie sie funktioniert!"),
+(0,'KLAAAAASSS!!!!'),
+(0,'Klaas, du absoluter Vollidiot, du hast uns gerade in die Luft gejagt!'),
+(1,'Und noch viel schlimmer: Ich habe unsere Maske verloren.'),
+(0,'Ey, Hauptsache, das Scheißding ist endlich aus deinen Händen.\nDu bringst uns mit deiner puren Blödheit noch um!!'),
+(0,'Okay, Klaas, wir brauchen erst einmal einen Ort zum Schlafen.\nIch habe keine Lust, mir da draußen in der Kälte den Arsch abzufrieren.\nDu hast doch reserviert, oder?'),
+(1,'Ähhhhhh...'),(0,'KLAAS!!!'),
+(1,'Hey, Joko, dieser Ort gefällt mir gut. Alle in diesem Schuppen sehen so glücklich aus.'),
+(0,'Klaas, der Typ da mit der Mütze sieht aus, als würde er gleich in Tränen ausbrechen.\nUnd den anderen dort mit dem grünen Oberteil würde ich nicht mit spitzen Gegenständen allein lassen.'),
+(1,'Ja gut, aber der Wecker da sieht doch ganz lustig aus.')]
+idx=r.read(46);occupied={unpack_from('>H',idx,i)[0]for i in range(0,len(idx)-7,8)};ids=[i for i in range(0x2f00,0x3000)if i not in occupied][:len(LINES)]
+MESSAGES={str(i):(tid,('Joko: 'if who==0 else'Klaas: ')+text)for i,((who,text),tid)in enumerate(zip(LINES,ids))}
+# Read the position-independent C object. Local jumps are converted to relative branches.
+elf=(TOOL/'actor.o').read_bytes();shoff=unpack_from('>I',elf,32)[0];sh=[unpack_from('>10I',elf,shoff+i*40)for i in range(unpack_from('>H',elf,48)[0])];st=sh[unpack_from('>H',elf,50)[0]];names=elf[st[4]:st[4]+st[5]]
+def secname(h):return names[h[0]:].split(b'\0')[0]
+def sec(n):
+ h=next(h for h in sh if secname(h)==n);return bytearray(elf[h[4]:h[4]+h[5]])
+text=sec(b'.text');symh=next(h for h in sh if secname(h)==b'.symtab');strings=sh[symh[6]];strings=elf[strings[4]:strings[4]+strings[5]];symbols={}
+for off in range(symh[4],symh[4]+symh[5],16):
+ n,val,size,info,other,section=unpack_from('>IIIBBH',elf,off);symbols[strings[n:].split(b'\0')[0].decode()]=val
+for off,rel in iter_unpack('>II',sec(b'.rel.text')):
+ w=unpack_from('>I',text,off)[0];assert rel&255==4 and w>>26==2,(hex(off),rel&255,hex(w));pack_into('>I',text,off,0x10000000|((w-(off//4+1))&65535))
+wrapper_size=160;text_end=(wrapper_size+len(text)+15)&~15
+payload=bytearray(text_end);payload[wrapper_size:wrapper_size+len(text)]=text
+def add(raw):
+ payload.extend(bytes(-len(payload)%16));o=len(payload);payload.extend(raw);return o
+profile=add(bytes(32));info_at=add(bytes(72))
+scripts=[]
+for loc,(start,end)in enumerate([(0,7),(7,10),(10,13),(13,16)]):
+ for own in range(2):
+  script=bytearray()
+  for line in range(start,end):
+   who=LINES[line][0];script.append(0x18 if who==own else 0x17);script.extend(pack('>BH',0xe,ids[line]));script.append(0xc)
+  if loc==0:script.extend(b'\x09\x00\x00')
+  script.extend(b'\x12\x10');scripts.append(add(script)-info_at)
+# Model buffer, segmented at B. Body geometry is shared by the two heads.
+mesh=bytearray()
+def ma(raw):
+ mesh.extend(bytes(-len(mesh)%16));off=len(mesh);mesh.extend(raw);return off
+root=ASSETS/'Quellen/Bond';vs=[];uv=[];normals=[];faces=[];mat=None
+for l in next(root.glob('*.obj')).read_text().splitlines():
+ p=l.split()
+ if not p:continue
+ if p[0]=='v':vs.append(tuple(map(float,p[1:4])))
+ if p[0]=='vt':uv.append(tuple(map(float,p[1:3])))
+ if p[0]=='vn':normals.append(tuple(map(float,p[1:4])))
+ if p[0]=='usemtl':mat=int(p[1].split('-')[-1])
+ if p[0]=='f':
+  inds=[tuple(int(t)-1 for t in s.split('/')) for s in p[1:]]
+  for j in range(1,len(inds)-1):faces.append((mat,[inds[0],inds[j],inds[j+1]]))
+tex={};mat=None
+for l in next(root.glob('*.mtl')).read_text().splitlines():
+ if l.startswith('newmtl '):mat=int(l.split()[-1].split('-')[-1])
+ if l.startswith('map_Kd '):tex[mat]=root/l.split()[-1]
+# Clips each triangle into <=32x32 texture tiles, respecting N64 TMEM capacity.
+def clip(poly,axis,bound,greater):
+ out=[]
+ for a,b in zip(poly,poly[1:]+poly[:1]):
+  aa=a[axis]>=bound-1e-8 if greater else a[axis]<=bound+1e-8;bb=b[axis]>=bound-1e-8 if greater else b[axis]<=bound+1e-8
+  if aa:out.append(a)
+  if aa!=bb:
+   t=(bound-a[axis])/(b[axis]-a[axis]);out.append(tuple(x+(y-x)*t for x,y in zip(a,b)))
+ return out
+factor=65/1.848764;variants=ASSETS;groups=defaultdict(list)
+for mat,face in faces:
+ for variant in (['body']if mat<15 else['Joko','Klaas']):
+  av=[sum(vs[e[0]][j]for e in face)/3 for j in range(3)];back=mat>=15 and av[2]<-.145
+  path=tex[mat]if mat<15 else variants/(variant+('-hair.png'if av[1]>1.747 else'-skin.png')if back else variant+'-face.png')
+  points=[]
+  for vi,ui,ni in face:
+   x,y,z=vs[vi];s,t=uv[ui]
+   if mat>=15:s=(x+.125)/.16;t=(y-1.61)/.235
+   nx,ny,nz=normals[ni]
+   points.append((max(0,min(1,s)),max(0,min(1,1-t)),(x+.04)*factor*16,(y+.004316)*factor*16,(z+.12)*factor*16,nx,ny,nz))
+  groups[(variant,str(path))].append(points)
+texture_count=0;triangle_count=0
+part_dls=defaultdict(list)
+for (variant,path),polys in groups.items():
+ image=Image.open(path).convert('RGBA');w,h=image.size
+ for ty in range(0,h,32):
+  for tx in range(0,w,32):
+   clipped=[]
+   for poly in polys:
+    poly=clip(poly,0,tx/w,True);poly=clip(poly,0,min(w,tx+32)/w,False)if poly else[];poly=clip(poly,1,ty/h,True)if poly else[];poly=clip(poly,1,min(h,ty+32)/h,False)if poly else[]
+    if len(poly)>=3:
+     for j in range(1,len(poly)-1):clipped.append((poly[0],poly[j],poly[j+1]))
+   if not clipped:continue
+   tile=Image.new('RGBA',(32,32))
+   for y in range(32):
+    for x in range(32):tile.putpixel((x,y),image.getpixel((min(w-1,tx+x),min(h-1,ty+y))))
+   t=ma(b''.join(pack('>H',(red>>3)<<11|(g>>3)<<6|(b>>3)<<1|1)for red,g,b,a in tile.getdata()));texture_count+=1
+   cmds=[(0xe7000000,0),(0xe3001001,0),(0xd9f9c9ff,0),(0xd9ffffff,0x20000),(0xfa000000,0xffffffff),(0xfb000000,0xffffffff),(0xfc127fff,0xfffff239),(0xd7000002,0xffffffff),(0xfd100000,0x0b000000|t),(0xe2001e01,0),(0xf5100000,0x07094250),(0xe6000000,0),(0xf3000000,0x073ff100),(0xe7000000,0),(0xf5101000,0x00094250),(0xf2000000,0x0007c07c)]
+   for vertices,triangles in batches(clipped):
+    raw=bytearray()
+    for s,tt,x,y,z,nx,ny,nz in vertices:
+     length=max(1e-6,(nx*nx+ny*ny+nz*nz)**.5);raw.extend(pack('>3hH2h4B',round(x),round(y),round(z),0,round((s*w-tx)*32),round((tt*h-ty)*32),*(round(n/length*127)&255 for n in(nx,ny,nz)),255))
+    vo=ma(raw);cmds.append((0x01000000|len(vertices)<<12|len(vertices)<<1,0x0b000000|vo))
+    for j in range(0,len(triangles),2):cmds.append((0x06000000|tri_bits(*triangles[j]),tri_bits(*triangles[j+1]))if j+1<len(triangles)else(0x05000000|tri_bits(*triangles[j]),0))
+    triangle_count+=len(triangles)
+   cmds.append((0xdf000000,0));part_dls[variant].append(ma(b''.join(pack('>2I',*c)for c in cmds)))
+models=[]
+for variant in ['Joko','Klaas']:
+ models.append(ma(b''.join(pack('>2I',0xde000000,0x0b000000|off)for off in part_dls['body']+part_dls[variant])+pack('>2I',0xdf000000,0)))
+mask=bytearray(clean.read(693))
+for off in range(0,0x440,16):
+ x,y,z=unpack_from('>3h',mask,off);pack_into('>3h',mask,off,round(-z*.14),round((y+279)*.14+1.739*factor*16),round((x-382)*.14+48));nx,ny,nz=unpack_from('>3b',mask,off+12);pack_into('>3b',mask,off+12,-nz,ny,nx)
+for off in [0x4e0,0x5e8]:pack_into('>2I',mask,off,0xe7000000,0) # Static NPC mask: no player-owned texture scroll lists.
+mask_at=ma(mask);empty=ma(pack('>2I',0xdf000000,0));mesh_at=add(mesh)
+# Wrappers pass the relocated metadata to C without absolute local pointers.
+for idx,name in enumerate(['init','destroy','update','draw']):
+ off=idx*40;delta=info_at-(off+16);target=wrapper_size+symbols[name]
+ words=[0x27bdffe0,0xafbf001c,0x04110001,0,0x27e60000|(delta&65535),0x04110000|((target-(off+24))//4&65535),0,0x8fbf001c,0x03e00008,0x27bd0020]
+ for k,word in enumerate(words):pack_into('>I',payload,off+k*4,word)
+pack_into('>HBBIHHI4I',payload,profile,ACTOR,4,0,0x18,1,0,0x160,*(BASE+i*40 for i in range(4)))
+pack_into('>5Ii8I4H2HI',payload,info_at,*models,mask_at,empty,mesh_at-info_at,wrapper_size+symbols['launch_cb']-info_at,*scripts,*(ids[j]for j in[0,7,10,13]),15,15,(120-info_at)&0xffffffff)
+payload.extend(bytes(-len(payload)%16));rel=[0x82000000|(profile-text_end+j)for j in[16,20,24,28]];footer=pack('>9I',text_end,len(payload)-text_end,0,0,4,*rel);footer+=bytes(-(len(footer)+4)%16);footer+=pack('>I',len(footer)+4);payload.extend(footer)
+vr=place(SLOT,payload);entry=0x109b20+ACTOR*32;assert code[entry:entry+32]==bytes(32);pack_into('>8I',code,entry,*vr,BASE,BASE+len(payload),0,BASE+profile,0,0)
+# Two actors per region; native half-day flags also handle re-entry and dawn transitions.
+locations=[(1537,1538,[(40,0,350,25),(110,0,350,335)],128,0),(1331,1332,[(-500,-77,1950,0),(-420,-77,2020,0)],192,1),(1487,1488,[(130,0,230,25),(200,0,230,335)],128,2),(1194,1195,[(-70,-8,70,25),(-15,-8,70,335)],64,3)]
+for ss,rs,points,maskbits,loc in locations:
+ rd=bytearray(r.read(rs));floor=polygon_floor(r.read(ss));extra=bytearray()
+ for role,(x,y,z,yaw)in enumerate(points):
+  y=round(floor(x,y,z));extra.extend(pack('>H6hH',ACTOR,x,y,z,maskbits>>7,(yaw<<7)-(65536 if yaw>=256 else 0),maskbits&127,loc*2+role));print('placement',loc,role,x,y,z)
+ for off,op,n,ptr in list(headers(rd)):
+  if op!=1:continue
+  arr=rd[ptr&0xffffff:(ptr&0xffffff)+n*16];rd.extend(bytes(-len(rd)%16));offset=len(rd);rd.extend(arr+extra);pack_into('>BB2xI',rd,off,1,n+2,0x03000000|offset)
+ old=pack('>2I',*r.entries[rs][:2]);new=pack('>2I',*place(rs,rd));sc=r.read(ss);place(ss,sc.replace(old,new),False)
+u.MESSAGES=MESSAGES;u.write_gap=lambda rom,slot,data:place(slot,data,False)[1];u.install_messages(r,code,TOOL/'font_widths.h',41,46,0xb2c9c)
+place(49,code,False);romio.repair_checksum(r.data);target=bytes(r.data);(ROOT/'test.z64').write_bytes(target)
+import numpy as np
+changed=np.flatnonzero(np.frombuffer(source,dtype=np.uint8)!=np.frombuffer(target,dtype=np.uint8));w=BpsWriter(len(source),len(target))
+for g in np.split(changed,np.flatnonzero(np.diff(changed)>16)+1):
+ if len(g):a,b=int(g[0]),int(g[-1])+1;w.emit(0,a-w.position);w.literal(target[a:b])
+w.emit(0,len(target)-w.position);patch=w.finish(source,target);assert romio.apply_bps(source,patch)==target;(ROOT/'Joko-Klaas-Tag1-Update.bps').write_bytes(patch)
+(ROOT/'metadata.json').write_text(json.dumps({'base':BASE,'profile':profile,'info':info_at,'symbols':symbols,'textOffset':wrapper_size,'locations':locations,'ids':ids,'mesh':mesh_at,'triangles':triangle_count},indent=2));(ROOT/'dialoge.txt').write_text('\n\n'.join(text for _,text in MESSAGES.values()))
+print('Overlay',len(payload),'mesh',len(mesh),'texture tiles',texture_count,'triangles',triangle_count,'patch',len(patch))

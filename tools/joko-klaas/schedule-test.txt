@@ -1,0 +1,1 @@
+PASS 768 schedule cases; both conversation owners; mask timing; one native bomb; shared launch and closure. Cycle index99 clears in native persistence table.

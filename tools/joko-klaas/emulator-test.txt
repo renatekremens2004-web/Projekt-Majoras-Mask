@@ -1,0 +1,10 @@
+Mupen64Plus-Next / GLideN64, PAL, 8 MiB RDRAM, echte 1280x960-Ausgabe.
+PASS: Erstes Gespräch auf dem Hauptplatz mit Sprecherwechsel.
+PASS: Original-Bombenmaske auf Klaas, korrekt aufrecht vor dem Gesicht; keine spielereigenen Material-Displaylisten erforderlich.
+PASS: Ein normaler Bombenknall, beide Figuren fliegen nach oben und verschwinden.
+PASS: Link behält 48/48 Lebenspunkte; der rein szenische Bomben-Angriffskollider ist aus.
+PASS: Raumwechsel danach zur Termina-Ebene übernimmt das tatsächliche Ereignisbit 0x20. Beide liegen dort auf dem Boden, gemeinsames Folgegespräch und normaler Gesprächsabschluß.
+PASS: Hotel-Gespräch ohne Explosionsbit, alle drei Texte und Abschluß.
+PASS: Milchbar-Gespräch ohne Explosionsbit, alle drei Texte und Abschluß. Aufnahme startet mit Link unten im Raum in einem separaten Aufnahmebuild; regulärer Einstieg bleibt im ausgelieferten Patch unverändert.
+PASS: Drei MP4s mit H.264, AAC-Stereo und 1280x960, ZIP-CRC geprüft.
+Die Zyklus-Persistenztabelle setzt Wochevent-Byte 99 zurück; der vollständige Dreitagesablauf wurde hierfür nicht erneut durchgespielt.
