@@ -12,6 +12,10 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## Luigi-Mütze und flüssigere Bewegungen
+
+[Bilder, vier HD-MP4s und aktuelle Zusatzpatches](docs/Luigi-Muetze-und-Bewegungen.md)
+
 ## Business-Fisch als Kuriositätenhändler
 
 [Patch-Auswahl und MP4-Demo](docs/Business-Fisch.md)
