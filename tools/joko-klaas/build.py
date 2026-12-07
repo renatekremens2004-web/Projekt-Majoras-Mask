@@ -71,7 +71,7 @@ wrapper_size=160;text_end=(wrapper_size+len(text)+15)&~15
 payload=bytearray(text_end);payload[wrapper_size:wrapper_size+len(text)]=text
 def add(raw):
  payload.extend(bytes(-len(payload)%16));o=len(payload);payload.extend(raw);return o
-profile=add(bytes(32));info_at=add(bytes(72))
+profile=add(bytes(32));info_at=add(bytes(104))
 scripts=[]
 for loc,(start,end)in enumerate([(0,7),(7,10),(10,13),(13,16)]):
  for own in range(2):
@@ -109,6 +109,7 @@ def clip(poly,axis,bound,greater):
    t=(bound-a[axis])/(b[axis]-a[axis]);out.append(tuple(x+(y-x)*t for x,y in zip(a,b)))
  return out
 factor=65/1.848764;variants=ASSETS;groups=defaultdict(list)
+joint_ids=json.loads((TOOL/'vertex-joints.json').read_text())
 for mat,face in faces:
  for variant in (['body']if mat<15 else['Joko','Klaas']):
   av=[sum(vs[e[0]][j]for e in face)/3 for j in range(3)];back=mat>=15 and av[2]<-.145
@@ -118,8 +119,9 @@ for mat,face in faces:
    x,y,z=vs[vi];s,t=uv[ui]
    if mat>=15:s=(x+.125)/.16;t=(y-1.61)/.235
    nx,ny,nz=normals[ni]
-   points.append((max(0,min(1,s)),max(0,min(1,1-t)),(x+.04)*factor*16,(y+.004316)*factor*16,(z+.12)*factor*16,nx,ny,nz))
+   points.append((max(0,min(1,s)),max(0,min(1,1-t)),(x+.04)*factor*16,(y+.004316)*factor*16,(z+.12)*factor*16,nx,ny,nz,*[int(j==joint_ids[vi]) for j in range(21)]))
   groups[(variant,str(path))].append(points)
+joint_ids=json.loads((TOOL/'vertex-joints.json').read_text())
 texture_count=0;triangle_count=0
 part_dls=defaultdict(list)
 for (variant,path),polys in groups.items():
@@ -138,10 +140,20 @@ for (variant,path),polys in groups.items():
    t=ma(b''.join(pack('>H',(red>>3)<<11|(g>>3)<<6|(b>>3)<<1|1)for red,g,b,a in tile.getdata()));texture_count+=1
    cmds=[(0xe7000000,0),(0xe3001001,0),(0xd9f9c9ff,0),(0xd9ffffff,0x20000),(0xfa000000,0xffffffff),(0xfb000000,0xffffffff),(0xfc127fff,0xfffff239),(0xd7000002,0xffffffff),(0xfd100000,0x0b000000|t),(0xe2001e01,0),(0xf5100000,0x07094250),(0xe6000000,0),(0xf3000000,0x073ff100),(0xe7000000,0),(0xf5101000,0x00094250),(0xf2000000,0x0007c07c)]
    for vertices,triangles in batches(clipped):
-    raw=bytearray()
-    for s,tt,x,y,z,nx,ny,nz in vertices:
+    ordered=sorted(range(len(vertices)),key=lambda k:max(range(21),key=lambda j:vertices[k][8+j]))
+    remap={old:new for new,old in enumerate(ordered)}
+    triangles=[tuple(remap[k]for k in tri)for tri in triangles]
+    vertices=[vertices[k]for k in ordered]
+    raw=bytearray();joints=[]
+    for vertex in vertices:
+     s,tt,x,y,z,nx,ny,nz=vertex[:8];joints.append(max(range(21),key=lambda j:vertex[8+j]))
      length=max(1e-6,(nx*nx+ny*ny+nz*nz)**.5);raw.extend(pack('>3hH2h4B',round(x),round(y),round(z),0,round((s*w-tx)*32),round((tt*h-ty)*32),*(round(n/length*127)&255 for n in(nx,ny,nz)),255))
-    vo=ma(raw);cmds.append((0x01000000|len(vertices)<<12|len(vertices)<<1,0x0b000000|vo))
+    vo=ma(raw);first=0
+    while first<len(vertices):
+     last=first+1
+     while last<len(vertices)and joints[last]==joints[first]:last+=1
+     cmds.extend([(0xda380000,0x0c000000+joints[first]*64),(0x01000000|(last-first)<<12|last<<1,0x0b000000|vo+first*16),(0xd8380002,64)])
+     first=last
     for j in range(0,len(triangles),2):cmds.append((0x06000000|tri_bits(*triangles[j]),tri_bits(*triangles[j+1]))if j+1<len(triangles)else(0x05000000|tri_bits(*triangles[j]),0))
     triangle_count+=len(triangles)
    cmds.append((0xdf000000,0));part_dls[variant].append(ma(b''.join(pack('>2I',*c)for c in cmds)))
@@ -152,7 +164,9 @@ mask=bytearray(clean.read(693))
 for off in range(0,0x440,16):
  x,y,z=unpack_from('>3h',mask,off);pack_into('>3h',mask,off,round(-z*.14),round((y+279)*.14+1.739*factor*16),round((x-382)*.14+48));nx,ny,nz=unpack_from('>3b',mask,off+12);pack_into('>3b',mask,off+12,-nz,ny,nx)
 for off in [0x4e0,0x5e8]:pack_into('>2I',mask,off,0xe7000000,0) # Static NPC mask: no player-owned texture scroll lists.
-mask_at=ma(mask);empty=ma(pack('>2I',0xdf000000,0));mesh_at=add(mesh)
+rig_at=ma((TOOL/'rig-matrices.bin').read_bytes());mask_at=ma(mask);assert len(mask)==4608
+mask_wrapper=ma(b''.join(pack('>2I',*c)for c in[(0xda380000,0x0c000000),(0xde000000,0x0a0005c0),(0xd8380002,64),(0xdf000000,0)]));assert mask_wrapper==mask_at+4608
+empty=ma(pack('>2I',0xdf000000,0));mesh_at=add(mesh)
 # Wrappers pass the relocated metadata to C without absolute local pointers.
 for idx,name in enumerate(['init','destroy','update','draw']):
  off=idx*40;delta=info_at-(off+16);target=wrapper_size+symbols[name]
@@ -160,10 +174,13 @@ for idx,name in enumerate(['init','destroy','update','draw']):
  for k,word in enumerate(words):pack_into('>I',payload,off+k*4,word)
 pack_into('>HBBIHHI4I',payload,profile,ACTOR,4,0,0x18,1,0,0x160,*(BASE+i*40 for i in range(4)))
 pack_into('>5Ii8I4H2HI',payload,info_at,*models,mask_at,empty,mesh_at-info_at,wrapper_size+symbols['launch_cb']-info_at,*scripts,*(ids[j]for j in[0,7,10,13]),15,15,(120-info_at)&0xffffffff)
+pack_into('>I',payload,info_at+72,rig_at)
+route_at=add((TOOL/'routes.bin').read_bytes())
+pack_into('>6I',payload,info_at+76,*[route_at-info_at+p['offset'] for p in json.loads((TOOL/'routes.json').read_text())])
 payload.extend(bytes(-len(payload)%16));rel=[0x82000000|(profile-text_end+j)for j in[16,20,24,28]];footer=pack('>9I',text_end,len(payload)-text_end,0,0,4,*rel);footer+=bytes(-(len(footer)+4)%16);footer+=pack('>I',len(footer)+4);payload.extend(footer)
 vr=place(SLOT,payload);entry=0x109b20+ACTOR*32;assert code[entry:entry+32]==bytes(32);pack_into('>8I',code,entry,*vr,BASE,BASE+len(payload),0,BASE+profile,0,0)
 # Two actors per region; native half-day flags also handle re-entry and dawn transitions.
-locations=[(1537,1538,[(40,0,350,25),(110,0,350,335)],128,0),(1331,1332,[(-500,-77,1950,0),(-420,-77,2020,0)],192,1),(1487,1488,[(130,0,230,25),(200,0,230,335)],128,2),(1194,1195,[(-70,-8,70,25),(-15,-8,70,335)],64,3)]
+locations=[(1537,1538,[(-440,0,350,25),(-370,0,350,335)],128,0),(1331,1332,[(-500,-77,1950,0),(-420,-77,2020,0)],192,1),(1487,1488,[(130,0,230,25),(200,0,230,335)],128,2),(1194,1195,[(-70,-8,70,25),(-15,-8,70,335)],64,3),(1531,1532,[(206,100,-780,90),(206,100,-780,90)],128,4)]
 for ss,rs,points,maskbits,loc in locations:
  rd=bytearray(r.read(rs));floor=polygon_floor(r.read(ss));extra=bytearray()
  for role,(x,y,z,yaw)in enumerate(points):

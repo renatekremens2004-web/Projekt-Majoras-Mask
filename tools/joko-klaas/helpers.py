@@ -87,7 +87,7 @@ def install_messages(rom, code, font_source, bank, table, ref):
             template = body[:11]
         if text_id == 0xFFFC:
             for new_id, text in MESSAGES.values():
-                new = template + encode(text) + b'\xbf'
+                new = template + encode(text) + b'\x19\xbf'
                 add(new_id, 0, new.ljust(romio.align(len(new), 4), b'\0'))
         add(text_id, kind, body)
     assert 0xFFFC in seen

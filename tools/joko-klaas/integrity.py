@@ -30,3 +30,17 @@ assert set(y)-set(x)==set(m['ids'])
 print('All',len(x),'existing German message IDs byte-preserved;',len(m['ids']),'new IDs')
 assert romio.apply_bps(src,(ROOT/'Joko-Klaas-Tag1-Update.bps').read_bytes())==dst
 print('Update BPS byte-exact. Target MD5',hashlib.md5(dst).hexdigest(),'SHA256',hashlib.sha256(dst).hexdigest())
+
+# A speaker handoff must keep Player in the native talk state.
+for text_id in m['ids']:
+ assert y[text_id].rstrip(b'\x00').endswith(b'\x19\xbf'),hex(text_id)
+print('All new conversation messages preserve native talk mode with EVENT (0x19).')
+overlay=b.read(1568);info=m['info']
+paths=[]
+for j in range(6):
+ ptr=info+unpack_from('>I',overlay,info+76+4*j)[0];n=unpack_from('>I',overlay,ptr)[0];body=overlay[ptr+4:ptr+4+n*16];paths.append(body)
+ times=[unpack_from('>H',body,k*16)[0]for k in range(n)]
+ assert all(a<c for a,c in zip(times,times[1:]))
+ if j>=4:assert times[-1]==0x8000
+assert paths[0]==paths[2]and paths[1]==paths[3]
+print('South/East positions and times match exactly; both lobby routes end at noon.')

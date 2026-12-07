@@ -2,5 +2,8 @@ Room 1538 all native/prior actor entries preserved; 2 added
 Room 1332 all native/prior actor entries preserved; 2 added
 Room 1488 all native/prior actor entries preserved; 2 added
 Room 1195 all native/prior actor entries preserved; 2 added
+Room 1532 all native/prior actor entries preserved; 2 added
 All 4567 existing German message IDs byte-preserved; 16 new IDs
-Update BPS byte-exact. Target MD5 0a14a2214f1ebf80ba045be121efec18 SHA256 82b9754af86a57da4b5f79ba441f0a4c0274d9c06a65d3e1fe7deea6a41a15a7
+Update BPS byte-exact. Target MD5 65fde67bca1997f43c02f1cae7cec65f SHA256 2f2d07b1cb74dc32ee219eb775b81b218669287510a803070f85a1961770bd0a
+All new conversation messages preserve native talk mode with EVENT (0x19).
+South/East positions and times match exactly; both lobby routes end at noon.

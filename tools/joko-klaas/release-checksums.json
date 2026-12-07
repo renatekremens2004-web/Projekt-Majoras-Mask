@@ -1,0 +1,29 @@
+{
+  "target_sha256": "2f2d07b1cb74dc32ee219eb775b81b218669287510a803070f85a1961770bd0a",
+  "original_pal_rev1_sha256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "previous_joko_klaas_sha256": "82b9754af86a57da4b5f79ba441f0a4c0274d9c06a65d3e1fe7deea6a41a15a7",
+  "patches": {
+    "Joko-Klaas-Tag1-Komplettpatch.bps": {
+      "bytes": 35068341,
+      "sha256": "a390a170afe0d35abb80d73acd6dba03296613779739e12167aa62a8ee904fe5"
+    },
+    "Joko-Klaas-Animationen-Update.bps": {
+      "bytes": 350265,
+      "sha256": "f458f6fb185a6b642b4b1674e140e3197d0116a3b930e847893fcb8f8f47dfa7"
+    },
+    "Joko-Klaas-Tag1-Update.bps": {
+      "bytes": 716998,
+      "sha256": "7621fa2341cb37a18c10af048be0eb7ce341791deab5ca9429588c9cbed5d211"
+    },
+    "Joko-Klaas-Tag1-DEBUG-V2.bps": {
+      "bytes": 1962352,
+      "sha256": "b898cb03f1636a4074646398e4c5fe6c280ca5a0ccac84a479af34dfd318711e"
+    }
+  },
+  "media": {
+    "Joko-Klaas-Animationen-MP4.zip": {
+      "bytes": 55092250,
+      "sha256": "f8c00e87e733db41ba80d47f1f925958ebc1416295c5ba75af85b63daf200fa1"
+    }
+  }
+}

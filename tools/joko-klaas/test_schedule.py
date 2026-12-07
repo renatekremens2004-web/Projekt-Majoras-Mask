@@ -2,7 +2,7 @@ import sys,json
 from pathlib import Path
 from struct import *
 sys.path.insert(0,'/tmp/mm-tools')
-ROOT=Path(sys.argv[1]) if len(sys.argv)>1 else Path('/tmp/jokla')
+ROOT=Path(sys.argv[1])if len(sys.argv)>1 else Path('/tmp/jokla')
 import romio
 from unicorn import *
 from unicorn.mips_const import *
@@ -25,18 +25,18 @@ uc.hook_add(UC_HOOK_CODE,hook)
 uc.reg_write(UC_MIPS_REG_CP0_STATUS,0x20000000)
 def call(name,actor=ACT):
  for reg,value in[(UC_MIPS_REG_A0,actor),(UC_MIPS_REG_A1,PLAY),(UC_MIPS_REG_A2,JA+m['info']),(UC_MIPS_REG_SP,STACK),(UC_MIPS_REG_RA,RETURN)]:uc.reg_write(reg,value)
- uc.emu_start(JA+160+m['symbols'][name],RETURN,count=1500)
+ uc.emu_start(JA+160+m['symbols'][name],RETURN,count=3000)
  assert uc.reg_read(UC_MIPS_REG_PC)==RETURN
  assert uc.reg_read(UC_MIPS_REG_SP)==STACK
 count=0
-for loc in range(4):
+for loc in range(5):
  for role in range(2):
   for day in[1,2,3]:
-   for time in[0,0x3fff,0x4000,0x7fff,0x8000,0xbfff,0xc000,0xffff]:
+   for time in[0,0x3fff,0x4000,28672,31187,31188,31217,31218,31402,31403,31447,31448,32084,32085,32130,32131,32721,32722,32744,32745,0x7fff,0x8000,0xbfff,0xc000,0xffff]:
     for launched in[0,0x20]:
      for lang in[0,2]:
       wr(ACT,bytes(0x160));wr(ACT+0x1c,pack('>H',loc*2+role));wr(SAVE+0x18,pack('>I',day));wr(SAVE+0xc,pack('>H',time));wr(SAVE+0xf5b,bytes([launched]));wr(SAVE+0x3f42,bytes([lang]));call('init');call('update')
-      visible=day==1 and lang==2 and [not launched and 0x4000<=time<0x8000,bool(launched),not launched and 0x8000<=time<0xc000,not launched and(time<0x4000 or time>=0xc000)][loc]
+      visible=day==1 and lang==2 and [not launched and 0x4000<=time<(31218 if role else 31188),bool(launched),not launched and (32745 if role else 32722)<=time<0xc000,not launched and(time<0x4000 or time>=0xc000),not launched and 0x4000<=time<(32745 if role else 32722)][loc]
       assert bool(ri(ACT+0x13c))==visible,(loc,role,day,time,launched,lang)
       count+=1
 # Partner lock, mask timing, native bomb call once, both launched, conversation closes.
