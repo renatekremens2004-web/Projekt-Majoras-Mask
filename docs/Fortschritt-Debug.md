@@ -28,3 +28,5 @@ Für die Uhrzeit **L + R + Z** halten und das Steuerkreuz einmal antippen. Recht
 Die Profile enthalten auch Nebenquest-Belohnungen. Bei Tauschgegenständen, die sich einen Inventarplatz teilen, wählt das Profil einen zum Fortschritt passenden Gegenstand.
 
 [Fortschritt-Debug V2 für die europäische Rev 1 (BPS)](../patches/Majoras-Merz-Fortschritt-DEBUG-V2.bps)
+
+[Odolwas Explosion mit Spielton (MP4 im ZIP)](../media/Odolwa-Debug-V2-MP4.zip). Für diese kurze Emulatoraufnahme wurde die Todessequenz im laufenden Kampf ausgelöst.
