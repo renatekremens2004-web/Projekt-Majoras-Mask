@@ -12,6 +12,10 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## Business-Fisch als Kuriositätenhändler
+
+[Patch-Auswahl und MP4-Demo](docs/Business-Fisch.md)
+
 ## Fortschritt-Debug
 
 [Debug-Patch V2 herunterladen (BPS)](patches/Majoras-Merz-Fortschritt-DEBUG-V2.bps) · [Steuerung, Ziele und Ausrüstung](docs/Fortschritt-Debug.md)
