@@ -30,3 +30,9 @@ Die Profile enthalten auch Nebenquest-Belohnungen. Bei Tauschgegenständen, die 
 [Fortschritt-Debug V2 für die europäische Rev 1 (BPS)](../patches/Majoras-Merz-Fortschritt-DEBUG-V2.bps)
 
 [Odolwas Explosion mit Spielton (MP4 im ZIP)](../media/Odolwa-Debug-V2-MP4.zip). Für diese kurze Emulatoraufnahme wurde die Todessequenz im laufenden Kampf ausgelöst.
+
+## Bewegungen für die Podracer
+
+[Podracer-Animationen für Fortschritt-Debug V2 (BPS)](../patches/Podracer-Animationen-DEBUG-V2.bps) wird auf die **bereits gepatchte Fortschritt-Debug-V2-ROM** angewendet. Deren SHA-256 lautet `1df253b87991875470f061fe99ab56304454aa0e59c4c619fe1a1457be405ec3`.
+
+Die drei Fahrer haben eigene Stand- und Gesprächsbewegungen. Aldar Beedo bewegt Kopf und Hals, Mawhonic nickt, und Gasgano gestikuliert mit seinen Armen. Bei knappem Platz im Grafikpuffer verwendet das Spiel die normale Standpose.
