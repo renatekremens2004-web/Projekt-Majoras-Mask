@@ -1,0 +1,66 @@
+mupen64plus: Using full mem base
+Failed to create /home/agent/.cache/mesa_shader_cache for shader cache (Read-only file system)---disabling.
+Failed to create /home/agent/.cache/mesa_shader_cache_db for shader cache (Read-only file system)---disabling.
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK
+mupen64plus: MD5: 36F1CEC4EC5DE910249E8C46FEDD2228
+mupen64plus: CRC: 6BE7064C F5B2A51E
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 67108864 bytes (or 64 Mb or 512 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+ENTER 5490
+DOCTOR f=600 sc=2d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=3665.0 254.0 1565.0 yaw=6754 pl=3758.0 254.0 1392.0 time=7d55
+DOOR-CHECK f=650 timer=0 swing=0
+DOOR-CHECK f=660 timer=0 swing=0
+DOOR-CHECK f=670 timer=0 swing=0
+DOOR-CHECK f=680 timer=0 swing=0
+DOOR-CHECK f=690 timer=0 swing=0
+DOCTOR f=700 sc=2d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=3714.6 254.0 1489.5 yaw=6ef6 pl=3758.0 254.0 1392.0 time=7d88
+DOOR-CHECK f=700 timer=0 swing=0
+VIDEO 700 1280 960 genuine hardware frame
+DOOR-CHECK f=710 timer=0 swing=0
+DOOR-CHECK f=720 timer=0 swing=0
+DOOR-CHECK f=730 timer=0 swing=0
+DOOR-CHECK f=740 timer=0 swing=0
+DOOR-CHECK f=750 timer=0 swing=0
+DOOR-CHECK f=760 timer=0 swing=0
+DOOR-CHECK f=770 timer=0 swing=0
+DOOR-CHECK f=780 timer=20 swing=9000
+DOOR-CHECK f=790 timer=19 swing=16000
+DOCTOR f=800 sc=2d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=3831.3 279.0 1423.5 yaw=32f6 pl=3770.6 254.0 1367.2 time=7deb
+DOOR-CHECK f=800 timer=19 swing=16000
+VIDEO 800 1280 960 genuine hardware frame
+DOOR-CHECK f=810 timer=19 swing=16000
+DOOR-CHECK f=820 timer=19 swing=16000
+DOOR-CHECK f=830 timer=19 swing=16000
+DOOR-CHECK f=840 timer=19 swing=16000
+DOOR-CHECK f=850 timer=19 swing=16000
+DOOR-CHECK f=860 timer=17 swing=16000
+DOOR-CHECK f=870 timer=13 swing=16000
+DOOR-CHECK f=880 timer=10 swing=16000
+DOOR-CHECK f=890 timer=7 swing=16000
+NO DOCTOR f=900 sc=2d room=0 frames=141 p=3767 254 1397 time=7e51 cut=0 transition=0
+DOOR-CHECK f=900 timer=3 swing=16000
+VIDEO 900 1280 960 genuine hardware frame
+DOOR-CHECK f=910 timer=0 swing=16000
+DOOR-CHECK f=920 timer=0 swing=7000
+DOOR-CHECK f=930 timer=0 swing=0
+DOOR-CHECK f=940 timer=0 swing=0
+DOOR-CHECK f=950 timer=0 swing=0
+plugin_start_gfx

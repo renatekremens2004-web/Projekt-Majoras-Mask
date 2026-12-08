@@ -1,0 +1,137 @@
+NPC-KONZEPT / MAJORA’S MASK / N64 PAL
+Der Doctor in Termina
+Der elfte Doctor untersucht den drohenden Mondsturz, bereist Termina und erkennt am Ende Links Rolle. Die TARDIS bleibt über alle drei Tage im eingezäunten Außenbereich des Astral-Observatoriums, seitlich der Tür und außerhalb der Mondtränen-Fläche. Sie ist nicht betretbar. Keine Quest, Belohnung oder neue Karte.
+Tag 1 – Ankunft und Untersuchung
+Spielzeit
+Ort / Verhalten / Dialog
+06:00–11:45
+Außenbereich des Observatoriums: neben der TARDIS, Blick zum Mond. A.
+11:45–12:00
+Zur Außentür laufen; innen an der Tür erscheinen und die Treppe hinaufgehen.
+12:00–17:30
+Obergeschoss, seitlich des Astronomen; Teleskop und Treppe freihalten. B.
+17:30–18:00
+Treppe hinunter; an der Leiter verschwinden; am Bomber-Versteck in Ost-Unruh-Stadt erscheinen. Weiter nach Süd-Unruh-Stadt.
+18:00–22:00
+Süd-Unruh-Stadt: am Platzrand mit Blick zum Uhrturm. C.
+22:00–22:30
+Rückweg über Ost-Unruh-Stadt, Leiter-Abkürzung und Außentür.
+22:30–06:00
+Vor der TARDIS. B.
+A · Erster Kontakt
+Doctor: Oh, hallo! Ich bin der Doctor. Hübscher Hut übrigens. Hüte sind fantastisch.
+Doctor: Sag mal, ist das hier normal, dass euer Mond ein Gesicht hat? Nicht, dass daran irgendetwas auszusetzen wäre. Ich kenne einen Planeten, auf dem die Berge Augen haben. Furchtbar unangenehm beim Picknick.
+Doctor: Aber euer Mond … der kommt näher. Und das sollte er definitiv nicht tun.
+Doctor: Oh, das ist interessant. Das ist sogar ausgesprochen interessant!
+Deku-Variante statt des Hut-Satzes: „Du bist übrigens der erste Baum, mit dem ich mich unterhalte, seit … Mittwoch, glaube ich.“ Bei Goronen- und Zora-Link den Hut-Satz weglassen.
+B · Beim Astronomen / später an der TARDIS
+Doctor: Ich habe mich mit diesem reizenden alten Herrn unterhalten. Der Mond bewegt sich auf diesen Planeten zu. Aber nicht entlang einer natürlichen Umlaufbahn.
+Doctor: Als würde ihn jemand herunterziehen. Monde tun so etwas nicht. Zumindest nicht freiwillig.
+C · Am Uhrturm
+Doctor: Faszinierender Ort, diese Stadt. Ein gigantischer Mond droht auf ihre Köpfe zu fallen und die Menschen organisieren ein Fest. Ich mag Menschen. Sie sind vollkommen verrückt.
+Tag 2 – Forschungsreise
+Die beiden neuen Stationen sind Goronendorf und Zora-Halle. Der Doctor bleibt nicht an der Schmiedehütte oder am Strand stehen. Längere Reisen erfolgen außerhalb des sichtbaren Geschehens.
+Spielzeit
+Ort / Verhalten / Dialog
+06:00–07:30
+Vor der TARDIS. D.
+07:30–08:00
+Durch das Observatorium, Leiter-Abkürzung nach Ost-Unruh-Stadt, dann über Nord-Unruh-Stadt zum Nordtor.
+08:00–10:00
+Außerhalb des sichtbaren Geschehens unterwegs ins Gebirge; kein Actor in den Zwischenarealen.
+10:00–10:15
+Goronendorf: am Übergang vom Bergdorf erscheinen und auf den freien Standplatz laufen.
+10:15–13:00
+Goronendorf: auf dem begehbaren Eingangsplateau, seitlich und mit Abstand zum Schreinzugang. E.
+13:00–13:15
+Zum Ausgang Richtung Bergdorf zurücklaufen und dort verschwinden.
+13:15–16:30
+Unsichtbarer Transit zur Zora-Halle, einschließlich Wasserpassage.
+16:30–20:00
+Zora-Halle: trockener Rand des zentralen Innenraums, abseits der Türen zu den Bandzimmern. F.
+20:00–20:15
+In Richtung Eingangskorridor laufen und vor der Wasserpassage verschwinden.
+20:15–23:00
+Unsichtbarer Rückweg nach Unruh-Stadt.
+23:00–23:30
+Am Westtor auf der Stadtseite erscheinen; über Süd und Ost zum Bomber-Versteck und zur TARDIS.
+23:30–06:00
+Vor der TARDIS. G.
+D · Vor der TARDIS
+Doctor: Seltsam. Sehr, sehr seltsam. Meine TARDIS weigert sich, diesen Ort zu verlassen.
+Doctor: Irgendetwas hat sich in der Zeit verfangen. Wie eine Schallplatte mit einem Kratzer. Kennst du Schallplatten? Nein? Natürlich nicht.
+E · Goronendorf
+Doctor: Die Bewohner hier essen Steine. Steine! Stell dir vor, du gehst in ein Restaurant und bestellst den Fußboden.
+Doctor: Und sie rollen Berge hinunter. Das möchte ich auch mal ausprobieren. Vielleicht mit einem Helm. Einem schicken Helm.
+Zusatz bei Winterzustand: „Aber dieser Winter … der scheint hier nicht enden zu wollen.“ Bei Frühling entfällt der Satz. Keine Abhängigkeit von Links Goronenmaske.
+F · Zora-Halle
+Doctor: Ein ganzes Volk unter Wasser. Und sie haben eine Band! Ich mag diesen Planeten immer mehr.
+Doctor: Und dann bist da noch du. Ein kleiner Junge mit einem Schwert, einer Okarina und einer geradezu absurden Anzahl an Masken.
+Doctor: Weißt du, ich habe schon sehr viele Menschen getroffen. Aber nur sehr wenige, die so alt aussehen, wenn man ihnen in die Augen blickt, obwohl sie noch so jung sind.
+Den Satz über Schwert, Okarina und Masken nur bei passender menschlicher Gestalt und Inventar verwenden; sonst: „Und dann bist da noch du. Irgendetwas ist ganz und gar ungewöhnlich an dir.“
+G · Rückkehr zur TARDIS
+Doctor: Irgendetwas stimmt mit der Zeit hier nicht. Es ist, als würde die gesamte Welt auf einen einzigen Augenblick zulaufen. Und aus irgendeinem Grund kann ich nicht über diesen Augenblick hinausreisen.
+Tag 3 – Ikana und der letzte Abend
+Das Musikboxhaus dient als Motiv, nicht als zusätzlicher Schauplatz für eine Quest. Der Doctor bleibt in Ober-Ikana außerhalb von Pamelas Bewegungsbereich. Den bereits belegten Friedhof besucht er nicht sichtbar.
+Spielzeit
+Ort / Verhalten / Dialog
+06:00–06:30
+Verlässt die TARDIS; über Observatorium und Ost-Unruh-Stadt zum Osttor.
+06:30–09:00
+Unsichtbarer Transit nach Ober-Ikana. Barrieren, Fluss und Fanghaken-Aufstieg werden nicht animiert.
+09:00–09:15
+Spawn auf dem begehbaren oberen Canyonweg, nahe dem Aufstiegsbereich, aber abseits der Eulenstatue. Läuft zum Standplatz.
+09:15–14:00
+Ober-Ikana: am Wegrand mit Sicht auf das Musikboxhaus; außerhalb der Gibdo-Runde und von Pamelas Questbereich. H.
+14:00–14:15
+Geht zurück Richtung Aufstiegsbereich, verschwindet vor der Kante.
+14:15–17:30
+Unsichtbarer Transit zurück nach Unruh-Stadt.
+17:30–18:00
+Spawn auf der Stadtseite des Osttors; läuft nach Süd-Unruh-Stadt.
+18:00–00:00
+Am Rand des Hauptplatzes, Blick zum Uhrturm. I.
+00:00–06:00
+Bleibt dort in der letzten Nacht. J, sobald der Uhrturm geöffnet ist. Ende mit Reset, Finale oder Weltuntergang.
+H · Ikana
+Doctor: Ein ganzes Königreich, das vor langer Zeit untergegangen ist. Und trotzdem scheinen seine Bewohner nicht so recht begreifen zu wollen, dass ihre Zeit vorbei ist.
+Doctor: Ja … das kommt mir bekannt vor. Sehr bekannt sogar.
+Doctor: Ich habe mich geirrt. Es ist nicht der Mond, der die Zeit durcheinanderbringt. Er ist nur ein Teil davon.
+Doctor: Irgendetwas sehr Altes und sehr Mächtiges treibt hier sein Unwesen. Und ich habe noch nicht die geringste Ahnung, was es ist. Das hasse ich.
+Optionaler Zustandssatz: Nur wenn das Wasser wieder fließt und die Musikbox aktiv ist: „Musik, die die Toten vertreibt. Großartig!“ Sonst entfällt dieser Satz. Keine Änderung der Musikbox-Quest.
+I · Letzte Nacht, vor Mitternacht
+Doctor: Normalerweise wäre das der Moment, in dem ich mir einen unglaublich cleveren Plan ausdenke, sehr schnell rede und irgendwohin renne.
+Doctor: Aber langsam glaube ich, dass diese Geschichte gar nicht meine ist. Sie ist deine.
+Doctor: Also los, kleiner Mann. Überrasche das Universum.
+J · Nach Öffnung des Uhrturms
+Doctor: Da oben ist jemand. Ein Kind mit einer Maske. Du kennst ihn, nicht wahr?
+Doctor: Dann solltest du wohl mit ihm reden. Und falls du einen Plan hast, wäre jetzt ein ausgesprochen guter Zeitpunkt dafür.
+Der Doctor dreht sich wieder zum Uhrturm. Er folgt Link nicht auf die Plattform. Sein Standplatz darf weder Deku-Blume noch Aufgang, Feuerwerk oder Zwischensequenzen behindern.
+Zeitreise und Bewegungslogik
+Alternativer Dialog A · nach dem ersten Zeitreset
+Doctor: Ah! Da bist du ja wieder!
+Doctor: Was? Dachtest du, ich würde mich nicht erinnern?
+Doctor: Ich bin ein Time Lord. Du musst schon ein bisschen früher aufstehen, um mich mit einer Zeitschleife zu überraschen.
+Doctor: Eine Okarina, die die Zeit manipuliert … Und ich schleppe seit Jahrhunderten diese riesige blaue Kiste mit mir herum.
+Doctor: Ein bisschen peinlich, wenn man darüber nachdenkt.
+Dieser Text ersetzt A nach einem erfolgreichen Zeitreset. Falls Link ihn noch nie getroffen hat, besser die ersten beiden Sätze durch „Ah, hallo! Du bist also derjenige, der die Zeit zurückgedreht hat!“ ersetzen. Ein persistentes Begegnungsflag ist optional; ohne ein solches Flag immer die neutrale Begrüßung verwenden.
+1 · Ein NPC, mehrere Szenen
+Pro Spieltag eine zentrale Liste von Zeitabschnitten: Szene, Raum, Standpunkt oder Weg, Dialog-ID. Der Actor existiert nur im vorgesehenen geladenen Areal. TARDIS als unabhängiges statisches Objekt. Keine zweite Doctor-Kopie, kein dauerhaft aktiver Actor in anderen Szenen.
+2 · Sichtbare Wege und unsichtbare Übergänge
+Observatorium: normale Treppe und Tür benutzen. Am oberen Leiterzugang despawnt der Doctor und erscheint ohne zusätzliche Kletter- oder Kanalisationseinlage am Bomber-Versteck in Ost-Unruh-Stadt. Rückwärts entsprechend: am Tunneleingang despawnen und oben an der Leiter im Observatorium erscheinen. Das Passwort und die Sperre gelten weiterhin für Link. Stadtviertel: reguläre Durchgänge benutzen, am Ausgang despawnen, am Eingang der Zielszene spawnen.
+Fernreisen: Der Doctor verschwindet am Stadt-/Gebietsausgang und ist während der Transitzeit nicht anzutreffen. Zora-Halle und Ober-Ikana haben Wasser- bzw. Kletterbarrieren. Diese werden für ihn nur außerhalb der sichtbaren Szene überbrückt; keine Änderung von Links Zugangsbedingungen. Bei der Zora-Halle den Spawnpunkt im trockenen, vom Hauptraum nicht direkt einsehbaren Eingangskorridor wählen, sofern dort ausreichend Platz ist. Sonst einen abgeschirmten trockenen Punkt im Innenraum nutzen. Bei Ober-Ikana nur auf sicheren oberen Wegen spawnen.
+Wenn Link beim geplanten Auftauchen im Zielareal steht, nicht mitten in seinem Blickfeld erscheinen: verdeckten Eintrittspunkt verwenden oder den Spawn bis zum nächsten sicheren Moment aufschieben. Bei Szeneneintritt zur laufenden Reisephase passend platzieren; niemand muss den gesamten Weg simulieren. Während der kurzen Laufabschnitte verwendet der Doctor den zuletzt gültigen Dialog bzw. einen neutralen Satz („Entschuldige, ich muss kurz etwas überprüfen.“).
+3 · Uhr und Sonderfälle
+Tage beginnen um 06:00, Nacht um 18:00; 00:00–05:59 gehört zum vorangehenden Spieltag. Auf Basis von Spieltag und Spieluhr den aktuellen Abschnitt neu bestimmen, nicht nach real verstrichener Zeit. Beim verlangsamten Zeitfluss die Laufbewegung anpassen. Wo die Spieluhr angehalten wird, keine zeitbasierte Abreise erzwingen. Im Dialog steht der Doctor still; anschließend Position und Sollphase neu abgleichen.
+N64-Lied der doppelten Zeit: Sprung zur nächsten Tages-/Nachtgrenze; keine übersprungenen Wege nachspielen. Gleiches gilt für Vogelscheuchen-Zeitsprünge und Eulen-Spielstand-Laden. Lied der Zeit: Zeitplan neu starten; Reset-Zähler bzw. persistentes Flag auswerten. Cutscenes und Weltuntergang haben Vorrang. Im Deku-Prolog darf der Doctor reisen, aber er öffnet Link keine Tore und ermöglicht keine Abkürzungen.
+Implementierung und Abnahme
+Belegung der Spielwelt
+Bewusst ausgeschlossen als Aufenthaltsstationen: Milchstraße, Piratenfestung, Schädelbucht-Strand, Friedhof von Ikana, Sumpf-Wald, Sumpf-Eingang und Berggebiet bei der Schmiedehütte. Diese Areale erhalten keinen Doctor-Actor auf der Durchreise. Die TARDIS verbleibt am Observatorium. Die sonstigen Stationen sind Süd-/Ost-Unruh-Stadt, Goronendorf, Zora-Halle und Ober-Ikana beim Musikboxhaus.
+Minimale Assets und Verhalten
+Doctor-Modell mit N64-tauglichem Skelett und Stand-/Laufanimation, TARDIS-Modell mit einfacher Kollision; eigener NPC-Actor bzw. vorhandener Actor als technische Basis, Textboxen, zeitabhängige Wegpunkte, Szenen-/Raumzuordnung und Spawnregeln. Kopf-/Körperdrehung zum Spieler und Mond genügt. Keine Sprachausgabe, kein Schallschraubenzieher, keine TARDIS-Innenwelt, keine Kampf-, Schwimm-, Kletter- oder Sprunganimation. Keine neue Quest im Notizbuch.
+Prüfliste für den Build
+• Alle Zeitgrenzen und Laufstrecken bei normalem und verlangsamtem Zeitfluss testen; auch 00:00 am letzten Tag.
+• Alle Zielareale während der Transitphasen betreten, verlassen und erneut betreten; sichtbares Aufpoppen und Doppelspawns ausschließen.
+• Deku-Prolog, sämtliche Verwandlungen, Inventarvarianten, Lied der Zeit, Lied der doppelten Zeit, Vogelscheuche und Eulen-Spielstand testen.
+• Goronendorf im Winter und Frühling; Zora-Halle vor/nach den relevanten Questereignissen; Ober-Ikana vor/nach Wiederherstellung des Flusses. Keine Überschneidung mit Original-NPCs, Gegnerwegen, Pamela oder den bereits eingebauten NPCs.
+• Kollisionen, Wegpunkte, Raumgrenzen, Objekt-/Actor-Speicher, Text-IDs und PAL-spezifische Adressen im konkreten Mod-Build prüfen. Standpunkte bei Bedarf innerhalb desselben Areals verschieben.

@@ -1,0 +1,41 @@
+mupen64plus: Using full mem base
+Failed to create /home/agent/.cache/mesa_shader_cache for shader cache (Read-only file system)---disabling.
+Failed to create /home/agent/.cache/mesa_shader_cache_db for shader cache (Read-only file system)---disabling.
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK
+mupen64plus: MD5: 36F1CEC4EC5DE910249E8C46FEDD2228
+mupen64plus: CRC: 6BE7064C F5B2A51E
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 67108864 bytes (or 64 Mb or 512 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+ENTER 4c10
+DOCTOR f=600 sc=29 room=1 stage=0 script=0 variant=0 draw=80402a18 pos=-7.0 -129.0 237.0 yaw=8000 pl=-7.0 -129.0 100.0 time=7e20
+DOCTOR f=700 sc=29 room=1 stage=0 script=0 variant=0 draw=80402a18 pos=-8.3 -129.0 146.6 yaw=8410 pl=-7.0 -129.0 100.0 time=7e53
+VIDEO 700 1280 960 genuine hardware frame
+DOCTOR f=800 sc=29 room=1 stage=0 script=0 variant=0 draw=80402a18 pos=52.4 -129.0 30.0 yaw=5010 pl=14.3 -129.0 62.4 time=7eb6
+VIDEO 800 1280 960 genuine hardware frame
+DOCTOR f=900 sc=29 room=1 stage=0 script=0 variant=0 draw=80402a18 pos=200.0 -129.0 -50.0 yaw=6400 pl=105.5 -129.0 29.7 time=7f1c
+VIDEO 900 1280 960 genuine hardware frame
+DOCTOR f=1000 sc=29 room=1 stage=0 script=0 variant=0 draw=80402a18 pos=240.0 -114.0 -190.0 yaw=9400 pl=197.4 -129.0 -37.9 time=7f7f
+VIDEO 1000 1280 960 genuine hardware frame
+DOCTOR f=1100 sc=29 room=1 stage=0 script=0 variant=0 draw=80402a18 pos=92.4 -84.0 -260.0 yaw=b51c pl=245.8 -114.0 -176.0 time=7fe2
+VIDEO 1100 1280 960 genuine hardware frame
+DOCTOR f=1200 sc=29 room=1 stage=0 script=0 variant=0 draw=80402a18 pos=30.0 -84.0 -260.0 yaw=c800 pl=175.5 -84.0 -200.4 time=8006
+VIDEO 1200 1280 960 genuine hardware frame
+plugin_start_gfx

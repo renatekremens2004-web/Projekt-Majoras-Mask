@@ -1,0 +1,15 @@
+{
+  "Bowtie": 48,
+  "Eye": 47,
+  "Hands": 140,
+  "Head": 650,
+  "Jacket": 350,
+  "Pants": 220,
+  "Shirt": 109,
+  "Shoes": 120,
+  "total": 1684,
+  "sourceTriangles": 10740,
+  "activeBones": 20,
+  "frames": 128,
+  "rigBytes": 163840
+}

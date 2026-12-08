@@ -1,0 +1,8 @@
+PASS 6273 compiled itinerary boundary/scene cases, including all excluded transit scenes.
+PASS duplicate suppression, cutscene priority, deferred on-camera arrival, no save mutation.
+PASS 18 compiled form, cycle-reset, inventory, winter/spring, musicbox and tower dialogue variants.
+PASS existing player-update hook chained at 8085E4D0, including Ark/masks and earlier player modifications.
+PASS guard greeting, password collision retained, both collider owners, restoration and no save/quest flag writes.
+PASS discontinuous clock changes, final-night normalization and restart positions.
+PASS all 2,560 packed bone matrices, 100 KiB RAM saving and bounded quantization.
+PASS actual door-category list and continued open request while a doorway conversation pauses movement.

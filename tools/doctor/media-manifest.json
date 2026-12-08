@@ -1,0 +1,314 @@
+[
+  {
+    "file": "01-Erster-Kontakt-als-Knofensa.mp4",
+    "bytes": 11526157,
+    "sha256": "1b225f696144be2a79e1756147e8335bcc6d14ec7f03cd8646d845de285b7141",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "32.260000"
+      }
+    }
+  },
+  {
+    "file": "02-Doctor-beim-Astronomen.mp4",
+    "bytes": 10427374,
+    "sha256": "08c124a806bc0f2b0a06ceb209a74b98c45887344fb6e2cfc9a279f4d4dcb4a7",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "25.100000"
+      }
+    }
+  },
+  {
+    "file": "03-Der-Doctor-am-Uhrturm.mp4",
+    "bytes": 7002983,
+    "sha256": "2b751003005e5d56206251fc0939596738916ac1120383eecb70960a014daaa2",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "17.880000"
+      }
+    }
+  },
+  {
+    "file": "04-Die-TARDIS-streikt.mp4",
+    "bytes": 8163621,
+    "sha256": "d414d492ccefc6a0488e43481afa602d336700d1acf573f9e6f8cbfee87209b5",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "17.900000"
+      }
+    }
+  },
+  {
+    "file": "05-Besuch-im-Goronendorf.mp4",
+    "bytes": 5734427,
+    "sha256": "e52679d88ea7a4e6c5ca32eab91fe93e80362fe4e2d69bd3ac04c134e15769e5",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "25.060000"
+      }
+    }
+  },
+  {
+    "file": "06-Der-Doctor-in-der-Zora-Halle.mp4",
+    "bytes": 11190766,
+    "sha256": "3b06fb037c37af2eb64f0214d3f4352a41a2b9638a43539e7ea8b70ecb924b5e",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "30.480000"
+      }
+    }
+  },
+  {
+    "file": "07-Zurueck-an-der-TARDIS.mp4",
+    "bytes": 8055226,
+    "sha256": "8fe6196d3fd2ad7a05b6ec95ec4d48a48c800c7da320bd4cdbcdaba7aec28f86",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "17.900000"
+      }
+    }
+  },
+  {
+    "file": "08-Der-Doctor-in-Ober-Ikana.mp4",
+    "bytes": 10217551,
+    "sha256": "222dec3db8d348d102c7abdbdaadfc6a8550b329f95f6e5339e7dd5ef4508993",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "39.460000"
+      }
+    }
+  },
+  {
+    "file": "09-Die-letzte-Nacht.mp4",
+    "bytes": 8329523,
+    "sha256": "404c4d4caa5a51cffa0df83b50b01174a087874e08097c31c7e06694a6a27996",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "25.060000"
+      }
+    }
+  },
+  {
+    "file": "10-Nach-Oeffnung-des-Uhrturms.mp4",
+    "bytes": 7363298,
+    "sha256": "e3e584b6b56f946f17d6931e2127c73d2e1afd0da99b64ec1648e829af6269df",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "17.860000"
+      }
+    }
+  },
+  {
+    "file": "11-Nach-einem-Zeitreset.mp4",
+    "bytes": 11923004,
+    "sha256": "5e9fd6c3dd87a6140ef3567e7aecdcb0e19ef68a5cb4388bbfba4dd4f70437f4",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "28.700000"
+      }
+    }
+  },
+  {
+    "file": "12-Zur-Sternwartentuer.mp4",
+    "bytes": 5333868,
+    "sha256": "c89dea8fd6dbbd5e1799f2d82c2c37472b23b446836ea8b0f1614514afb8a5b8",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "6.080000"
+      }
+    }
+  },
+  {
+    "file": "13-Treppe-zum-Astronomen.mp4",
+    "bytes": 9202795,
+    "sha256": "abae01a0cdf3fd004f788cafef30efebd60b11b87eda34c005ab809c05d61bf8",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "11.600000"
+      }
+    }
+  }
+]

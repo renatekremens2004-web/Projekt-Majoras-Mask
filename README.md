@@ -12,6 +12,12 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## Der Doctor in Termina
+
+[Komplettpatch für PAL-Revision 1](patches/Doctor-in-Termina-Komplettpatch.bps) · [Update nach Joko/Klaas Tag 3](patches/Doctor-in-Termina-Update-nach-Joko-Klaas-Tag3.bps) · [MP4s Tag 1](media/Doctor-in-Termina-Tag1-MP4.zip) · [MP4s Tag 2](media/Doctor-in-Termina-Tag2-MP4.zip) · [MP4s Tag 3](media/Doctor-in-Termina-Tag3-MP4.zip) · [Ablauf und Prüfungen](docs/Doctor-in-Termina.md)
+
+Der elfte Doctor untersucht den Mondsturz: mit animiertem Modell, deutschen Gesprächen, einem Dreitageplan und sichtbaren Wegen durch Stadt und Sternwarte. Seine TARDIS bleibt im eingezäunten Außenbereich des Observatoriums. Alle bisherigen Änderungen bleiben enthalten. Die ZIP-Dateien enthalten gewöhnliche MP4s zum Herunterladen und Abspielen auf dem PC.
+
 ## Joko und Klaas – Tag 3
 
 [Komplettpatch für PAL-Revision 1](patches/Joko-Klaas-Tag3-Komplettpatch.bps) · [Update für die letzte Tag-2-Fassung](patches/Joko-Klaas-Tag3-Update.bps) · [Sieben MP4s als ZIP](media/Joko-Klaas-Tag3-MP4.zip) · [Ablauf, Dialoge und Prüfungen](docs/Joko-Klaas-Tag3.md)

@@ -1,0 +1,189 @@
+{
+  "files": {
+    "46": {
+      "raw": 37464,
+      "stored": 37464,
+      "physical": 47251456
+    },
+    "56": {
+      "raw": 234672,
+      "stored": 155264,
+      "physical": 66884768
+    },
+    "1569": {
+      "raw": 236080,
+      "stored": 106032,
+      "physical": 33602816
+    },
+    "1570": {
+      "raw": 86688,
+      "stored": 24704,
+      "physical": 29573088
+    },
+    "1332": {
+      "raw": 179216,
+      "stored": 81808,
+      "physical": 33708848
+    },
+    "1331": {
+      "raw": 265976,
+      "stored": 167440,
+      "physical": 33790656
+    }
+  },
+  "messages": {
+    "new": 48,
+    "oldPreserved": 4634,
+    "bankBytes": 500880,
+    "ids": {
+      "Ah": [
+        12099,
+        12100,
+        12101,
+        12102
+      ],
+      "Ad": [
+        12103,
+        12104,
+        12105,
+        12106
+      ],
+      "Ao": [
+        12107,
+        12108,
+        12109,
+        12110
+      ],
+      "Ar": [
+        12111,
+        12112,
+        12113,
+        12114
+      ],
+      "B": [
+        12115,
+        12116
+      ],
+      "C": [
+        12117
+      ],
+      "D": [
+        12118,
+        12119
+      ],
+      "Ew": [
+        12120,
+        12121,
+        12122
+      ],
+      "Es": [
+        12123,
+        12124
+      ],
+      "Fp": [
+        12125,
+        12126,
+        12127
+      ],
+      "Fg": [
+        12128,
+        12129,
+        12130
+      ],
+      "G": [
+        12131
+      ],
+      "H": [
+        12132,
+        12133,
+        12134,
+        12135
+      ],
+      "Hm": [
+        12136,
+        12137,
+        12138,
+        12139,
+        12140
+      ],
+      "I": [
+        12141,
+        12142,
+        12143
+      ],
+      "J": [
+        12144,
+        12145
+      ],
+      "W": [
+        12146
+      ]
+    }
+  },
+  "director": {
+    "wrapperVRAM": 2156261456,
+    "extraBytes": 12640,
+    "chainsOriginalUpdate": 2156258512,
+    "initializedBefore": 204560,
+    "infoOffset": 205904,
+    "cOffset": 204752,
+    "symbols": {
+      "": 0,
+      "director.c": 0,
+      "director": 0
+    }
+  },
+  "actor": {
+    "triangles": 2694,
+    "textureTiles": 38,
+    "bytes": 156488,
+    "rigBytes": 61440,
+    "overlayBytes": 236080,
+    "profile": 6400,
+    "info": 6432,
+    "symbols": {
+      "": 0,
+      "actor.c": 0,
+      "init": 0,
+      "destroy": 312,
+      "update": 636,
+      "draw": 5380
+    },
+    "base": 2162163712
+  },
+  "tardis": {
+    "triangles": 1540,
+    "textureTiles": 10,
+    "bytes": 74936,
+    "rigBytes": 0,
+    "overlayBytes": 86688,
+    "profile": 368,
+    "info": 400,
+    "symbols": {
+      "": 0,
+      "tardis.c": 0,
+      "init": 0,
+      "destroy": 44,
+      "update": 52,
+      "draw": 60
+    },
+    "base": 2162163712
+  },
+  "tardisCollision": {
+    "center": [
+      3720,
+      254,
+      1630
+    ],
+    "height": 110,
+    "width": 55,
+    "addedVertices": 8,
+    "addedPolygons": 12
+  },
+  "romSHA256": "1e8f3756d01354c6a6ad1f66b27db7bc6f71dcca3ffce6cdad990077ce5c14d4",
+  "corePacking": {
+    "textBytes": 500880,
+    "codeBytes": 753824,
+    "remaining": 13088
+  }
+}

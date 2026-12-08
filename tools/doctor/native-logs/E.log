@@ -1,0 +1,55 @@
+mupen64plus: Using full mem base
+Failed to create /home/agent/.cache/mesa_shader_cache for shader cache (Read-only file system)---disabling.
+Failed to create /home/agent/.cache/mesa_shader_cache_db for shader cache (Read-only file system)---disabling.
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK
+mupen64plus: MD5: 00BEEBF0867B0A18B913CE15B827EE60
+mupen64plus: CRC: 7218D54C 29E932AA
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 67108864 bytes (or 64 Mb or 512 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+ENTER 9400
+DOCTOR f=600 sc=4d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=-1460.0 160.0 570.0 yaw=2000 pl=-1410.0 160.0 650.0 time=7555
+DOCTOR f=700 sc=4d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=-1460.0 160.0 570.0 yaw=2000 pl=-1410.0 160.0 650.0 time=7588
+VIDEO 700 1280 960 genuine hardware frame
+DOCTOR f=800 sc=4d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=-1460.0 160.0 570.0 yaw=2000 pl=-1413.5 160.0 620.7 time=75eb
+VIDEO 800 1280 960 genuine hardware frame
+DOCTOR f=900 sc=4d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=-1460.0 160.0 570.0 yaw=2000 pl=-1413.5 160.0 620.7 time=764e
+VIDEO 900 1280 960 genuine hardware frame
+DOCTOR f=1000 sc=4d room=0 stage=1 script=3 variant=7 draw=80402a18 pos=-1460.0 160.0 570.0 yaw=1e37 pl=-1413.5 160.0 620.7 time=764e
+VIDEO 1000 1280 960 genuine hardware frame
+DOCTOR f=1100 sc=4d room=0 stage=1 script=3 variant=7 draw=80402a18 pos=-1460.0 160.0 570.0 yaw=1e37 pl=-1413.5 160.0 620.7 time=764e
+VIDEO 1100 1280 960 genuine hardware frame
+DOCTOR f=1200 sc=4d room=0 stage=1 script=3 variant=7 draw=80402a18 pos=-1460.0 160.0 570.0 yaw=1e37 pl=-1413.5 160.0 620.7 time=764e
+VIDEO 1200 1280 960 genuine hardware frame
+DOCTOR f=1300 sc=4d room=0 stage=1 script=7 variant=7 draw=80402a18 pos=-1460.0 160.0 570.0 yaw=1e37 pl=-1413.5 160.0 620.7 time=764e
+VIDEO 1300 1280 960 genuine hardware frame
+DOCTOR f=1400 sc=4d room=0 stage=1 script=7 variant=7 draw=80402a18 pos=-1460.0 160.0 570.0 yaw=1e37 pl=-1413.5 160.0 620.7 time=764e
+VIDEO 1400 1280 960 genuine hardware frame
+DOCTOR f=1500 sc=4d room=0 stage=1 script=7 variant=7 draw=80402a18 pos=-1460.0 160.0 570.0 yaw=1e37 pl=-1413.5 160.0 620.7 time=764e
+VIDEO 1500 1280 960 genuine hardware frame
+DOCTOR f=1600 sc=4d room=0 stage=1 script=7 variant=7 draw=80402a18 pos=-1460.0 160.0 570.0 yaw=1e37 pl=-1413.5 160.0 620.7 time=764e
+VIDEO 1600 1280 960 genuine hardware frame
+DOCTOR f=1700 sc=4d room=0 stage=1 script=11 variant=7 draw=80402a18 pos=-1460.0 160.0 570.0 yaw=1e37 pl=-1413.5 160.0 620.7 time=764e
+VIDEO 1700 1280 960 genuine hardware frame
+DOCTOR f=1800 sc=4d room=0 stage=1 script=11 variant=7 draw=80402a18 pos=-1460.0 160.0 570.0 yaw=1e37 pl=-1413.5 160.0 620.7 time=764e
+VIDEO 1800 1280 960 genuine hardware frame
+DOCTOR f=1900 sc=4d room=0 stage=0 script=0 variant=7 draw=80402a18 pos=-1460.0 160.0 570.0 yaw=2000 pl=-1413.5 160.0 620.7 time=76ae
+VIDEO 1900 1280 960 genuine hardware frame
+plugin_start_gfx
