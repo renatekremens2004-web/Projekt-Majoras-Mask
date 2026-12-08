@@ -1,1 +1,2 @@
-PASS full and update BPS reproduce befe64c6c5a091cd2a20acc2cce99cbe487ae699ec9b211d9a74c2d4a0aa2835 exactly. 35249515 926356 bytes
+PASS full and update BPS reproduce b5b391e80b95c0922eaca6f1e6bf4f76d0c418397963b1cf6035060d23ff00f6 exactly. 35249515 905887 bytes
+PASS N64 model update from released Telepod ROM reproduces target exactly. 127177 bytes

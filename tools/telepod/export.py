@@ -15,3 +15,14 @@ w.emit(0,len(new)-w.position);update=w.finish(old,new);assert romio.apply_bps(ol
 (ROOT/'patches/Telepod-Kuriositaetenladen-Komplettpatch.bps').write_bytes(full)
 (ROOT/'patches/Telepod-Kuriositaetenladen-Update.bps').write_bytes(update)
 print('PASS full and update BPS reproduce',hashlib.sha256(new).hexdigest(),'exactly.',len(full),len(update),'bytes')
+
+if len(sys.argv)>3:
+ previous=Path(sys.argv[3]).read_bytes()
+ assert hashlib.sha256(previous).hexdigest()=='befe64c6c5a091cd2a20acc2cce99cbe487ae699ec9b211d9a74c2d4a0aa2835'
+ changed=np.flatnonzero(np.frombuffer(previous,dtype=np.uint8)!=np.frombuffer(new,dtype=np.uint8));w=BpsWriter(len(previous),len(new))
+ for g in np.split(changed,np.flatnonzero(np.diff(changed)>16)+1):
+  if len(g):a,b=int(g[0]),int(g[-1])+1;w.emit(0,a-w.position);w.literal(new[a:b])
+ w.emit(0,len(new)-w.position);p=w.finish(previous,new);assert romio.apply_bps(previous,p)==new
+ (ROOT/'patches/Telepod-N64-Korrektur-Update.bps').write_bytes(p)
+ (ROOT/'patches/Telepod-N64-Korrektur-Komplettpatch.bps').write_bytes(full)
+ print('PASS N64 model update from released Telepod ROM reproduces target exactly.',len(p),'bytes')

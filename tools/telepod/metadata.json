@@ -1,8 +1,8 @@
 {
   "files": {
     "1571": {
-      "raw": 233760,
-      "stored": 128096,
+      "raw": 247248,
+      "stored": 107632,
       "physical": 34041392
     },
     "1173": {
@@ -22,12 +22,12 @@
     }
   },
   "actor": {
-    "triangles": 5227,
+    "triangles": 5708,
     "textureTiles": 17,
-    "bytes": 182048,
+    "bytes": 195536,
     "tileSpan": 31,
     "sharedEdgeTexels": 1,
-    "degenerateTrianglesRemoved": 821,
+    "degenerateTrianglesRemoved": 16,
     "stitchedSourceEdges": 97,
     "insertedBoundaryPoints": 104,
     "info": 1408,
@@ -41,7 +41,7 @@
     },
     "profile": 1376,
     "base": 2162163712,
-    "overlayBytes": 233760,
+    "overlayBytes": 247248,
     "slot": 1571,
     "poses": 98,
     "bones": 8
@@ -1186,5 +1186,5 @@
       "flyZ": 72.0
     }
   ],
-  "romSHA256": "befe64c6c5a091cd2a20acc2cce99cbe487ae699ec9b211d9a74c2d4a0aa2835"
+  "romSHA256": "b5b391e80b95c0922eaca6f1e6bf4f76d0c418397963b1cf6035060d23ff00f6"
 }
