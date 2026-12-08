@@ -61,3 +61,9 @@ blender --background --python tools/brundle-labor/verify_interior.py -- /tmp/bru
 ```
 
 `--assemble-only` hinter dem Ausgabeverzeichnis speichert und prüft die Szene ohne Bilder zu rendern. Die gelieferten externen Originalarchive werden über `prepare_props.py -- AUSGABE` in die beiden Komponenten konvertiert; deren `.blend`- und `.json`-Dateien liegen anschließend unter `Bauteile`. Standardmäßig werden sechs Bilder mit Eevee erzeugt. `--cycles` wählt alternativ Cycles. Die nativen Haus-/Boden-Displaylisten verwenden denselben nach diesem Schritt gemeinsam genutzten Decoder; der unveränderte Haus-Export wird gegen die bisherige Fassung verglichen.
+
+## Festgelegte Labormusik
+
+`Musik.json` weist dem Labor die Majora’s-Mask-Fassung von Planktons Laborthema zu. Sie benutzt die ursprünglichen Klangdaten der MM-Musikbank 3 aus der vorhandenen PAL-ROM: sieben Stimmen, 120 BPM und ein 32-Sekunden-Loop. Beim Verlassen soll die Musik des Zielortes wieder übernommen werden. MIDI, Instrumentzuordnung und Quellenbeleg liegen unter `assets/Planktons-Labor-Musik/MM-Fassung`.
+
+Die MP3 demonstriert zwei vollständige Loops mit zwei Sekunden Ausklang. Sie wurde außerhalb des Spiels mit den extrahierten MM-Samples gerendert. Der native Raum, der N64-Sequenzexport und die Anbindung an einen freien BGM-Eintrag sind weiterhin ausstehend; die Zuordnung in `Musik.json` ist noch kein laufender ROM-Patch.

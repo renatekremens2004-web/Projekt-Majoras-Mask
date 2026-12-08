@@ -1,0 +1,9 @@
+{
+  "rom_sha256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "audiobank_dma": 3,
+  "audiotable_dma": 5,
+  "code_dma": 49,
+  "native_soundfont_id": 3,
+  "original_audiobank_sha256": "e8cea2df8c185a100e37013c993c77a967189ebe3d73817633533ff5a17ea7a3",
+  "original_audiotable_sha256": "c14e048e4200f89b006817c75a3df21078e949ec62a4a28acd386b8b5653a0c2"
+}

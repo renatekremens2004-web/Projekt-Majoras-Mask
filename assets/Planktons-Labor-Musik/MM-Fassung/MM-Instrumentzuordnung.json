@@ -1,0 +1,26 @@
+{
+  "original_midi_sha256": "7f2e9e0ee938ea131db4cf1fd1eabe20c54d75a03535a5b9b58e5174e6001f55",
+  "source_mm_rom_sha256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "native_soundfont_id": 3,
+  "native_soundfont_code_table_offset": "0x132A30",
+  "native_samplebank_table_offset": "0x1336F0",
+  "sample_source": "Original MM PAL Rev 1 audiobank/audiotable; VADPCM decoded with original predictor books",
+  "sf2_sample_count": 21,
+  "sf2_program_count": 15,
+  "ds_to_mm_programs": {
+    "13": 15,
+    "1": 8,
+    "12": 1,
+    "37": 2,
+    "35": 0,
+    "4": 10
+  },
+  "note_events_and_delta_times_unchanged": true,
+  "note_count": 635,
+  "loop_seconds": 32,
+  "loop_ticks": 3072,
+  "tempo_bpm": 120,
+  "preview_only": true,
+  "native_lab_scene_integration": false,
+  "sf2_envelope_note": "Simple audition envelopes; not a bit-exact emulation of MM ADSR and reverb."
+}

@@ -32,3 +32,19 @@ python3 tools/plankton-music/render_preview.py AUSGABE/Planktons-Labor-DS.mid AU
 ```
 
 Der Export korrigiert lokal die Befehlslänge von Nitro `E0` (16-Bit-Modulationsverzögerung), welche ndspy 4.2.0 mit einem Byte einliest. Die verwendeten IMA-ADPCM-Rundungen, Begrenzungen und Looppunktberechnung folgen dem DS-Format, dokumentiert in GBATEK und nachgeprüft an VGMTrans (`src/main/formats/NDS/NDSInstrSet.cpp`). Es werden keine Bibliotheksdateien im Projekt verändert.
+
+## Majora’s-Mask-Fassung für Brundles Labor
+
+`MM-Fassung/Brundle-Labor-MM.mid` ersetzt die sechs verwendeten DS-Programme durch Instrumente aus der originalen MM-Musikbank 3, welche unter anderem bei Termina-Feld und dem Haus-Thema verwendet wird. Die sieben Stimmen einschließlich der vorhandenen Echo-Stimme bleiben erhalten. Alle 1270 Notenanfangs-/Notenend-Ereignisse und ihre Zeitabstände sind unverändert; die gesetzten Noten benötigen maximal zwölf gleichzeitige Stimmen, ohne zusätzliche Ausklangstimmen zu zählen. Das ist keine Messung der nativen N64-Leistung.
+
+Die beigefügte SF2 enthält ausschließlich aus `basis/mm-pal-rev1.z64` extrahierte MM-Samples. Originale Predictor-Books, Sample-Loops, Stimmregionen und Tunings werden übernommen. Die SF2-Hüllkurven und die Wiedergabe durch FluidSynth sind eine externe Hörprobe, keine bitgenaue MM-Soundengine-Emulation. Verwendete MM-Programme (nullbasiert): DS 13 → MM 15, DS 1 → MM 8, DS 12 → MM 1, DS 37 → MM 2, DS 35 → MM 0, DS 4 → MM 10. Das normale Stück wird für die MP3 zweimal gespielt, insgesamt 66 Sekunden einschließlich Ausklang.
+
+Das Labor verweist in `assets/Brundle-Labor-Innenraum/Musik.json` auf diese Fassung. Native Raum-/Sequenzintegration steht noch aus.
+
+Reproduktion:
+
+```sh
+python3 tools/plankton-music/mm_samples.py basis/mm-pal-rev1.z64 /tmp/mm-labor-samples
+python3 tools/plankton-music/arrange_mm.py /tmp/mm-labor-samples assets/Planktons-Labor-Musik/Planktons-Labor-DS.mid /tmp/mm-labor-musik
+python3 tools/plankton-music/render_preview.py /tmp/mm-labor-musik/Brundle-Labor-MM.mid /tmp/mm-labor-musik/Majoras-Mask-Musikbank-3.sf2 /tmp/mm-labor-musik/Hoerprobe.wav
+```

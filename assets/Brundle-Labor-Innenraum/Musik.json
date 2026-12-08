@@ -1,0 +1,18 @@
+{
+  "room_id": "brundle_lab",
+  "music_title": "Planktons Labor — Majora’s-Mask-Fassung",
+  "midi": "assets/Planktons-Labor-Musik/MM-Fassung/Brundle-Labor-MM.mid",
+  "soundfont_preview": "assets/Planktons-Labor-Musik/MM-Fassung/Majoras-Mask-Musikbank-3.sf2",
+  "preview_mp3": "media/Brundle-Labor-MM-Hoerprobe.mp3",
+  "native_soundfont_id": 3,
+  "bpm": 120,
+  "ppqn": 48,
+  "loop_start_tick": 0,
+  "loop_end_tick": 3072,
+  "loop_seconds": 32,
+  "scope": "inside_brundle_lab_only",
+  "on_exit": "restore_destination_scene_music",
+  "status": "music_prepared_and_assigned; native_room_and_sequence_port_pending",
+  "native_sequence_file": null,
+  "native_sequence_id": null
+}
