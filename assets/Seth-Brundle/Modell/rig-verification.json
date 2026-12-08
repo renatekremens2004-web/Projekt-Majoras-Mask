@@ -1,0 +1,32 @@
+[
+  {
+    "action": "GoldenEye \u2014 ruhig stehen",
+    "frame": 1,
+    "max_vertex_error_m": 7.450580596923828e-09
+  },
+  {
+    "action": "GoldenEye \u2014 ruhig stehen",
+    "frame": 24,
+    "max_vertex_error_m": 3.574361200176569e-06
+  },
+  {
+    "action": "GoldenEye \u2014 ruhig stehen",
+    "frame": 48,
+    "max_vertex_error_m": 2.384476811558792e-07
+  },
+  {
+    "action": "GoldenEye \u2014 laufen",
+    "frame": 1,
+    "max_vertex_error_m": 8.206628514539797e-06
+  },
+  {
+    "action": "GoldenEye \u2014 laufen",
+    "frame": 12,
+    "max_vertex_error_m": 4.2431759687169934e-06
+  },
+  {
+    "action": "GoldenEye \u2014 laufen",
+    "frame": 24,
+    "max_vertex_error_m": 4.422533100477755e-06
+  }
+]
