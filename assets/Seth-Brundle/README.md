@@ -1,6 +1,6 @@
-# Seth Brundle — erste Modellfassung
+# Seth Brundle — überarbeitete Modellfassung
 
-Vorhandener GoldenEye-Smokingkörper in Grau, mit einem an das gelieferte Foto angepaßten Kopf. Es wurden keine Ersatzmodelle oder neuen Bildinhalte generiert. Die Ansichten sind Blender-Modellvorschauen. Der Charakter ist noch nicht in die ROM eingebaut und hat noch keinen Standort oder Tagesablauf.
+Vorhandener GoldenEye-Smokingkörper in Grau, mit einem an das gelieferte Foto angepaßten Kopf. Die zweite Fassung rundet die bisher kantige Haarsilhouette ab, verfeinert Kiefer und Nase und beseitigt die getrennte Gesichts-/Haarmaterialkante. Es wurden keine Ersatzmodelle oder neuen Bildinhalte generiert. Die Ansichten sind Blender-Modellvorschauen. Der Charakter ist noch nicht in die ROM eingebaut und hat noch keinen Standort oder Tagesablauf.
 
 ## Dateien
 
@@ -12,11 +12,13 @@ Vorhandener GoldenEye-Smokingkörper in Grau, mit einem an das gelieferte Foto a
 
 ## Herkunft und Anpassung
 
-Das Modell stammt aus `assets/Joko-Klaas-Modellprobe/Quellen/Bond/N64-GoldenEye007-Bond-Tuxedo.obj`. Es behält seine 377 Vertices und 712 Dreiecke. Die Körpergeometrie und ihre UVs bleiben erhalten; nur die vorhandenen Kopfvertices werden für Haarvolumen und Hinterkopf angepaßt. Die dunklen Stofftexel des Originals werden grau getönt. Hemd, Schuhe und Hände behalten die ursprünglichen Texturen.
+Das Modell stammt aus `assets/Joko-Klaas-Modellprobe/Quellen/Bond/N64-GoldenEye007-Bond-Tuxedo.obj`. Die Quelle hat 377 Vertices und 712 Dreiecke. Nur ihre 209 Kopfdreiecke werden durch einen Loop-Unterteilungsschritt verfeinert. Die 320 zusätzlichen Punkte stammen aus den vorhandenen Kopfkanten und benachbarten Flächen; ein neues Kopfmodell oder eine Ersatzform wird nicht eingesetzt. Die zweite Fassung hat insgesamt **697 Vertices und 1339 Dreiecke**. Die Körpergeometrie und ihre UVs bleiben erhalten. Die dunklen Stofftexel des Originals werden grau getönt. Hemd, Schuhe und Hände behalten die ursprünglichen Texturen.
 
-Das Gesicht wird über manuell gesetzte Augen-/Nasen-/Mund-/Kinnzuordnungen auf die vorhandene Kopfgeometrie projiziert. Ein manuell gesetzter Ausschnitt entfernt Hemd und Jacke aus der Fototextur. Randpadding kopiert benachbarte Pixel des gelieferten Kopfes; Seiten und Hinterkopf verwenden einen Ausschnitt seines sichtbaren Haares. Es gibt keine generierten Rückansichten. Die begrenzte Dreiviertel-Fotovorlage und die ursprüngliche Kopfgeometrie begrenzen die Genauigkeit des Profils.
+Das Gesicht wird über manuell gesetzte Augen-/Nasen-/Mund-/Kinnzuordnungen auf die angepaßte Kopfgeometrie projiziert. Die obere Haarkontur wird teilweise an die gemessene Silhouette des Fotos angepaßt; die gerundete unterteilte Oberfläche bleibt dabei erhalten. Ein manuell gesetzter Ausschnitt entfernt Hemd und Jacke aus der Fototextur. Vier Pixel Randbeschnitt vor dem Padding entfernen den dünnen hellen Freistellsaum. Seiten und Hinterkopf verwenden einen inneren Ausschnitt seines sichtbaren Haares, ohne das im Foto enthaltene blaue Randlicht auf den ganzen Hinterkopf zu ziehen. Diese Fotopixel werden mit weichen Übergängen in einen gemeinsamen zylindrischen Kopfatlas gebacken. Randpadding kopiert benachbarte belegte Pixel. Eine weich auslaufende Helligkeitskorrektur dämpft das im Foto bereits enthaltene helle Licht auf den Haaren. Es gibt keine generierten Rückansichten. Die begrenzte Dreiviertel-Fotovorlage und die ursprüngliche Kopfgeometrie begrenzen die Genauigkeit des Profils.
 
-Die Kopftextur mißt 64 × 128 Pixel. Die Vorschau verwendet diese Textur direkt. Das Rig übernimmt die Hierarchie und Bewegungen aus der bereits gelieferten GoldenEye-USA-ROM; 15 räumliche Gelenke und fünf zusätzliche Nahthelfer sind als 20 deformierende Blender-Bones angelegt. Die Root-Translation ist in den Bewegungsmatrizen enthalten.
+Der gemeinsame Kopfatlas mißt **256 × 256 Pixel**. Die Vorschau verwendet diesen Atlas direkt mit linearer Texturfilterung und geglätteten Kopfnormalen; die Rundung der Silhouette stammt aus der geänderten Geometrie. Die ursprünglichen, getrennten Bildausschnitte liegen zur Nachvollziehbarkeit ebenfalls bei, werden im Modell aber nicht mehr als getrennte Kopfmaterialien eingesetzt. Der native N64-Materialexport und dessen Texturaufteilung sind noch nicht Bestandteil dieser Modellprobe.
+
+Das Rig übernimmt die Hierarchie und Bewegungen aus der bereits gelieferten GoldenEye-USA-ROM; 15 räumliche Gelenke und fünf zusätzliche Nahthelfer sind als 20 deformierende Blender-Bones angelegt. Die Root-Translation ist in den Bewegungsmatrizen enthalten. Alle verfeinerten Kopfpunkte gehören weiterhin zum ursprünglichen Kopf-Bone.
 
 ## Erneut bauen
 

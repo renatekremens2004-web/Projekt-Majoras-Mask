@@ -1,7 +1,7 @@
 # Blender 4.3.2 MTL File: 'None'
 # www.blender.org
 
-newmtl Brundle-Foto
+newmtl Brundle-Atlas
 Ns 0.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.000000 0.000000 0.000000
@@ -9,27 +9,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 1
-map_Kd Brundle-Kopf.png
-
-newmtl Brundle-Haar
-Ns 0.000000
-Ka 1.000000 1.000000 1.000000
-Ks 0.000000 0.000000 0.000000
-Ke 0.000000 0.000000 0.000000
-Ni 1.500000
-d 1.000000
-illum 1
-map_Kd Brundle-Haar.png
-
-newmtl Brundle-Haut
-Ns 0.000000
-Ka 1.000000 1.000000 1.000000
-Ks 0.000000 0.000000 0.000000
-Ke 0.000000 0.000000 0.000000
-Ni 1.500000
-d 1.000000
-illum 1
-map_Kd Brundle-Haut.png
+map_Kd Brundle-Atlas.png
 
 newmtl N64-GoldenEye007-Bond-Tuxedo-00
 Ns 0.000000

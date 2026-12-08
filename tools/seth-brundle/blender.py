@@ -20,7 +20,7 @@ bpy.ops.object.delete(use_global=False)
 
 B = Matrix(((1,0,0,.047),(0,0,-1,-.12),(0,1,0,.004316),(0,0,0,1)))
 positions = [tuple(B@Vector((*v,1)))[:3] for v in mesh_data['vertices']]
-mesh = bpy.data.meshes.new('Original-Bond-Topologie-712-Dreiecke')
+mesh = bpy.data.meshes.new('Bond-Koerper-und-verfeinerter-Brundle-Kopf')
 mesh.from_pydata(positions, [], [f['vertices'] for f in mesh_data['faces']])
 mesh.update()
 obj = bpy.data.objects.new('Seth Brundle — Fotokopf, grauer Smoking', mesh)
@@ -39,8 +39,8 @@ for name in names:
     tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
     tex.image = bpy.data.images.load(str(root/mesh_data['materials'][name]), check_existing=True)
     tex.image.pack()
-    tex.interpolation = 'Closest'
-    tex.extension = 'EXTEND'
+    tex.interpolation = 'Linear' if name.startswith('Brundle') else 'Closest'
+    tex.extension = 'REPEAT' if name == 'Brundle-Atlas' else 'EXTEND'
     mat.node_tree.links.new(tex.outputs['Color'], bs.inputs['Base Color'])
     mesh.materials.append(mat)
 uv = mesh.uv_layers.new(name='Original-Koerper-und-Brundle-Foto-UV')
@@ -48,7 +48,7 @@ for poly, face in zip(mesh.polygons,mesh_data['faces']):
     poly.material_index = names.index(face['material'])
     for loop, co in zip(poly.loop_indices, face['uv']):
         uv.data[loop].uv = co
-    poly.use_smooth = False
+    poly.use_smooth = face['material'].startswith('Brundle')
 
 # Real original joint positions, hierarchical deformation bones and seam helpers.
 arm = bpy.data.armatures.new('GoldenEye-Originalskelett')
@@ -188,6 +188,8 @@ def shot(name,pos,at,scale):
     bpy.ops.render.render(write_still=True)
 shot('Front',(0,-6,1.15),(0,0,.94),2.08)
 shot('Kopf',(.15,-4,1.85),(0,0,1.72),.43)
+shot('Kopf-Dreiviertel',(1.7,-4,1.85),(0,0,1.72),.43)
+shot('Kopf-Seite',(4,-.08,1.78),(0,0,1.72),.43)
 shot('Dreiviertel',(3,-6,1.4),(0,0,.94),2.08)
 shot('Seite',(5,-.4,1.4),(0,0,.94),2.08)
 cam.location = (0,-6,1.15)

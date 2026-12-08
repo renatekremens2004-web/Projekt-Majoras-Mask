@@ -1,0 +1,8 @@
+{
+  "body_positions_and_uvs_identical_to_revision_1": true,
+  "source_photo_sha256": "b63d30e7c86502340857fa23a0bc22f4a45f7587573acdde2df571c8916f115c",
+  "triangles": 1339,
+  "vertices": 697,
+  "minimum_triangle_area_m2": 1.4666543012996614e-06,
+  "head_atlas": "Photo pixels sampled and blended; no image generation"
+}
