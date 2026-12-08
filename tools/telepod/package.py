@@ -16,7 +16,7 @@ with zipfile.ZipFile(zp,'w',zipfile.ZIP_STORED)as z:
  z.write(dst,dst.name);z.writestr('LIESMICH.txt','Telepod im Kuriositätenladen\n\nMP4: 1280 x 960, PAL, Spielton.\nEchte Emulatoraufnahme mit normalen Spielkameras und Controller-Eingaben.\nAnfangsort, Zeit und Inventar wurden als Testbedingungen gesetzt.\nAnnäherung, Ansehen, Türbewegung, Fall und anschließender Gang zur Tür.\nDie Kamera wird nicht frei verschoben.\n')
 with zipfile.ZipFile(zp)as z:assert z.testzip()is None
 (ROOT/'tools/telepod/media-check.json').write_text(json.dumps({'file':dst.name,'sha256':hashlib.sha256(dst.read_bytes()).hexdigest(),'probe':info,'nativeMovementAfterLanding':True},indent=2)+'\n')
-shutil.copyfile(capture/'native.log',ROOT/'tools/telepod/native-capture.log')
+(ROOT/'tools/telepod/native-capture.log').write_text('\n'.join(l.rstrip()for l in log.splitlines())+'\n')
 paths=[zp,*sorted((ROOT/'patches').glob('Telepod-*.bps'))]
 (ROOT/'docs/Telepod-SHA256.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(ROOT))+'\n'for p in paths))
 print('PASS native player movement after landing, full MP4 decode, 1280x960 video, AAC audio, ZIP CRC:',zp.stat().st_size)
