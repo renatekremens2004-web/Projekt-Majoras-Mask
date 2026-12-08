@@ -1,3 +1,6 @@
 PASS previous engine bytes outside listed reference edits; 301 original room files contain no reused Doctor/TARDIS actor IDs.
-PASS 1564 unchanged DMA payloads; 4634 existing German messages byte-for-byte; scene, player and actor references; physical/virtual separation; CIC checksum; 64-MiB size.
-PASS cumulative patch and incremental patch both reproduce 1e8f3756d01354c6a6ad1f66b27db7bc6f71dcca3ffce6cdad990077ce5c14d4 exactly. 35204440 1796174 bytes
+PASS 1563 unchanged DMA payloads; 4567 existing German messages byte-for-byte; 67 speaker labels removed with message IDs, headers and controls preserved; scene, player and actor references; physical/virtual separation; CIC checksum; 64-MiB size.
+PASS exactly one TARDIS in all ten Termina Field actor lists, every half-day enabled and no cutscene assigned.
+PASS every original Field actor entry and shared collision-header reference preserved, including Moon's Tear.
+PASS static TARDIS overlay under 40,000 bytes; no unused timetable or bone data.
+PASS cumulative patch and incremental patch both reproduce 611deb6f299b9a05dbe0617f6d002a863df194c8c4b5fe88cc2fc3695556dcc9 exactly. 35204444 1902426 bytes

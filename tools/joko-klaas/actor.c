@@ -88,7 +88,7 @@ void update(u8*a,u8*p,Info*i){
  if(region==12&&!role){u8*q=astronomer(p);if(q&&AT(s16,q,0x1c)==0){AT(s16,q,0x1c)=3;AT(u32,q,4)&=~0x10000u;}}
  AT(u32,a,0x13c)=(u32)((u8*)i+i->drawDelta);AT(u32,a,4)|=1;AT(s16,a,0xbc)=loc==1?-16384:0;
  if(loc==1)AT(float,a,0x28)=AT(float,a,0xc)+flt(4);
- if(loc!=1&&busy&&Stage(a)!=2&&!(leader&&Stage(leader)==2)){int dy=(s16)(AT(s16,a,0x92)-AT(s16,a,0xbe));if(dy>1536)dy=1536;if(dy< -1536)dy= -1536;AT(s16,a,0xbe)+=dy;}
+ if(region!=12&&loc!=1&&busy&&Stage(a)!=2&&!(leader&&Stage(leader)==2)){int dy=(s16)(AT(s16,a,0x92)-AT(s16,a,0xbe));if(dy>1536)dy=1536;if(dy< -1536)dy= -1536;AT(s16,a,0xbe)+=dy;}
  route(a,p,i,busy);focus(a,loc==1);if(!b)return;AT(u8*,a,0x124)=b;
  if(leader){if(Stage(leader)==2){int t=Timer(leader);AT(float,a,0x28)=AT(float,a,0xc)+flt(t*16-t*t/10);AT(s16,a,0xc0)=(s16)(t*(role?160:-160));Mask(a)=0;focus(a,0);}return;}
  if(Stage(a)==2){

@@ -1,0 +1,45 @@
+mupen64plus: Using full mem base
+Failed to create /home/agent/.cache/mesa_shader_cache for shader cache (Read-only file system)---disabling.
+Failed to create /home/agent/.cache/mesa_shader_cache_db for shader cache (Read-only file system)---disabling.
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK
+mupen64plus: MD5: 1B357C71369651BD1955153BEEE148B3
+mupen64plus: CRC: 72D2BE4C BF382605
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 67108864 bytes (or 64 Mb or 512 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+ENTER 5490
+DOCTOR f=600 sc=2d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=3665.0 254.0 1565.0 yaw=ae39 pl=3758.0 254.0 1392.0 time=558e
+FIX-CHECK f=600 tardis=1 tear_flags=80
+DOCTOR f=700 sc=2d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=3665.0 254.0 1565.0 yaw=ae39 pl=3758.0 254.0 1392.0 time=55f4
+FIX-CHECK f=700 tardis=1 tear_flags=80
+VIDEO 700 1280 960 genuine hardware frame
+DOCTOR f=800 sc=2d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=3665.0 254.0 1565.0 yaw=ae39 pl=3688.3 254.0 1416.9 time=5657
+FIX-CHECK f=800 tardis=1 tear_flags=80
+VIDEO 800 1280 960 genuine hardware frame
+DOCTOR f=900 sc=2d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=3665.0 254.0 1565.0 yaw=ae39 pl=3678.9 254.0 1420.2 time=5660
+FIX-CHECK f=900 tardis=1 tear_flags=80
+VIDEO 900 1280 960 genuine hardware frame
+DOCTOR f=1000 sc=2d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=3665.0 254.0 1565.0 yaw=ae39 pl=3678.9 254.0 1420.2 time=5660
+FIX-CHECK f=1000 tardis=1 tear_flags=80
+VIDEO 1000 1280 960 genuine hardware frame
+DOCTOR f=1100 sc=2d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=3665.0 254.0 1565.0 yaw=ae39 pl=3676.5 254.0 1421.1 time=566c
+FIX-CHECK f=1100 tardis=1 tear_flags=c0
+VIDEO 1100 1280 960 genuine hardware frame
+plugin_start_gfx

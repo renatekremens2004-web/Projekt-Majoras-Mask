@@ -98,7 +98,7 @@ LINES += [
 (1,"Komm, mein Bester, ich spendier dir 'nen Chateau Romani, und dann kommst du schon wieder auf andere Gedanken. Was sagst du?"),
 (0,'Ich hasse dieses Abenteuer!')]
 idx=r.read(46);occupied={unpack_from('>H',idx,i)[0]for i in range(0,len(idx)-7,8)};ids=[i for i in range(0x2f00,0x3000)if i not in occupied][:len(LINES)]
-MESSAGES={str(i):(tid,(['Joko: ','Klaas: ','Astronom: '][who])+text)for i,((who,text),tid)in enumerate(zip(LINES,ids))}
+MESSAGES={str(i):(tid,text)for i,((who,text),tid)in enumerate(zip(LINES,ids))}
 def message_space(rom,slot,data):
  if slot==41:
   # Swap two cached files: a full scene can use Yaz0; streamed message bytes cannot.

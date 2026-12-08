@@ -8,6 +8,7 @@ Die Eingabe ist die letzte Joko/Klaas-Tag-3-ROM (SHA-256 `3c2bb2e54f7bd57cde2f6f
 ZIG=/pfad/zu/zig sh tools/doctor/compile.sh
 python tools/doctor/build.py /pfad/zur/tag3.z64 assets/Doctor-in-Termina /tmp/doctor-build
 python tools/doctor/test_runtime.py /tmp/doctor-build
+python tools/doctor/test_facing.py /tmp/doctor-build
 python tools/doctor/integrity.py /tmp/doctor-build /pfad/zur/tag3.z64 .
 ```
 
@@ -23,6 +24,10 @@ Python benötigt Pillow und NumPy; der MIPS-Test benötigt Unicorn. Der Compiler
 * `mesh.py`: RGBA16, höchstens 32×32 Pixel pro TMEM-Kachel, F3DEX2-Vertexbatches und gemeinsame Knochen. Die violetten Farbfelder des gelieferten TARDIS-Materials werden bei der Konvertierung dunkelblau; Fenster und Beschriftung bleiben erhalten.
 
 Der Doctor verwendet Actor `002C`, DMA `1569`; die TARDIS Actor `002E`, DMA `1570`. Es werden weder zusätzliche dauerhafte Save-Bits noch Notizbuchplätze belegt. Texte sind deutsch. Die ROM bleibt 64 MiB groß. Komprimierter Code und unkomprimierte, gestreamte Nachrichtendaten teilen sich eine vorherige Code-Allokation; jeder Eintrag bleibt physisch und virtuell getrennt.
+
+Korrektur 1 berücksichtigt sämtliche zehn Fassungen der Termina-Feld-Actorliste. Der bisherige allgemeine Header-Leser erfaßte nur drei Alternativen. Die statische TARDIS benötigt keinen Zeitplan und verwendet einen Atlas mit 64 × 64 Pixeln. Nach dem Entfernen entarteter Dreiecke und Verschweißen bereits gleich quantisierter Vertices bleiben alle 806 Quelldreiecke erhalten. Ihr Overlay liegt unter 40.000 statt etwa 86.000 Byte und paßt damit auch in den freien Speicherblock der vollen Tag-1-Ebene.
+
+Die Texte erscheinen ohne „Doctor:“, „Joko:“, „Klaas:“ und „Astronom:“. Für die 67 bestehenden Joko/Klaas/Astronom-Nachrichten werden nur die Präfixbytes entfernt; IDs, Textboxköpfe, Steuerzeichen und Kameraskripte bleiben erhalten. Die Sternwartenszene behält die zum Astronomen gerichtete Körperdrehung beider Figuren. Der bestehende Actor erhält dafür einen kleinen, korrekt relozierten MIPS-Zusatz am bisherigen Zielwinkel-Ladevorgang; der übrige Actor samt Modellen und Skripten bleibt erhalten. Der gleiche Sonderfall steht auch in der C-Quelle für spätere vollständige Neubauten.
 
 ## Modell und Animation
 

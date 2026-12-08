@@ -42,7 +42,7 @@ def convert(groups,rigged):
  def add(raw):
   mesh.extend(bytes(-len(mesh)%16));o=len(mesh);mesh.extend(raw);return o
  for (key,path),triangles in groups.items():
-  size=(128,128)if key in['Head','Tardis']else(32,32)if key in['Eye','Bowtie']else(64,64)
+  size=(128,128)if key=='Head'else(32,32)if key in['Eye','Bowtie']else(64,64)
   image=Image.open(path).convert('RGBA').resize(size,Image.Resampling.LANCZOS);w,h=image.size
   for tx in range(0,w,32):
    for ty in range(0,h,32):
@@ -52,6 +52,17 @@ def convert(groups,rigged):
      pts=[(min(1,max(0,p[0])),min(1,max(0,p[1])),*p[2:])for p in pts]
      poly=clip(clip(clip(clip(pts,0,tx/w,True),0,(tx+32)/w,False),1,ty/h,True),1,(ty+32)/h,False)
      for j in range(1,len(poly)-1):clipped.append((poly[0],poly[j],poly[j+1]))
+    if not rigged:
+     # Static Cubik faces generate coincident/zero-area corners at tile edges.
+     # Weld at the precision actually stored in Vtx.
+     welded=[]
+     for tri in clipped:
+      vs=[(round(v[0]*w*32)/(w*32),round(v[1]*h*32)/(h*32),
+           *[round(x)for x in v[2:5]],*v[5:])for v in tri]
+      a,b,c=vs;u=[b[i]-a[i]for i in range(2,5)];v=[c[i]-a[i]for i in range(2,5)]
+      cross=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]
+      if any(cross):welded.append(tuple(vs))
+     clipped=welded
     if not clipped:continue
     raw=[]
     for y in range(32):

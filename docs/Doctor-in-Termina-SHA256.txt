@@ -1,5 +1,8 @@
-dbe964acf2d02e7081f56bf3dff05c7f336daa3ce45b26c534c0a4b0c20e69f7  patches/Doctor-in-Termina-Komplettpatch.bps
-639167c8322a1d9d16a923b1c79c7055e0c0107e4430f178b56d3e545c5153ff  patches/Doctor-in-Termina-Update-nach-Joko-Klaas-Tag3.bps
+5c1fb0abf372da560777db71c711f108af1403f57a758584f8f8fd48554cff0b  patches/Doctor-in-Termina-Komplettpatch.bps
+5c1fb0abf372da560777db71c711f108af1403f57a758584f8f8fd48554cff0b  patches/Doctor-in-Termina-Korrektur1-Komplettpatch.bps
+1c9da7422f74393376c27c148b3b9acf2373f082c9b65260228a6f2643260512  patches/Doctor-in-Termina-Korrektur1-Update.bps
+3592960c90aecda45fae4221849cac1c14d9d0670a63e6ba8e37bc1e20014213  patches/Doctor-in-Termina-Update-nach-Joko-Klaas-Tag3.bps
+cb341fb65f7f4c76cbf2272ed2bce056951d0d153be6b4b7a555874868e58f87  media/Doctor-in-Termina-Korrektur1-MP4.zip
 f07f5bd162edb28504f874017342711f7aebb8458c1333b59de22541c22d4bf2  media/Doctor-in-Termina-Tag1-MP4.zip
 61ff43eacaa986594e8d4e0b30dc1230aa288713b0e5a43712e2e3448f4b5b60  media/Doctor-in-Termina-Tag2-MP4.zip
 9d9987cd771a01532ea1f10cb30fda55e8ebd295b28cbddc29fde3d2ea42e407  media/Doctor-in-Termina-Tag3-MP4.zip

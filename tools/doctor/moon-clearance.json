@@ -1,0 +1,23 @@
+{
+  "tear": [
+    3660,
+    254,
+    1427
+  ],
+  "doctorIdle": [
+    3665,
+    254,
+    1565
+  ],
+  "idleDistance": 138.0905500025255,
+  "minimumWalkDistance": 75.33868545291458,
+  "doctorRadius": 18,
+  "pickupRadius": 25,
+  "tardisCenter": [
+    3720,
+    254,
+    1630
+  ],
+  "tardisDistance": 211.68136431911054,
+  "tardisBoundingRadius": 38.890872965260115
+}

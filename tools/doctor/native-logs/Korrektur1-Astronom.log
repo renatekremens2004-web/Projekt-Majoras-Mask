@@ -1,0 +1,111 @@
+mupen64plus: Using full mem base
+Failed to create /home/agent/.cache/mesa_shader_cache for shader cache (Read-only file system)---disabling.
+Failed to create /home/agent/.cache/mesa_shader_cache_db for shader cache (Read-only file system)---disabling.
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK
+mupen64plus: MD5: D1E9803DE4CCFE3E8DAFA3CEFFFA2CBD
+mupen64plus: CRC: 6DCC872C 4A7ECC49
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 67108864 bytes (or 64 Mb or 512 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+AV 50.000000 44100.000000
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+Triggered Cape entry 4c10 from 3de360
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b000
+STATE mode=0 layer=0 cut=0 transition=236 cs=0 time=b000
+PAIR f=600 scene=29 draw=80411418 stage=0 script=0 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b057
+PAIR f=700 scene=29 draw=80411418 stage=0 script=0 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b0ba
+VIDEO 700 1280 960 genuine hardware frame
+PAIR f=800 scene=29 draw=80411418 stage=1 script=4 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 800 1280 960 genuine hardware frame
+PAIR f=900 scene=29 draw=80411418 stage=1 script=4 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 900 1280 960 genuine hardware frame
+PAIR f=1000 scene=29 draw=80411418 stage=1 script=4 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 1000 1280 960 genuine hardware frame
+PAIR f=1100 scene=29 draw=80411418 stage=1 script=12 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 1100 1280 960 genuine hardware frame
+PAIR f=1200 scene=29 draw=80411418 stage=1 script=12 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 1200 1280 960 genuine hardware frame
+PAIR f=1300 scene=29 draw=80411418 stage=1 script=12 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 1300 1280 960 genuine hardware frame
+PAIR f=1400 scene=29 draw=80411418 stage=1 script=12 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 1400 1280 960 genuine hardware frame
+PAIR f=1500 scene=29 draw=80411418 stage=1 script=17 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 1500 1280 960 genuine hardware frame
+PAIR f=1600 scene=29 draw=80411418 stage=1 script=17 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 1600 1280 960 genuine hardware frame
+PAIR f=1700 scene=29 draw=80411418 stage=1 script=25 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 1700 1280 960 genuine hardware frame
+PAIR f=1800 scene=29 draw=80411418 stage=1 script=25 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 1800 1280 960 genuine hardware frame
+PAIR f=1900 scene=29 draw=80411418 stage=1 script=25 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 1900 1280 960 genuine hardware frame
+PAIR f=2000 scene=29 draw=80411418 stage=1 script=30 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 2000 1280 960 genuine hardware frame
+PAIR f=2100 scene=29 draw=80411418 stage=1 script=30 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 2100 1280 960 genuine hardware frame
+PAIR f=2200 scene=29 draw=80411418 stage=1 script=38 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 2200 1280 960 genuine hardware frame
+PAIR f=2300 scene=29 draw=80411418 stage=1 script=38 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 2300 1280 960 genuine hardware frame
+PAIR f=2400 scene=29 draw=80411418 stage=1 script=43 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 2400 1280 960 genuine hardware frame
+PAIR f=2500 scene=29 draw=80411418 stage=1 script=43 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 2500 1280 960 genuine hardware frame
+PAIR f=2600 scene=29 draw=80411418 stage=1 script=48 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 2600 1280 960 genuine hardware frame
+PAIR f=2700 scene=29 draw=80411418 stage=1 script=48 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 2700 1280 960 genuine hardware frame
+PAIR f=2800 scene=29 draw=80411418 stage=1 script=53 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 2800 1280 960 genuine hardware frame
+PAIR f=2900 scene=29 draw=80411418 stage=1 script=53 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 2900 1280 960 genuine hardware frame
+PAIR f=3000 scene=29 draw=80411418 stage=1 script=53 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 3000 1280 960 genuine hardware frame
+PAIR f=3100 scene=29 draw=80411418 stage=1 script=58 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 3100 1280 960 genuine hardware frame
+PAIR f=3200 scene=29 draw=80411418 stage=1 script=58 mask=0 timer=0 flag=0 p=-95 -84 -145 a=-25 -84 -180
+STATE mode=0 layer=0 cut=0 transition=0 cs=0 time=b108
+VIDEO 3200 1280 960 genuine hardware frame
+plugin_start_gfx

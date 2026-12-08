@@ -1,0 +1,1 @@
+PASS 60 shipped MIPS update cases: both roles retain astronomer-facing yaw in region 12; other conversations still turn to the player. Stack and relocation checked.

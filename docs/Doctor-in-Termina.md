@@ -2,16 +2,30 @@
 
 Der elfte Doctor und die TARDIS sind nach dem [gelieferten Konzept](Doctor-in-Termina-Konzept.txt) eingebaut. Er untersucht den drohenden Mondsturz, besucht Goronendorf, Zora-Halle und Ober-Ikana und steht zuletzt am Uhrturm. Seine Gespräche reagieren auf Gestalt, Ausrüstung, Jahreszeit, Musikbox, geöffneten Uhrturm und Zeitreset.
 
+## Korrektur 1
+
+* Kein vorangestelltes „Doctor:“, „Joko:“, „Klaas:“ oder „Astronom:“ im Bildschirmtext. Namen innerhalb der gesprochenen Sätze bleiben erhalten.
+* Joko und Klaas behalten im Sternwartengespräch ihre Ausrichtung zum Astronomen. Die Sprecherwechsel und Kameraskripte bleiben erhalten.
+* Die TARDIS steht in allen zehn Actorlisten der Termina-Ebene, mit Freigabe für alle Halbtage und ohne zugeordnete Zwischensequenz. Der alte Leser hatte nur drei alternative Header erfaßt.
+* Ihr statisches Overlay benötigt nun unter 40 KB statt rund 86 KB. Entfernt wurden der unbenutzte Zeitplan, entartete Dreiecke und doppelte Vertices; der Texturatlas ist 64 × 64 Pixel groß. Alle 806 Dreiecke des Quellmodells bleiben erhalten. Dadurch lädt sie auch im zuvor fehlerhaften, dicht belegten Tag-1-Feld.
+* Die Mondträne bleibt unverändert bei (3660, 254, 1427). Der Doctor steht rund 138 Einheiten entfernt; seine nächstgelegene Laufstrecke bleibt rund 75 Einheiten entfernt. NPC-Radius 18 und Aufnahmeradius 25 überschneiden sich nicht. Die TARDIS steht rund 212 Einheiten entfernt. Ihre Kollision liegt ebenfalls außerhalb des Aufnahmekreises.
+
+[Update für die erste Doctor-Fassung](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/patches/Doctor-in-Termina-Korrektur1-Update.bps) · [Komplettpatch für die unveränderte PAL-Revision 1](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/patches/Doctor-in-Termina-Korrektur1-Komplettpatch.bps) · [Neue MP4-Prüfaufnahmen als ZIP](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Doctor-in-Termina-Korrektur1-MP4.zip)
+
+Das Korrektur-Update benötigt als Eingabe ausschließlich die erste Doctor-ROM mit SHA-256 `1e8f3756d01354c6a6ad1f66b27db7bc6f71dcca3ffce6cdad990077ce5c14d4`. Es erzeugt dieselbe aktuelle Fassung wie der Komplettpatch. Spielstände werden durch diese Änderungen nicht umgeschrieben.
+
+Die neuen MP4s zeigen das Gespräch ohne Doctor-Präfix, das reguläre Aufheben der Mondträne, einen Ausschnitt aus dem Sternwartengespräch und die TARDIS an ihrem Standplatz. Für den Aufhebetest wurde der Zustand nach dem Fall der Mondträne gesetzt; die Teleskop-Zwischensequenz wird darin nicht durchgespielt. Danach erfolgen Annäherung, Erhaltanimation und Eintrag des Erhalts durch das Spiel. Die Sternwartenszene wurde zusätzlich mit 60 Fällen im ausgelieferten MIPS-Update geprüft: beide Figuren, verschiedene Spielerwinkel, sowie unveränderte Drehung zu Link in den übrigen Gesprächen.
+
 ## Patch herunterladen
 
 * [Komplettpatch](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/patches/Doctor-in-Termina-Komplettpatch.bps): auf die unveränderte europäische Majora’s-Mask-ROM, Revision 1, anwenden. Alle bisherigen Hack-Inhalte sind enthalten.
 * [Kleines Update](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/patches/Doctor-in-Termina-Update-nach-Joko-Klaas-Tag3.bps): ausschließlich auf die bisherige Joko/Klaas-Tag-3-Fassung anwenden.
 
-Die Eingabe des Komplettpatches hat SHA-256 `f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297`. Die Eingabe des Updates hat SHA-256 `3c2bb2e54f7bd57cde2f6ffdd0533c7877b3e835643ab6119457938a2088ebb1`. Beide erzeugen dieselbe 64-MiB-ROM mit SHA-256 `1e8f3756d01354c6a6ad1f66b27db7bc6f71dcca3ffce6cdad990077ce5c14d4`. Die Prüfsummen der Downloads stehen in [Doctor-in-Termina-SHA256.txt](Doctor-in-Termina-SHA256.txt).
+Die Eingabe des Komplettpatches hat SHA-256 `f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297`. Die Eingabe des Updates hat SHA-256 `3c2bb2e54f7bd57cde2f6ffdd0533c7877b3e835643ab6119457938a2088ebb1`. Beide erzeugen dieselbe 64-MiB-ROM mit SHA-256 `611deb6f299b9a05dbe0617f6d002a863df194c8c4b5fe88cc2fc3695556dcc9`. Die Prüfsummen der Downloads stehen in [Doctor-in-Termina-SHA256.txt](Doctor-in-Termina-SHA256.txt).
 
-## MP4s direkt herunterladen
+## MP4s der ersten Fassung herunterladen
 
-Die Links liefern ZIP-Dateien. Nach dem Entpacken lassen sich die enthaltenen MP4s auf dem PC öffnen.
+Die nachstehenden Dreitage-Videos zeigen die erste Doctor-Fassung vor Korrektur 1. Neue Prüfaufnahmen stehen im Abschnitt darüber. Die Links liefern ZIP-Dateien. Nach dem Entpacken lassen sich die enthaltenen MP4s auf dem PC öffnen.
 
 | Download | Inhalt |
 |---|---|
@@ -66,6 +80,6 @@ Das Modell wurde von 10.740 auf 1.684 Dreiecke reduziert; das Gesicht behält 65
 
 * Im Emulator aufgenommen: elf vollständige Gespräche sowie die zwei beigefügten Laufabschnitte. Der Emulator verwendet 8 MiB RDRAM.
 * Im tatsächlich kompilierten MIPS-Code geprüft: 6.273 Kombinationen von Zeitgrenzen und Szenen, 18 Dialogvarianten, Zeitsprünge, Doppelspawn-Schutz, aufgeschobene Ankunft im Kamerablick, Türanforderung, Bomber-Kollision und Wiederherstellung des Wächters.
-* Unverändert geprüft: 1.564 DMA-Dateiinhalte und sämtliche 4.634 bisherigen deutschen Nachrichten. Beide BPS-Pfade wurden angewendet und erzeugen bytegenau denselben Zielstand. Dateigrenzen, Szenenreferenzen und ROM-Prüfsumme sind geprüft.
+* Unverändert geprüft: 1.563 DMA-Dateiinhalte und 4.567 deutsche Nachrichten. Bei 67 weiteren Nachrichten wurde die exakt begrenzte Präfixentfernung geprüft. Alle drei BPS-Pfade wurden angewendet und erzeugen bytegenau denselben Zielstand. Dateigrenzen, Szenenreferenzen und ROM-Prüfsumme sind geprüft.
 
 Die Quellberichte stehen unter [tools/doctor](../tools/doctor/README.md). Die automatischen Zustandsprüfungen ersetzen keinen vollständigen manuellen Durchlauf aller Gestalten und Quests. Auf echter N64-Hardware wurde diese Fassung noch nicht geprüft.

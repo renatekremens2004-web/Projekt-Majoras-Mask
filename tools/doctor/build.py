@@ -10,6 +10,24 @@ from yaz import encode as yaz
 import make_schedule,mesh
 from dialogue import DIALOGUES,KEYS
 romio.DMA_OFFSET=0x1a8d0
+def field_headers(data,segment=3):
+ """Termina Field has nine alternates, not OoT's three age/time headers."""
+ assert data[0]==0x18
+ table=unpack_from('>I',data,4)[0];assert table>>24==segment
+ starts=[0]+[p&0xffffff for p in unpack_from('>9I',data,table&0xffffff)if p]
+ assert len(starts)==10 and len(set(starts))==10
+ for start in starts:
+  for off in range(start,len(data)-7,8):
+   cmd,n,ptr=unpack_from('>BB2xI',data,off)
+   if cmd==0x14:break
+   yield off,cmd,n,ptr
+  else:raise AssertionError(('unterminated Field header',start))
+def remove_speaker_label(raw):
+ for label in [b'Joko: ',b'Klaas: ',b'Astronom: ']:
+  if raw[11:].startswith(label):
+   out=raw[:11]+raw[11+len(label):]
+   return out.ljust((len(out)+3)&~3,b'\0')
+ return raw
 def object_text(path):
  elf=path.read_bytes();shoff=unpack_from('>I',elf,32)[0];sh=[unpack_from('>10I',elf,shoff+i*40)for i in range(unpack_from('>H',elf,48)[0])]
  st=sh[unpack_from('>H',elf,50)[0]];names=elf[st[4]:st[4]+st[5]]
@@ -83,7 +101,7 @@ class Builder:
   for key,lines in DIALOGUES.items():
    self.ids[key]=[]
    for line in lines:
-    tid=next(ids);self.lines[tid]='Doctor: '+line;self.ids[key].append(tid)
+    tid=next(ids);self.lines[tid]=line;self.ids[key].append(tid)
   ft=(HERE.parent/'joko-klaas/font_widths.h').read_text().split('sNESFontWidths[160] = {')[1].split('}')[0]
   ft=re.sub(r'/\*.*?\*/|//[^\n]*','',ft,flags=re.S);width=[int(float(s)*.75)for s in re.findall(r'([0-9.]+)f',ft)]
   accents=str.maketrans('ßäöüÄÖÜ','\x96\x9a\xa8\xac\x83\x91\x95')
@@ -97,12 +115,14 @@ class Builder:
      else:lines.append(word)
     pages.extend(lines[j:j+4]for j in range(0,len(lines),4))
    return '\x10'.join('\x11'.join(p)for p in pages).encode('latin1')
-  content=bytearray();records=bytearray();preserved={};template=None
+  content=bytearray();records=bytearray();preserved={};template=None;relabeled=[]
   def add(tid,kind,b):records.extend(pack('>HHI',tid,kind,0x07000000|len(content)));content.extend(b)
   for off in range(0,len(oldidx)-8,8):
    tid,kind,ptr,nextptr=unpack_from('>HHI4xI',oldidx,off)
    if tid==0xffff:break
    old=oldbank[ptr&0xffffff:nextptr&0xffffff];preserved[tid]=old
+   replacement=remove_speaker_label(old)
+   if replacement!=old:relabeled.append(tid);old=replacement
    if tid==0x2937:template=old[:11]
    if tid==0xfffc:
     assert template
@@ -117,11 +137,13 @@ class Builder:
   for off,val,before,opcode in[(ref-40,startafter,startbefore,0x3c070000),(ref+4,startafter,startbefore,0x24e70000),(ref-4,endafter,endbefore,0x3c0e0000),(ref,endafter,endbefore,0x25ce0000)]:
    expected=((before+0x8000)>>16)&65535 if opcode>>26==15 else before&65535;assert unpack_from('>I',self.code,off)[0]==opcode|expected
    pack_into('>I',self.code,off,opcode|((((val+0x8000)>>16)&65535)if opcode>>26==15 else val&65535))
-  self.report['messages']={'new':len(self.lines),'oldPreserved':len(preserved),'bankBytes':len(content),'ids':self.ids}
+  self.report['messages']={'new':len(self.lines),'oldPreserved':len(preserved)-len(relabeled),'speakerLabelsRemoved':relabeled,'bankBytes':len(content),'ids':self.ids}
  def overlay(self,actor,slot,base,source,modeldata=None):
   text,symbols=object_text(HERE/(source+'.o'));textend=(160+len(text)+15)&~15;data=bytearray(textend);data[160:160+len(text)]=text
   def add(raw):data.extend(bytes(-len(data)%16));o=len(data);data.extend(raw);return o
-  profile=add(bytes(32));info=add(bytes(172));phase=add(self.schedule);pack_into('>Ii',data,info,len(self.phases),phase-info)
+  profile=add(bytes(32));info=add(bytes(172))
+  if actor==0x2c:
+   phase=add(self.schedule);pack_into('>Ii',data,info,len(self.phases),phase-info)
   if actor==0x2c:
    for idx,key in enumerate(KEYS):
     script=bytearray()
@@ -167,11 +189,13 @@ class Builder:
   self.report['director']={'wrapperVRAM':newbase,'extraBytes':len(extra),'chainsOriginalUpdate':oldtarget,'initializedBefore':end,'infoOffset':end+info,'cOffset':end+192,'symbols':symbols}
  def tardis_world(self):
   r=self.r;sc=bytearray(r.read(1331));rd=bytearray(r.read(1332))
-  extra=pack('>H6hH',0x2e,3720,254,1630,1,248<<7,127,0)
-  for off,op,n,ptr in list(headers(rd)):
+  extra=pack('>H6hH',0x2e,3720,254,1630,7,(248<<7)|127,127,0)
+  fieldCommands=list(field_headers(rd))
+  for off,op,n,ptr in fieldCommands:
    if op!=1:continue
    arr=rd[ptr&0xffffff:(ptr&0xffffff)+n*16];rd.extend(bytes(-len(rd)%16));offset=len(rd);rd.extend(arr+extra);pack_into('>BB2xI',rd,off,1,n+1,0x03000000|offset)
   old=pack('>2I',*r.entries[1332][:2]);new=pack('>2I',*self.place(1332,rd));sc=bytearray(sc.replace(old,new))
+  self.report['tardisRoomHeaders']=sum(op==1 for _,op,_,_ in fieldCommands)
   ptr=next(p&0xffffff for _,op,n,p in headers(sc,2)if op==3)
   nv,vp,np,pp=unpack_from('>H2xIH2xI',sc,ptr+12);verts=bytearray(sc[vp&0xffffff:(vp&0xffffff)+nv*6]);polys=bytearray(sc[pp&0xffffff:(pp&0xffffff)+np*16])
   surf=unpack_from('>I',sc,ptr+28)[0]&0xffffff;types=max(unpack_from('>H',polys,o)[0]for o in range(0,len(polys),16))+1
@@ -188,6 +212,27 @@ class Builder:
   vr=self.place(1331,sc,True)
   pack_into('>2I',self.code,0x11e980+0x2d*16,*vr)
   self.report['tardisCollision']={'center':[3720,254,1630],'height':110,'width':55,'addedVertices':8,'addedPolygons':12}
+ def joko_facing(self):
+  # Keep the existing overlay/assets and redirect only its player-yaw load.
+  # The original next instruction is independent and remains the JAL delay slot.
+  slot=1568;data=bytearray(self.r.read(slot));oldSize=len(data);tail=unpack_from('>I',data,len(data)-4)[0]
+  footer=bytes(data[-tail:]);ts,ds,rs,bs,count=unpack_from('>5I',footer)
+  assert ts+ds+rs==len(data)-tail and bs==0
+  site=0x994;assert unpack_from('>2I',data,site)==(0x94810092,0x948700be)
+  del data[-tail:];at=len(data);base=0x80e00000
+  # AT is the original destination. No live register except RA is clobbered;
+  # update already saves/restores RA. In region 12 use the current body yaw,
+  # making its existing turn delta zero. Other regions read player yaw as before.
+  words=[0x9481001c,0x00010842,0x3821000c,0x14200003,0,
+         0x03e00008,0x948100be,0x03e00008,0x94810092]
+  data.extend(pack('>9I',*words));data.extend(bytes(-len(data)%16))
+  pack_into('>I',data,site,0x0c000000|(((base+at)>>2)&0x3ffffff))
+  rel=list(unpack_from('>'+str(count)+'I',footer,20))+[0x44000000|site]
+  ft=pack('>5I',ts,ds+len(data)-at,rs,bs,len(rel))+pack('>'+str(len(rel))+'I',*rel)
+  ft+=bytes(-(len(ft)+4)%16);ft+=pack('>I',len(ft)+4);data.extend(ft)
+  vr=self.place(slot,data,True,True);entry=0x109b20+0x2b*32
+  pack_into('>2I',self.code,entry,*vr);pack_into('>I',self.code,entry+12,base+len(data))
+  self.report['jokoFacing']={'site':site,'trampoline':at,'newRelocation':0x44000000|site,'bytesAdded':len(data)-oldSize}
  def finish(self,out):
   packed=yaz(bytes(self.code));packed=packed.ljust((len(packed)+15)&~15,b'\0');assert romio.decode_yaz0(packed)==self.code
   bank=self.pendingBank.ljust((len(self.pendingBank)+15)&~15,b'\0');available=self.oldcore[1]-self.oldcore[0];assert len(bank)+len(packed)<=available,('core/text repack',len(bank),len(packed),available)
@@ -199,4 +244,4 @@ class Builder:
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument('assets',type=Path);p.add_argument('output',type=Path);a=p.parse_args();a.output.mkdir(exist_ok=True,parents=True)
  b=Builder(a.baseline.read_bytes());b.assets=a.assets;b.schedule,b.phases=make_schedule.build(b.r)
- b.messages();b.player();b.overlay(0x2c,1569,0x80e00000,'actor',mesh.doctor(a.assets));b.overlay(0x2e,1570,0x80e00000,'tardis',mesh.tardis(a.assets));b.tardis_world();b.finish(a.output);print(json.dumps(b.report,indent=2))
+ b.messages();b.joko_facing();b.player();b.overlay(0x2c,1569,0x80e00000,'actor',mesh.doctor(a.assets));b.overlay(0x2e,1570,0x80e00000,'tardis',mesh.tardis(a.assets));b.tardis_world();b.finish(a.output);print(json.dumps(b.report,indent=2))

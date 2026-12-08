@@ -1,0 +1,98 @@
+[
+  {
+    "file": "01-Doctor-ohne-Sprecherpraefix.mp4",
+    "bytes": 12912818,
+    "sha256": "b9959cba599e77f6ac7c0ea686ee28e84699767ad7e6a60c3fb232b0d3440f9b",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "28.660000"
+      }
+    }
+  },
+  {
+    "file": "02-Mondtraene-Aufheben.mp4",
+    "bytes": 6564793,
+    "sha256": "a8425df89d8fb918fa1194b030c271824baf8e606adce13f9edd8e4574dfb290",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "10.660000"
+      }
+    }
+  },
+  {
+    "file": "03-Joko-Klaas-Astronom-Ausschnitt.mp4",
+    "bytes": 20186520,
+    "sha256": "92c0dbed4aefe948004f737b130adf3e9595ed72f9e0a136427a380fcc85c3ab",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "53.000000"
+      }
+    }
+  },
+  {
+    "file": "04-TARDIS-im-Tag1-Feld.mp4",
+    "bytes": 2363513,
+    "sha256": "33084fa228657d3a800737f665ef9f3b4866e7ca2c5dd4152be90061d86fdea9",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "8.000000"
+      }
+    }
+  }
+]

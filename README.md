@@ -14,9 +14,11 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 ## Der Doctor in Termina
 
-[Komplettpatch für PAL-Revision 1](patches/Doctor-in-Termina-Komplettpatch.bps) · [Update nach Joko/Klaas Tag 3](patches/Doctor-in-Termina-Update-nach-Joko-Klaas-Tag3.bps) · [MP4s Tag 1](media/Doctor-in-Termina-Tag1-MP4.zip) · [MP4s Tag 2](media/Doctor-in-Termina-Tag2-MP4.zip) · [MP4s Tag 3](media/Doctor-in-Termina-Tag3-MP4.zip) · [Ablauf und Prüfungen](docs/Doctor-in-Termina.md)
+[Komplettpatch, Korrektur 1](patches/Doctor-in-Termina-Korrektur1-Komplettpatch.bps) · [Update für die erste Doctor-Fassung](patches/Doctor-in-Termina-Korrektur1-Update.bps) · [Neue MP4-Prüfaufnahmen](media/Doctor-in-Termina-Korrektur1-MP4.zip) · [Ablauf und Prüfungen](docs/Doctor-in-Termina.md)
 
 Der elfte Doctor untersucht den Mondsturz: mit animiertem Modell, deutschen Gesprächen, einem Dreitageplan und sichtbaren Wegen durch Stadt und Sternwarte. Seine TARDIS bleibt im eingezäunten Außenbereich des Observatoriums. Alle bisherigen Änderungen bleiben enthalten. Die ZIP-Dateien enthalten gewöhnliche MP4s zum Herunterladen und Abspielen auf dem PC.
+
+Korrektur 1 entfernt die Sprecherpräfixe bei Doctor, Joko, Klaas und Astronom. Die TARDIS ist in allen Feld-Fassungen eingetragen und benötigt deutlich weniger Speicher. Joko und Klaas drehen sich in ihrem Sternwartengespräch nicht mehr zu Link. Die ursprünglichen Dreitage-Demos vor dieser Korrektur: [Tag 1](media/Doctor-in-Termina-Tag1-MP4.zip), [Tag 2](media/Doctor-in-Termina-Tag2-MP4.zip), [Tag 3](media/Doctor-in-Termina-Tag3-MP4.zip).
 
 ## Joko und Klaas – Tag 3
 

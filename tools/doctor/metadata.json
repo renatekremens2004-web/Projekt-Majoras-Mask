@@ -5,6 +5,11 @@
       "stored": 37464,
       "physical": 47251456
     },
+    "1568": {
+      "raw": 293312,
+      "stored": 84544,
+      "physical": 33602816
+    },
     "56": {
       "raw": 234672,
       "stored": 155264,
@@ -13,28 +18,97 @@
     "1569": {
       "raw": 236080,
       "stored": 106032,
-      "physical": 33602816
+      "physical": 33687360
     },
     "1570": {
-      "raw": 86688,
-      "stored": 24704,
-      "physical": 29573088
+      "raw": 36688,
+      "stored": 11040,
+      "physical": 25609552
     },
     "1332": {
-      "raw": 179216,
-      "stored": 81808,
-      "physical": 33708848
+      "raw": 181232,
+      "stored": 82336,
+      "physical": 33793392
     },
     "1331": {
       "raw": 265976,
       "stored": 167440,
-      "physical": 33790656
+      "physical": 33875728
     }
   },
   "messages": {
     "new": 48,
-    "oldPreserved": 4634,
-    "bankBytes": 500880,
+    "oldPreserved": 4567,
+    "speakerLabelsRemoved": [
+      12032,
+      12033,
+      12034,
+      12035,
+      12036,
+      12037,
+      12038,
+      12039,
+      12040,
+      12041,
+      12042,
+      12043,
+      12044,
+      12045,
+      12046,
+      12047,
+      12048,
+      12049,
+      12050,
+      12051,
+      12052,
+      12053,
+      12054,
+      12055,
+      12056,
+      12057,
+      12058,
+      12059,
+      12060,
+      12061,
+      12062,
+      12063,
+      12064,
+      12065,
+      12066,
+      12067,
+      12068,
+      12069,
+      12070,
+      12071,
+      12072,
+      12073,
+      12074,
+      12075,
+      12076,
+      12077,
+      12078,
+      12079,
+      12080,
+      12081,
+      12082,
+      12083,
+      12084,
+      12085,
+      12086,
+      12087,
+      12088,
+      12089,
+      12090,
+      12091,
+      12092,
+      12093,
+      12094,
+      12095,
+      12096,
+      12097,
+      12098
+    ],
+    "bankBytes": 500216,
     "ids": {
       "Ah": [
         12099,
@@ -120,6 +194,12 @@
       ]
     }
   },
+  "jokoFacing": {
+    "site": 2452,
+    "trampoline": 293216,
+    "newRelocation": 1140853140,
+    "bytesAdded": 48
+  },
   "director": {
     "wrapperVRAM": 2156261456,
     "extraBytes": 12640,
@@ -152,11 +232,11 @@
     "base": 2162163712
   },
   "tardis": {
-    "triangles": 1540,
-    "textureTiles": 10,
-    "bytes": 74936,
+    "triangles": 806,
+    "textureTiles": 3,
+    "bytes": 36064,
     "rigBytes": 0,
-    "overlayBytes": 86688,
+    "overlayBytes": 36688,
     "profile": 368,
     "info": 400,
     "symbols": {
@@ -169,6 +249,7 @@
     },
     "base": 2162163712
   },
+  "tardisRoomHeaders": 10,
   "tardisCollision": {
     "center": [
       3720,
@@ -180,10 +261,10 @@
     "addedVertices": 8,
     "addedPolygons": 12
   },
-  "romSHA256": "1e8f3756d01354c6a6ad1f66b27db7bc6f71dcca3ffce6cdad990077ce5c14d4",
+  "romSHA256": "611deb6f299b9a05dbe0617f6d002a863df194c8c4b5fe88cc2fc3695556dcc9",
   "corePacking": {
-    "textBytes": 500880,
+    "textBytes": 500224,
     "codeBytes": 753824,
-    "remaining": 13088
+    "remaining": 13744
   }
 }
