@@ -1,0 +1,74 @@
+[
+  {
+    "raw_source_notes_match_midi": true,
+    "note_on_and_off_events_compared": 1270,
+    "source_loop_ticks_by_voice": {
+      "0": [
+        0,
+        3072
+      ],
+      "1": [
+        0,
+        3072
+      ],
+      "2": [
+        0,
+        3072
+      ],
+      "3": [
+        0,
+        3072
+      ],
+      "4": [
+        0,
+        3072
+      ],
+      "5": [
+        0,
+        3072
+      ],
+      "6": [
+        0,
+        3072
+      ]
+    }
+  },
+  {
+    "raw_source_notes_match_midi": true,
+    "note_on_and_off_events_compared": 2800,
+    "source_loop_ticks_by_voice": {
+      "0": [
+        0,
+        6144
+      ],
+      "1": [
+        0,
+        6144
+      ],
+      "2": [
+        0,
+        6144
+      ],
+      "3": [
+        0,
+        6144
+      ],
+      "4": [
+        0,
+        6144
+      ],
+      "5": [
+        0,
+        6144
+      ],
+      "6": [
+        0,
+        6144
+      ],
+      "7": [
+        0,
+        6144
+      ]
+    }
+  }
+]

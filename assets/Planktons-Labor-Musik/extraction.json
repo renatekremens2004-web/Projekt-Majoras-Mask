@@ -1,0 +1,328 @@
+{
+  "source_rom_sha256": "e70f4dc4598b8ab38ea2f90c704d1f382e9cc48655f84fd53f4dc3334dc3ed29",
+  "sdat_rom_offset": "0x9f4e00",
+  "source_sequence_name": "SEQ_Laboratory_level_theme",
+  "audio_transcription": false,
+  "Planktons-Labor-DS": {
+    "midi_type": 1,
+    "ticks_per_quarter_note": 48,
+    "voices": [
+      {
+        "voice": 0,
+        "note_count": 62,
+        "programs": [
+          13
+        ],
+        "loop_ticks": [
+          0,
+          3072
+        ],
+        "end_tick_with_note_tails": 3072,
+        "source_modulation_commands_preserved_as_text": {
+          "0xca": 6,
+          "0xcc": 6,
+          "0xcd": 6,
+          "0xcb": 6,
+          "0xe0": 6
+        }
+      },
+      {
+        "voice": 1,
+        "note_count": 48,
+        "programs": [
+          1
+        ],
+        "loop_ticks": [
+          0,
+          3072
+        ],
+        "end_tick_with_note_tails": 3072,
+        "source_modulation_commands_preserved_as_text": {
+          "0xca": 2
+        }
+      },
+      {
+        "voice": 2,
+        "note_count": 128,
+        "programs": [
+          12
+        ],
+        "loop_ticks": [
+          0,
+          3072
+        ],
+        "end_tick_with_note_tails": 3072,
+        "source_modulation_commands_preserved_as_text": {
+          "0xca": 6
+        }
+      },
+      {
+        "voice": 3,
+        "note_count": 38,
+        "programs": [
+          37
+        ],
+        "loop_ticks": [
+          0,
+          3072
+        ],
+        "end_tick_with_note_tails": 3072,
+        "source_modulation_commands_preserved_as_text": {
+          "0xca": 5
+        }
+      },
+      {
+        "voice": 4,
+        "note_count": 3,
+        "programs": [
+          35
+        ],
+        "loop_ticks": [
+          0,
+          3072
+        ],
+        "end_tick_with_note_tails": 3072,
+        "source_modulation_commands_preserved_as_text": {
+          "0xca": 1,
+          "0xcc": 1,
+          "0xcd": 1,
+          "0xcb": 1,
+          "0xe0": 1
+        }
+      },
+      {
+        "voice": 5,
+        "note_count": 112,
+        "programs": [
+          4
+        ],
+        "loop_ticks": [
+          0,
+          3072
+        ],
+        "end_tick_with_note_tails": 3072,
+        "source_modulation_commands_preserved_as_text": {
+          "0xca": 6,
+          "0xcc": 6,
+          "0xcd": 6,
+          "0xcb": 6,
+          "0xe0": 6
+        }
+      },
+      {
+        "voice": 6,
+        "note_count": 244,
+        "programs": [
+          13
+        ],
+        "loop_ticks": [
+          0,
+          3072
+        ],
+        "end_tick_with_note_tails": 3072,
+        "source_modulation_commands_preserved_as_text": {
+          "0xc6": 1
+        }
+      }
+    ],
+    "note_count": 635,
+    "note_off_count": 635,
+    "duration_seconds": 31.999999999999996,
+    "loop_ticks": [
+      0,
+      3072
+    ],
+    "midi_sha256": "7f2e9e0ee938ea131db4cf1fd1eabe20c54d75a03535a5b9b58e5174e6001f55",
+    "modulation_limit": "DS LFO commands are retained as timestamped text; portable MIDI playback does not reproduce the Nitro LFO exactly."
+  },
+  "Labor-Boss-DS": {
+    "midi_type": 1,
+    "ticks_per_quarter_note": 48,
+    "voices": [
+      {
+        "voice": 0,
+        "note_count": 128,
+        "programs": [
+          12
+        ],
+        "loop_ticks": [
+          0,
+          6144
+        ],
+        "end_tick_with_note_tails": 6144,
+        "source_modulation_commands_preserved_as_text": {
+          "0xca": 8
+        }
+      },
+      {
+        "voice": 1,
+        "note_count": 128,
+        "programs": [
+          23
+        ],
+        "loop_ticks": [
+          0,
+          6144
+        ],
+        "end_tick_with_note_tails": 6144,
+        "source_modulation_commands_preserved_as_text": {
+          "0xca": 8
+        }
+      },
+      {
+        "voice": 2,
+        "note_count": 448,
+        "programs": [
+          6
+        ],
+        "loop_ticks": [
+          0,
+          6144
+        ],
+        "end_tick_with_note_tails": 6144,
+        "source_modulation_commands_preserved_as_text": {
+          "0xca": 8,
+          "0xcc": 8,
+          "0xcd": 8,
+          "0xcb": 8,
+          "0xe0": 8
+        }
+      },
+      {
+        "voice": 3,
+        "note_count": 240,
+        "programs": [
+          7
+        ],
+        "loop_ticks": [
+          0,
+          6144
+        ],
+        "end_tick_with_note_tails": 6144,
+        "source_modulation_commands_preserved_as_text": {
+          "0xca": 8
+        }
+      },
+      {
+        "voice": 4,
+        "note_count": 192,
+        "programs": [
+          4
+        ],
+        "loop_ticks": [
+          0,
+          6144
+        ],
+        "end_tick_with_note_tails": 6144,
+        "source_modulation_commands_preserved_as_text": {
+          "0xca": 8,
+          "0xcc": 8,
+          "0xcd": 8,
+          "0xcb": 8,
+          "0xe0": 8
+        }
+      },
+      {
+        "voice": 5,
+        "note_count": 64,
+        "programs": [
+          8
+        ],
+        "loop_ticks": [
+          0,
+          6144
+        ],
+        "end_tick_with_note_tails": 6144,
+        "source_modulation_commands_preserved_as_text": {
+          "0xca": 4
+        }
+      },
+      {
+        "voice": 6,
+        "note_count": 192,
+        "programs": [
+          1
+        ],
+        "loop_ticks": [
+          0,
+          6144
+        ],
+        "end_tick_with_note_tails": 6144,
+        "source_modulation_commands_preserved_as_text": {
+          "0xca": 8
+        }
+      },
+      {
+        "voice": 7,
+        "note_count": 8,
+        "programs": [
+          35
+        ],
+        "loop_ticks": [
+          0,
+          6144
+        ],
+        "end_tick_with_note_tails": 6144,
+        "source_modulation_commands_preserved_as_text": {
+          "0xca": 4,
+          "0xcc": 4,
+          "0xcd": 4,
+          "0xcb": 4,
+          "0xe0": 4
+        }
+      }
+    ],
+    "note_count": 1400,
+    "note_off_count": 1400,
+    "duration_seconds": 54.857088,
+    "loop_ticks": [
+      0,
+      6144
+    ],
+    "midi_sha256": "fa2c3c13270445d29e9c453bdca2290bfbfe425d1c6aa7e34abf717c7ad888b8",
+    "modulation_limit": "DS LFO commands are retained as timestamped text; portable MIDI playback does not reproduce the Nitro LFO exactly."
+  },
+  "soundfont": {
+    "preserved_original_samples": 36,
+    "preserved_program_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "envelope_limit": "SF2 envelopes are simplified for audition. SBNK/SWAR originals are included for exact native settings."
+  }
+}
