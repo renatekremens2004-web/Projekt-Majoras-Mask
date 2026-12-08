@@ -1,0 +1,50 @@
+[
+  {
+    "file": "01-Doctor-Stehen-und-Gespraech.mp4",
+    "bytes": 10653281,
+    "sha256": "18fc6bafcfc7169c02127768f8b312fe5a0ed93ac1a0601e3eb6ad9f7e5881e9",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "29.000000"
+      }
+    }
+  },
+  {
+    "file": "02-Doctor-Lauf-zur-Sternwartentuer.mp4",
+    "bytes": 6637824,
+    "sha256": "cb655d034bf097fee3a206f8a0df1685f9fbbcafd7883dd0d9bbcc0c1b71b665",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "6.000000"
+      }
+    }
+  }
+]

@@ -14,6 +14,71 @@ def clip(poly,axis,bound,greater):
   if aa!=bb:
    t=(bound-a[axis])/(b[axis]-a[axis]);out.append(tuple(x+(y-x)*t for x,y in zip(a,b)))
  return out
+def edge_key(a,b):
+ p,q=(tuple(round(x,6)for x in v[2:5])for v in[a,b])
+ return (p,q)if p<q else(q,p)
+def edge_cuts(groups):
+ edges=defaultdict(set);owners=defaultdict(list)
+ for (mat,path),tris in groups.items():
+  divisions=4 if mat=='Head'else 1 if mat in['Eye','Bowtie']else 2
+  for tri in tris:
+   for a,b in zip(tri,tri[1:]+tri[:1]):
+    key=edge_key(a,b);forward=tuple(round(x,6)for x in a[2:5])==key[0];own=set()
+    for axis in[0,1]:
+     x,y=(min(1,max(0,v[axis]))for v in[a,b])
+     if abs(y-x)<1e-12:continue
+     for k in range(1,divisions):
+      t=(k/divisions-x)/(y-x)
+      if 1e-7<t<1-1e-7:own.add(round(t if forward else 1-t,7))
+    edges[key].update(own);owners[key].append(own)
+ return edges,sum(len(v)>1 and any(x!=v[0]for x in v[1:])for v in owners.values())
+def stitch(poly,tri,edges):
+ canonical=[]
+ for p in poly:
+  for a,b in zip(tri,tri[1:]+tri[:1]):
+   d=[b[k]-a[k]for k in range(2,5)];length=sum(x*x for x in d)
+   if length<1e-12:continue
+   t=sum((p[k+2]-a[k+2])*d[k]for k in range(3))/length
+   if -1e-7<=t<=1+1e-7 and all(abs(p[k+2]-a[k+2]-t*d[k])<2e-5 for k in range(3)):
+    key=edge_key(a,b);forward=tuple(round(x,6)for x in a[2:5])==key[0];c=round(t if forward else 1-t,7)
+    p=(*p[:2],*[x+(y-x)*c for x,y in zip(*key)],*p[5:]);break
+  canonical.append(p)
+ poly=canonical
+ out=[];added=0
+ for p,q in zip(poly,poly[1:]+poly[:1]):
+  out.append(p)
+  for a,b in zip(tri,tri[1:]+tri[:1]):
+   d=[b[k]-a[k]for k in range(2,5)];length=sum(x*x for x in d)
+   if length<1e-12:continue
+   t=[sum((v[k+2]-a[k+2])*d[k]for k in range(3))/length for v in[p,q]]
+   if any(x< -1e-7 or x>1+1e-7 for x in t):continue
+   if any(abs(v[k+2]-a[k+2]-alpha*d[k])>2e-5 for v,alpha in zip([p,q],t)for k in range(3)):continue
+   key=edge_key(a,b);forward=tuple(round(x,6)for x in a[2:5])==key[0]
+   cuts=sorted((c if forward else 1-c for c in edges[key]),reverse=t[1]<t[0])
+   for c in cuts:
+    if min(t)+1e-7<c<max(t)-1e-7:
+     v=list(x+(y-x)*c for x,y in zip(a,b));canonical=c if forward else 1-c
+     v[2:5]=[x+(y-x)*canonical for x,y in zip(*key)];out.append(tuple(v));added+=1
+   break
+ return out,added
+def triangulate(poly):
+ # Ear clipping retains collinear boundary nodes; a corner fan can skip them.
+ pts=list(poly);normal=[0.,0.,0.]
+ for a,b in zip(pts,pts[1:]+pts[:1]):
+  for k in range(3):normal[k]+=(a[(k+1)%3+2]-b[(k+1)%3+2])*(a[(k+2)%3+2]+b[(k+2)%3+2])
+ axis=max(range(3),key=lambda k:abs(normal[k]));axes=[k+2 for k in range(3)if k!=axis]
+ cross=lambda a,b,c:(b[axes[0]]-a[axes[0]])*(c[axes[1]]-a[axes[1]])-(b[axes[1]]-a[axes[1]])*(c[axes[0]]-a[axes[0]])
+ area=sum(a[axes[0]]*b[axes[1]]-a[axes[1]]*b[axes[0]]for a,b in zip(pts,pts[1:]+pts[:1]));sign=1 if area>0 else -1
+ out=[]
+ while len(pts)>3:
+  for j,b in enumerate(pts):
+   a,c=pts[j-1],pts[(j+1)%len(pts)]
+   if cross(a,b,c)*sign<=1e-8:continue
+   if any(all(cross(x,y,p)*sign>=-1e-8 for x,y in[(a,b),(b,c),(c,a)])for k,p in enumerate(pts)if k not in[(j-1)%len(pts),j,(j+1)%len(pts)]):continue
+   out.append((a,b,c));del pts[j];break
+  else:raise AssertionError('Could not retain all stitched boundary vertices')
+ if len(pts)==3:out.append(tuple(pts))
+ return out
 def doctor(root):
  data=json.loads((root/'doctor-geometry.json').read_text());groups=defaultdict(list)
  votes=defaultdict(Counter);normals=defaultdict(list)
@@ -27,7 +92,8 @@ def doctor(root):
   for p in pts:
    pos=tuple(round(x)for x in p[2:5]);ns=[n for n in normals[(mat,pos)]if sum(a*b for a,b in zip(n,p[5:8]))>.8660254]
    n=[sum(v[k]for v in ns)for k in range(3)];length=max(1e-9,sum(x*x for x in n)**.5);n=[x/length for x in n]
-   corners.append(tuple(p[:5]+n+[int(j==joints[pos])for j in range(20)]))
+   # Clip the same integer geometry that the RSP will actually receive.
+   corners.append(tuple([*p[:2],*pos]+n+[int(j==joints[pos])for j in range(20)]))
   groups[(mat,str(path))].append(corners)
  result=convert(groups,True)
  result[2]['sharedPositionBoneFixes']=sum(p[8]!=joints[tuple(round(x)for x in p[2:5])]for mat,pts in data['triangles']for p in pts)
@@ -72,7 +138,15 @@ def tardis(root):
  result[2].update(sourceTriangles=len(records),duplicateTrianglesRemoved=len(records)-len(unique),separatedFacePlanes=sum(r>0 for r in ranks.values()),maxDepthBiasWorld=max(ranks.values())/8)
  return result
 def convert(groups,rigged):
- mesh=bytearray();parts=[];count=0;tiles=0
+ mesh=bytearray();parts=[];count=0;tiles=0;degenerate=0;inserted=0;vertices_shared={}
+ edges,mismatched=edge_cuts(groups)if rigged else({},0)
+ if rigged:
+  original=defaultdict(Counter)
+  for tris in groups.values():
+   for tri in tris:
+    for p in tri:
+     xyz=tuple(round(round(x,6))for x in p[2:5]);joint=max(range(20),key=lambda j:round(p[8+j],6));original[xyz][joint]+=1
+  vertices_shared={xyz:(xyz,max(v,key=lambda j:(v[j],-j)))for xyz,v in original.items()}
  def add(raw):
   mesh.extend(bytes(-len(mesh)%16));o=len(mesh);mesh.extend(raw);return o
  for (key,path),triangles in groups.items():
@@ -86,7 +160,24 @@ def convert(groups,rigged):
      # UV clamping prevents a single out-of-range coordinate inflating the mesh.
      pts=[(min(1,max(0,p[0])),min(1,max(0,p[1])),*p[2:])for p in pts]
      poly=clip(clip(clip(clip(pts,0,tx/w,True),0,(tx+31)/w,False),1,ty/h,True),1,(ty+31)/h,False)
-     for j in range(1,len(poly)-1):clipped.append((poly[0],poly[j],poly[j+1]))
+     if rigged and len(poly)>=3:
+      poly,n=stitch(poly,pts,edges);inserted+=n
+      clipped.extend(triangulate(poly)if n else[(poly[0],poly[j],poly[j+1])for j in range(1,len(poly)-1)])
+     else:
+      for j in range(1,len(poly)-1):clipped.append((poly[0],poly[j],poly[j+1]))
+    if rigged:
+     clean=[]
+     for tri in clipped:
+      vs=[]
+      for p in tri:
+       key=tuple(round(round(x,6))for x in p[2:5]);joint=max(range(20),key=lambda j:round(p[8+j],6))
+       xyz,joint=vertices_shared.setdefault(key,(key,joint))
+       vs.append((*p[:2],*xyz,*p[5:8],*[int(j==joint)for j in range(20)]))
+      a,b,c=vs;u=[b[k]-a[k]for k in range(2,5)];v=[c[k]-a[k]for k in range(2,5)]
+      cross=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]
+      if any(cross):clean.append(tuple(vs))
+      else:degenerate+=1
+     clipped=clean
     if not rigged:
      # Static Cubik faces generate coincident/zero-area corners at tile edges.
      # Weld at the precision actually stored in Vtx.
@@ -130,4 +221,4 @@ def convert(groups,rigged):
      count+=len(tris)
     cmds.append((0xdf000000,0));parts.append(add(b''.join(pack('>2I',*c)for c in cmds)))
  model=add(b''.join(pack('>2I',0xde000000,0x0b000000|o)for o in parts)+pack('>2I',0xdf000000,0))
- return mesh,model,dict(triangles=count,textureTiles=tiles,bytes=len(mesh),tileSpan=31,sharedEdgeTexels=1)
+ return mesh,model,dict(triangles=count,textureTiles=tiles,bytes=len(mesh),tileSpan=31,sharedEdgeTexels=1,degenerateTrianglesRemoved=degenerate,stitchedSourceEdges=mismatched,insertedBoundaryPoints=inserted)

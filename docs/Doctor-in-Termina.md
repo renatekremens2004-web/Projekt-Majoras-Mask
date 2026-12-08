@@ -2,6 +2,16 @@
 
 Der elfte Doctor und die TARDIS sind nach dem [gelieferten Konzept](Doctor-in-Termina-Konzept.txt) eingebaut. Er untersucht den drohenden Mondsturz, besucht Goronendorf, Zora-Halle und Ober-Ikana und steht zuletzt am Uhrturm. Seine Gespräche reagieren auf Gestalt, Ausrüstung, Jahreszeit, Musikbox, geöffneten Uhrturm und Zeitreset.
 
+## Korrektur 3: offene Kopfkanten
+
+Die Konvertierung an Texturgrenzen unterteilte drei gemeinsame Kopfkanten auf ihren beiden Seiten unterschiedlich. Durch die Rundung auf ganzzahlige N64-Vertices entstanden dabei kleine echte Lücken. Die Ausgangspositionen werden jetzt vor dem Aufteilen quantisiert; beide Seiten erhalten dieselben Zwischenpunkte und dieselbe Rundung. Das ist eine Geometriekorrektur. Die zuvor untersuchten flächenlosen Dreiecke öffneten sich in den 128 gespeicherten Posen nicht und sind kein bestätigter Auslöser des sichtbaren Flimmerns.
+
+65 flächenlose Dreiecke werden beim Export verworfen. Das ausgelieferte Modell enthält 2.632 Renderdreiecke und weiterhin 38 Texturkacheln. `test_cracks.py` prüft die tatsächlichen serialisierten Displaylisten: keine flächenlosen oder doppelten Dreiecke, identische Knochen an deckungsgleichen Positionen und beidseitig geschlossene Teilkanten an allen drei gefundenen Nähten. Das TARDIS-Overlay bleibt gegenüber Korrektur 2 bytegleich.
+
+[Komplettpatch für die saubere EU-ROM Rev. 1](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/patches/Doctor-in-Termina-Korrektur3-Komplettpatch.bps) · [Update für Korrektur 2](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/patches/Doctor-in-Termina-Korrektur3-Update.bps) · [Zwei MP4s direkt als ZIP](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Doctor-in-Termina-Korrektur3-MP4.zip)
+
+Das Update benötigt die Korrektur-2-ROM (`033600b1937c931e76b0f1eb62204a7eff07e3a0419e94e6238b32cbfa4813d6`). Die Aufnahmen zeigen Stehen, Drehung zum Gespräch und einen kurzen Lauf zur Sternwartentür im Emulator, mit normaler Spielkamera und 1280 × 960 Pixeln. Anfangsort, Zeit und Gestalt sind gesetzte Testbedingungen. Die Aufnahmespawns werden nicht ausgeliefert. Nach dem Patchen die ROM neu starten; keinen alten Emulator-Savestate laden.
+
 ## Korrektur 2: TARDIS und Doctor-Oberflächen
 
 Die TARDIS hatte zusätzlich überlappende Modellflächen, die um denselben Tiefenwert konkurrierten. Acht doppelte Dreiecke wurden entfernt, deckungsgleiche Teilflächen minimal getrennt und unsichtbare Rückseiten ausgeblendet. Ihre Größe, Position und Kollision bleiben erhalten.
@@ -31,7 +41,7 @@ Die neuen MP4s zeigen das Gespräch ohne Doctor-Präfix, das reguläre Aufheben 
 * [Komplettpatch](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/patches/Doctor-in-Termina-Komplettpatch.bps): auf die unveränderte europäische Majora’s-Mask-ROM, Revision 1, anwenden. Alle bisherigen Hack-Inhalte sind enthalten.
 * [Kleines Update](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/patches/Doctor-in-Termina-Update-nach-Joko-Klaas-Tag3.bps): ausschließlich auf die bisherige Joko/Klaas-Tag-3-Fassung anwenden.
 
-Die Eingabe des Komplettpatches hat SHA-256 `f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297`. Die Eingabe des Updates hat SHA-256 `3c2bb2e54f7bd57cde2f6ffdd0533c7877b3e835643ab6119457938a2088ebb1`. Beide erzeugen dieselbe aktuelle 64-MiB-ROM mit SHA-256 `033600b1937c931e76b0f1eb62204a7eff07e3a0419e94e6238b32cbfa4813d6`. Die Prüfsummen der Downloads stehen in [Doctor-in-Termina-SHA256.txt](Doctor-in-Termina-SHA256.txt).
+Die Eingabe des Komplettpatches hat SHA-256 `f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297`. Die Eingabe des Updates hat SHA-256 `3c2bb2e54f7bd57cde2f6ffdd0533c7877b3e835643ab6119457938a2088ebb1`. Beide erzeugen dieselbe aktuelle 64-MiB-ROM mit SHA-256 `9f41bc8e2178e907db0f63284532337c1a3dd9979c0c01c883f532e8aa5c85fc`. Die Prüfsummen der Downloads stehen in [Doctor-in-Termina-SHA256.txt](Doctor-in-Termina-SHA256.txt).
 
 ## MP4s der ersten Fassung herunterladen
 

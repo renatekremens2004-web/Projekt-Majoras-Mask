@@ -16,8 +16,8 @@
       "physical": 66884768
     },
     "1569": {
-      "raw": 237232,
-      "stored": 105744,
+      "raw": 232336,
+      "stored": 104256,
       "physical": 33687360
     },
     "1570": {
@@ -28,12 +28,12 @@
     "1332": {
       "raw": 181232,
       "stored": 82336,
-      "physical": 33793104
+      "physical": 33791616
     },
     "1331": {
       "raw": 265976,
       "stored": 167440,
-      "physical": 33875440
+      "physical": 33873952
     }
   },
   "messages": {
@@ -214,14 +214,17 @@
     }
   },
   "actor": {
-    "triangles": 2694,
+    "triangles": 2632,
     "textureTiles": 38,
-    "bytes": 157608,
+    "bytes": 152712,
     "tileSpan": 31,
     "sharedEdgeTexels": 1,
+    "degenerateTrianglesRemoved": 65,
+    "stitchedSourceEdges": 3,
+    "insertedBoundaryPoints": 3,
     "sharedPositionBoneFixes": 0,
     "rigBytes": 61440,
-    "overlayBytes": 237232,
+    "overlayBytes": 232336,
     "profile": 6432,
     "info": 6464,
     "symbols": {
@@ -240,6 +243,9 @@
     "bytes": 36256,
     "tileSpan": 31,
     "sharedEdgeTexels": 1,
+    "degenerateTrianglesRemoved": 0,
+    "stitchedSourceEdges": 0,
+    "insertedBoundaryPoints": 0,
     "sourceTriangles": 806,
     "duplicateTrianglesRemoved": 8,
     "separatedFacePlanes": 16,
@@ -270,7 +276,7 @@
     "addedVertices": 8,
     "addedPolygons": 12
   },
-  "romSHA256": "033600b1937c931e76b0f1eb62204a7eff07e3a0419e94e6238b32cbfa4813d6",
+  "romSHA256": "9f41bc8e2178e907db0f63284532337c1a3dd9979c0c01c883f532e8aa5c85fc",
   "corePacking": {
     "textBytes": 500224,
     "codeBytes": 753824,

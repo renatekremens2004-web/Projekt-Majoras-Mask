@@ -1,0 +1,2 @@
+PASS 2632 serialized skin triangles have nonzero area; coincident vertices use one bone; all three head UV seams have paired intermediate edges and no unsplit neighbour.
+PASS TARDIS overlay byte-for-byte unchanged from correction 2.

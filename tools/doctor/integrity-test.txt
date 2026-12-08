@@ -3,4 +3,4 @@ PASS 1563 unchanged DMA payloads; 4567 existing German messages byte-for-byte; 6
 PASS exactly one TARDIS in all ten Termina Field actor lists, every half-day enabled and no cutscene assigned.
 PASS every original Field actor entry and shared collision-header reference preserved, including Moon's Tear.
 PASS static TARDIS overlay under 40,000 bytes; no unused timetable or bone data.
-PASS all three patch paths (clean PAL Rev1, Joko/Klaas Tag3, Doctor correction1) reproduce 033600b1937c931e76b0f1eb62204a7eff07e3a0419e94e6238b32cbfa4813d6 exactly.
+PASS Korrektur-3 full patch and both update bases reproduce target SHA-256 9f41bc8e2178e907db0f63284532337c1a3dd9979c0c01c883f532e8aa5c85fc exactly.

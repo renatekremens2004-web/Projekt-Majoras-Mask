@@ -41,7 +41,7 @@ Aus der TARDIS werden acht geometrisch doppelte Dreiecke entfernt. 16 sich decke
 
 Das gelieferte FBX besitzt ein Skelett, aber nur eine zweibildrige Stand-/Referenzaktion. Der neue Gang verwendet dieses Skelett; es werden keine angeblich vorhandenen Gehzyklen vorgespiegelt.
 
-10.740 Quelldreiecke werden auf 1.684 reduziert. Das Gesicht erhält 650 Dreiecke. Nach dem Aufteilen an den N64-Texturkacheln entstehen 2.694 Renderdreiecke. Verwendet werden 20 Knochen und 128 Posen: 48 ruhig, 32 gehend, 48 mit angehobenem Blick. Die Schrittphase folgt der zurückgelegten Strecke. Die affine Speicherung benötigt 61.440 statt 163.840 Byte; die homogene Matrixzeile wird beim Zeichnen rekonstruiert. Zwei vollständige Matrixpuffer verhindern das Überschreiben gerade gezeichneter Posen.
+10.740 Quelldreiecke werden auf 1.684 reduziert. Das Gesicht erhält 650 Dreiecke. Nach dem Aufteilen an den N64-Texturkacheln entstanden in Korrektur 2 insgesamt 2.694 Renderdreiecke. Verwendet werden 20 Knochen und 128 Posen: 48 ruhig, 32 gehend, 48 mit angehobenem Blick. Die Schrittphase folgt der zurückgelegten Strecke. Die affine Speicherung benötigt 61.440 statt 163.840 Byte; die homogene Matrixzeile wird beim Zeichnen rekonstruiert. Zwei vollständige Matrixpuffer verhindern das Überschreiben gerade gezeichneter Posen.
 
 Die [reduzierte Blender-Datei](../../assets/Doctor-in-Termina/doctor-reduced.blend) dient der Bearbeitung. Für ein erneutes Bake aus dem unveränderten Quellarchiv:
 
@@ -56,3 +56,12 @@ Der reguläre ROM-Build verwendet die eingecheckte Geometrie, Diffustexturen und
 `runtime-test.txt` enthält die Ergebnisse des tatsächlich kompilierten MIPS-Codes. `integrity-test.txt` prüft alle unveränderten DMA-Nutzdaten, bisherigen deutschen Nachrichten, Referenzen, Dateigrenzen, die CIC-Prüfsumme sowie beide BPS-Pfade.
 
 `preview.c` steuert Mupen64Plus-Next mit echtem 1280×960-OpenGL-Rendering. Es benutzt Controller-Eingaben, normale Kameras und echte Textboxen. `fixture.py` versetzt ausschließlich den anfänglichen Spielerspawn einer privaten Test-ROM; die ausgelieferten Patches enthalten diese Aufnahmespawns nicht. Tageszeit, Gestalt und Bestandsvarianten werden als Testzustand gesetzt. Während des Ladens darf die Uhr angehalten werden, ab Aufnahmebeginn läuft sie regulär. Die Videos zeigen diese Zustände und keine nachträglich gerenderten Spielszenen.
+
+
+## Korrektur 3: gemeinsame Kopfkanten
+
+`mesh.py` quantisiert die Ausgangspositionen vor dem UV-Clipping auf N64-Vertexpräzision. Es vereinigt die Schnittparameter beider Seiten gemeinsamer geometrischer Kanten und setzt die gleichen Zwischenpunkte auf beiden UV-Inseln ein. Ear-Clipping erhält eingefügte kollineare Randpunkte. Anschließend entfallen flächenlose Dreiecke; identische Positionen erhalten identische Knochen. Drei Kopfkanten werden geschlossen, 65 flächenlose Dreiecke entfernt. Ergebnis: 2.632 Renderdreiecke, 38 Kacheln, 152.712 Byte Mesh. TARDIS-Overlay und Kollision werden nicht verändert.
+
+`python3 tools/doctor/test_cracks.py BUILD VORHERIGER_BUILD` prüft die serialisierten Vertex-/Matrix-/Dreiecksbefehle und optional die bytegleiche TARDIS. Der Test untersucht alle Renderdreiecke und die drei zuvor unpaarigen Kopfkanten. Die flächenlosen Dreiecke aus Korrektur 2 blieben in allen gespeicherten Posen flächenlos; ihre Entfernung ist Bereinigung, keine nachgewiesene Erklärung sichtbarer Splitter.
+
+`MM_PREVIEW_TALK_DELAY` erlaubt in `preview.c` eine längere Standprobe vor dem ersten Gesprächsknopf. Es verändert keine Kamera und ist kein Bestandteil des ausgelieferten Spiels.

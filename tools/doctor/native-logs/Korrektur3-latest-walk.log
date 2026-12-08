@@ -1,0 +1,35 @@
+mupen64plus: Using full mem base
+Failed to create /home/agent/.cache/mesa_shader_cache for shader cache (Read-only file system)---disabling.
+Failed to create /home/agent/.cache/mesa_shader_cache_db for shader cache (Read-only file system)---disabling.
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK
+mupen64plus: MD5: C22536F3E40E63BA31E7720CD677924B
+mupen64plus: CRC: 72D3994C 6881CC2E
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 67108864 bytes (or 64 Mb or 512 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+ENTER 5490
+DOCTOR f=600 sc=2d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=3665.0 254.0 1565.0 yaw=6754 pl=3758.0 254.0 1392.0 time=7d55
+DOCTOR f=700 sc=2d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=3717.0 254.0 1484.3 yaw=6ef6 pl=3758.0 254.0 1392.0 time=7d8b
+VIDEO 700 1280 960 genuine hardware frame
+DOCTOR f=800 sc=2d room=0 stage=0 script=0 variant=0 draw=80402a18 pos=3833.3 279.0 1424.3 yaw=307f pl=3767.1 254.0 1372.6 time=7dee
+VIDEO 800 1280 960 genuine hardware frame
+NO DOCTOR f=900 sc=2d room=0 frames=140 p=3761 254 1412 time=7e51 cut=0 transition=0
+VIDEO 900 1280 960 genuine hardware frame
+plugin_start_gfx

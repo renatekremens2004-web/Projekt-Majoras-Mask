@@ -14,11 +14,11 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 ## Der Doctor in Termina
 
-[Komplettpatch, Korrektur 2](patches/Doctor-in-Termina-Korrektur2-Komplettpatch.bps) · [Update für Korrektur 1](patches/Doctor-in-Termina-Korrektur2-Update.bps) · [Neue MP4-Prüfaufnahmen](media/Doctor-in-Termina-Korrektur2-MP4.zip) · [Ablauf und Prüfungen](docs/Doctor-in-Termina.md)
+[Komplettpatch, Korrektur 3](patches/Doctor-in-Termina-Korrektur3-Komplettpatch.bps) · [Update für Korrektur 2](patches/Doctor-in-Termina-Korrektur3-Update.bps) · [Neue MP4-Prüfaufnahmen](media/Doctor-in-Termina-Korrektur3-MP4.zip) · [Ablauf und Prüfungen](docs/Doctor-in-Termina.md)
 
 Der elfte Doctor untersucht den Mondsturz: mit animiertem Modell, deutschen Gesprächen, einem Dreitageplan und sichtbaren Wegen durch Stadt und Sternwarte. Seine TARDIS bleibt im eingezäunten Außenbereich des Observatoriums. Alle bisherigen Änderungen bleiben enthalten. Die ZIP-Dateien enthalten gewöhnliche MP4s zum Herunterladen und Abspielen auf dem PC.
 
-Korrektur 2 bereinigt überlappende TARDIS-Flächen und stabilisiert die Darstellung beider Modelle. Gemeinsame Randpixel der Texturkacheln verhindern Filter-Nähte; beim Doctor werden nahe Oberflächennormalen an UV-Nähten angeglichen. Die Änderungen aus Korrektur 1 bleiben enthalten: entfernte Sprecherpräfixe, TARDIS in allen Feld-Fassungen mit geringerem Speicherbedarf und zum Astronomen ausgerichtete Joko/Klaas-Figuren. Ältere Aufnahmen: [Korrektur 1](media/Doctor-in-Termina-Korrektur1-MP4.zip), [Tag 1](media/Doctor-in-Termina-Tag1-MP4.zip), [Tag 2](media/Doctor-in-Termina-Tag2-MP4.zip), [Tag 3](media/Doctor-in-Termina-Tag3-MP4.zip).
+Korrektur 3 schließt drei echte Nahtlücken am Kopf des Doctors durch gemeinsame, identisch gerundete Kantenpunkte. 65 flächenlose Renderdreiecke entfallen; die Geometrie enthält 2.632 statt 2.694 Renderdreiecke. Die TARDIS ist gegenüber Korrektur 2 bytegleich. Korrektur 2 bereinigt überlappende TARDIS-Flächen und stabilisiert die Darstellung beider Modelle. Gemeinsame Randpixel der Texturkacheln verhindern Filter-Nähte; beim Doctor werden nahe Oberflächennormalen an UV-Nähten angeglichen. Die Änderungen aus Korrektur 1 bleiben enthalten: entfernte Sprecherpräfixe, TARDIS in allen Feld-Fassungen mit geringerem Speicherbedarf und zum Astronomen ausgerichtete Joko/Klaas-Figuren. Ältere Aufnahmen: [Korrektur 1](media/Doctor-in-Termina-Korrektur1-MP4.zip), [Tag 1](media/Doctor-in-Termina-Tag1-MP4.zip), [Tag 2](media/Doctor-in-Termina-Tag2-MP4.zip), [Tag 3](media/Doctor-in-Termina-Tag3-MP4.zip).
 
 ## Joko und Klaas – Tag 3
 
