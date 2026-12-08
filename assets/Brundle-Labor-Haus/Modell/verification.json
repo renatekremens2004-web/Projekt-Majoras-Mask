@@ -1,0 +1,9 @@
+{
+  "house_vertices_and_ST_identical_to_original": true,
+  "door_vertices_match_original_closed_pose_and_documented_mount_transform": true,
+  "native_source_blocks": 162,
+  "visible_house_triangles": 21,
+  "visible_door_triangles": 44,
+  "original_collision_polygons": 35,
+  "generated_geometry": false
+}

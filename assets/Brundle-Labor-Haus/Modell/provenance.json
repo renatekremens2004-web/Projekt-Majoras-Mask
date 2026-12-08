@@ -1,0 +1,52 @@
+{
+  "source_rom_sha256": "f29d21e10f77c44d933f07ff6d0f593d4267925f1e6834ce55e239b6037549e7",
+  "source_rom_md5": "e040de91a74b61e3201db0e2323f768a",
+  "source_files": {
+    "spot01_scene": {
+      "dma_index": 1028,
+      "vrom": [
+        33873920,
+        33988976
+      ],
+      "sha256": "72141f714005f65519f72be34ba931956306d0e58968fb94495dc3dee11fd76c"
+    },
+    "spot01_room_0": {
+      "dma_index": 1029,
+      "vrom": [
+        33992704,
+        34033376
+      ],
+      "sha256": "56a66177686cce610f16b881183238c838866191c0b995c5fcc2991ea0912ec2"
+    },
+    "gameplay_field_keep": {
+      "dma_index": 500,
+      "vrom": [
+        16097280,
+        16151344
+      ],
+      "sha256": "6cfaf2ca97f75a6e74a36814377dc6543e77b128d48b160e50071ef65baea952"
+    }
+  },
+  "houses": [
+    {
+      "group": 5,
+      "triangles": 21,
+      "doors": 1
+    }
+  ],
+  "generated_replacement_assets": false,
+  "selected_house": {
+    "room_shape_group": 5,
+    "roof_group": 9,
+    "visible_triangles": 65,
+    "collision_polygons": 35,
+    "native_origin": [
+      -500.0,
+      80.0,
+      920.0
+    ],
+    "blender_scale": 0.02,
+    "door_mount_shift": 20.0
+  },
+  "rom_integrated": false
+}
