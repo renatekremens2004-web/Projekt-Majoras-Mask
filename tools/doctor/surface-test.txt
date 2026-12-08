@@ -1,0 +1,2 @@
+PASS all horizontal/vertical bilinear tile borders share identical RGBA16 texels.
+PASS all 798 serialized TARDIS triangles have outward winding; no overlapping same-facing axis-aligned coplanar triangles.

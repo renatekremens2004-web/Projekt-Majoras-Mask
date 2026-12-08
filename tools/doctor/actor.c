@@ -102,7 +102,8 @@ void draw(u8*a,u8*p,Info*i){
   else{int shift=col<3?2:12;x=(int)AT(s16,src0,j*24+col*6+row*2)<<shift;y=(int)AT(s16,src1,j*24+col*6+row*2)<<shift;}
   int z=x+integer(flt(y-x)*mix);AT(u16,dst,j*64+k*2)=z>>16;AT(u16,dst,j*64+32+k*2)=z;
  }
- u8*gfx=AT(u8*,p,0);Gfx**head=(Gfx**)(gfx+0x2b0);
+ u8*gfx=AT(u8*,p,0);FN(void(*)(void*),0x8012c73c)(gfx);
+ Gfx**head=(Gfx**)(gfx+0x2b0);
  emit(head,0xdb060030,(u32)dst&0x1fffffff);emit(head,0xdb06002c,(u32)mesh&0x1fffffff);
  FN(void(*)(void*,u32),0x800bdd44)(p,0x0b000000|i->model);
  emit(head,0xdb06002c,AT(u32,(u8*)0x801efa00,44));emit(head,0xdb060030,AT(u32,(u8*)0x801efa00,48));

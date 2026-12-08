@@ -110,12 +110,18 @@ int main(int argc,char**argv){
    unsigned pl=r32(p+0x1ccc);
    if(q){
     if(r32(q+0x144))had=1;if(had&&!r32(q+0x144)&&!finished)finished=frame;
-    if(!walking&&!had&&frame>=700){float yaw=(int16_t)r16(q+0xbe)*(float)(M_PI/32768.);float x=rf(q+0x24)+(flags&64?55:sinf(yaw)*65),z=rf(q+0x2c)+(flags&64?-20:cosf(yaw)*65);if(hypotf(x-rf(pl+0x24),z-rf(pl+0x2c))>12)toward(p,pl,x,z,23000);}
-    if(!walking&&!had&&frame>=800)buttons|=1<<12;
-    if(!walking&&!finished&&frame>=900&&frame%180<6)buttons|=1;
+    if(!getenv("MM_PREVIEW_ORBIT")&&!walking&&!had&&frame>=700){float yaw=(int16_t)r16(q+0xbe)*(float)(M_PI/32768.);float x=rf(q+0x24)+(flags&64?55:sinf(yaw)*65),z=rf(q+0x2c)+(flags&64?-20:cosf(yaw)*65);if(hypotf(x-rf(pl+0x24),z-rf(pl+0x2c))>12)toward(p,pl,x,z,23000);}
+    if(!getenv("MM_PREVIEW_ORBIT")&&!walking&&!had&&frame>=800)buttons|=1<<12;
+    if(!getenv("MM_PREVIEW_ORBIT")&&!walking&&!finished&&frame>=900&&frame%180<6)buttons|=1;
     if(walking&&frame>=650){while(point+1<wayCount&&hypotf(rf(pl+0x24)-way[point][0],rf(pl+0x2c)-way[point][2])<18&&fabsf(rf(pl+0x28)-way[point][1])<28)point++;float progress[2]={0,0};unsigned who[2]={pl,q};for(unsigned w=0;w<2;w++){float best=1e30f,cum=0;for(unsigned j=0;j+1<wayCount;j++){float v[3],delta[3],ll=0,dot=0;for(unsigned k=0;k<3;k++){delta[k]=way[j+1][k]-way[j][k];v[k]=rf(who[w]+0x24+4*k)-way[j][k];ll+=delta[k]*delta[k];dot+=v[k]*delta[k];}float alpha=fmaxf(0,fminf(1,dot/fmaxf(1,ll))),error=0;for(unsigned k=0;k<3;k++)error+=(v[k]-delta[k]*alpha)*(v[k]-delta[k]*alpha);if(error<best){best=error;progress[w]=cum+alpha*sqrtf(ll);}cum+=sqrtf(ll);}}if(progress[0]<progress[1]-65)toward(p,pl,way[point][0],way[point][2],32760);buttons|=1<<12;if(point==wayCount-1&&hypotf(rf(pl+0x24)-way[point][0],rf(pl+0x2c)-way[point][2])<35&&!finished)finished=frame;}
     if(frame%100==0)fprintf(stderr,"DOCTOR f=%u sc=%x room=%d stage=%u script=%u variant=%u draw=%x pos=%.1f %.1f %.1f yaw=%x pl=%.1f %.1f %.1f time=%x\n",frame,r16(p+0xa4),(int8_t)r8(p+0x186e0),r32(q+0x144),r32(q+0x148),r32(q+0x14c),r32(q+0x13c),rf(q+0x24),rf(q+0x28),rf(q+0x2c),r16(q+0xbe),rf(pl+0x24),rf(pl+0x28),rf(pl+0x2c),r16(save+0xc));
    }else if(frame%100==0)fprintf(stderr,"NO DOCTOR f=%u sc=%x room=%d frames=%u p=%.0f %.0f %.0f time=%x cut=%x transition=%u\n",frame,r16(p+0xa4),(int8_t)r8(p+0x186e0),r32(p+0x18840),rf(pl+0x24),rf(pl+0x28),rf(pl+0x2c),r16(save+0xc),r32(save+8),r8(p+0x18875));
+  }
+  if(p&&frame>=700&&getenv("MM_PREVIEW_ORBIT")){
+   static unsigned point=0;static float route[][2]={{3780,1450},{3800,1620},{3780,1730},{3670,1730},{3630,1650}};
+   unsigned pl=r32(p+0x1ccc);
+   if(point<5){if(hypotf(rf(pl+0x24)-route[point][0],rf(pl+0x2c)-route[point][1])<12)point++;
+    if(point<5)toward(p,pl,route[point][0],route[point][1],23000);else if(!finished)finished=frame;}
   }
   if(walking&&p&&frame>650&&walkEnd){unsigned now=r16(save+0xc);if(now<0x4000)now+=0x10000;if(now>=walkEnd&&!finished)finished=frame;}
   if(frame==650&&(flags&32))w32(save+0x14,flags&16?-2:0);

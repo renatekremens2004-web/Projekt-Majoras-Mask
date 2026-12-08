@@ -16,24 +16,24 @@
       "physical": 66884768
     },
     "1569": {
-      "raw": 236080,
-      "stored": 106032,
+      "raw": 237232,
+      "stored": 105744,
       "physical": 33687360
     },
     "1570": {
-      "raw": 36688,
-      "stored": 11040,
+      "raw": 36928,
+      "stored": 11168,
       "physical": 25609552
     },
     "1332": {
       "raw": 181232,
       "stored": 82336,
-      "physical": 33793392
+      "physical": 33793104
     },
     "1331": {
       "raw": 265976,
       "stored": 167440,
-      "physical": 33875728
+      "physical": 33875440
     }
   },
   "messages": {
@@ -216,11 +216,14 @@
   "actor": {
     "triangles": 2694,
     "textureTiles": 38,
-    "bytes": 156488,
+    "bytes": 157608,
+    "tileSpan": 31,
+    "sharedEdgeTexels": 1,
+    "sharedPositionBoneFixes": 0,
     "rigBytes": 61440,
-    "overlayBytes": 236080,
-    "profile": 6400,
-    "info": 6432,
+    "overlayBytes": 237232,
+    "profile": 6432,
+    "info": 6464,
     "symbols": {
       "": 0,
       "actor.c": 0,
@@ -232,13 +235,19 @@
     "base": 2162163712
   },
   "tardis": {
-    "triangles": 806,
+    "triangles": 798,
     "textureTiles": 3,
-    "bytes": 36064,
+    "bytes": 36256,
+    "tileSpan": 31,
+    "sharedEdgeTexels": 1,
+    "sourceTriangles": 806,
+    "duplicateTrianglesRemoved": 8,
+    "separatedFacePlanes": 16,
+    "maxDepthBiasWorld": 0.125,
     "rigBytes": 0,
-    "overlayBytes": 36688,
-    "profile": 368,
-    "info": 400,
+    "overlayBytes": 36928,
+    "profile": 416,
+    "info": 448,
     "symbols": {
       "": 0,
       "tardis.c": 0,
@@ -261,7 +270,7 @@
     "addedVertices": 8,
     "addedPolygons": 12
   },
-  "romSHA256": "611deb6f299b9a05dbe0617f6d002a863df194c8c4b5fe88cc2fc3695556dcc9",
+  "romSHA256": "033600b1937c931e76b0f1eb62204a7eff07e3a0419e94e6238b32cbfa4813d6",
   "corePacking": {
     "textBytes": 500224,
     "codeBytes": 753824,

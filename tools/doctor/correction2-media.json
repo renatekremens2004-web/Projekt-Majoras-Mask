@@ -1,0 +1,50 @@
+[
+  {
+    "file": "01-TARDIS-Vorbeilaufen.mp4",
+    "bytes": 16024368,
+    "sha256": "722f9770c0215381f871c600ebbbea9813df2c69060cd5599b8a68989e796dab",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "20.000000"
+      }
+    }
+  },
+  {
+    "file": "02-Doctor-Oberflaechenprobe.mp4",
+    "bytes": 7623273,
+    "sha256": "c32c0028acd04c5d7ed98b8b90ff5824f7d5640dff8bfb244923b5afde1af613",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 960,
+          "r_frame_rate": "50/1"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "17.000000"
+      }
+    }
+  }
+]

@@ -1,0 +1,2 @@
+PASS actor shipped draw initializes opaque graphics state before mesh commands and preserves the setup command and stack.
+PASS tardis shipped draw initializes opaque graphics state before mesh commands and preserves the setup command and stack.

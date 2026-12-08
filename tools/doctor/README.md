@@ -9,6 +9,8 @@ ZIG=/pfad/zu/zig sh tools/doctor/compile.sh
 python tools/doctor/build.py /pfad/zur/tag3.z64 assets/Doctor-in-Termina /tmp/doctor-build
 python tools/doctor/test_runtime.py /tmp/doctor-build
 python tools/doctor/test_facing.py /tmp/doctor-build
+python tools/doctor/test_render.py /tmp/doctor-build
+python tools/doctor/test_surface.py
 python tools/doctor/integrity.py /tmp/doctor-build /pfad/zur/tag3.z64 .
 ```
 
@@ -30,6 +32,12 @@ Korrektur 1 berücksichtigt sämtliche zehn Fassungen der Termina-Feld-Actorlist
 Die Texte erscheinen ohne „Doctor:“, „Joko:“, „Klaas:“ und „Astronom:“. Für die 67 bestehenden Joko/Klaas/Astronom-Nachrichten werden nur die Präfixbytes entfernt; IDs, Textboxköpfe, Steuerzeichen und Kameraskripte bleiben erhalten. Die Sternwartenszene behält die zum Astronomen gerichtete Körperdrehung beider Figuren. Der bestehende Actor erhält dafür einen kleinen, korrekt relozierten MIPS-Zusatz am bisherigen Zielwinkel-Ladevorgang; der übrige Actor samt Modellen und Skripten bleibt erhalten. Der gleiche Sonderfall steht auch in der C-Quelle für spätere vollständige Neubauten.
 
 ## Modell und Animation
+
+Korrektur 2: Beide Draw-Funktionen beginnen mit dem nativen PAL-`Gfx_SetupDL25_Opa` (`8012C73C`). Das Modell übernimmt dadurch keine fremden Renderzustände. Beim Doctor werden ähnliche Normalen an deckungsgleichen UV-Seam-Positionen innerhalb derselben Materialfläche gemittelt (30-Grad-Grenze). Joint-Auswahl an durch Texturkacheln erzeugten Schnittpunkten erhält eine deterministische Rundung.
+
+Die physisch weiterhin 32 × 32 großen RGBA16-Kacheln überdecken logisch je 31 Pixel und teilen eine Randzeile/-spalte. Die Ausgangstexturen werden passend auf 124/62/31 Pixel skaliert; Zahl und TMEM-Größe der Kacheln steigen nicht. `test_surface.py` vergleicht die RGBA16-Ränder über sämtliche Grenzen einer synthetischen Fläche.
+
+Aus der TARDIS werden acht geometrisch doppelte Dreiecke entfernt. 16 sich deckende Teilflächen erhalten einen maximalen Versatz von 1/8 Spieleinheit entlang ihrer Normalen. Rückseiten werden ausgeblendet; die nach außen gerichtete Wicklung aller 798 verbleibenden Dreiecke und das Fehlen flächiger Überlappungen auf achsenparallelen Ebenen werden am serialisierten N64-Mesh geprüft. Die Kollision bleibt unverändert. Das TARDIS-Overlay bleibt unter 40 KB.
 
 Das gelieferte FBX besitzt ein Skelett, aber nur eine zweibildrige Stand-/Referenzaktion. Der neue Gang verwendet dieses Skelett; es werden keine angeblich vorhandenen Gehzyklen vorgespiegelt.
 
