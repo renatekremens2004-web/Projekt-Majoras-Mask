@@ -125,7 +125,7 @@ int main(int argc,char **argv){
 
       if(frame>=760&&frame<820&&frame%25<6)buttons=1;
       if(frame>=1000&&frame%180<6)buttons=1;
-      
+
       if(atoi(argv[5])==1&&frame>=1000&&r32(q+0x144)==0)toward(p,player,ax+15,az+70,23000);
       if(frame%100==0){unsigned cam=r32(p+0x800);fprintf(stderr,"CAM current=%x saved=%x bg=%x\n",r16(cam+0x142),r16(q+0x160),r16(cam+0x148));}
       if(frame%100==0)fprintf(stderr,"PAIR f=%u scene=%x draw=%x stage=%u script=%u mask=%u timer=%u flag=%x p=%.0f %.0f %.0f a=%.0f %.0f %.0f\n",frame,r16(p+0xa4),r32(q+0x13c),r32(q+0x144),r32(q+0x148),r32(q+0x154),r32(q+0x14c),r8(save+0xf5b),rf(player+0x24),rf(player+0x28),rf(player+0x2c),ax,ay,az);
