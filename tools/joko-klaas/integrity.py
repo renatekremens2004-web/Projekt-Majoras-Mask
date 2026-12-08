@@ -7,13 +7,14 @@ import romio
 from helpers import headers
 romio.DMA_OFFSET=0x1a8d0
 src=SOURCE.read_bytes();dst=(ROOT/'test.z64').read_bytes();a=romio.Rom(src);b=romio.Rom(dst);m=json.loads((ROOT/'metadata.json').read_text())
-for ss,rs,_,_,loc in m['locations']:
+for ss,rs in sorted(set((ss,rs)for ss,rs,_,_,loc in m['locations'])):
+ count=sum(2 for row in m['locations']if row[1]==rs)
  x=a.read(rs);y=b.read(rs)
  old=[(n,p&0xffffff)for off,op,n,p in headers(x)if op==1];new=[(n,p&0xffffff)for off,op,n,p in headers(y)if op==1]
  assert len(old)==len(new)
  for(n,p),(nn,pp)in zip(old,new):
-  assert nn==n+2 and x[p:p+n*16]==y[pp:pp+n*16]
- print('Room',rs,'all native/prior actor entries preserved; 2 added')
+  assert nn==n+count and x[p:p+n*16]==y[pp:pp+n*16]
+ print('Room',rs,'all native/prior actor entries preserved;',count,'added')
  # Object banks never changed.
  assert [(n,x[p&0xffffff:(p&0xffffff)+n*2])for _,op,n,p in headers(x)if op==11]==[(n,y[p&0xffffff:(p&0xffffff)+n*2])for _,op,n,p in headers(y)if op==11]
 def messages(r):

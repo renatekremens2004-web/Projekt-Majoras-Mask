@@ -3,7 +3,11 @@ typedef unsigned int u32;typedef unsigned short u16;typedef signed short s16;typ
 #define FN(t,a) ((t)(a))
 #define INLINE static inline __attribute__((always_inline))
 INLINE float flt(int x){float y;__asm__("mtc1 %1, %0\n\tcvt.s.w %0, %0":"=f"(y):"r"(x));return y;}
-typedef struct{u32 model[2],mask,empty,meshDelta;int cbDelta;u32 script[8];u16 first[4];u16 maskAt[2];u32 drawDelta;u32 rig;u32 paths[6];}Info;
+typedef struct{u32 model[2],mask,empty,meshDelta;int cbDelta;u32 script[8];u16 first[4];u16 maskAt[2];u32 drawDelta;u32 rig;u32 paths[6];u32 pathPad;u32 extraScript[8];u16 extraFirst[4];u32 golf;}Info;
+_Static_assert(__builtin_offsetof(Info,extraScript)==104,"script layout");
+_Static_assert(__builtin_offsetof(Info,golf)==144,"golf layout");
+#define OldCam(a) AT(s16,a,0x160)
+#define OldBg(a) AT(s16,a,0x162)
 #define Stage(a) AT(int,a,0x144)
 #define Pos(a) AT(int,a,0x148)
 #define Timer(a) AT(int,a,0x14c)
@@ -17,7 +21,7 @@ typedef struct{u32 model[2],mask,empty,meshDelta;int cbDelta;u32 script[8];u16 f
 INLINE void emit(Gfx**h,u32 cmd,u32 arg){(*h)->cmd=cmd;(*h)->arg=arg;(*h)++;}
 INLINE u8* partner(u8*a,u8*p){u8*q=AT(u8*,p,0x1ce4);for(;q;q=AT(u8*,q,0x12c))if(AT(u16,q,0)==0x2b&&AT(u16,q,0x1c)==(AT(u16,a,0x1c)^1))return q;return (void*)0;}
 INLINE void focus(u8*a,int lying){AT(s16,a,0x48)=AT(s16,a,0x30);AT(s16,a,0x4a)=AT(s16,a,0x32);AT(s16,a,0x4c)=AT(s16,a,0x34);AT(float,a,0x3c)=AT(float,a,0x24);AT(float,a,0x40)=AT(float,a,0x28)+flt(lying?12:(Role(a)?55:60));AT(float,a,0x44)=AT(float,a,0x2c)-flt(lying?51:0);}
-INLINE int valid(int loc,int role){int day=AT(int,SAVE,0x18),time=AT(u16,SAVE,0xc),exploded=AT(u8,SAVE,0xf5b)&0x20;if(day!=1||AT(u8,SAVE,0x3f42)!=2)return 0;switch(loc){case 0:return !exploded&&time>=0x4000&&time<(role?31218:31188);case 4:return !exploded&&time>=0x4000&&time<(role?32745:32722);case 1:return exploded;case 2:return !exploded&&time>=(role?32745:32722)&&time<0xc000;case 3:return !exploded&&(time<0x4000||time>=0xc000);}return 0;}
+INLINE int valid(int loc,int role){int day=AT(int,SAVE,0x18),time=AT(u16,SAVE,0xc),exploded=AT(u8,SAVE,0xf5b)&0x20;if(AT(u8,SAVE,0x3f42)!=2)return 0;if(day==2){int night=time<0x4000||time>=0xc000;return loc==5?exploded&&!night:loc==6?exploded&&night:loc==7?!exploded&&!night:loc==8?!exploded&&night:0;}if(day!=1)return 0;switch(loc){case 0:return !exploded&&time>=0x4000&&time<(role?31218:31188);case 4:return !exploded&&time>=0x4000&&time<(role?32745:32722);case 1:return exploded;case 2:return !exploded&&time>=(role?32745:32722)&&time<0xc000;case 3:return !exploded&&(time<0x4000||time>=0xc000);}return 0;}
 typedef struct{u16 time,yaw;float x,y,z;}Way;
 INLINE void route(u8*a,u8*p,Info*i,int busy){
  int region=Loc(a),index=region==0?Role(a):region==4?2+Role(a):region==2?4+Role(a):-1;
@@ -35,11 +39,11 @@ INLINE void route(u8*a,u8*p,Info*i,int busy){
   u8*d=AT(u8*,p,0x1d44);for(;d;d=AT(u8*,d,0x12c))if(AT(u16,d,0)==5&&(AT(u16,d,0x1c)&127)==11)AT(signed char,d,0x1a7)=20;
  }
 }
-void init(u8*a,u8*p,Info*i){AT(u32,a,0x58)=AT(u32,a,0x5c)=AT(u32,a,0x60)=Role(a)?0x3d691841:0x3d800000;Stage(a)=Pos(a)=Timer(a)=Mask(a)=0;Lock(a)=0;Anim(a)=Role(a)*12;Walking(a)=0;AT(u8,a,0x1f)=0;}
+void init(u8*a,u8*p,Info*i){AT(u32,a,0x58)=AT(u32,a,0x5c)=AT(u32,a,0x60)=Role(a)?0x3d691841:0x3d800000;Stage(a)=Pos(a)=Timer(a)=Mask(a)=0;Lock(a)=0;OldCam(a)=-1;OldBg(a)=-1;Anim(a)=Role(a)*12;Walking(a)=0;AT(u8,a,0x1f)=0;}
 void destroy(u8*a,u8*p,Info*i){u8*b=partner(a,p);if(b&&Lock(b)==a){Lock(b)=0;Stage(b)=0;}}
 int launch_cb(u8*a,u8*p){if(Stage(a)==1){Stage(a)=2;Timer(a)=0;AT(float,a,0xc)=AT(float,a,0x28);u8*b=partner(a,p);if(b)AT(float,b,0xc)=AT(float,b,0x28);}return Timer(a)>=65;}
 void update(u8*a,u8*p,Info*i){
- Anim(a)++;int region=Loc(a),loc=region==4?0:region,role=Role(a);u8*b=partner(a,p);u8*leader=Lock(a);int busy=Stage(a)==1||Stage(a)==2||(leader&&(Stage(leader)==1||Stage(leader)==2));
+ Anim(a)++;int region=Loc(a),loc=region==4?0:region>=5?region-1:region,role=Role(a);u8*b=partner(a,p);u8*leader=Lock(a);int busy=Stage(a)==1||Stage(a)==2||(leader&&(Stage(leader)==1||Stage(leader)==2));
  if(!valid(Loc(a),role)&&!busy){AT(u32,a,0x13c)=0;AT(u32,a,4)&=~1u;return;}
  AT(u32,a,0x13c)=(u32)((u8*)i+i->drawDelta);AT(u32,a,4)|=1;AT(s16,a,0xbc)=loc==1?-16384:0;
  if(loc==1)AT(float,a,0x28)=AT(float,a,0xc)+flt(4);
@@ -53,28 +57,34 @@ void update(u8*a,u8*p,Info*i){
   AT(float,b,0x28)=AT(float,b,0xc)+flt(t*16-t*t/10);AT(s16,b,0xc0)=(s16)(t*(role?-160:160));focus(a,0);focus(b,0);
  }
  if(Stage(a)==1||Stage(a)==2){
-  u8*script=(u8*)i+i->script[loc*2+role];void*cb=loc==0?(u8*)i+i->cbDelta:(void*)0;
+  if(region==7&&OldCam(a)>=0){u8*cam=AT(u8*,p,0x800);if(cam&&AT(s16,cam,0x142)!=1){AT(u16,cam,0x14a)&=~1u;FN(int(*)(void*,int),0x800df888)(cam,1);}}
+
+  u8*script=(u8*)i+(loc<4?i->script[loc*2+role]:i->extraScript[(loc-4)*2+role]);void*cb=loc==0?(u8*)i+i->cbDelta:(void*)0;
   int done=FN(int(*)(void*,void*,void*,void*,void*),0x8010bd58)(a,p,script,cb,a+0x148);
 
   if(loc==0&&Stage(a)==1&&Pos(a)>=i->maskAt[role]){Mask(a)=role;Mask(b)=!role;}
-  if(done){Pos(a)=0;Lock(b)=0;Mask(a)=Mask(b)=0;
+  if(loc==7&&Stage(a)==1&&Pos(a)>=9){Mask(a)=role;Mask(b)=!role;Timer(a)++;}
+  if(done){if(OldCam(a)>=0){u8*cam=AT(u8*,p,0x800);if(cam){AT(u16,cam,0x14a)&=~1u;FN(int(*)(void*,int),0x800df888)(cam,OldCam(a));AT(s16,cam,0x148)=OldBg(a);}OldCam(a)=-1;}Pos(a)=0;Lock(b)=0;Mask(a)=Mask(b)=0;
    if(loc==0){Stage(a)=Stage(b)=3;AT(u32,a,0x13c)=AT(u32,b,0x13c)=0;AT(u32,a,4)&=~1u;AT(u32,b,4)&=~1u;}
    else Stage(a)=0;
   }return;
  }
  if(Stage(a)==3)return;
- if(FN(int(*)(void*,void*),0x800b8254)(a,p)){Stage(a)=1;Pos(a)=0;Lock(b)=a;AT(u8*,b,0x124)=a;return;}
+ if(FN(int(*)(void*,void*),0x800b8254)(a,p)){Stage(a)=1;Pos(a)=Timer(a)=0;Lock(b)=a;AT(u8*,b,0x124)=a;if(region==7){u8*cam=AT(u8*,p,0x800);if(cam){OldCam(a)=AT(s16,cam,0x142);OldBg(a)=AT(s16,cam,0x148);AT(u16,cam,0x14a)&=~1u;FN(int(*)(void*,int),0x800df888)(cam,1);}}return;}
  if(region==2&&AT(u16,SAVE,0xc)<0x8000)return;
  if(!valid(Loc(b),Role(b)))return;
- AT(u16,a,0x116)=i->first[loc];if(!FN(int(*)(void*),0x80123894)(p))FN(int(*)(void*,void*,float,int),0x800b8364)(a,p,flt(90),0);
+ AT(u16,a,0x116)=(loc<4?i->first[loc]:i->extraFirst[loc-4]);if(!FN(int(*)(void*),0x80123894)(p))FN(int(*)(void*,void*,float,int),0x800b8364)(a,p,flt(90),0);
 }
 void draw(u8*a,u8*p,Info*i){u8*g=AT(u8*,p,0);Gfx**head=(Gfx**)(g+0x2b0);u8*mesh=(u8*)i+i->meshDelta;
- int f=Loc(a)==1?0:(Walking(a)?48+Anim(a)%24:Anim(a)%48);emit(head,0xdb060030,(u32)(mesh+i->rig+f*1344)&0x1fffffff);
+ int reveal=Loc(a)==8&&Mask(a)&&Role(a);int age=Lock(a)?Timer(Lock(a)):Timer(a);
+ int f=Loc(a)==1?0:(Walking(a)?48+Anim(a)%24:Anim(a)%48);if(reveal)f=age<8?72+age:80+Anim(a)%48;emit(head,0xdb060030,(u32)(mesh+i->rig+f*1344)&0x1fffffff);
  emit(head,0xdb06002c,(u32)mesh&0x1fffffff);FN(void(*)(void*,u32),0x800bdd44)(p,0x0b000000|i->model[Role(a)]);
- if(Mask(a)&&Role(a)){
+ if(reveal&&age>=4)FN(void(*)(void*,u32),0x800bdd44)(p,0x0b000000|i->golf);
+ if(Loc(a)==0||Loc(a)==4){if(Mask(a)&&Role(a)){
   emit(head,0xdb060028,(u32)(mesh+i->mask)&0x1fffffff);emit(head,0xdb060024,(u32)(mesh+i->empty)&0x1fffffff);
   emit(head,0xfb000000,0x000000ff);FN(void(*)(void*,u32),0x800bdd44)(p,0x0b000000|(i->mask+4608));
   emit(head,0xdb060028,AT(u32,(u8*)0x801efa00,40));emit(head,0xdb060024,AT(u32,(u8*)0x801efa00,36));
+ }
  }
  emit(head,0xdb06002c,AT(u32,(u8*)0x801efa00,44));emit(head,0xdb060030,AT(u32,(u8*)0x801efa00,48));
 }

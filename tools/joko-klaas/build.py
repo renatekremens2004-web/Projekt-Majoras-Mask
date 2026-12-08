@@ -55,6 +55,7 @@ LINES=[
 (1,'Hey, Joko, dieser Ort gefällt mir gut. Alle in diesem Schuppen sehen so glücklich aus.'),
 (0,'Klaas, der Typ da mit der Mütze sieht aus, als würde er gleich in Tränen ausbrechen.\nUnd den anderen dort mit dem grünen Oberteil würde ich nicht mit spitzen Gegenständen allein lassen.'),
 (1,'Ja gut, aber der Wecker da sieht doch ganz lustig aus.')]
+LINES+=[(0, 'Okay, Klaas, wo zum Teufel sind wir? Ich könnte schwören, wir sind jetzt schon dreimal am selben Baum vorbeigekommen.'), (1, 'Keine Sorge, Joko, immer der Nase nach!'), (0, 'Klaas, wann immer wir "deiner Nase nach" gehen, enden wir in irgendeiner wahnwitzigen Situation.'), (1, 'Das ist keine wahnwitzige Situation, es ist eine Bereicherung für unseren Alltag.'), (0, 'In irgendeinem verworrenen Gruselwald gestrandet zu sein ist keine Bereicherung!!'), (0, 'Alter, ich kann es einfach nicht fassen, daß wir wegen dir aus dem Deku-Palast geworfen wurden!'), (1, 'Okay, Joko, du mußt aber auch zugeben, daß der Deku-König überreagiert hat.'), (0, 'Überreagiert?! Klaas, du hast dem König ins Gesicht gesagt, daß das Blatt in seinem Schritt ziemlich klein ist!'), (1, 'Jaa guut, ich interessiere mich eben für Deku-Fashion.'), (0, 'Und dann hast du zu ihm gesagt, daß er völlig am Übertreiben ist und mal runterkommen soll.'), (1, 'Na ja, der hat mir einfach einen sehr schlechten Vibe gegeben.'), (0, 'Klaas, seine Tochter wurde entführt! Natürlich ist der König aufgebracht!!'), (0, 'Warum bin ich dir nur wieder an diesen verrückten Ort gefolgt? Ehrlich, warum tu ich mir das eigentlich an?\nDer Mond kommt immer näher und wir haben einen ganzen Tag verschwendet, weil du zu blöd warst, das Hotel zu reservieren.\nUnd jetzt versuchst du, unsere Zeitverschwendung zu kompensieren, indem du uns an diesen Ort bringst.'), (1, 'Aber nein, Joko, das ist doch keine Zeitverschwendung. Diese Piraten haben Lulus Eier und wir holen sie uns heute zurück.\nWir werden wahre Helden sein, vertrau mir!'), (0, 'Und wie sollen wir bitte an diesen Piraten vorbeikommen? Na, du Schlaumeier? Irgendwelche Ideen?'), (1, 'Also, wenn du mich unter Druck setzt, dann wird das natürlich nichts, ne?'), (0, 'Das war ja mal wieder ein Riesenreinfall. Wir haben nicht ein einziges Ei mitgenommen und meine Schuhe sind voller Meerwasser.'), (1, 'Haha, denkste, Joko. Aber schau mal, was ich hier habe. Eins der Eier habe ich mitgehen lassen.'), (0, 'Klaas... Das ist ein verdammter Golfball!!')]
 idx=r.read(46);occupied={unpack_from('>H',idx,i)[0]for i in range(0,len(idx)-7,8)};ids=[i for i in range(0x2f00,0x3000)if i not in occupied][:len(LINES)]
 MESSAGES={str(i):(tid,('Joko: 'if who==0 else'Klaas: ')+text)for i,((who,text),tid)in enumerate(zip(LINES,ids))}
 # Read the position-independent C object. Local jumps are converted to relative branches.
@@ -71,9 +72,9 @@ wrapper_size=160;text_end=(wrapper_size+len(text)+15)&~15
 payload=bytearray(text_end);payload[wrapper_size:wrapper_size+len(text)]=text
 def add(raw):
  payload.extend(bytes(-len(payload)%16));o=len(payload);payload.extend(raw);return o
-profile=add(bytes(32));info_at=add(bytes(104))
+profile=add(bytes(32));info_at=add(bytes(148))
 scripts=[]
-for loc,(start,end)in enumerate([(0,7),(7,10),(10,13),(13,16)]):
+for loc,(start,end)in enumerate([(0,7),(7,10),(10,13),(13,16),(16,21),(21,28),(28,32),(32,35)]):
  for own in range(2):
   script=bytearray()
   for line in range(start,end):
@@ -122,6 +123,26 @@ for mat,face in faces:
    points.append((max(0,min(1,s)),max(0,min(1,1-t)),(x+.04)*factor*16,(y+.004316)*factor*16,(z+.12)*factor*16,nx,ny,nz,*[int(j==joint_ids[vi]) for j in range(21)]))
   groups[(variant,str(path))].append(points)
 joint_ids=json.loads((TOOL/'vertex-joints.json').read_text())
+# Supplied Katamari golf ball, scaled to a small ball resting in the right palm.
+vv=[];tt=[];ff=[]
+for line in (ASSETS/'Golfball/model.obj').read_text().splitlines():
+ p=line.split()
+ if not p:continue
+ if p[0]=='v':vv.append(tuple(map(float,p[1:4])))
+ if p[0]=='vt':tt.append(tuple(map(float,p[1:3])))
+ if p[0]=='f':
+  face=[tuple(int(k)-1 for k in x.split('/')[:2])for x in p[1:]]
+  for j in range(1,len(face)-1):ff.append([face[0],face[j],face[j+1]])
+center=[(max(v[j]for v in vv)+min(v[j]for v in vv))/2 for j in range(3)];radius=max(sum((v[j]-center[j])**2 for j in range(3))**.5 for v in vv)
+path=str(ASSETS/'Golfball/texture32.png');Image.open(next((ASSETS/'Golfball/textures').glob('*.png'))).resize((32,32),Image.Resampling.LANCZOS).save(path)
+for face in ff:
+ points=[]
+ for vi,ui in face:
+  v=[(vv[vi][j]-center[j])/radius for j in range(3)];sx,sy=tt[ui]
+  # Bind-space right wrist from GoldenEye; follow joint matrix 15 during the reveal.
+  x=(.254+.04)*factor*16+v[0]*20;y=(1.043+.004316)*factor*16+36+v[1]*20;z=(.007+.12)*factor*16+v[2]*20
+  points.append((sx,1-sy,x,y,z,*v,*[int(j==15)for j in range(21)]))
+ groups[('golf',path)].append(points)
 texture_count=0;triangle_count=0
 part_dls=defaultdict(list)
 for (variant,path),polys in groups.items():
@@ -160,6 +181,7 @@ for (variant,path),polys in groups.items():
 models=[]
 for variant in ['Joko','Klaas']:
  models.append(ma(b''.join(pack('>2I',0xde000000,0x0b000000|off)for off in part_dls['body']+part_dls[variant])+pack('>2I',0xdf000000,0)))
+golf_model=ma(b''.join(pack('>2I',0xde000000,0x0b000000|off)for off in part_dls['golf'])+pack('>2I',0xdf000000,0))
 mask=bytearray(clean.read(693))
 for off in range(0,0x440,16):
  x,y,z=unpack_from('>3h',mask,off);pack_into('>3h',mask,off,round(-z*.14),round((y+279)*.14+1.739*factor*16),round((x-382)*.14+48));nx,ny,nz=unpack_from('>3b',mask,off+12);pack_into('>3b',mask,off+12,-nz,ny,nx)
@@ -172,24 +194,31 @@ for idx,name in enumerate(['init','destroy','update','draw']):
  off=idx*40;delta=info_at-(off+16);target=wrapper_size+symbols[name]
  words=[0x27bdffe0,0xafbf001c,0x04110001,0,0x27e60000|(delta&65535),0x04110000|((target-(off+24))//4&65535),0,0x8fbf001c,0x03e00008,0x27bd0020]
  for k,word in enumerate(words):pack_into('>I',payload,off+k*4,word)
-pack_into('>HBBIHHI4I',payload,profile,ACTOR,4,0,0x18,1,0,0x160,*(BASE+i*40 for i in range(4)))
-pack_into('>5Ii8I4H2HI',payload,info_at,*models,mask_at,empty,mesh_at-info_at,wrapper_size+symbols['launch_cb']-info_at,*scripts,*(ids[j]for j in[0,7,10,13]),15,15,(120-info_at)&0xffffffff)
+pack_into('>HBBIHHI4I',payload,profile,ACTOR,4,0,0x18,1,0,0x168,*(BASE+i*40 for i in range(4)))
+pack_into('>5Ii8I4H2HI',payload,info_at,*models,mask_at,empty,mesh_at-info_at,wrapper_size+symbols['launch_cb']-info_at,*scripts[:8],*(ids[j]for j in[0,7,10,13]),15,15,(120-info_at)&0xffffffff)
 pack_into('>I',payload,info_at+72,rig_at)
 route_at=add((TOOL/'routes.bin').read_bytes())
 pack_into('>6I',payload,info_at+76,*[route_at-info_at+p['offset'] for p in json.loads((TOOL/'routes.json').read_text())])
+pack_into('>8I4HI',payload,info_at+104,*scripts[8:],*(ids[j]for j in[16,21,28,32]),golf_model)
 payload.extend(bytes(-len(payload)%16));rel=[0x82000000|(profile-text_end+j)for j in[16,20,24,28]];footer=pack('>9I',text_end,len(payload)-text_end,0,0,4,*rel);footer+=bytes(-(len(footer)+4)%16);footer+=pack('>I',len(footer)+4);payload.extend(footer)
 vr=place(SLOT,payload);entry=0x109b20+ACTOR*32;assert code[entry:entry+32]==bytes(32);pack_into('>8I',code,entry,*vr,BASE,BASE+len(payload),0,BASE+profile,0,0)
 # Two actors per region; native half-day flags also handle re-entry and dawn transitions.
-locations=[(1537,1538,[(-440,0,350,25),(-370,0,350,335)],128,0),(1331,1332,[(-500,-77,1950,0),(-420,-77,2020,0)],192,1),(1487,1488,[(130,0,230,25),(200,0,230,335)],128,2),(1194,1195,[(-70,-8,70,25),(-15,-8,70,335)],64,3),(1531,1532,[(206,100,-780,90),(206,100,-780,90)],128,4)]
+locations=[(1537,1538,[(-440,0,350,25),(-370,0,350,335)],128,0),(1331,1332,[(-500,-77,1950,0),(-420,-77,2020,0)],192,1),(1487,1488,[(130,0,230,25),(200,0,230,335)],128,2),(1194,1195,[(-70,-8,70,25),(-15,-8,70,335)],64,3),(1531,1532,[(206,100,-780,90),(206,100,-780,90)],128,4),(1498,1503,[(-920,0,200,25),(-850,0,200,335)],32,5),(1325,1326,[(-70,0,3070,25),(0,0,3070,335)],16,6),(1192,1193,[(100,55,1250,25),(170,55,1250,335)],32,7),(1331,1332,[(-6460,-322,-700,25),(-6390,-314,-700,335)],16,8)]
+room_extras={}
 for ss,rs,points,maskbits,loc in locations:
- rd=bytearray(r.read(rs));floor=polygon_floor(r.read(ss));extra=bytearray()
+ floor=polygon_floor(r.read(ss));extra=bytearray()
  for role,(x,y,z,yaw)in enumerate(points):
   y=round(floor(x,y,z));extra.extend(pack('>H6hH',ACTOR,x,y,z,maskbits>>7,(yaw<<7)-(65536 if yaw>=256 else 0),maskbits&127,loc*2+role));print('placement',loc,role,x,y,z)
+ room_extras.setdefault((ss,rs),bytearray()).extend(extra)
+for (ss,rs),extra in room_extras.items():
+ rd=bytearray(r.read(rs))
  for off,op,n,ptr in list(headers(rd)):
   if op!=1:continue
-  arr=rd[ptr&0xffffff:(ptr&0xffffff)+n*16];rd.extend(bytes(-len(rd)%16));offset=len(rd);rd.extend(arr+extra);pack_into('>BB2xI',rd,off,1,n+2,0x03000000|offset)
+  arr=rd[ptr&0xffffff:(ptr&0xffffff)+n*16];rd.extend(bytes(-len(rd)%16));offset=len(rd);rd.extend(arr+extra);pack_into('>BB2xI',rd,off,1,n+len(extra)//16,0x03000000|offset)
  old=pack('>2I',*r.entries[rs][:2]);new=pack('>2I',*place(rs,rd));sc=r.read(ss);place(ss,sc.replace(old,new),False)
 u.MESSAGES=MESSAGES;u.write_gap=lambda rom,slot,data:place(slot,data,False)[1];u.install_messages(r,code,TOOL/'font_widths.h',41,46,0xb2c9c)
+next_text_table=min(e[0]for e in r.entries if e[0]>r.entries[46][0])
+assert r.entries[46][1]<=next_text_table,'German message index needs relocation before adding more IDs'
 place(49,code,False);romio.repair_checksum(r.data);target=bytes(r.data);(ROOT/'test.z64').write_bytes(target)
 import numpy as np
 changed=np.flatnonzero(np.frombuffer(source,dtype=np.uint8)!=np.frombuffer(target,dtype=np.uint8));w=BpsWriter(len(source),len(target))

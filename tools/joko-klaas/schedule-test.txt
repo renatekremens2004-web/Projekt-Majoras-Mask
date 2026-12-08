@@ -1,1 +1,5 @@
-PASS 3000 schedule cases; both conversation owners; mask timing; one native bomb; shared launch and closure. Cycle index99 clears in native persistence table.
+PASS 5400 schedule cases; both conversation owners; mask timing; one native bomb; shared launch and closure. Cycle index99 clears in native persistence table.
+PASS: golf reveal timing and closure for both conversation owners; both day-two branches stay exclusive.
+PASS: compiled C selects the intended first message in all four new encounters, for either speaker.
+PASS: courtyard conversation camera uses native NORMAL0 and restores the original setting and camera index.
+PASS: both characters open the native inn door during their approach and lobby entry.

@@ -1,0 +1,40 @@
+{
+  "target_sha256": "6d0ab20e10b0ad0ec581b46e0d16dcb7ecf015a33c007f890926899fd7d6e0ee",
+  "update_source_sha256": "2f2d07b1cb74dc32ee219eb775b81b218669287510a803070f85a1961770bd0a",
+  "media": {
+    "01-Wald.mp4": {
+      "bytes": 12246895,
+      "sha256": "0a4795072c033a42eda5817cea55d38e8f5673550e17ee293876966752a070e0",
+      "duration": "26.600000"
+    },
+    "02-Deku-Palast.mp4": {
+      "bytes": 12216971,
+      "sha256": "d69202985f8a0b7278f996be09c8e1a56c2139eefd4ac4af4c218ba18700896a",
+      "duration": "34.000000"
+    },
+    "03-Piratenfestung.mp4": {
+      "bytes": 9539422,
+      "sha256": "044143c07c94944525c3a0cd6818134df333b7aab7a3bcf9847ef6dbe28e4a68",
+      "duration": "43.600000"
+    },
+    "04-Golfball.mp4": {
+      "bytes": 3925871,
+      "sha256": "ffe7c8e59bb0a61397a31acf4a6764a7dcae0cb085abe1f3225cac819554500d",
+      "duration": "19.600000"
+    }
+  },
+  "files": {
+    "Joko-Klaas-Tag2-MP4.zip": {
+      "bytes": 37854343,
+      "sha256": "a43542d2696e5bf1d89c1127d55afae36fcbe122d629b139a0dcd2e6c7ecd2b7"
+    },
+    "Joko-Klaas-Tag2-Update.bps": {
+      "bytes": 491041,
+      "sha256": "616e8cbc99388abe7e0e249461c14b3630c08366d507305f7289736c1a5a4bdb"
+    },
+    "Joko-Klaas-Tag2-Komplettpatch.bps": {
+      "bytes": 35260882,
+      "sha256": "148a5dd5a2f4247a6bcc9c546d52f0086d501ca1ffb94cdb1bf70c91b2acc336"
+    }
+  }
+}

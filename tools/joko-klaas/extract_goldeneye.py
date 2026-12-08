@@ -95,7 +95,10 @@ for name,count in [('idle',48),('walk',24)]:
    fixed=np.round(D.T.reshape(-1)*65536).astype(np.int64);assert np.max(np.abs(fixed))<2**31
    binary.extend(pack('>16H16H',*((fixed>>16)&65535),*(fixed&65535)))
  report[name]=count
-(ROOT/'rig-matrices.bin').write_bytes(binary)
+from golf_pose import build_golf_poses
+converted=build_golf_poses(binary)
+(ROOT/'rig-matrices.bin').write_bytes(converted)
+report.update(golf_transition=8,golf_held=48)
 (ROOT/'vertex-joints.json').write_text(json.dumps(weights.tolist()))
-(ROOT/'rig-report.json').write_text(json.dumps({'body_vertices':int(sum(vs[:,1]<1.63)),'max_matching_error':float(max(d[vs[:,1]<1.63])),'joints':16,'matrices':21,'frames':report,'matrix_bytes':len(binary)},indent=2))
+(ROOT/'rig-report.json').write_text(json.dumps({'body_vertices':int(sum(vs[:,1]<1.63)),'max_matching_error':float(max(d[vs[:,1]<1.63])),'joints':16,'matrices':21,'frames':report,'base_matrix_bytes':len(binary),'matrix_bytes':len(converted)},indent=2))
 print((ROOT/'rig-report.json').read_text())

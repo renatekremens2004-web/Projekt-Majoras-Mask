@@ -5,7 +5,10 @@
   "matrices": 21,
   "frames": {
     "idle": 48,
-    "walk": 24
+    "walk": 24,
+    "golf_transition": 8,
+    "golf_held": 48
   },
-  "matrix_bytes": 96768
+  "matrix_bytes": 172032,
+  "base_matrix_bytes": 96768
 }

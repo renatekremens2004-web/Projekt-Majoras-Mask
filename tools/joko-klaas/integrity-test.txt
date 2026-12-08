@@ -1,9 +1,12 @@
-Room 1538 all native/prior actor entries preserved; 2 added
-Room 1332 all native/prior actor entries preserved; 2 added
-Room 1488 all native/prior actor entries preserved; 2 added
+Room 1193 all native/prior actor entries preserved; 2 added
 Room 1195 all native/prior actor entries preserved; 2 added
+Room 1326 all native/prior actor entries preserved; 2 added
+Room 1332 all native/prior actor entries preserved; 4 added
+Room 1488 all native/prior actor entries preserved; 2 added
+Room 1503 all native/prior actor entries preserved; 2 added
 Room 1532 all native/prior actor entries preserved; 2 added
-All 4567 existing German message IDs byte-preserved; 16 new IDs
-Update BPS byte-exact. Target MD5 65fde67bca1997f43c02f1cae7cec65f SHA256 2f2d07b1cb74dc32ee219eb775b81b218669287510a803070f85a1961770bd0a
+Room 1538 all native/prior actor entries preserved; 2 added
+All 4567 existing German message IDs byte-preserved; 35 new IDs
+Update BPS byte-exact. Target MD5 2e84a978b25e7585f4f779e3606dc588 SHA256 6d0ab20e10b0ad0ec581b46e0d16dcb7ecf015a33c007f890926899fd7d6e0ee
 All new conversation messages preserve native talk mode with EVENT (0x19).
 South/East positions and times match exactly; both lobby routes end at noon.

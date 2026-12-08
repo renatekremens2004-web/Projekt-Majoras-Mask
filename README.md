@@ -12,9 +12,15 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## Joko und Klaas – Tag 2
+
+[Komplettpatch für PAL-Revision 1](patches/Joko-Klaas-Tag2-Komplettpatch.bps) · [Update für die letzte Tag-1-Fassung](patches/Joko-Klaas-Tag2-Update.bps) · [Vier MP4s als ZIP](media/Joko-Klaas-Tag2-MP4.zip) · [Orte, Dialoge und Prüfungen](docs/Joko-Klaas-Tag2.md)
+
+Nach der Explosion: im Inneren der Wälder der Mysterien, nachts vor dem Deku-Palast. Ohne Explosion: im Hof der Piratenfestung, nachts am Weg zur Schädelküste. Dort zeigt Klaas den angeblichen Eierfund als Golfball in seiner Hand.
+
 ## Joko und Klaas – Tag 1
 
-[Komplettpatch für die unveränderte PAL-Revision 1](patches/Joko-Klaas-Tag1-Komplettpatch.bps) · [MP4s direkt als ZIP herunterladen](media/Joko-Klaas-Tag1-MP4.zip) · [Ablauf, Dialoge und Tests](docs/Joko-Klaas-Tag1.md)
+[Komplettpatch für die unveränderte PAL-Revision 1](patches/Joko-Klaas-Tag1-Komplettpatch.bps) · [MP4s direkt als ZIP herunterladen](media/Joko-Klaas-Animationen-MP4.zip) · [Ablauf, Dialoge und Tests](docs/Joko-Klaas-Tag1.md)
 
 Beide stehen morgens auf dem Hauptplatz. Klaas setzt die ursprüngliche Bombenmaske auf, und nach dem Knall findet Link die beiden auf der Termina-Ebene. Ohne dieses Gespräch folgen Hotel und Milchbar. Die neuen Dialoge verwenden die Rechtschreibung vor 1996. [Kleines Update für die letzte Bernd-ROM mit Sumpf-Fix](patches/Joko-Klaas-Tag1-Update.bps).
 
