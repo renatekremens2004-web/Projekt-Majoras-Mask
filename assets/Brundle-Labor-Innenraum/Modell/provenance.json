@@ -1,0 +1,26 @@
+{
+  "sources": {
+    "assets/Brundle-Labor-Haus/Modell/Brundle-Labor-Haus.blend": "fe74a09cb19ba46018f5224fa6b56782d6fc0e15c86b9dc6acae23fa2b84b752",
+    "assets/Seth-Brundle/Modell/Seth-Brundle.blend": "e189cbff788159631271644b2e3adac483b76ecb9b21f3b731ee4f2e3a2fc59c",
+    "assets/Telepod/pod.json": "0738c46c3dd3c86017e628f90dd419c5b2baa2e94489aea92bc4b1d4bd7a6dc3",
+    "assets/Telepod/telepod-original-n64.blend": "a7cfea635e02aca7e24168ff7999f13692273510b82b44ff699574a7ad7c0adc",
+    "assets/Brundle-Labor-Innenraum/Quellen/Boden/floor.json": "462d5c428875d262c053010b7c5f7832110d8f3adae5852a321f478569966778",
+    "assets/Brundle-Labor-Innenraum/Quellen/Moebel/furniture.json": "b9efc94514fcdac8e6397ed2648f5f9ceacd6b8ad318852a36a072e044b77bcb",
+    "assets/Brundle-Labor-Innenraum/Bauteile/Terminal.blend": "838888938994f37eeeca5a77cfba8425b8311605838af23c9d835eb79df5bb0a",
+    "assets/Brundle-Labor-Innenraum/Bauteile/Elektrokasten.blend": "5e1f639a5ad21488f34ef0726e454bb74e0857cfb239fa009579da1d9f5b651c"
+  },
+  "room_adaptation": "Existing Kakariko walls/roof reversed; existing MM floor stretched; original door wood UV crop reused on ceiling",
+  "new_artwork": false,
+  "new_model_primitives": false,
+  "native_game_integration": false,
+  "fly_corpse_added": false,
+  "pod_instances": 2,
+  "pod_height_m": 2.75,
+  "source_pod_triangles": 13774,
+  "pod_pose_samples": 49,
+  "shared_pod_part_meshes": 7,
+  "bed_count": 1,
+  "table_count": 2,
+  "complete_supplied_terminal": true,
+  "complete_supplied_electric_box": true
+}

@@ -1,0 +1,20 @@
+{
+  "saved_file_reopened": true,
+  "pod_meshes_linked": true,
+  "original_pod_vertex_max_error_m": 5.588174527559886e-07,
+  "original_pod_pose_max_error_m": 3.549561919946598e-07,
+  "pose_samples_checked_per_part_per_instance": 5,
+  "floor_area_m2": 63.999998807907104,
+  "original_floor_triangles": 12,
+  "seth_model_count": 1,
+  "seth_triangles": 1339,
+  "packed_images_verified": true,
+  "ceiling_visible_in_saved_scene": true,
+  "no_fly_corpse_added": true,
+  "original_bed_triangles": 43,
+  "original_table_triangles": 21,
+  "tables_linked": true,
+  "complete_terminal_meshes": 2,
+  "terminal_triangles": 350,
+  "electric_box_triangles": 601
+}

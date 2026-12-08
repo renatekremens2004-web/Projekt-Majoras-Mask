@@ -1,0 +1,29 @@
+{
+  "source_file": "pneumotube_machine2_electric.obj",
+  "source_archive_sha256": "6471751f0ab4aee9ddcbadd4c4b6ada82a2edadf7c18210f02b9fe07f976f882",
+  "objects": [
+    "Elektrokasten \u2014 DLC_pneumotube_machine2_electric"
+  ],
+  "source_bounds": [
+    [
+      -201.75,
+      -128.625,
+      -0.00019660494581330568
+    ],
+    [
+      -88.8125,
+      -44.968788146972656,
+      150.75001525878906
+    ]
+  ],
+  "normalized_dimensions": [
+    112.9375,
+    83.65621185302734,
+    150.75021362304688
+  ],
+  "triangles": 601,
+  "mesh_replaced": false,
+  "color_texture_max_dimension": 512,
+  "source_data_map_max_dimension": 1024,
+  "native_texture_conversion_pending": true
+}

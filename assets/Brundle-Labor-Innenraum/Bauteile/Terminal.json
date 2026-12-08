@@ -1,0 +1,30 @@
+{
+  "source_file": "model.dae",
+  "source_archive_sha256": "1976cd63767286dc7a83b36d3be927311fcd2f6d957c10337c8758718e1dbf6d",
+  "objects": [
+    "Terminal \u2014 meshId0",
+    "Terminal \u2014 meshId1"
+  ],
+  "source_bounds": [
+    [
+      -127.0,
+      -63.5,
+      -1.0159999874304049e-05
+    ],
+    [
+      127.0,
+      63.5,
+      174.28927612304688
+    ]
+  ],
+  "normalized_dimensions": [
+    254.0,
+    127.0,
+    174.28929138183594
+  ],
+  "triangles": 350,
+  "mesh_replaced": false,
+  "color_texture_max_dimension": 512,
+  "source_data_map_max_dimension": 2048,
+  "native_texture_conversion_pending": true
+}
