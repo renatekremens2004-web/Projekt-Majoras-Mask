@@ -12,6 +12,12 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## Telepod im Kuriositätenladen
+
+Die Kapsel an der rechten Wand läßt sich mit **A / Ansehen** öffnen. Nach der Türbewegung fällt die tote Brundlefliege heraus und bleibt auf dem Boden liegen. Der Wandbereich ist samt Möbelkollision freigeräumt; die bisherigen Figuren und Dialoge bleiben erhalten.
+
+[MP4 direkt als ZIP](media/Telepod-Kuriositaetenladen-MP4.zip) · [Update für Doctor-Korrektur 3](patches/Telepod-Kuriositaetenladen-Update.bps) · [Komplettpatch](patches/Telepod-Kuriositaetenladen-Komplettpatch.bps) · [Details und Prüfungen](docs/Telepod-Kuriositaetenladen.md)
+
 ## Der Doctor in Termina
 
 [Komplettpatch, Korrektur 3](patches/Doctor-in-Termina-Korrektur3-Komplettpatch.bps) · [Update für Korrektur 2](patches/Doctor-in-Termina-Korrektur3-Update.bps) · [Neue MP4-Prüfaufnahmen](media/Doctor-in-Termina-Korrektur3-MP4.zip) · [Ablauf und Prüfungen](docs/Doctor-in-Termina.md)

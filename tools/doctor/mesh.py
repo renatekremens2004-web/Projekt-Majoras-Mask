@@ -137,7 +137,7 @@ def tardis(root):
  result=convert({('Tardis',str(path/'tardis_.png')):faces},False)
  result[2].update(sourceTriangles=len(records),duplicateTrianglesRemoved=len(records)-len(unique),separatedFacePlanes=sum(r>0 for r in ranks.values()),maxDepthBiasWorld=max(ranks.values())/8)
  return result
-def convert(groups,rigged):
+def convert(groups,rigged,shared_joints=True):
  mesh=bytearray();parts=[];count=0;tiles=0;degenerate=0;inserted=0;vertices_shared={}
  edges,mismatched=edge_cuts(groups)if rigged else({},0)
  if rigged:
@@ -171,7 +171,7 @@ def convert(groups,rigged):
       vs=[]
       for p in tri:
        key=tuple(round(round(x,6))for x in p[2:5]);joint=max(range(20),key=lambda j:round(p[8+j],6))
-       xyz,joint=vertices_shared.setdefault(key,(key,joint))
+       xyz,joint=vertices_shared.setdefault(key,(key,joint))if shared_joints else(key,joint)
        vs.append((*p[:2],*xyz,*p[5:8],*[int(j==joint)for j in range(20)]))
       a,b,c=vs;u=[b[k]-a[k]for k in range(2,5)];v=[c[k]-a[k]for k in range(2,5)]
       cross=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]

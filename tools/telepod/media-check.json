@@ -1,0 +1,24 @@
+{
+  "file": "Telepod-Kuriositaetenladen.mp4",
+  "sha256": "13108033e1e1d6537b28db9bfc429aa1314c95c276b30881f40f1c6137db5191",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 960,
+        "r_frame_rate": "50/1"
+      },
+      {
+        "codec_name": "aac",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "32.000000"
+    }
+  },
+  "nativeMovementAfterLanding": true
+}

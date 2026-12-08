@@ -1,0 +1,53 @@
+mupen64plus: Using full mem base
+Failed to create /home/agent/.cache/mesa_shader_cache for shader cache (Read-only file system)---disabling.
+Failed to create /home/agent/.cache/mesa_shader_cache_db for shader cache (Read-only file system)---disabling.
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK 
+mupen64plus: MD5: 20977BFBAA79466855A01D04525E4114
+mupen64plus: CRC: 9CAC54DD F2651976
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 67108864 bytes (or 64 Mb or 512 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+ENTER e00
+TELEPOD f=600 sc=d room=0 stage=0 script=0 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=1.0 -0.0 178.2 time=e069
+TELEPOD f=700 sc=d room=0 stage=0 script=0 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=1.0 -0.0 178.2 time=e0cc
+TELEPOD f=800 sc=d room=0 stage=0 script=0 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.9 time=e132
+TELEPOD f=900 sc=d room=0 stage=0 script=0 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.9 time=e195
+TELEPOD f=1000 sc=d room=0 stage=1 script=0 variant=3 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.9 time=e195
+TELEPOD f=1100 sc=d room=0 stage=2 script=6 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.9 time=e1a4
+TELEPOD f=1200 sc=d room=0 stage=2 script=39 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.9 time=e207
+TELEPOD f=1300 sc=d room=0 stage=2 script=72 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.9 time=e26a
+TELEPOD f=1400 sc=d room=0 stage=2 script=106 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.9 time=e2d0
+TELEPOD f=1500 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.9 time=e333
+TELEPOD f=1600 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-23.6 0.0 91.5 time=e396
+TELEPOD f=1700 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-7.6 0.0 92.9 time=e3fc
+TELEPOD f=1800 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.3 -0.0 143.1 time=e45f
+TELEPOD f=1900 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.8 -0.0 170.7 time=e4c2
+TELEPOD f=2000 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.8 -0.0 170.7 time=e528
+TELEPOD f=2100 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.8 -0.0 170.7 time=e58b
+TELEPOD f=2200 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.8 -0.0 170.7 time=e5ee
+REENTER requested with switch 80000000
+NO DOCTOR f=2300 sc=d room=0 frames=0 p=1 0 227 time=e5ee cut=0 transition=236
+TELEPOD f=2400 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=1.0 -0.0 178.2 time=e612
+TELEPOD f=2500 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=1.0 -0.0 178.2 time=e675
+TELEPOD f=2600 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=1.0 -0.0 178.2 time=e6d8
+TELEPOD f=2700 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=1.0 -0.0 178.2 time=e73e
+TELEPOD f=2800 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=1.0 -0.0 178.2 time=e7a1
+PASS native reentry retains opened pod and settled body
+plugin_start_gfx
