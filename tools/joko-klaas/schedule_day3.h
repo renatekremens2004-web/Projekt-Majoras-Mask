@@ -1,0 +1,2 @@
+#define ASTRO_ENTRY0 40050
+#define ASTRO_ENTRY1 40067

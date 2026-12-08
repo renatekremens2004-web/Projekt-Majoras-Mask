@@ -1,4 +1,4 @@
-# Joko und Klaas, Tag 1 und 2
+# Joko und Klaas, Tag 1 bis 3
 
 `actor.c` ist der neue native Actor 0x2B. `actor.o` wurde mit Zig 0.14.1 / Clang 19.1.7 für MIPS2, O32 und Hardware-Gleitkomma mit 32-Bit-FPU-Registern erzeugt. Das entspricht dem hier verwendeten R4300-Aufrufschema. Lokale Sprünge werden beim Bau in relative Sprünge umgesetzt; die vier Profilzeiger werden durch den normalen Overlay-Lader umgesetzt.
 
@@ -14,4 +14,8 @@ Die GoldenEye-Animationen liegen in `rig-matrices.bin`, die rekonstruierten Kör
 
 Tag 2 und seine vier verzweigten Auftritte sind in `docs/Joko-Klaas-Tag2.md` beschrieben. `golf_pose.py` ergänzt die Armbewegung zum Zeigen des Balls. Die Binärstruktur `Info` besitzt eine explizite Polsterung und Compiler-Prüfungen für die neuen Skript- und Requisitenfelder.
 
-Für weitere Dialoge beachten: Die deutsche Indextabelle (DMA 46) endet aktuell bei 0xC77FD8, die folgende Datei beginnt bei 0xC78000. Es bleiben nur 40 Bytes. Vor mehr als fünf weiteren Text-IDs muß die Tabelle sicher verlegt oder ihr Bereich erweitert werden; der Builder prüft die Grenze nun ausdrücklich. Der komplette Nachrichteninhalt liegt bereits separat im erweiterten Bereich.
+Tag 3 ergänzt die Wege in `make_routes_day3.py`, `routes-day3.bin/json` und `schedule_day3.h`. Die Sternwartenroute beginnt hinter der Leiter im letzten Zugang, passiert die vorhandene Raumgrenze und folgt den Kollisionsflächen der Wendeltreppe mit Abstand zu Wänden und Geländern. Die beiden dürfen erst nach ihrer Ankunft oben das Gespräch mit dem Astronomen anbieten. `test_professor.py` und `test_milkbar_access.py` ergänzen gezielte Integrationstests. Der interne `Build-Delta-gegen-Bernd.bps` beschreibt den Bau gegen die Eingabe; der veröffentlichte Tag-3-Updatepatch erwartet dagegen die letzte Tag-2-ROM.
+
+Die vorher fast volle deutsche Indextabelle wurde für Tag 3 verlegt. Der Builder aktualisiert beide LUI/ADDIU-Adresspaare des nativen Laders, einschließlich der Größe für Allokation und DMA. Eine vorhandene, vollständig geladene Raumdatei wird verlustfrei als Yaz0 gespeichert; ihr alter physischer Bereich nimmt die größeren, weiterhin direkt lesbaren Dialogdaten auf. Die ROM bleibt 64 MiB groß. Der Allokator verwendet nur den zu ersetzenden Dateibereich und nachweislich freie Nullbereiche; Überlappungen mit anderen DMA-Dateien sind unzulässig. `integrity.py` kontrolliert auch alle unveränderten DMA-Inhalte und beide virtuellen Textbereiche.
+
+`preview_day3.c` und `preview_spawns_day3.py` dokumentieren die nativen Aufnahmen. Benötigt werden die Libretro-Header, Mupen64Plus-Next als Libretro-Bibliothek, EGL/OpenGL und FFmpeg. `native_hardware.h` enthält den verwendeten 1280×960-EGL-Kontext. `MM_PREVIEW_SEED` kann auf den lokalen Testspielstand zeigen. Die Aufnahme-ROMs ändern nur Links Einstiege und gehören nicht in einen Release. Die nativen Dialoge und Laufwege bleiben unverändert; die Kamera wird durch das Spiel geführt.

@@ -29,7 +29,7 @@ x=messages(a);y=messages(b)
 for id,d in x.items():assert y[id].rstrip(b'\x00')==d.rstrip(b'\x00'),hex(id)
 assert set(y)-set(x)==set(m['ids'])
 print('All',len(x),'existing German message IDs byte-preserved;',len(m['ids']),'new IDs')
-assert romio.apply_bps(src,(ROOT/'Joko-Klaas-Tag1-Update.bps').read_bytes())==dst
+assert romio.apply_bps(src,(ROOT/'Build-Delta-gegen-Bernd.bps').read_bytes())==dst
 print('Update BPS byte-exact. Target MD5',hashlib.md5(dst).hexdigest(),'SHA256',hashlib.sha256(dst).hexdigest())
 
 # A speaker handoff must keep Player in the native talk state.
@@ -45,3 +45,26 @@ for j in range(6):
  if j>=4:assert times[-1]==0x8000
 assert paths[0]==paths[2]and paths[1]==paths[3]
 print('South/East positions and times match exactly; both lobby routes end at noon.')
+# No unrelated live DMA content may change when physical files are rearranged.
+allowed={0,2,41,46,49,1568}|{row[k]for row in m['locations']for k in[0,1]}
+unchanged=0
+for slot,e in enumerate(a.entries):
+ if slot in allowed or e[2]in(0xffffffff,0):continue
+ ee=b.entries[slot]
+ before=src[e[2]:e[3]or e[2]+e[1]-e[0]];after=dst[ee[2]:ee[3]or ee[2]+ee[1]-ee[0]]
+ if e==ee and before==after:unchanged+=1;continue
+ assert bytes(a.read(slot))==bytes(b.read(slot)),('unrelated DMA content changed',slot)
+ unchanged+=1
+assert bytes(a.read(1563))==bytes(b.read(1563))
+assert b.entries[1563][3] and len(dst)==64*1024*1024
+for slot in[41,46]:
+ start,end=b.entries[slot][:2]
+ assert all(i==slot or e[0]>=end or e[1]<=start for i,e in enumerate(b.entries)if e[2]not in(0xffffffff,0)),('virtual overlap',slot)
+print('PASS:',unchanged,'unrelated DMA files preserved; compressed scene identical; 64-MiB ROM; text VROM ranges do not overlap.')
+# Paired signed-immediate instructions must reconstruct the relocated German table.
+code=b.read(49)
+hi=lambda o:unpack_from('>H',code,o+2)[0]
+lo=lambda o:unpack_from('>h',code,o+2)[0]
+assert (hi(0xb2c74)<<16)+lo(0xb2ca0)==b.entries[46][0]
+assert (hi(0xb2c98)<<16)+lo(0xb2c9c)==b.entries[46][1]
+print('PASS: native German loader allocates and requests the complete relocated index table.')

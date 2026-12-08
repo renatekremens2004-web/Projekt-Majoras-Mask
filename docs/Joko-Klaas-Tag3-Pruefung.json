@@ -1,0 +1,89 @@
+{
+  "basePALRev1SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "updateSourceTag2SHA256": "6d0ab20e10b0ad0ec581b46e0d16dcb7ecf015a33c007f890926899fd7d6e0ee",
+  "targetSHA256": "3c2bb2e54f7bd57cde2f6ffdd0533c7877b3e835643ab6119457938a2088ebb1",
+  "targetBytes": 67108864,
+  "runtimeRAMBytes": 8388608,
+  "newTag3MessageCount": 32,
+  "previousMessagesPreserved": 4602,
+  "compiledScheduleCases": 13320,
+  "additionalIntegrationCases": 38,
+  "independentRebuildByteIdentical": true,
+  "patches": {
+    "Joko-Klaas-Tag3-Komplettpatch.bps": {
+      "bytes": 35249470,
+      "sha256": "6c1f2a21e91f24c4cfa803563afa4d4da576dd9784ea808ad8ab5f4588d0bc91",
+      "sourceCRC32": "e2e6823d",
+      "targetCRC32": "f5f77587"
+    },
+    "Joko-Klaas-Tag3-Update.bps": {
+      "bytes": 2162422,
+      "sha256": "fbfc494afa9ad189fec876b1565a61b61aa7b8909c159d6889914adbc76073fe",
+      "sourceCRC32": "b46a9c4b",
+      "targetCRC32": "f5f77587"
+    }
+  },
+  "videos": {
+    "01-Tag3-Schmiede.mp4": {
+      "bytes": 11601653,
+      "durationSeconds": 39.06,
+      "sha256": "5b0eba8e320e92c4cc17b5cfd33a35ab2d9a2b2a9483f12c07882960eb5828d2",
+      "width": 1280,
+      "height": 960,
+      "fps": 50
+    },
+    "02-Nacht3-Friedhof.mp4": {
+      "bytes": 12537919,
+      "durationSeconds": 42.66,
+      "sha256": "36d55e6a39854bbd547b72d1eeee4f52e51a7db5f0009893a5a22f5aa75bfc95",
+      "width": 1280,
+      "height": 960,
+      "fps": 50
+    },
+    "03-Tag3-Unruhstadt.mp4": {
+      "bytes": 7929985,
+      "durationSeconds": 28.28,
+      "sha256": "47e7c381fdb368f41e0a8aeecb6dbce8a0596ff104a3532884b88ab344a7ac6c",
+      "width": 1280,
+      "height": 960,
+      "fps": 50
+    },
+    "04-Tag3-Bomber-Tunnel.mp4": {
+      "bytes": 17154193,
+      "durationSeconds": 37.36,
+      "sha256": "622e4175551f350a1976c3486a84f37fc322d551e74feb1147206abcfe08f653",
+      "width": 1280,
+      "height": 960,
+      "fps": 50
+    },
+    "05-Tag3-Leiter-und-Treppe.mp4": {
+      "bytes": 24597654,
+      "durationSeconds": 35.44,
+      "sha256": "70bf5307d94f721cc0738f442fbf64393bfd2561c818d3d14cf0319a1ec3029a",
+      "width": 1280,
+      "height": 960,
+      "fps": 50
+    },
+    "06-Tag3-Sternwarte-Gespraech.mp4": {
+      "bytes": 17777842,
+      "durationSeconds": 57.08,
+      "sha256": "442dd18054f4078214152448674b4a200529dda8227caa0f9e1a41f277ff340f",
+      "width": 1280,
+      "height": 960,
+      "fps": 50
+    },
+    "07-Nacht3-Milchbar.mp4": {
+      "bytes": 8230274,
+      "durationSeconds": 42.66,
+      "sha256": "573662f3810aee41af0ffb5b53315ddbc930334fa58826e0d644560fd35e05fc",
+      "width": 1280,
+      "height": 960,
+      "fps": 50
+    }
+  },
+  "mediaArchive": {
+    "file": "Joko-Klaas-Tag3-MP4.zip",
+    "bytes": 99686771,
+    "sha256": "998d994f7a2e840daabd7f15edfa75df695d864acf9e9f0147daee91bfb0ae1e"
+  }
+}

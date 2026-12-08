@@ -93,12 +93,19 @@ def install_messages(rom, code, font_source, bank, table, ref):
     assert 0xFFFC in seen
     records.extend(pack('>HHI', 0xFFFF, 0, 0x07000000 | len(content)))
     write_gap(rom, bank, content)
-    end_before = rom.entries[table][1]
-    end_after = write_gap(rom, table, records)
-    word, = unpack_from('>I', code, ref)
-    assert word & 0xFFFF == end_before & 0xFFFF
-    assert (end_before + 0x8000) >> 16 == (end_after + 0x8000) >> 16
-    pack_into('>I', code, ref, word & 0xFFFF0000 | (end_after & 0xFFFF))
+    start_before,end_before=rom.entries[table][:2]
+    end_after=write_gap(rom,table,records)
+    start_after=rom.entries[table][0]
+    # Native loader uses signed ADDIU pairs, including allocation length end-start.
+    for off,value,before,opcode in [(ref-40,start_after,start_before,0x3c070000),
+                                    (ref+4,start_after,start_before,0x24e70000),
+                                    (ref-4,end_after,end_before,0x3c0e0000),
+                                    (ref,end_after,end_before,0x25ce0000)]:
+        word=unpack_from('>I',code,off)[0]
+        expected=((before+0x8000)>>16)&65535 if opcode>>26==15 else before&65535
+        assert word==opcode|expected,(hex(off),hex(word),hex(opcode|expected))
+        immediate=((value+0x8000)>>16)&65535 if opcode>>26==15 else value&65535
+        pack_into('>I',code,off,opcode|immediate)
 
 def batches(faces):
     """Group neighboring triangles into the F3DEX2 32-entry vertex cache."""

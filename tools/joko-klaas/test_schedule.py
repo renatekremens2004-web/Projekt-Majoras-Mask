@@ -17,8 +17,9 @@ def ri(a):return unpack('>I',rd(a,4))[0]
 wr(JA,d);state={};calls=[]
 def hook(cpu,pc,n,arg):
  if pc==RETURN:cpu.emu_stop();return
- if pc in [0x800b8254,0x80123894,0x800b8364,0x8010bd58,0x800ba9e4,0x800df888]:
+ if pc in [0x800b8254,0x80123894,0x800b8364,0x8010bd58,0x800ba9e4,0x800df888,0x8013e578,0x806c0000]:
   args=[cpu.reg_read(reg)for reg in[UC_MIPS_REG_A0,UC_MIPS_REG_A1,UC_MIPS_REG_A2,UC_MIPS_REG_A3]];calls.append((pc,args))
+  if pc==0x806c0000:wr(args[0]+0x2ae,pack('>H',args[1]))
   if pc==0x800df888:wr(args[0]+0x142,pack('>H',args[1]&65535))
   result=state.get('accepted',0)if pc==0x800b8254 else state.get('done',0)if pc==0x8010bd58 else 0
   cpu.reg_write(UC_MIPS_REG_V0,result);cpu.reg_write(UC_MIPS_REG_PC,cpu.reg_read(UC_MIPS_REG_RA))
@@ -29,11 +30,12 @@ def call(name,actor=ACT):
  uc.emu_start(JA+160+m['symbols'][name],RETURN,count=3000)
  assert uc.reg_read(UC_MIPS_REG_PC)==RETURN
  assert uc.reg_read(UC_MIPS_REG_SP)==STACK
+ASTRO_BOUND=[int(x)for x in __import__('re').findall(r'ASTRO_ENTRY[01] (\d+)',(Path(__file__).parent/'schedule_day3.h').read_text())]
 count=0
-for loc in range(9):
+for loc in range(15):
  for role in range(2):
   for day in[1,2,3]:
-   for time in[0,0x3fff,0x4000,28672,31187,31188,31217,31218,31402,31403,31447,31448,32084,32085,32130,32131,32721,32722,32744,32745,0x7fff,0x8000,0xbfff,0xc000,0xffff]:
+   for time in[0,0x3fff,0x4000,28672,31187,31188,31217,31218,31402,31403,31447,31448,32084,32085,32130,32131,32721,32722,32744,32745,38228,38229,39844,39845,39867,39868,*[v+d for v in ASTRO_BOUND for d in[-1,0,1]],0x7fff,0x8000,0xbfff,0xc000,0xffff]:
     for launched in[0,0x20]:
      for lang in[0,2]:
       wr(ACT,bytes(0x160));wr(ACT+0x1c,pack('>H',loc*2+role));wr(SAVE+0x18,pack('>I',day));wr(SAVE+0xc,pack('>H',time));wr(SAVE+0xf5b,bytes([launched]));wr(SAVE+0x3f42,bytes([lang]));call('init');call('update')
@@ -41,6 +43,10 @@ for loc in range(9):
       if day==2 and lang==2:
        night=time<0x4000 or time>=0xc000
        visible=(loc==5 and launched and not night)or(loc==6 and launched and night)or(loc==7 and not launched and not night)or(loc==8 and not launched and night)
+      if day==3 and lang==2:
+       night=time<0x4000 or time>=0xc000
+       limit=39868 if role else 39845
+       visible=(loc==9 and launched and not night)or(loc==10 and launched and night)or(loc==11 and not launched and not night and time<limit)or(loc==12 and not launched and not night and time>=(ASTRO_BOUND[role]))or(loc==13 and not launched and night)or(loc==14 and not launched and not night and limit<=time<(ASTRO_BOUND[role]))
       assert bool(ri(ACT+0x13c))==visible,(loc,role,day,time,launched,lang)
       count+=1
 # Partner lock, mask timing, native bomb call once, both launched, conversation closes.
@@ -74,11 +80,11 @@ for own in [0,1]:
 print('PASS: golf reveal timing and closure for both conversation owners; both day-two branches stay exclusive.')
 
 # Check the actual script pointer passed by compiled C, not just its selected stage.
-for region,first_index,day,night,launched in [(5,16,2,False,0x20),(6,21,2,True,0x20),(7,28,2,False,0),(8,32,2,True,0)]:
+for region,first_index,day,night,launched in [(5,16,2,False,0x20),(6,21,2,True,0x20),(7,28,2,False,0),(8,32,2,True,0),(9,35,3,False,0x20),(10,43,3,True,0x20),(11,49,3,False,0),(12,52,3,False,0),(13,62,3,True,0)]:
  for own in [0,1]:
   for actor,role in [(ACT,own),(OTHER,own^1)]:
    wr(actor,bytes(0x160));wr(actor,pack('>H',0x2b));wr(actor+0x1c,pack('>H',region*2+role));call('init',actor)
-  wi(PLAY+0x1ce4,ACT);wi(ACT+0x12c,OTHER);wi(SAVE+0x18,day);wr(SAVE+0xc,pack('>H',0xe000 if night else 0x6000));wr(SAVE+0xf5b,bytes([launched]));wr(SAVE+0x3f42,b'\x02')
+  wi(PLAY+0x1ce4,ACT);wi(ACT+0x12c,OTHER);wi(SAVE+0x18,day);wr(SAVE+0xc,pack('>H',0xe000 if night else 0xa000 if region==12 else 0x6000));wr(SAVE+0xf5b,bytes([launched]));wr(SAVE+0x3f42,b'\x02')
   state['accepted']=1;call('update');state['accepted']=0;calls.clear();call('update')
   args=next(args for pc,args in calls if pc==0x8010bd58);script=rd(args[2],4)
   assert script[1]==0x0e and unpack('>H',script[2:4])[0]==m['ids'][first_index],(region,own,script.hex())
@@ -105,3 +111,65 @@ for region,time in [(4,32676),(2,32756)]:
   wi(SAVE+0x18,1);wr(SAVE+0xc,pack('>H',time));wr(SAVE+0xf5b,b'\x00');wr(SAVE+0x3f42,b'\x02');wr(DOOR+0x1a7,b'\x00')
   call('update');assert rd(DOOR+0x1a7,1)!=b'\x00',(region,role)
 print('PASS: both characters open the native inn door during their approach and lobby entry.')
+
+# Observatory third speaker uses the actual native astronomer, for either owner.
+ASTRO=0x806B0000
+for own in [0,1]:
+ for actor,role in [(ACT,own),(OTHER,own^1)]:
+  wr(actor,bytes(0x168));wr(actor,pack('>H',0x2b));wr(actor+0x1c,pack('>H',24+role));call('init',actor)
+ wr(ASTRO,bytes(0x168));wr(ASTRO,pack('>H',0x124));wi(PLAY+0x1ce4,ACT);wi(ACT+0x12c,OTHER);wi(OTHER+0x12c,ASTRO)
+ call('astro_cb');assert ri(ACT+0x124)==ASTRO
+ # The next update restores the partner before a normal child-speaker command.
+ wi(SAVE+0x18,3);wr(SAVE+0xc,pack('>H',0xa000));wr(SAVE+0xf5b,b'\x00');wr(SAVE+0x3f42,b'\x02');call('update')
+ assert ri(ACT+0x124)==OTHER
+print('PASS: existing native astronomer focus callback and partner restoration for either conversation owner.')
+# Both continuous routes enter the tunnel before switching to the observatory.
+for own in [0,1]:
+ wr(ACT,bytes(0x168));wr(ACT+0x1c,pack('>H',22+own));call('init');wi(SAVE+0x18,3);wr(SAVE+0xf5b,b'\x00');wr(SAVE+0x3f42,b'\x02');wi(PLAY+0x1ce4,0)
+ positions=[]
+ for t in range(38229,39845+(23 if own else 0),8):
+  wr(SAVE+0xc,pack('>H',t));call('update');positions.append(unpack('>3f',rd(ACT+0x24,12)))
+ assert max(sum((x-y)**2 for x,y in zip(a,b))**.5 for a,b in zip(positions,positions[1:]))<25
+ assert positions[-1][0]>1780 and positions[-1][1]<85
+print('PASS: both compiled routes stay continuous, descend through the tunnel and reach its far end before vanishing.')
+
+# Full interior route follows collision floor, including the circular staircase.
+from helpers import polygon_floor
+floor=polygon_floor(r.read(1319))
+for own in [0,1]:
+ wr(ACT,bytes(0x168));wr(ACT+0x1c,pack('>H',24+own));call('init');wi(SAVE+0x18,3);wr(SAVE+0xf5b,b'\x00');wr(SAVE+0x3f42,b'\x02');wi(PLAY+0x1ce4,0)
+ positions=[]
+ for t in range(ASTRO_BOUND[own],41490,8):
+  wr(SAVE+0xc,pack('>H',t));call('update');positions.append(unpack('>3f',rd(ACT+0x24,12)))
+ assert positions[0][1]<-470 and positions[-1][1]>-90
+ assert max(min(abs(floor(p[0]+dx,p[1],p[2]+dz)-p[1])for dx,dz in[(0,0),(3,0),(-3,0),(0,3),(0,-3)])for p in positions)<18
+ assert max(sum((x-y)**2 for x,y in zip(a,b))**.5 for a,b in zip(positions,positions[1:]))<25
+print('PASS: both interior routes ascend from the basement to the astronomer; sampled floor errors remain below one step.')
+# No observatory conversation from the access corridor or while climbing stairs.
+wi(PLAY+0x1ce4,ACT);wi(ACT+0x12c,OTHER)
+for region in[12,14]:
+ for own in[0,1]:
+  for actor,role in[(ACT,own),(OTHER,own^1)]:
+   wr(actor,bytes(0x168));wr(actor,pack('>H',0x2b));wr(actor+0x1c,pack('>H',region*2+role));call('init',actor)
+  wi(ACT+0x12c,OTHER);wi(PLAY+0x1ce4,ACT);wi(SAVE+0x18,3);wr(SAVE+0x3f42,b'\x02');wr(SAVE+0xf5b,b'\x00')
+  for t in[39900,40090,41000,41414,41415,41437,41438,42000]:
+   calls.clear();wr(SAVE+0xc,pack('>H',t));call('update')
+   offered=any(pc==0x800b8364 for pc,args in calls)
+   assert offered==(region==12 and t>=(41438 if own else 41415)),(region,own,t,offered)
+print('PASS: no tunnel or staircase conversation; each actor offers the astronomer dialogue only after reaching the upper floor.')
+
+# A guard who has not accepted the code steps aside temporarily without granting it.
+GUARD=0x806d0000
+for actor,role in[(ACT,0),(OTHER,1)]:
+ wr(actor,bytes(0x168));wr(actor,pack('>H',0x2b));wr(actor+0x1c,pack('>H',22+role));call('init',actor)
+wr(GUARD,bytes(0x300));wr(GUARD,pack('>H',0x281));wi(GUARD+0x138,0x806c0000+0x94c)
+wr(GUARD+8,pack('>3f',1388,200,-1795));wr(GUARD+0x24,pack('>3f',1388,200,-1795));wr(GUARD+0x16,pack('>h',-16384));wr(GUARD+0x2ae,pack('>h',4))
+wi(PLAY+0x1ce4,ACT);wi(ACT+0x12c,OTHER);wi(OTHER+0x12c,GUARD);wi(SAVE+0x18,3);wr(SAVE+0x3f42,b'\x02');wr(SAVE+0xf5b,b'\x1b');wr(SAVE+0xf41,b'\x01')
+for t in[39300,39325,39400,39590,39631]:
+ wr(SAVE+0xc,pack('>H',t));call('update')
+ assert rd(SAVE+0xf41,1)==b'\x01' and rd(SAVE+0xf5b,1)==b'\x1b'
+ if t==39400:assert unpack('>3f',rd(GUARD+0x24,12))==(1387,200,-1845)and rd(GUARD+0x2ac,1)==b'\x01'
+assert rd(GUARD+0x24,12)==pack('>3f',1388,200,-1795)and rd(GUARD+0x2ac,1)==b'\x00'
+wr(GUARD+0x2ac,b'\x01');wr(GUARD+0x24,pack('>3f',1386,200,-1844));wr(SAVE+0xc,pack('>H',39400));call('update')
+assert rd(GUARD+0x24,12)==pack('>3f',1386,200,-1844)
+print('PASS: guard makes room for both walkers, returns afterwards, preserves code/quest flags, and leaves an already-open passage untouched.')

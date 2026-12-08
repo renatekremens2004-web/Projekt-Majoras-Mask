@@ -12,6 +12,12 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 [Erfahrungen aus dem Ocarina-of-Time-Projekt](docs/Uebergabe_Majoras_Mask.md)
 
+## Joko und Klaas – Tag 3
+
+[Komplettpatch für PAL-Revision 1](patches/Joko-Klaas-Tag3-Komplettpatch.bps) · [Update für die letzte Tag-2-Fassung](patches/Joko-Klaas-Tag3-Update.bps) · [Sieben MP4s als ZIP](media/Joko-Klaas-Tag3-MP4.zip) · [Ablauf, Dialoge und Prüfungen](docs/Joko-Klaas-Tag3.md)
+
+Nach der Explosion geht es zur Schmiede und nachts auf den Friedhof von Ikana. Ohne Explosion laufen die beiden ab 14 Uhr zum Bomber-Tunnel, erscheinen hinter der Leiter vor der Sternwarte und gehen die Wendeltreppe zum Astronomen hinauf. Nachts treffen sie sich wieder in der Milchbar. Die gesamte Tag-1/Tag-2-Handlung bleibt enthalten.
+
 ## Joko und Klaas – Tag 2
 
 [Komplettpatch für PAL-Revision 1](patches/Joko-Klaas-Tag2-Komplettpatch.bps) · [Update für die letzte Tag-1-Fassung](patches/Joko-Klaas-Tag2-Update.bps) · [Vier MP4s als ZIP](media/Joko-Klaas-Tag2-MP4.zip) · [Orte, Dialoge und Prüfungen](docs/Joko-Klaas-Tag2.md)
