@@ -5,8 +5,8 @@ GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile
 Hardware request context 3 version 3.3 bottom=1
 mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
 mupen64plus: Name: ZELDA MAJORA'S MASK
-mupen64plus: MD5: 6A3D645190C973C73700B0E4A64E5AEF
-mupen64plus: CRC: 9CAD4CDD 6A95925E
+mupen64plus: MD5: CD886AB85D292C0DCF5ABC011CE17A11
+mupen64plus: CRC: 8F32FCFD 98DF7F4A
 mupen64plus: Imagetype: .z64 (native)
 mupen64plus: Rom size: 67108864 bytes (or 64 Mb or 512 Megabits)
 mupen64plus: ClockRate = F
@@ -25,37 +25,37 @@ mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
 mupen64plus: Starting R4300 emulator: Dynamic Recompiler
 mupen64plus: Init new dynarec
 ENTER e00
-TELEPOD f=600 sc=d room=0 stage=0 script=0 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=1.0 -0.0 178.2 time=e069
-TELEPOD f=700 sc=d room=0 stage=0 script=0 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=1.0 -0.0 178.2 time=e0cf
+TELEPOD f=600 sc=d room=0 stage=0 script=0 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=1.0 -0.0 178.2 time=e060
+TELEPOD f=700 sc=d room=0 stage=0 script=0 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=1.0 -0.0 178.2 time=e0c6
 VIDEO 700 1280 960 genuine hardware frame
-TELEPOD f=800 sc=d room=0 stage=0 script=0 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 99.0 time=e132
+TELEPOD f=800 sc=d room=0 stage=0 script=0 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 99.0 time=e129
 VIDEO 800 1280 960 genuine hardware frame
-TELEPOD f=900 sc=d room=0 stage=0 script=0 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.8 time=e195
+TELEPOD f=900 sc=d room=0 stage=0 script=0 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.8 time=e18f
 VIDEO 900 1280 960 genuine hardware frame
-TELEPOD f=1000 sc=d room=0 stage=1 script=0 variant=3 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.8 time=e195
+TELEPOD f=1000 sc=d room=0 stage=1 script=0 variant=3 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.8 time=e18f
 VIDEO 1000 1280 960 genuine hardware frame
-TELEPOD f=1100 sc=d room=0 stage=2 script=6 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.8 time=e1a4
+TELEPOD f=1100 sc=d room=0 stage=2 script=5 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.8 time=e19b
 VIDEO 1100 1280 960 genuine hardware frame
-TELEPOD f=1200 sc=d room=0 stage=2 script=39 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.8 time=e207
+TELEPOD f=1200 sc=d room=0 stage=2 script=39 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.8 time=e201
 VIDEO 1200 1280 960 genuine hardware frame
-TELEPOD f=1300 sc=d room=0 stage=2 script=73 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.8 time=e26d
+TELEPOD f=1300 sc=d room=0 stage=2 script=72 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.8 time=e264
 VIDEO 1300 1280 960 genuine hardware frame
-TELEPOD f=1400 sc=d room=0 stage=2 script=106 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.8 time=e2d0
+TELEPOD f=1400 sc=d room=0 stage=2 script=105 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.8 time=e2c7
 VIDEO 1400 1280 960 genuine hardware frame
-TELEPOD f=1500 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.8 time=e333
+TELEPOD f=1500 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-4.4 0.0 98.8 time=e32d
 VIDEO 1500 1280 960 genuine hardware frame
-TELEPOD f=1600 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-23.7 0.0 90.0 time=e399
+TELEPOD f=1600 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-23.6 0.0 91.5 time=e390
 VIDEO 1600 1280 960 genuine hardware frame
-TELEPOD f=1700 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-7.5 0.0 92.9 time=e3fc
+TELEPOD f=1700 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=-8.5 0.0 91.6 time=e3f3
 VIDEO 1700 1280 960 genuine hardware frame
-TELEPOD f=1800 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.3 -0.0 143.2 time=e45f
+TELEPOD f=1800 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.3 -0.0 143.2 time=e459
 VIDEO 1800 1280 960 genuine hardware frame
-TELEPOD f=1900 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.8 -0.0 170.7 time=e4c5
+TELEPOD f=1900 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.8 -0.0 170.7 time=e4bc
 VIDEO 1900 1280 960 genuine hardware frame
-TELEPOD f=2000 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.8 -0.0 170.7 time=e528
+TELEPOD f=2000 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.8 -0.0 170.7 time=e51f
 VIDEO 2000 1280 960 genuine hardware frame
-TELEPOD f=2100 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.8 -0.0 170.7 time=e58b
+TELEPOD f=2100 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.8 -0.0 170.7 time=e585
 VIDEO 2100 1280 960 genuine hardware frame
-TELEPOD f=2200 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.8 -0.0 170.7 time=e5f1
+TELEPOD f=2200 sc=d room=0 stage=3 script=120 variant=0 draw=80410348 pos=85.0 0.0 60.0 yaw=c000 pl=0.8 -0.0 170.7 time=e5e8
 VIDEO 2200 1280 960 genuine hardware frame
 plugin_start_gfx

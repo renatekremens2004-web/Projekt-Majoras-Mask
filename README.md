@@ -14,9 +14,11 @@ Unsere Projektbasis ist die europäische N64-Version, Revision 1.
 
 ## Telepod im Kuriositätenladen
 
-Die neu aufgebaute N64-Kapsel hat eine runde Hülle, saubere Rippen und eine gebogene Tür. Sie steht an der rechten Wand und läßt sich mit **A / Ansehen** öffnen. Nach der Türbewegung fällt die tote Brundlefliege heraus und bleibt auf dem Boden liegen. Der Wandbereich ist samt Möbelkollision freigeräumt; die bisherigen Figuren und Dialoge bleiben erhalten.
+Die Kapsel verwendet jetzt wieder das gelieferte Originalmodell mit angepaßter Geometrie, Originalmaterialien und Original-Türmechanik. Der zwischenzeitliche Neubau wurde verworfen. Mit **A / Ansehen** öffnet man sie; die tote Brundlefliege fällt heraus und bleibt liegen.
 
-[Neue MP4 direkt als ZIP](media/Telepod-N64-Korrektur-MP4.zip) · [Update für die erste Telepod-Fassung](patches/Telepod-N64-Korrektur-Update.bps) · [Komplettpatch](patches/Telepod-N64-Korrektur-Komplettpatch.bps) · [Details und Prüfungen](docs/Telepod-Kuriositaetenladen.md)
+[MP4 direkt als ZIP](media/Telepod-Originalmodell-MP4.zip) · [Update für die zuletzt gelieferte Fassung](patches/Telepod-Originalmodell-Update.bps) · [Komplettpatch](patches/Telepod-Originalmodell-Komplettpatch.bps) · [Quelle und Prüfungen](docs/Telepod-Kuriositaetenladen.md)
+
+[Vorgabe: Originalassets statt generierter Ersatzmodelle](docs/Asset-Quellen.md)
 
 ## Der Doctor in Termina
 

@@ -25,22 +25,35 @@ def build(src,assets,out):
  colors=[];solid=[]
  for name,tri in pod['triangles']:
   col=pod['palette'][name]
-  if col==[70,183,73]:col=[90,98,103]
-  if name=='Material_0_003':col=[115,122,128]
+  if 'provenance'not in pod and col==[70,183,73]:col=[90,98,103]
+  if 'provenance'not in pod and name=='Material_0_003':col=[115,122,128]
   n=[sum(p[k]for p in tri)/3 for k in range(5,8)]
   shade=round(max(.35,min(1,.55+.45*(n[1]*.8+n[2]*.3-n[0]*.5)))*5)/5
-  color=tuple(round(c*shade)for c in col)
+  if 'provenance'in pod:
+   # Approximate the supplied shader under the N64 room's low ambient light.
+   # Original shader colours and roughness supply this material bake.
+   length=max(1e-8,sum(v*v for v in n)**.5);nn=[v/length for v in n]
+   diffuse=max(0,nn[0]*-.45+nn[1]*.8+nn[2]*.4)
+   factor=round((.8+.8*diffuse)*5)/5
+   roughness=pod['provenance']['materials'][name].get('roughness',.1)
+   spec=round(max(0,nn[0]*.2+nn[1]*.8+nn[2]*.5656854)**10*14*(1-roughness)**3)*8
+   kind=pod['provenance']['materials'][name]['node']
+   if kind=='EMISSION':factor=1;spec=0
+   if kind=='BSDF_GLASS':spec=0
+   color=tuple(min(255,max(0,round((c*factor+spec)/8)*8))for c in col)
+  else:color=tuple(round(c*shade)for c in col)
   if color not in colors:colors.append(color)
   solid.append((colors.index(color),tri))
- assert len(colors)<=64
- atlas=Image.new('RGB',(32,32))
+ assert len(colors)<=256
+ atlasSide=64 if len(colors)>64 else 32;swatches=atlasSide//4
+ atlas=Image.new('RGB',(atlasSide,atlasSide))
  for j,c in enumerate(colors):
-  for y in range(j//8*4,j//8*4+4):
-   for x in range(j%8*4,j%8*4+4):atlas.putpixel((x,y),c)
+  for y in range(j//swatches*4,j//swatches*4+4):
+   for x in range(j%swatches*4,j%swatches*4+4):atlas.putpixel((x,y),c)
  path=assets/'metal-palette.png';atlas.save(path)
  for j,tri in solid:
-  uv=((j%8*4+2)/32,(j//8*4+2)/32)
-  groups[('Eye',str(path))].append([tuple([*uv,*p[2:8],*[int(k==p[8])for k in range(20)]])for p in tri])
+  uv=((j%swatches*4+2)/atlasSide,(j//swatches*4+2)/atlasSide)
+  groups[('Eye'if atlasSide==32 else 'Palette',str(path))].append([tuple([*uv,*p[2:8],*[int(k==p[8])for k in range(20)]])for p in tri])
  tex=assets/'fly.jpg'
  if not tex.exists():raise FileNotFoundError(tex)
  for name,tri in fly['triangles']:
@@ -66,7 +79,12 @@ def build(src,assets,out):
  pack_into('>HBBIHHI4I',data,profile,actor,6,0,0x19,1,0,0x5c0,*(base+i*40 for i in range(4)))
  data.extend(bytes(-len(data)%16));rel=[0x82000000|(profile-textend+j)for j in[16,20,24,28]];footer=pack('>9I',textend,len(data)-textend,0,0,4,*rel);footer+=bytes(-(len(footer)+4)%16);footer+=pack('>I',len(footer)+4);data.extend(footer)
  assert r.entries[slot][2]==0xffffffff
- vr=b.place(slot,data);entry=0x109b20+actor*32;assert b.code[entry:entry+32]==bytes(32)
+ try:vr=b.place(slot,data)
+ except AssertionError as e:
+  assert e.args[0][0]=='no verified free space',e
+  spec=importlib.util.spec_from_file_location('podspace',HERE/'space.py');podspace=importlib.util.module_from_spec(spec);spec.loader.exec_module(podspace);make_room=podspace.make_room
+  b.report['physicalRelocation']=make_room(b,e.args[0][2]);vr=b.place(slot,data)
+ entry=0x109b20+actor*32;assert b.code[entry:entry+32]==bytes(32)
  pack_into('>8I',b.code,entry,*vr,base,base+len(data),0,base+profile,0,0)
  sc=bytearray(r.read(1172));rd=bytearray(r.read(1173));before=bytes(rd);removed=room.clear_zone(rd)
  for off,cmd,n,ptr in list(headers(rd)):

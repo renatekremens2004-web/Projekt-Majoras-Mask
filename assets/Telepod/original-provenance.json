@@ -1,0 +1,187 @@
+{
+  "file": "telepod6.blend",
+  "sha256": "95cd6447371cb024aba6088e3157e673c6637bdfdeba3c114ed99e25f249329b",
+  "operations": [
+    "merge coincident vertices",
+    "dissolve nearly planar edges (24 degrees), preserve material borders and mesh boundaries",
+    "conservative visibility culling in original closed/open poses"
+  ],
+  "parts": [
+    {
+      "object": "01",
+      "sourceTriangles": 94580,
+      "planarTriangles": 7581,
+      "visibleTriangles": 6809
+    },
+    {
+      "object": "02",
+      "sourceTriangles": 29464,
+      "planarTriangles": 2170,
+      "visibleTriangles": 1891
+    },
+    {
+      "object": "03",
+      "sourceTriangles": 51708,
+      "planarTriangles": 7300,
+      "visibleTriangles": 4169
+    },
+    {
+      "object": "04",
+      "sourceTriangles": 1008,
+      "planarTriangles": 396,
+      "visibleTriangles": 338
+    },
+    {
+      "object": "05",
+      "sourceTriangles": 1564,
+      "planarTriangles": 214,
+      "visibleTriangles": 198
+    },
+    {
+      "object": "06",
+      "sourceTriangles": 504,
+      "planarTriangles": 280,
+      "visibleTriangles": 247
+    },
+    {
+      "object": "Sphere",
+      "sourceTriangles": 960,
+      "planarTriangles": 234,
+      "visibleTriangles": 122
+    }
+  ],
+  "materials": {
+    "Material_0_003": {
+      "node": "BSDF_PRINCIPLED",
+      "linearColor": [
+        0.024514073505997658,
+        0.024514073505997658,
+        0.024514073505997658
+      ],
+      "roughness": 0.10000000149011612,
+      "metallic": 0.0
+    },
+    "Material_3_001": {
+      "node": "EMISSION",
+      "linearColor": [
+        0.9137254953384399,
+        0.11372549086809158,
+        0.1764705926179886
+      ],
+      "roughness": 1.0,
+      "metallic": 0.0
+    },
+    "Material_1_002": {
+      "node": "BSDF_PRINCIPLED",
+      "linearColor": [
+        0.024514073505997658,
+        0.024514073505997658,
+        0.024514073505997658
+      ],
+      "roughness": 0.10000000149011612,
+      "metallic": 0.0
+    },
+    "Material_0_004": {
+      "node": "EMISSION",
+      "linearColor": [
+        0.27450981736183167,
+        0.7176470756530762,
+        0.2862745225429535
+      ],
+      "roughness": 1.0,
+      "metallic": 0.0
+    },
+    "Material_4": {
+      "node": "BSDF_GLASS",
+      "linearColor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929
+      ],
+      "roughness": 0.0,
+      "metallic": 0.0
+    },
+    "Material_2_001": {
+      "node": "BSDF_PRINCIPLED",
+      "linearColor": [
+        0.8149999976158142,
+        0.8309999704360962,
+        0.8389999866485596
+      ],
+      "roughness": 0.30000001192092896,
+      "metallic": 1.0
+    },
+    "Material_0_005": {
+      "node": "BSDF_PRINCIPLED",
+      "linearColor": [
+        0.02948121540248394,
+        0.10725118219852448,
+        0.23301607370376587
+      ],
+      "roughness": 0.7900000214576721,
+      "metallic": 0.0
+    },
+    "Material_2_002": {
+      "node": "BSDF_PRINCIPLED",
+      "linearColor": [
+        0.024514073505997658,
+        0.024514073505997658,
+        0.024514073505997658
+      ],
+      "roughness": 0.10000000149011612,
+      "metallic": 0.0
+    },
+    "Material_1_003": {
+      "node": "BSDF_PRINCIPLED",
+      "linearColor": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roughness": 0.7900000214576721,
+      "metallic": 0.0
+    },
+    "Material_0_006": {
+      "node": "BSDF_PRINCIPLED",
+      "linearColor": [
+        0.024514073505997658,
+        0.024514073505997658,
+        0.024514073505997658
+      ],
+      "roughness": 0.10000000149011612,
+      "metallic": 0.0
+    },
+    "Material_0_001": {
+      "node": "BSDF_PRINCIPLED",
+      "linearColor": [
+        0.024514073505997658,
+        0.024514073505997658,
+        0.024514073505997658
+      ],
+      "roughness": 0.10000000149011612,
+      "metallic": 0.0
+    },
+    "Material_0_002": {
+      "node": "BSDF_PRINCIPLED",
+      "linearColor": [
+        0.024514073505997658,
+        0.024514073505997658,
+        0.024514073505997658
+      ],
+      "roughness": 0.10000000149011612,
+      "metallic": 0.0
+    },
+    "Material001": {
+      "node": "EMISSION",
+      "linearColor": [
+        0.49379920959472656,
+        0.6088316440582275,
+        1.0
+      ],
+      "roughness": 1.0,
+      "metallic": 0.0
+    }
+  },
+  "newGeometry": false,
+  "uploadedArchiveSHA256": "56891ac47ac18e9b2751409c3e579ece874439e2f35e8318c240d201c13f866a"
+}

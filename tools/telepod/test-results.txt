@@ -1,9 +1,10 @@
 PASS only checksum/DMA, code, message bank/index, shop scene and front room changed; every original message, actor and object payload preserved.
 PASS corpse matrices never cross the floor; final lowest point equals floor; furniture visual and collision geometry removed together.
 PASS all 98 serialized poses fit within room walls/ceiling; quantized corpse rests within 1/8 unit of floor.
-PASS eight serialized matrix indices fit actor-owned double buffers; 5708 render triangles.
+PASS eight serialized matrix indices fit actor-owned double buffers; 14739 render triangles.
 PASS shipped MIPS: idle does not activate; native interaction starts sequence; native script completion starts the opening; completed corpse remains settled.
 PASS dedicated shop cycle switch retains open/settled state on reentry; cleared cycle starts closed.
 PASS new actor ID absent from 301 original rooms; no physical/virtual file overlap; CIC checksum correct.
 PASS previous engine/gameplay code identical outside new actor, shop scene and German index references.
-PASS native capture: opening, landing and resumed player movement in the N64-model build.
+PASS native source-model capture: opening, landing and resumed player movement.
+PASS rebuild from committed original-model assets reproduces target SHA-256 exactly.

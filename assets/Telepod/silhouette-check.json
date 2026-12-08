@@ -1,0 +1,102 @@
+{
+  "sourceSHA256": "95cd6447371cb024aba6088e3157e673c6637bdfdeba3c114ed99e25f249329b",
+  "maxVertexErrorGameUnits": 1.0958714345172943e-05,
+  "views": [
+    {
+      "frame": 1,
+      "angle": 0,
+      "elevation": 15,
+      "silhouetteIoU": 0.9911891688957717
+    },
+    {
+      "frame": 1,
+      "angle": 60,
+      "elevation": 15,
+      "silhouetteIoU": 0.9885037994812372
+    },
+    {
+      "frame": 1,
+      "angle": 120,
+      "elevation": 15,
+      "silhouetteIoU": 0.9896828837240321
+    },
+    {
+      "frame": 1,
+      "angle": 180,
+      "elevation": 15,
+      "silhouetteIoU": 0.993297761986695
+    },
+    {
+      "frame": 1,
+      "angle": 240,
+      "elevation": 15,
+      "silhouetteIoU": 0.9888335269905666
+    },
+    {
+      "frame": 1,
+      "angle": 300,
+      "elevation": 15,
+      "silhouetteIoU": 0.9906450057147388
+    },
+    {
+      "frame": 1,
+      "angle": 0,
+      "elevation": 55,
+      "silhouetteIoU": 0.9902261402836335
+    },
+    {
+      "frame": 1,
+      "angle": 180,
+      "elevation": 55,
+      "silhouetteIoU": 0.9937373353596758
+    },
+    {
+      "frame": 60,
+      "angle": 0,
+      "elevation": 15,
+      "silhouetteIoU": 0.9925470114288524
+    },
+    {
+      "frame": 60,
+      "angle": 60,
+      "elevation": 15,
+      "silhouetteIoU": 0.984633238624995
+    },
+    {
+      "frame": 60,
+      "angle": 120,
+      "elevation": 15,
+      "silhouetteIoU": 0.9903096735146767
+    },
+    {
+      "frame": 60,
+      "angle": 180,
+      "elevation": 15,
+      "silhouetteIoU": 0.9930619891709386
+    },
+    {
+      "frame": 60,
+      "angle": 240,
+      "elevation": 15,
+      "silhouetteIoU": 0.9856770314132368
+    },
+    {
+      "frame": 60,
+      "angle": 300,
+      "elevation": 15,
+      "silhouetteIoU": 0.990627696747634
+    },
+    {
+      "frame": 60,
+      "angle": 0,
+      "elevation": 55,
+      "silhouetteIoU": 0.98952397257482
+    },
+    {
+      "frame": 60,
+      "angle": 180,
+      "elevation": 55,
+      "silhouetteIoU": 0.9927253752417201
+    }
+  ]
+}

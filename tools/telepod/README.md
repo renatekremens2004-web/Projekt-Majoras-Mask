@@ -17,12 +17,16 @@
 Zustand: ActorContext.sceneFlags.switches[1], Bit 31, ist Schalter 63 der Laden-Szene. Er wird erst nach Ende des Fallens gesetzt. Der normale Zyklusmechanismus speichert ihn beim Szenenwechsel und löscht ihn beim Zeitreset. Es wird kein zusätzlicher globaler Save-Bereich belegt.
 
 
-## Aktuelle Modellkonstruktion
+## Aktuelle Originalmodell-Anpassung
 
-`python3 tools/telepod/model_n64.py ASSET_DIRECTORY` erzeugt die aktuelle `pod.json` ohne Blender oder Originalarchiv. Sie ersetzt ausschließlich die automatisch reduzierte Kapsel. Die ringförmige Hülle, Rippen, Haube und Tür bestehen aus gleichmäßigen Umfangssegmenten. An der oberen Naht nutzen alle Teile dasselbe 36er-Raster, einschließlich des festen Türsturzes. Der Radius wird über das gemeinsame Höhenprofil bestimmt. Die Tür öffnet 112 Grad um ein seitliches Scharnier.
+`blender -b --disable-autoexec --python tools/telepod/bake_original.py -- SOURCE_BLEND OUTPUT_DIRECTORY` liest ausschließlich die gelieferte `telepod6.blend`. Die Quelle liegt unverändert in `assets/Telepod/source/telepod.zip`.
 
-`model_blender.py` erzeugt aus dieser Geometrie eine editierbare `telepod-n64.blend`, mit gesonderten mechanischen Teilen und einer keyframe-animierten Tür. Der alte `bake.py` beschreibt weiterhin die Herkunft der Fliege und den vorherigen, automatisch reduzierten Prototyp; er erzeugt nicht die aktuelle Kapsel.
+Das Skript erhält die sieben Originalteile und die Quellanimation, führt doppelte Punkte zusammen, vereinfacht annähernd ebene Flächen mit 24 Grad Toleranz (Materialgrenzen und offene Ränder bleiben geschützt) und entfernt konservativ vollständig verdeckte Dreiecke. Außen- und Innenansichten in geschlossener/geöffneter Originalpose bestimmen die Sichtbarkeit. Alle exportierten Positionen stammen aus der Quelle; neue Ersatzteile werden nicht konstruiert. Blender-Nodes liefern die wirklichen Materialfarben. Die N64-Palette verwendet Quellfarben, Rauheit und eine vereinfachte Glanzberechnung, damit die dunklen Originalmaterialien im Laden erkennbar bleiben.
 
-`test_model_n64.py PREVIOUS_BUILD NEW_BUILD ASSETS` prüft die gemeinsame obere Naht an der tatsächlichen N64-Rundung und vergleicht den kompilierten Interaktionscode, alle Fliegenmatrizen sowie Raum-/Kollisionsänderungen mit dem ausgelieferten Vorgänger.
+`test_original.py ASSET_DIRECTORY SOURCE_BLEND` prüft Quellhash, Eckpunktherkunft und 16 Silhouettenansichten. Die dafür benötigte `comparison-input.json` erzeugt der Bake im Ausgabeordner. `test_mechanics.py ORIGINAL_V1_BUILD NEW_BUILD` vergleicht den kompilierten Interaktionscode, die Raumänderungen und alle 784 gespeicherten Matrizen gegen die erste Fassung mit Originalmodell.
 
-`export.py DOCTOR_CORRECTION3 NEW_ROM PREVIOUS_TELEPOD_ROM` erzeugt zusätzlich das kleine N64-Korrekturupdate für die erste Telepod-Fassung. Die bisherigen stabilen Komplett- und Doctor-Updatepfade werden auf die neue Fassung aktualisiert. Der dritte optionale Parameter von `package.py` bestimmt den Namen der versionierten MP4-ZIP.
+`space.py` schafft erforderlichen zusammenhängenden ROM-Platz durch bytegleiche physische Verlegung gewöhnlicher DMA-Dateien. Der Plan nutzt ausschließlich vorher geprüft leere Lücken, erhält virtuelle Adressen und prüft jeden verlegten Inhalt. Die gesamte ROM-Inhaltsprüfung muß anschließend unveränderte Nutzdaten bestätigen.
+
+`export.py DOCTOR_CORRECTION3 NEW_ROM PREVIOUS_TELEPOD_ROM Telepod-Originalmodell` erstellt zusätzlich das Update von der zuletzt gelieferten N64-Neubau-ROM zur neuen Originalmodell-ROM. Der dritte optionale Parameter von `package.py` bestimmt den Namen der versionierten MP4-ZIP.
+
+Die früheren prozeduralen Kapsel-Generatoren und deren aktive Blender-Datei wurden entfernt. `bake.py` und `telepod-reduced.blend` beschreiben den ersten, verworfenen Reduktionsversuch am Original; aktuelle Eingabe ist die eingefrorene `pod.json` aus `bake_original.py` und `telepod-original-n64.blend`.

@@ -1,9 +1,65 @@
 {
+  "physicalRelocation": {
+    "files": [
+      {
+        "slot": 1009,
+        "oldPhysical": 22596880,
+        "newPhysical": 34041392,
+        "storedBytes": 129936
+      },
+      {
+        "slot": 1007,
+        "oldPhysical": 22543744,
+        "newPhysical": 47530720,
+        "storedBytes": 46384
+      },
+      {
+        "slot": 1006,
+        "oldPhysical": 22499216,
+        "newPhysical": 55841856,
+        "storedBytes": 44528
+      },
+      {
+        "slot": 1010,
+        "oldPhysical": 22726816,
+        "newPhysical": 48220512,
+        "storedBytes": 13776
+      },
+      {
+        "slot": 1008,
+        "oldPhysical": 22590128,
+        "newPhysical": 32366720,
+        "storedBytes": 6752
+      },
+      {
+        "slot": 1013,
+        "oldPhysical": 22749104,
+        "newPhysical": 42199488,
+        "storedBytes": 5104
+      },
+      {
+        "slot": 1011,
+        "oldPhysical": 22740592,
+        "newPhysical": 34465664,
+        "storedBytes": 4912
+      },
+      {
+        "slot": 1012,
+        "oldPhysical": 22745504,
+        "newPhysical": 34472416,
+        "storedBytes": 3600
+      }
+    ],
+    "freedVerifiedZeroSpan": [
+      22499216,
+      22754208
+    ]
+  },
   "files": {
     "1571": {
-      "raw": 247248,
-      "stored": 107632,
-      "physical": 34041392
+      "raw": 551296,
+      "stored": 254912,
+      "physical": 22499216
     },
     "1173": {
       "raw": 72432,
@@ -22,12 +78,12 @@
     }
   },
   "actor": {
-    "triangles": 5708,
+    "triangles": 14739,
     "textureTiles": 17,
-    "bytes": 195536,
+    "bytes": 499584,
     "tileSpan": 31,
     "sharedEdgeTexels": 1,
-    "degenerateTrianglesRemoved": 16,
+    "degenerateTrianglesRemoved": 971,
     "stitchedSourceEdges": 97,
     "insertedBoundaryPoints": 104,
     "info": 1408,
@@ -41,7 +97,7 @@
     },
     "profile": 1376,
     "base": 2162163712,
-    "overlayBytes": 247248,
+    "overlayBytes": 551296,
     "slot": 1571,
     "poses": 98,
     "bones": 8
@@ -1186,5 +1242,5 @@
       "flyZ": 72.0
     }
   ],
-  "romSHA256": "b5b391e80b95c0922eaca6f1e6bf4f76d0c418397963b1cf6035060d23ff00f6"
+  "romSHA256": "9eef08fbb47a996a68ecdb61945dce65024643345f32023d491ede2b5404ac03"
 }

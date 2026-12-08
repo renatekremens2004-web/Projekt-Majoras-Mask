@@ -1,0 +1,5 @@
+# Vorgabe für Modelle und Texturen
+
+Der Nutzer möchte keine KI-generierten Ersatzassets. Für dieses Projekt werden die gelieferten Originalmodelle verwendet und für das Spiel angepaßt: Skalierung, Geometriebereinigung, Reduktion, UV-/Materialkonvertierung, Rigging und Animationsübertragung dürfen am Original erfolgen. Ein geliefertes Modell soll nicht durch eine neu erfundene oder prozedural nachgebaute Ersatzform ersetzt werden.
+
+Für den Telepod ist die Quelle `assets/Telepod/source/telepod.zip`. Die aktuelle Anpassung und die Prüfungen ihrer Herkunft sind in `docs/Telepod-Kuriositaetenladen.md` verlinkt. Der vorherige prozedurale Kapsel-Neubau wurde auf Wunsch des Nutzers verworfen.

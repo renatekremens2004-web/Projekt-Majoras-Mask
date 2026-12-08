@@ -1,2 +1,0 @@
-PASS shell, lintel and dome share all 36 boundary positions at serialized vertex precision.
-PASS compiled interaction/drawing code, all 98 fly matrices, placement and furniture/collision changes match the released version.

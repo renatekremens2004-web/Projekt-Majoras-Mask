@@ -1,0 +1,1 @@
+PASS compiled interaction code, all 784 original mechanical/fly matrices, placement and room changes match the first source-model release exactly.

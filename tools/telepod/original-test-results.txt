@@ -1,0 +1,2 @@
+PASS all exported capsule corners derive from original source vertices; maximum transform round-trip error 1.0958714345172943e-05 game units.
+PASS silhouette overlap in 16 original/adapted closed/open views: minimum 0.984633238624995
