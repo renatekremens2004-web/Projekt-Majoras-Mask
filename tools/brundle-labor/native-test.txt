@@ -126,3 +126,14 @@ fehlgeschlagene Zuweisung.
 Der BPS-Komplettpatch ergibt auf der unveränderten PAL-Rev.-1-ROM dieselbe
 geprüfte 64-MiB-ROM mit SHA-256
 062ef41cb60f2a1d49520675deb8c744095c091e0c7f1b67c406e327aa60dffb.
+
+Hausplatz im Osten der Bergsiedlung
+
+Im Emulator wurde die gesamte Außenhülle mit Dach, Tür sowie Vorder- und
+Seitenwand in beiden Jahreszuständen aus derselben Außenperspektive
+aufgenommen. Im Winter liegt Schnee auf dem Dach.
+
+Beide Türen wurden mit dem Controller bedient. Nach dem Laborbesuch
+landete Link bei X=110, Z=65 vor dem neuen Haus. Beim zweiten Eintritt
+war der Quest-Ausgang erhalten. In beiden Durchläufen gab es bei
+8 MiB RDRAM keine fehlgeschlagenen Speicherzuweisungen.

@@ -22,7 +22,7 @@ ENTRANCE_TABLE = 0x120400
 CODE_VRAM = 0x800a5fe0
 WINTER = (0x50, 1438, 1439)
 SPRING = (0x5a, 1467, 1468)
-HOUSE_CENTER = (-680, 10, 20)
+HOUSE_CENTER = (180, 19, -120)
 HOUSE_SCALE = 7 / 9
 
 
@@ -32,7 +32,7 @@ def house_point(point):
 
 
 HOUSE_DOOR = house_point((-480, 28, 780))
-HOUSE_RETURN = (-750, 8, 205)
+HOUSE_RETURN = (110, 22, 65)
 
 
 def house_model(source):

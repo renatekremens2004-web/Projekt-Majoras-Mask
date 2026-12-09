@@ -1,12 +1,12 @@
 # Brundles Haus im Bergdorf
 
-Das Haus steht im spielbaren Quest-Build auf der ebenen Fläche westlich im Bergdorf. Der Hausursprung liegt bei `(-680, 10, 20)` in MM-Szeneneinheiten. Die Tür liegt bei `(-750, 10, 160)` und zeigt in Richtung `+Z`. In beiden Bergdorf-Versionen liegt der Boden unter dem Haus und im unmittelbaren Zugang auf Höhe 8. Die Außenhülle misst 70 Prozent des Ausgangsmodells und paßt auf die ebene Fläche.
+Das Haus steht auf einer ebenen, trockenen Fläche im östlichen Teil der Bergsiedlung abseits des Brückenzugangs. Der Hausursprung liegt bei `(180, 19, -120)` in MM-Szeneneinheiten. Die Tür liegt bei `(110, 19, 20)` und zeigt in Richtung `+Z`.
 
 Die Blender-Datei und `Platzierung.json` halten die frühere Platzierungsstudie fest. Der Quest-Build verschiebt und skaliert daraus das Haus und seine Winterauflage. Die Dachauflage wird nur im Winter gezeichnet und hat keine eigene Kollision.
 
 ## Spielbare Fassung
 
-Die Haustür öffnet mit **A**. Außen wird das Haus mit dem jeweiligen Bergdorf-Raum geladen. Beide Laborinstanzen verwenden dieselbe Raumdatei. Beim Verlassen steht Link bei `(-750, 8, 205)` vor dem Haus im Bergdorf-Zustand, aus dem er gekommen ist.
+Die Haustür öffnet mit **A**. Außen wird das Haus mit dem jeweiligen Bergdorf-Raum geladen. Beide Laborinstanzen verwenden dieselbe Raumdatei. Beim Verlassen steht Link bei `(110, 22, 65)` vor dem Haus im Bergdorf-Zustand, aus dem er gekommen ist.
 
 Im Labor läuft der Synth-Lead im 32-Sekunden-Loop. Das Terminal ist zwölf Prozent kleiner als im vorherigen Build. Seth mißt 62 Welteinheiten. Damit liegt er zwischen Joko mit 65 und Klaas mit rund 59. Beide Telepods messen einschließlich ihrer Kollision 75 Prozent der ursprünglichen Größe. Sie teilen sich ein Modell mit bereinigten Nähten und 23 Türposen. Die lebende Fliege hat rund 17 Welteinheiten Spannweite.
 
@@ -14,7 +14,7 @@ Seth eröffnet das Gespräch beim Betreten. Lehnt Link ab, kann er ihn später e
 
 Die Türen geben beim Fahren ein Metallgeräusch von sich und rasten am Ende hörbar ein. Nach der Bestätigung am Terminal steigt der Ton der Aufladung in Pod A an. Die Kamera folgt den originalen Blitz- und Funkenpartikeln zu Pod B. Dort hört man je nach Ausgang ein Warp-Geräusch oder einen Kurzschluß. Beim Fehlschlag ist die Entladung violett getönt.
 
-Der überarbeitete Komplettpatch ist für die unveränderte europäische Revision 1 (PAL). Die resultierende 64-MiB-ROM hat den SHA-256 `dcd32477e12aa994b08ee4839b79e195a1944420c254ecf301a2445df4aba322`. Der Kuriositätenladen verwendet weiterhin seinen wiederhergestellten Raum und den Business-Fisch.
+Der überarbeitete Komplettpatch ist für die unveränderte europäische Revision 1 (PAL). Die resultierende 64-MiB-ROM hat den SHA-256 `baf2d30bcf87b863285099f5f9971bc62a7898c569cc6809f32310068058e95a`. Der Kuriositätenladen verwendet weiterhin seinen wiederhergestellten Raum und den Business-Fisch.
 
 ### Build
 
