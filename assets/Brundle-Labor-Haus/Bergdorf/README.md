@@ -14,7 +14,7 @@ Seth eröffnet das Gespräch beim Betreten. Lehnt Link ab, kann er ihn später e
 
 Die Türen geben beim Fahren ein Metallgeräusch von sich und rasten am Ende hörbar ein. Nach der Bestätigung am Terminal steigt der Ton der Aufladung in Pod A an. Die Kamera folgt den originalen Blitz- und Funkenpartikeln zu Pod B. Dort hört man je nach Ausgang ein Warp-Geräusch oder einen Kurzschluß. Beim Fehlschlag ist die Entladung violett getönt.
 
-Der überarbeitete Komplettpatch ist für die unveränderte europäische Revision 1 (PAL). Die resultierende 64-MiB-ROM hat den SHA-256 `062ef41cb60f2a1d49520675deb8c744095c091e0c7f1b67c406e327aa60dffb`. Der Kuriositätenladen verwendet weiterhin seinen wiederhergestellten Raum und den Business-Fisch.
+Der überarbeitete Komplettpatch ist für die unveränderte europäische Revision 1 (PAL). Die resultierende 64-MiB-ROM hat den SHA-256 `dcd32477e12aa994b08ee4839b79e195a1944420c254ecf301a2445df4aba322`. Der Kuriositätenladen verwendet weiterhin seinen wiederhergestellten Raum und den Business-Fisch.
 
 ### Build
 

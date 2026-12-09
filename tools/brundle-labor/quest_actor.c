@@ -28,6 +28,7 @@ enum {
     AUTO_TALK = 1u << 16,
     ATTENTION = 1,
     COLLIDER = 0x170,
+    FLY_BUZZ = 0x384a,
 };
 
 typedef struct {
@@ -54,6 +55,7 @@ typedef struct {
 #define HasCamera(a) AT(int, a, 0x15c)
 #define OldFov(a) AT(float, a, 0x160)
 #define OldAmbient(a, i) AT(s16, a, 0x164 + (i) * 2)
+#define FlyBuzzing(a) AT(u8, a, 0x16b)
 #define MotorMoving(a) AT(u8, a, 0x16a)
 #define MotorOrChargeGain(a) AT(float, a, 0x16c)
 #define ChargePitch(a) AT(float, a, 0x19c)
@@ -99,6 +101,14 @@ INLINE int isWarping(int state) {
 INLINE void sfx(u8 *actor, u16 sound) {
     AT(u16, actor, 0x50) = sound;
     AT(u8, actor, 0x39) |= 1; // Route the sound through Actor_PlaySfx at this actor.
+}
+
+INLINE void stopFlyBuzz(u8 *actor) {
+    if (FlyBuzzing(actor)) {
+        // PAL Rev. 1 AudioSfx_StopByPosAndId also cancels queued requests.
+        FN(void (*)(void *, u16), 0x801a81e8)(actor + 0xec, FLY_BUZZ);
+        FlyBuzzing(actor) = 0;
+    }
 }
 
 INLINE void mixedSfx(u8 *actor, u16 sound, float *pitch, float *gain) {
@@ -449,7 +459,7 @@ void update(u8 *actor, u8 *play, QuestInfo *info) {
     } else if (role == FLY) {
         if (state == APPROACH_LIVE) {
             if (AT(u8, actor, COLLIDER + 0x11) & 2) {
-                transientSfx(actor, 0x38a3, 70);
+                stopFlyBuzz(actor);
                 saveStage(play, APPROACH_CLEAR);
                 Flags(actor) &= ~ATTENTION;
                 return;
@@ -471,11 +481,13 @@ void update(u8 *actor, u8 *play, QuestInfo *info) {
             focus(actor, 0);
             Flags(actor) |= ATTENTION;
             if (tick % 37 == 0) {
-                sfx(actor, 0x384a);
+                sfx(actor, FLY_BUZZ);
+                FlyBuzzing(actor) = 1;
             }
             FN(void (*)(void *, void *), 0x800e7bb8)(actor, actor + COLLIDER);
             FN(int (*)(void *, void *, void *), 0x800e2500)(play, play + 0x18884, actor + COLLIDER);
         } else {
+            stopFlyBuzz(actor);
             Flags(actor) &= ~ATTENTION;
         }
     } else if (role == POD_A) {
