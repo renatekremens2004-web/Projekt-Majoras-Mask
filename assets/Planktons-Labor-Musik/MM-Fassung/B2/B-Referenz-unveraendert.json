@@ -1,0 +1,8 @@
+{
+  "accepted_b_midi_unchanged": true,
+  "accepted_b_mp3_unchanged": true,
+  "mm_soundfont_unchanged": true,
+  "b_midi_sha256": "60950203e232692513ffa2b2628f9da7b724b35df85d0206be358d786812e2c2",
+  "b_mp3_sha256": "2f04a20ff05f348da8f3736ccfe7f230d22b35532baee3e0f6b3842f4e20b541",
+  "soundfont_sha256": "ba195830205077499d82f468913a997cc577b6d83857eb7a83d1cb65fda42510"
+}

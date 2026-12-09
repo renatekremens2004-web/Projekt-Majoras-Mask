@@ -51,4 +51,6 @@ python3 tools/plankton-music/render_preview.py /tmp/mm-labor-musik/Brundle-Labor
 
 ## Kräftigere Instrumentbesetzung
 
-Die anschließend angelegten Fassungen A/B unter `MM-Fassung/Kraftvoll` ersetzen die Instrumente sämtlicher sieben Stimmen und passen deren Balance an. A ist die aktuelle Labor-Arbeitsfassung, B eine anders besetzte Vergleichsfassung. Die erste MM-Fassung bleibt erhalten. Die dortige README beschreibt Programme, Lautstärken, unveränderte Noten und die aufeinander abgestimmten MP3-Pegel.
+Die anschließend angelegten Fassungen A/B unter `MM-Fassung/Kraftvoll` ersetzen die Instrumente sämtlicher sieben Stimmen und passen deren Balance an. B ist nach der Auswahl des Nutzers die aktuelle Labor-Arbeitsfassung; A bleibt als Vergleichsfassung erhalten. Die erste MM-Fassung bleibt erhalten. Die dortige README beschreibt Programme, Lautstärken, unveränderte Noten und die aufeinander abgestimmten MP3-Pegel.
+
+Die vom Nutzer bevorzugte Fassung ist inzwischen **B**. Sie ist als Labor-Arbeitsfassung eingetragen. Die separate, behutsam überarbeitete **B2** ändert nur zwei MM-Programme und deren Tracklautstärken; Noten, Notenlängen, Baß und Melodie bleiben erhalten. Siehe `assets/Planktons-Labor-Musik/MM-Fassung/B2/README.md`. B wird durch diese Hörprobe nicht ersetzt.

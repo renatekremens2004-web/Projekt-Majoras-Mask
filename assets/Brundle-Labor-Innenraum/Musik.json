@@ -1,9 +1,9 @@
 {
   "room_id": "brundle_lab",
-  "music_title": "Planktons Labor — MM, kräftige Besetzung A",
-  "midi": "assets/Planktons-Labor-Musik/MM-Fassung/Kraftvoll/Brundle-Labor-MM-Kraftvoll-A.mid",
+  "music_title": "Planktons Labor — MM, bevorzugte Besetzung B",
+  "midi": "assets/Planktons-Labor-Musik/MM-Fassung/Kraftvoll/Brundle-Labor-MM-Kraftvoll-B.mid",
   "soundfont_preview": "assets/Planktons-Labor-Musik/MM-Fassung/Majoras-Mask-Musikbank-3.sf2",
-  "preview_mp3": "media/Brundle-Labor-MM-Kraftvoll-A.mp3",
+  "preview_mp3": "media/Brundle-Labor-MM-Kraftvoll-B.mp3",
   "native_soundfont_id": 3,
   "bpm": 120,
   "ppqn": 48,
@@ -12,14 +12,21 @@
   "loop_seconds": 32,
   "scope": "inside_brundle_lab_only",
   "on_exit": "restore_destination_scene_music",
-  "status": "stronger_instrumentation_working_version; native_room_and_sequence_port_pending",
+  "status": "user_preferred_B_assigned; separate_B2_audition; native_room_and_sequence_port_pending",
   "native_sequence_file": null,
   "native_sequence_id": null,
-  "previous_midi": "assets/Planktons-Labor-Musik/MM-Fassung/Brundle-Labor-MM.mid",
-  "working_variant": "A",
+  "previous_midi": "assets/Planktons-Labor-Musik/MM-Fassung/Kraftvoll/Brundle-Labor-MM-Kraftvoll-A.mid",
+  "working_variant": "B",
   "alternative_variant": {
-    "variant": "B",
-    "midi": "assets/Planktons-Labor-Musik/MM-Fassung/Kraftvoll/Brundle-Labor-MM-Kraftvoll-B.mid",
-    "preview_mp3": "media/Brundle-Labor-MM-Kraftvoll-B.mp3"
+    "variant": "A",
+    "midi": "assets/Planktons-Labor-Musik/MM-Fassung/Kraftvoll/Brundle-Labor-MM-Kraftvoll-A.mid",
+    "preview_mp3": "media/Brundle-Labor-MM-Kraftvoll-A.mp3"
+  },
+  "user_preferred_variant": "B",
+  "refinement_candidate": {
+    "variant": "B2",
+    "midi": "assets/Planktons-Labor-Musik/MM-Fassung/B2/Brundle-Labor-MM-B2.mid",
+    "preview_mp3": "media/Brundle-Labor-MM-B2.mp3",
+    "status": "separate_audition; does_not_replace_accepted_b"
   }
 }

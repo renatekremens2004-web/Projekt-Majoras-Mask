@@ -24,7 +24,7 @@ Die MIDI-Dateien ohne `Zwei-Loops` enthalten einen 32-Sekunden-Loop bei 120 BPM.
 
 `revoice_strong.py` vergleicht sämtliche Note-on-/Note-off-Ereignisse einschließlich Kanal, Zeitpunkt, Tonhöhe und Velocity vor/nach der Umrüstung. Für A und B bestehen jeweils 635 Note-on- und 635 Note-off-Ereignisse. Es werden keine Stimmen oder Oktaven verdoppelt, keine neuen Schlagzeugnoten und keine zusätzlichen Samples ergänzt.
 
-A ist als aktuelle Arbeitsfassung in `assets/Brundle-Labor-Innenraum/Musik.json` hinterlegt, B als Alternative. Die vorige Fassung bleibt erhalten. Diese Hörproben sind weiterhin externe FluidSynth-Aufnahmen mit den Originalsamples; der native Raum-/Sequenzport und die exakten MM-Hüllkurven stehen noch aus.
+Nach der Auswahl des Nutzers ist B als aktuelle Arbeitsfassung in `assets/Brundle-Labor-Innenraum/Musik.json` hinterlegt, A als Alternative. Die separate B2-Hörprobe unter `../B2` ersetzt B nicht. Die vorige Fassung bleibt erhalten. Diese Hörproben sind weiterhin externe FluidSynth-Aufnahmen mit den Originalsamples; der native Raum-/Sequenzport und die exakten MM-Hüllkurven stehen noch aus.
 
 ## Reproduktion
 

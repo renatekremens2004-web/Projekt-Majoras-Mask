@@ -1,0 +1,42 @@
+{
+  "reference_b": "Brundle-Labor-MM-Kraftvoll-B.mp3",
+  "reference_loudness": {
+    "input_i": "-17.67",
+    "input_tp": "-1.92",
+    "input_lra": "4.00",
+    "input_thresh": "-28.07"
+  },
+  "b2_wav_loudness": {
+    "input_i": "-14.99",
+    "input_tp": "-0.64",
+    "input_lra": "2.40",
+    "input_thresh": "-25.02"
+  },
+  "mp3_passes": [
+    {
+      "gain_db": -2.6800000000000015,
+      "measured": {
+        "input_i": "-17.93",
+        "input_tp": "-3.57",
+        "input_lra": "2.40",
+        "input_thresh": "-27.96"
+      }
+    },
+    {
+      "gain_db": -2.4200000000000035,
+      "measured": {
+        "input_i": "-17.67",
+        "input_tp": "-3.32",
+        "input_lra": "2.40",
+        "input_thresh": "-27.70"
+      }
+    }
+  ],
+  "matched_to_b_within_lu": 0.0,
+  "full_mp3_decode_passed": true,
+  "eq_applied": false,
+  "compression_or_distortion_applied": false,
+  "duration_seconds": 66,
+  "external_soundfont_audition": true,
+  "emulator_recording": false
+}

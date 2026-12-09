@@ -68,4 +68,6 @@ blender --background --python tools/brundle-labor/verify_interior.py -- /tmp/bru
 
 Die MP3 demonstriert zwei vollständige Loops mit zwei Sekunden Ausklang. Sie wurde außerhalb des Spiels mit den extrahierten MM-Samples gerendert. Der native Raum, der N64-Sequenzexport und die Anbindung an einen freien BGM-Eintrag sind weiterhin ausstehend; die Zuordnung in `Musik.json` ist noch kein laufender ROM-Patch.
 
-Die Instrumentierung wurde anschließend in zwei kräftigeren Besetzungen A/B überarbeitet. `Musik.json` verweist auf A als aktuelle Arbeitsfassung und B als Alternative; Einzelheiten und der Vergleich zur ersten Fassung stehen unter `assets/Planktons-Labor-Musik/MM-Fassung/Kraftvoll/README.md`.
+Die Instrumentierung wurde anschließend in zwei kräftigeren Besetzungen A/B überarbeitet. `Musik.json` verweist nach der Auswahl des Nutzers auf B als aktuelle Arbeitsfassung und A als Alternative; Einzelheiten und der Vergleich zur ersten Fassung stehen unter `assets/Planktons-Labor-Musik/MM-Fassung/Kraftvoll/README.md`.
+
+Die vom Nutzer bevorzugte Fassung ist inzwischen **B**. Sie ist als Labor-Arbeitsfassung eingetragen. Die separate, behutsam überarbeitete **B2** ändert nur zwei MM-Programme und deren Tracklautstärken; Noten, Notenlängen, Baß und Melodie bleiben erhalten. Siehe `assets/Planktons-Labor-Musik/MM-Fassung/B2/README.md`. B wird durch diese Hörprobe nicht ersetzt.

@@ -1,0 +1,126 @@
+{
+  "baseline": "User-preferred B, unchanged",
+  "source_b_sha256": "60950203e232692513ffa2b2628f9da7b724b35df85d0206be358d786812e2c2",
+  "b2_midi_sha256": "ea0a79e58159fe106d15acda98c76ce71042631122efee91e8d10afe7f36aaf8",
+  "native_mm_font": 3,
+  "changed_channels": {
+    "3": {
+      "program_from": 4,
+      "program_to": 2,
+      "volume_from": 76,
+      "volume_to": 85
+    },
+    "5": {
+      "program_from": 6,
+      "program_to": 3,
+      "volume_from": 100,
+      "volume_to": 110
+    }
+  },
+  "edits": [
+    {
+      "tick": 0,
+      "channel": 3,
+      "kind": "track_volume",
+      "before": 76,
+      "after": 85
+    },
+    {
+      "tick": 864,
+      "channel": 3,
+      "kind": "program",
+      "before": 4,
+      "after": 2
+    },
+    {
+      "tick": 1536,
+      "channel": 3,
+      "kind": "program",
+      "before": 4,
+      "after": 2
+    },
+    {
+      "tick": 1920,
+      "channel": 3,
+      "kind": "program",
+      "before": 4,
+      "after": 2
+    },
+    {
+      "tick": 2304,
+      "channel": 3,
+      "kind": "program",
+      "before": 4,
+      "after": 2
+    },
+    {
+      "tick": 2688,
+      "channel": 3,
+      "kind": "program",
+      "before": 4,
+      "after": 2
+    },
+    {
+      "tick": 0,
+      "channel": 5,
+      "kind": "track_volume",
+      "before": 100,
+      "after": 110
+    },
+    {
+      "tick": 0,
+      "channel": 5,
+      "kind": "program",
+      "before": 6,
+      "after": 3
+    },
+    {
+      "tick": 768,
+      "channel": 5,
+      "kind": "program",
+      "before": 6,
+      "after": 3
+    },
+    {
+      "tick": 1536,
+      "channel": 5,
+      "kind": "program",
+      "before": 6,
+      "after": 3
+    },
+    {
+      "tick": 1920,
+      "channel": 5,
+      "kind": "program",
+      "before": 6,
+      "after": 3
+    },
+    {
+      "tick": 2304,
+      "channel": 5,
+      "kind": "program",
+      "before": 6,
+      "after": 3
+    },
+    {
+      "tick": 2688,
+      "channel": 5,
+      "kind": "program",
+      "before": 6,
+      "after": 3
+    }
+  ],
+  "every_note_on_and_off_matches_b": true,
+  "all_other_events_and_absolute_times_match_b": true,
+  "melody_bass_chords_intro_and_echo_preserved": true,
+  "note_count_per_loop": 635,
+  "loop_ticks": 3072,
+  "loop_seconds": 32,
+  "tempo_bpm": 120,
+  "preview_loops": 2,
+  "added_notes": 0,
+  "note_lengths_changed": false,
+  "pitch_bend_or_modulation_added": false,
+  "samples_added": false,
+  "native_game_integration": false
+}
