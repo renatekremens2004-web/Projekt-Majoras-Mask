@@ -210,7 +210,7 @@ def extend_collision(data, header, extra):
               pc+len(extra.polygons),0x02000000|ps,0x02000000|surfaces)
 
 
-def lab_collision():
+def lab_collision(pod_scale=1):
     collision = Collision()
     collision.quad((-200,0,-200),(-200,0,200),(200,0,200),(200,0,-200))
     collision.quad((-200,200,-200),(200,200,-200),(200,200,200),(-200,200,200))
@@ -220,8 +220,12 @@ def lab_collision():
     collision.quad((-200,0,200),(-130,0,200),(-130,200,200),(-200,200,200))
     collision.quad((-70,0,200),(200,0,200),(200,200,200),(-70,200,200))
     collision.quad((200,0,200),(-200,0,200),(-200,200,200),(200,200,200))
+    for x, left, right in ((-72, -57, 65), (118, -63, 59)):
+        collision.box(
+            (x + round(left * pod_scale), 0, -72 - round(61 * pod_scale)),
+            (x + round(right * pod_scale), round(128 * pod_scale), -72 + round(57 * pod_scale)),
+        )
     for lo,hi in [
-        ((-129,0,-133),(-7,128,-15)),((55,0,-133),(177,128,-15)), # pod bodies
         ((122,0,85),(187,31,185)),((-62,0,155),(-3,40,189)),((19,0,155),(80,40,189)),
         ((-194,0,64),(-147,69,161)),((-11,0,-190),(46,76,-149)), # terminal and power box
     ]:
@@ -229,7 +233,7 @@ def lab_collision():
     return collision
 
 
-def make_lab_scene(room_rom, exit_value, source):
+def make_lab_scene(room_rom, exit_value, source, pod_scale=1):
     scene = bytearray(8*11)
     room = append(scene,pack('>2I',*room_rom))
     spawn = append(scene,pack('>H6hH',0,-100,0,160,7,(180<<7)|127,127,0x0dff))
@@ -238,7 +242,7 @@ def make_lab_scene(room_rom, exit_value, source):
     _,_,ptr = get_command(source,0,0xf)
     _,count,_ = get_command(source,0,0xf)
     lighting = append(scene,source[ptr:ptr+count*22])
-    col = new_collision(scene,lab_collision())
+    col = new_collision(scene,lab_collision(pod_scale))
     ptr = lambda off: 0x02000000|off
     cmds = [command(0x15,0,0x0000007f),command(4,1,ptr(room)),command(3,0,ptr(col)),
             command(6,0,ptr(spawn_map)),command(7,0,2),command(0,1,ptr(spawn)),

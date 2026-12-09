@@ -96,23 +96,26 @@ def lab_room(geometry, fly):
 
 
 def overlay(builder, obj, models, dialogues, terminal_text):
+    # QuestInfo in quest_actor.c stores Seth, the fly, the door poses and the corpse.
+    assert len(models) == 7 + 5 + 23 + 1
     code, symbols = object_text(obj)
     text_end = (160 + len(code) + 15) & ~15
     data = bytearray(text_end)
     data[160:160 + len(code)] = code
     profile = append(data, bytes(32), 16)
-    info = append(data, pack(">26I", *models) + bytes(24) + pack(">H2x", terminal_text), 16)
+    model_table = pack(f">{len(models)}I", *models)
+    info = append(data, model_table + bytes(24) + pack(">H2x", terminal_text), 16)
     collider = bytearray(44)
     # Cylinder, player AC only, no attack or physical body shove.
     collider[:6] = bytes([0, 0, 0x09, 0, 0, 1])
     pack_into(">I", collider, 0x14, 0xFFFFFFFF)
     collider[0x1D] = 1
-    pack_into(">3h", collider, 0x20, 15, 26, -13)
+    pack_into(">3h", collider, 0x20, 10, 20, -10)
     data.extend(collider)
     for index, (text_id, script) in enumerate(dialogues):
         offset = append(data, script)
-        pack_into(">I", data, info + 104 + index * 4, offset - info)
-        pack_into(">H", data, info + 120 + index * 2, text_id)
+        pack_into(">I", data, info + len(model_table) + index * 4, offset - info)
+        pack_into(">H", data, info + len(model_table) + 16 + index * 2, text_id)
 
     vram = 0x80E00000
     for index, name in enumerate(("init", "destroy", "update", "draw")):
@@ -178,7 +181,7 @@ def install(builder, exterior_base, geometry, exterior, fly, actor):
                         pack_into(">2I", landscape, address, *exterior_vrom)
         write_scene(builder, scene, builder.place(scene_slot, landscape))
 
-        lab = make_lab_scene(lab_vrom, 0x1800 + (index << 4), rom.read(1172))
+        lab = make_lab_scene(lab_vrom, 0x1800 + (index << 4), rom.read(1172), pod_scale=geometry["pod_scale"])
         lab[6:8] = rom.read(lab_slot)[6:8]  # approved Synth-Lead audio settings
         write_scene(builder, lab_id, builder.place(lab_slot, lab))
     dialogues, terminal_text, bank = quest_dialogue.install(builder)

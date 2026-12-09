@@ -80,3 +80,23 @@ Quest-Zustände und stellte den ersten Tag wieder her.
 Die Quelldaten des wiederhergestellten Kuriositätenladens blieben
 bytegleich. Der BPS-Komplettpatch ergibt dieselbe geprüfte 64-MiB-ROM
 mit SHA-256 ce461808db706a3e2315861964a8140f66b83300ee70fdbabd8cb9a4c3523c73.
+
+Überarbeitete Teleportations-Quest
+
+Beide Ausgänge erneut mit normalen Controller-Eingaben im PAL-Emulator
+getestet, jeweils mit Verlassen und Wiederbetreten des Labors. Im Winter
+auch die Ablehnung und das erneute Ansprechen geprüft. Das Kokiri-Schwert
+trifft die verkleinerte Fliege. Der erfolgreiche Versuch zahlt 200 Rubine aus.
+
+Die gemeinsame Raumdatei umfaßt 332.160 Bytes (15.216 Bytes weniger).
+Das gemeinsam verwendete Pod-Modell enthält 2.484 Dreiecke (1.159 weniger).
+Die bestehenden Effektplätze belegen gleichzeitig bis zu fünf Blitze und
+neun Funken des nativen Partikelsystems. Nach der Szene standen im Labor
+bei beiden Ausgängen 8.352 Bytes mehr in der Zelda-Arena zur Verfügung.
+
+8 MiB RDRAM, jeweils null fehlgeschlagene Zuweisungen. Über den gesamten
+Durchlauf einschließlich Außenraum wurden mindestens 1.147.168 freie Bytes
+bei 3.550 Proben im Tauwetter und 1.257.744 bei 3.200 Proben im Winter gemessen.
+
+Der überarbeitete BPS-Komplettpatch ergibt dieselbe geprüfte 64-MiB-ROM
+mit SHA-256 0f3f3571e9d6e2c74d2b76e800586a6ade2c23f9bd10684f3787d7ead01dcf13.
