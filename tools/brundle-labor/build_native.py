@@ -73,7 +73,7 @@ def door(x, y, z, degrees, exit_index):
     return pack('>H3h3HH', 0x6005, x, y, z, rot | 7, (degrees << 7) | 127, rot | 127, 0x0381)
 
 
-def model(room, src, cache):
+def model(room, src, cache, segment=3, vertex_pack=None):
     groups = defaultdict(list)
     for name, corners in src['faces']:
         a, b, c = [v[:3] for v in corners]
@@ -82,7 +82,7 @@ def model(room, src, cache):
         if any(u[i]*v[j] != u[j]*v[i] for i, j in ((0,1),(0,2),(1,2))):
             groups[name].append(corners)
     calls = []
-    bptr = lambda addr: segment_ptr(3, addr)
+    bptr = lambda addr: segment_ptr(segment, addr)
     for name, faces in groups.items():
         rgba, _ = src['materials'][name]
         rgba = bytes.fromhex(rgba) if rgba is not None else bytes([255]) * 4096
@@ -97,9 +97,12 @@ def model(room, src, cache):
             (0xf5101000,0x00014050), (0xf2000000,0x0007c07c),
         ]
         for vertices, faces in batches(faces):
-            contents = b''.join(pack('>3hH2h4B',*v[:3],0,*v[3:5],*v[5:8],255) for v in vertices)
-            vs = append(room, contents, 16)
-            commands.append((0x01000000|(len(vertices)<<12)|(len(vertices)<<1),bptr(vs)))
+            if vertex_pack is None:
+                contents = b''.join(pack('>3hH2h4B',*v[:3],0,*v[3:5],*v[5:8],255) for v in vertices)
+                address = bptr(append(room, contents, 16))
+            else:
+                address = vertex_pack(vertices)
+            commands.append((0x01000000|(len(vertices)<<12)|(len(vertices)<<1),address))
             for i in range(0,len(faces),2):
                 first = tri_bits(*faces[i])
                 if i+1 == len(faces):
