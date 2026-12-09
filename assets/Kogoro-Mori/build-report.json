@@ -1,0 +1,20 @@
+{
+  "triangles": 4719,
+  "textureTiles": 26,
+  "bytes": 160984,
+  "tileSpan": 31,
+  "sharedEdgeTexels": 1,
+  "degenerateTrianglesRemoved": 40,
+  "stitchedSourceEdges": 85,
+  "insertedBoundaryPoints": 103,
+  "sourceTriangles": 3697,
+  "sourceHeight": 180.37108246215212,
+  "worldStandingHeight": 68,
+  "originalObjectBytes": 42436,
+  "meshLocation": "En_Ah overlay",
+  "messageIdsChanged": [
+    "0x28a6",
+    "0x28f3",
+    "0x28f6"
+  ]
+}

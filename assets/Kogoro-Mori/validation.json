@@ -1,0 +1,18 @@
+{
+  "baseSha256": "07046bfc6ef465aa8f59b113a18471675237d1cfc87db3093c8c917bdce68f6a",
+  "romSha256": "11fb0e245f73349061f9d05a4b9dc1943a050d0f77caafcdb699816903f4e56b",
+  "patchSha256": "cba01bf677ec737637029890f9975e62f574f1da6827bac1afdd909290747dd0",
+  "patchAppliesExactly": true,
+  "changedDmaFiles": [
+    2,
+    41,
+    46,
+    49,
+    571,
+    1047
+  ],
+  "overlaySlot": 571,
+  "otherDmaContentsUnchanged": true,
+  "nativeNpcLogicUnchanged": true,
+  "byteIdenticalRebuild": true
+}

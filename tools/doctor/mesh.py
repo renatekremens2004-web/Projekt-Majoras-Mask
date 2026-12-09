@@ -17,7 +17,7 @@ def clip(poly,axis,bound,greater):
 def edge_key(a,b):
  p,q=(tuple(round(x,6)for x in v[2:5])for v in[a,b])
  return (p,q)if p<q else(q,p)
-def edge_cuts(groups):
+def edge_cuts(groups,texture_sizes=None):
  edges=defaultdict(set);owners=defaultdict(list)
  for (mat,path),tris in groups.items():
   divisions=4 if mat=='Head'else 1 if mat in['Eye','Bowtie']else 2
@@ -27,8 +27,9 @@ def edge_cuts(groups):
     for axis in[0,1]:
      x,y=(min(1,max(0,v[axis]))for v in[a,b])
      if abs(y-x)<1e-12:continue
-     for k in range(1,divisions):
-      t=(k/divisions-x)/(y-x)
+     divisor=texture_sizes[mat][axis]//32 if texture_sizes and mat in texture_sizes else divisions
+     for k in range(1,divisor):
+      t=(k/divisor-x)/(y-x)
       if 1e-7<t<1-1e-7:own.add(round(t if forward else 1-t,7))
     edges[key].update(own);owners[key].append(own)
  return edges,sum(len(v)>1 and any(x!=v[0]for x in v[1:])for v in owners.values())
@@ -137,9 +138,9 @@ def tardis(root):
  result=convert({('Tardis',str(path/'tardis_.png')):faces},False)
  result[2].update(sourceTriangles=len(records),duplicateTrianglesRemoved=len(records)-len(unique),separatedFacePlanes=sum(r>0 for r in ranks.values()),maxDepthBiasWorld=max(ranks.values())/8)
  return result
-def convert(groups,rigged,shared_joints=True):
+def convert(groups,rigged,shared_joints=True,vertex_transform=None,texture_sizes=None):
  mesh=bytearray();parts=[];count=0;tiles=0;degenerate=0;inserted=0;vertices_shared={}
- edges,mismatched=edge_cuts(groups)if rigged else({},0)
+ edges,mismatched=edge_cuts(groups,texture_sizes)if rigged else({},0)
  if rigged:
   original=defaultdict(Counter)
   for tris in groups.values():
@@ -151,7 +152,7 @@ def convert(groups,rigged,shared_joints=True):
   mesh.extend(bytes(-len(mesh)%16));o=len(mesh);mesh.extend(raw);return o
  for (key,path),triangles in groups.items():
   size=(128,128)if key=='Head'else(32,32)if key in['Eye','Bowtie']else(64,64)
-  size=tuple(n//32*31 for n in size)
+  size=tuple(n//32*31 for n in (texture_sizes or {}).get(key,size))
   image=Image.open(path).convert('RGBA').resize(size,Image.Resampling.LANCZOS);w,h=image.size
   for tx in range(0,w,31):
    for ty in range(0,h,31):
@@ -206,8 +207,11 @@ def convert(groups,rigged,shared_joints=True):
      order=sorted(range(len(vertices)),key=lambda j:joints[j]);remap={old:new for new,old in enumerate(order)}
      tris=[tuple(remap[k]for k in tri)for tri in tris];vertices=[vertices[k]for k in order];joints=[joints[k]for k in order]
      raw=bytearray()
-     for v in vertices:
-      s,t,x,y,z,nx,ny,nz=v[:8];length=max(1e-6,(nx*nx+ny*ny+nz*nz)**.5)
+     for vertex_index,v in enumerate(vertices):
+      s,t,x,y,z,nx,ny,nz=v[:8]
+      if vertex_transform is not None:
+       (x,y,z),(nx,ny,nz)=vertex_transform(joints[vertex_index],(x,y,z),(nx,ny,nz))
+      length=max(1e-6,(nx*nx+ny*ny+nz*nz)**.5)
       raw+=pack('>3hH2h4B',round(x),round(y),round(z),0,round((s*w-tx)*32),round((t*h-ty)*32),*[round(n/length*127)&255 for n in[nx,ny,nz]],255)
      vo=add(raw)
      if rigged:
