@@ -1,8 +1,8 @@
 # Oggy in der Bergsiedlung
 
-Im Winter ersetzt Oggy den frierenden Don-Gero-Goronen an dessen ursprünglicher Position. Für die Zitterbewegung wird das mitgelieferte Mixamo-Rig verwendet. Das N64-Modell hat rund 1.000 Dreiecke und teilt die Geometrie zwischen allen Posen. Taja sagt, dass Oggy ziemlich hungrig aussieht, und übernimmt seine weiteren Dialoge.
+Im Winter ersetzt Oggy den frierenden Don-Gero-Goronen an dessen ursprünglicher Position. Für die Zitterbewegung wird das mitgelieferte Mixamo-Rig verwendet. Das N64-Modell hat rund 1.000 Dreiecke und teilt die Geometrie zwischen allen Posen. Taja sagt „Der Typ da sieht ganz schön hungrig aus.“ Sie übernimmt auch die weiteren Dialoge.
 
-Das mitgelieferte Hühnchen ersetzt das Modell des tragbaren Felsenfilets. Aufheben und Rollen verwenden den ursprünglichen Gegenstands-Akteur. Der Fütterungsablauf und die Belohnung verwenden weiterhin den nativen Quest-Akteur.
+Das mitgelieferte Hühnchen ersetzt das Modell des tragbaren Felsenfilets. Aufheben und Rollen verwenden den ursprünglichen Gegenstands-Akteur. In Goronenform kann Link das Hühnchen aufheben und zu Oggy bringen. Oggy schenkt ihm nach dem Essen die Don-Gero-Maske. Die Aufnahme zeigt das erste Gespräch, das Aufheben im Goronenschrein, die Übergabe und den Erhalt der Maske. Die Wege zwischen den Aufnahmeabschnitten sind geschnitten.
 
 ## Build
 

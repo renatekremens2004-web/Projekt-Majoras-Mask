@@ -18,7 +18,7 @@ from build import object_text
 
 BASE = 'baf2d30bcf87b863285099f5f9971bc62a7898c569cc6809f32310068058e95a'
 LINES = {
-    0xD5E: 'Oggy sieht ziemlich hungrig aus.',
+    0xD5E: 'Der Typ da sieht ganz schön hungrig aus.',
     0xD5F: 'Schau nach oben!',
     0xD60: 'Er zittert am ganzen Körper.',
     0xD61: 'Wir könnten ihm etwas zu essen bringen.',
@@ -36,7 +36,7 @@ LINES = {
     0xD6D: 'Er möchte dir etwas geben.',
     0xD6E: 'Oggy geht es dank dir wieder gut.',
     0xD6F: 'Schau, er hat ein Geschenk für dich!',
-    0xD70: 'Mit der Maske kannst du einen Froschchor dirigieren!',
+    0xD70: 'Oggy schenkt dir seine Don-Gero-Maske. Damit kannst du einen Froschchor dirigieren!',
     0xD71: 'Dazu müssen wir die Frösche erst finden.',
     0xD72: 'Oggy macht sich auf den Heimweg.',
     0xD73: 'Die Maske hast du schon.',
