@@ -12,9 +12,9 @@
   "loop_seconds": 32,
   "scope": "inside_brundle_lab_only",
   "on_exit": "restore_destination_scene_music",
-  "status": "user_preferred_B_assigned; separate_B2_audition; native_room_and_sequence_port_pending",
+  "status": "synth_lead_assigned_in_game; B_and_B2_preserved",
   "native_sequence_file": null,
-  "native_sequence_id": null,
+  "native_sequence_id": 103,
   "previous_midi": "assets/Planktons-Labor-Musik/MM-Fassung/Kraftvoll/Brundle-Labor-MM-Kraftvoll-A.mid",
   "working_variant": "B",
   "alternative_variant": {
@@ -28,5 +28,14 @@
     "midi": "assets/Planktons-Labor-Musik/MM-Fassung/B2/Brundle-Labor-MM-B2.mid",
     "preview_mp3": "media/Brundle-Labor-MM-B2.mp3",
     "status": "separate_audition; does_not_replace_accepted_b"
+  },
+  "selected_audition": {
+    "title": "Brundles Labor – Synth-Lead",
+    "file": "media/Brundle-Labor-MM-Synth-Lead.mp3",
+    "based_on": "B",
+    "status": "user_accepted; native_cartridge_stream",
+    "native_sample_rate_hz": 16000,
+    "native_channels": 1,
+    "native_codec": "N64 VADPCM"
   }
 }

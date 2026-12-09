@@ -1,0 +1,110 @@
+{
+  "status": "native_playable_and_blender_preview",
+  "scene": "Bergdorf",
+  "collision_source": "patches/Doctor-in-Termina-Korrektur3-Komplettpatch.bps",
+  "coordinates_in_mm_scene_units": true,
+  "origin_xyz": [
+    -390,
+    28,
+    600
+  ],
+  "source_scale": 0.9,
+  "door_threshold_xyz": [
+    -480,
+    28,
+    780
+  ],
+  "outdoor_return_anchor_xz": [
+    -480,
+    829
+  ],
+  "approach_centerline_xz": [
+    [
+      -480,
+      780
+    ],
+    [
+      -480,
+      925
+    ],
+    [
+      -715,
+      925
+    ]
+  ],
+  "approach_width": 70,
+  "winter_roof_snow": "separate, visual only",
+  "spring_roof_snow": false,
+  "interior_target": "brundle_lab",
+  "transition_actor_installed": true,
+  "variants": {
+    "winter": {
+      "scene_dma": 1438,
+      "room_dma": 1439,
+      "scene_sha256": "2b775567704ee018e804af397e464a4f468b5f82406907acfb611c8859d78f51",
+      "room_sha256": "ebc0c8d5f573d3fc70ed51c77266e8b85453e81a979dd544975c05fc65d5d385",
+      "samples_under_house": 8281,
+      "samples_on_approach": 1170,
+      "ground_y_under_house": [
+        -25.55,
+        26.85
+      ],
+      "step_to_threshold": 5.23,
+      "closest_existing_actor_to_footprint": 50.0,
+      "closest_existing_actor_to_approach": 90.0,
+      "samples_covered_by_water": 0,
+      "scene_id": "0x50"
+    },
+    "spring": {
+      "scene_dma": 1467,
+      "room_dma": 1468,
+      "scene_sha256": "dfca45b8fde87386c6149ff72db8c43b1018ca13a5494bb4c746674c1af78fe0",
+      "room_sha256": "608c327d49455af5232f67dfb5e0f3c2e17d9e47642b666b388ac3e56feebe2a",
+      "samples_under_house": 8281,
+      "samples_on_approach": 1170,
+      "ground_y_under_house": [
+        -21.41,
+        26.8
+      ],
+      "step_to_threshold": 6.29,
+      "closest_existing_actor_to_footprint": 50.0,
+      "closest_existing_actor_to_approach": 90.0,
+      "samples_covered_by_water": 0,
+      "scene_id": "0x5A"
+    }
+  },
+  "rotation": {
+    "degrees": 90,
+    "maps_local_positive_x_to_scene": "+Z"
+  },
+  "landing": {
+    "min_xyz": [
+      -525,
+      14,
+      779
+    ],
+    "max_xyz": [
+      -435,
+      27,
+      832
+    ]
+  },
+  "native_entry": {
+    "winter": "0x1600",
+    "spring": "0x1610"
+  },
+  "native_exit": {
+    "winter": "0x1800",
+    "spring": "0x1810"
+  },
+  "native_interior_scene": {
+    "winter_return": "0x31",
+    "spring_return": "0x3A",
+    "shared_room_dma": 1579
+  },
+  "native_return_xyz": [
+    -480,
+    27,
+    823
+  ]
+}

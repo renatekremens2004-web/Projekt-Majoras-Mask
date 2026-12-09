@@ -1,0 +1,82 @@
+Mupen64Plus-Next, GLideN64, PAL 50 Hz. Human Link, Tag 1.
+Nur der erste Arealeinstieg wurde als Testbedingung gesetzt. Ein- und Austritte danach erfolgten mit normalen Controller-Eingaben.
+
+Winter
+SYSTEM RAM 8388608
+OUTSIDE f=511 ARENA 1ec980 nodes=68 free=1265728 largest=1254880 failures=0 roomBuffer=75796 objects=18 previousRoom=-1
+INSIDE f=809 ARENA 1ec980 nodes=9 free=1477376 largest=1477376 failures=0 roomBuffer=161400 objects=3 previousRoom=-1
+RETURN f=1126 position=-480.0,27.0,823.0 ARENA 1ec980 nodes=68 free=1265728 largest=1254880 failures=0 roomBuffer=75796 objects=18 previousRoom=-1
+INSIDE f=1505 ARENA 1ec980 nodes=9 free=1477376 largest=1477376 failures=0 roomBuffer=161400 objects=3 previousRoom=-1
+RETURN f=1822 position=-480.0,27.0,823.0 ARENA 1ec980 nodes=68 free=1265728 largest=1254880 failures=0 roomBuffer=75796 objects=18 previousRoom=-1
+INSIDE f=2201 ARENA 1ec980 nodes=9 free=1477376 largest=1477376 failures=0 roomBuffer=161400 objects=3 previousRoom=-1
+RETURN f=2518 position=-480.0,27.0,823.0 ARENA 1ec980 nodes=68 free=1265728 largest=1254880 failures=0 roomBuffer=75796 objects=18 previousRoom=-1
+RESULT loops=3 visits=3
+MEMORY samples=1385 min_free=1259280 min_contiguous=1254880 max_room=161400 allocation_failure_frames=0
+
+Tauwetter
+SYSTEM RAM 8388608
+OUTSIDE f=512 ARENA 1ec980 nodes=95 free=1164352 largest=1164352 failures=0 roomBuffer=151636 objects=22 previousRoom=-1
+INSIDE f=811 ARENA 1ec980 nodes=9 free=1477376 largest=1477376 failures=0 roomBuffer=161400 objects=3 previousRoom=-1
+RETURN f=1150 position=-480.0,27.0,823.0 ARENA 1ec980 nodes=95 free=1164352 largest=1164352 failures=0 roomBuffer=151636 objects=22 previousRoom=-1
+INSIDE f=1530 ARENA 1ec980 nodes=9 free=1477376 largest=1477376 failures=0 roomBuffer=161400 objects=3 previousRoom=-1
+RETURN f=1848 position=-480.0,27.0,823.0 ARENA 1ec980 nodes=95 free=1164352 largest=1164352 failures=0 roomBuffer=151636 objects=22 previousRoom=-1
+INSIDE f=2228 ARENA 1ec980 nodes=9 free=1477376 largest=1477376 failures=0 roomBuffer=161400 objects=3 previousRoom=-1
+RETURN f=2567 position=-480.0,27.0,823.0 ARENA 1ec980 nodes=95 free=1164352 largest=1164352 failures=0 roomBuffer=151636 objects=22 previousRoom=-1
+RESULT loops=3 visits=3
+MEMORY samples=1400 min_free=1164352 min_contiguous=1164352 max_room=161400 allocation_failure_frames=0
+
+Beide BPS-Pfade erneut angewendet und bytegleich mit der getesteten ROM verglichen.
+
+1.568 bestehende aktive DMA-Dateiinhalte bytegleich. Geändert: Header, DMA-Tabelle, Code-Daten sowie je eine Szene und ein Raum pro Bergdorf-Zustand. Drei neue DMA-Dateien.
+
+CIC-Prüfsumme erneut berechnet und bytegleich verifiziert.
+
+Synth-Lead und wiederhergestellter Kuriositätenladen
+
+Der Synth-Lead verwendet Sekunden 32 bis 64 der freigegebenen Stereomischung.
+Der PAL-Test liest die 288.000 Byte VADPCM direkt von der Cartridge.
+Der 16-kHz-Monostream ist in beiden Laborvarianten aktiv. Der Spielton
+wiederholt sich im Emulator nach 32,005 Sekunden. Der Vergleich mit der
+Mischung ergibt eine Korrelation von 0,98 bis 0,99 über mehrere Zeitfenster.
+Nach dem Verlassen übernimmt die Bergsiedlung wieder ihre eigene Musik.
+
+Die Szene und der vordere Raum des Kuriositätenladens sind bytegleich mit
+dem Projektstand vor dem Telepod-Einbau. Beim Test nachts war ein aktiver
+Business-Fisch vorhanden und kein Telepod-Akteur geladen.
+
+Zwei Ein- und Austritte je Bergdorf-Variante mit der endgültigen ROM.
+Winter: mindestens 1.259.280 Byte freie Zelda-Arena, null fehlgeschlagene Zuweisungen.
+Tauwetter: mindestens 1.164.352 Byte freie Zelda-Arena, null fehlgeschlagene Zuweisungen.
+Der BPS-Komplettpatch wurde auf die unveränderte PAL-Rev.-1-ROM angewendet
+und bytegleich mit der getesteten ROM verglichen.
+
+Teleportations-Quest
+
+Der Bauplatz bei (-680, 10, 20) zeigt in beiden Varianten unter dem Haus
+und dem unmittelbaren Zugang eine ebene, trockene Kollision auf Y=8.
+Die Tür liegt bei (-750, 10, 160). Der Rückweg führt zu (-750, 8, 205).
+Das Terminal ist um 12 Prozent verkleinert. Seths Standpose ist 62
+Welteinheiten hoch, zwischen Joko (65) und Klaas (rund 59).
+
+Mupen64Plus-Next, GLideN64, PAL 50 Hz, deutsche Sprache, 8 MiB RDRAM.
+Der erste Einstieg wurde als Testbedingung gesetzt. Dialogauswahl, Treffer,
+Terminal und Türen nutzten normale Controller-Eingaben.
+
+Winter: Ablehnung, erneutes Gespräch, Fliege am Leben gelassen, Start
+am Terminal nach dem Schließen von Pod A. Brundlefliege und Tajas Reaktion
+geprüft. Beim nächsten Eintritt war die Brundlefliege weiterhin da.
+3.051 Speicherproben, mindestens 1.260.480 Bytes frei, null fehlgeschlagene Zuweisungen.
+
+Tauwetter: Fliege per Kokiri-Schwert vor dem Einstieg getroffen.
+Seth kam aus Pod B. Nach der Belohnung erreichte der Geldbeutel 200 Rubine.
+Das nächste Gespräch brachte keine zweite Auszahlung. Beim Wiederbetreten
+standen weiterhin 200 Rubine im Geldbeutel und Seth blieb bei Pod B.
+3.361 Speicherproben, mindestens 1.147.168 Bytes frei, null fehlgeschlagene Zuweisungen.
+
+Zyklus: Die native Reset-Routine wurde nach einem Lauf an ihrem
+Einstiegspunkt nach der Liedbestätigung ausgelöst. Sie löschte beide
+Quest-Zustände und stellte den ersten Tag wieder her.
+
+Die Quelldaten des wiederhergestellten Kuriositätenladens blieben
+bytegleich. Der BPS-Komplettpatch ergibt dieselbe geprüfte 64-MiB-ROM
+mit SHA-256 ce461808db706a3e2315861964a8140f66b83300ee70fdbabd8cb9a4c3523c73.
