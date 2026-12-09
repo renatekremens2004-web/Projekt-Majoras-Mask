@@ -13,10 +13,16 @@ enum {
     WARP_END = 124,
     FIRST_WALK_TICK = 78,
     DOOR_OPEN_TICK = ENTRY_TICK - 54,
+    A_OPEN_DURATION = 31,
     DOOR_CLOSE_TICK = ENTRY_TICK + 16,
     POD_OPEN_POSE = 22,
+    TRANSFER_TICK = 39,
+    RECEIVE_TICK = 57,
     POD_B_OPEN_TICK = 66,
+    B_OPEN_DURATION = 20,
     POD_B_EXIT_TICK = 79,
+    CORPSE_FALL_TICK = POD_B_EXIT_TICK + 6,
+    CORPSE_FALL_DURATION = 25,
     STAGE_SHIFT = 24,
     APPROVED = 1u << 28,
     AUTO_TALK = 1u << 16,
@@ -48,6 +54,11 @@ typedef struct {
 #define HasCamera(a) AT(int, a, 0x15c)
 #define OldFov(a) AT(float, a, 0x160)
 #define OldAmbient(a, i) AT(s16, a, 0x164 + (i) * 2)
+#define MotorMoving(a) AT(u8, a, 0x16a)
+#define MotorOrChargeGain(a) AT(float, a, 0x16c)
+#define ChargePitch(a) AT(float, a, 0x19c)
+#define TransientGain(a) AT(float, a, 0x1a0)
+#define StopGain(a) AT(float, a, 0x1a4)
 #define Shadow(a) AT(u32, a, 0xc8)
 #define Switches(p) AT(u32, p, 0x1e5c)
 #define CycleSwitches(scene) AT(u32, SAVE, 0x3f68 + (scene) * 0x14 + 8)
@@ -88,6 +99,29 @@ INLINE int isWarping(int state) {
 INLINE void sfx(u8 *actor, u16 sound) {
     AT(u16, actor, 0x50) = sound;
     AT(u8, actor, 0x39) |= 1; // Route the sound through Actor_PlaySfx at this actor.
+}
+
+INLINE void mixedSfx(u8 *actor, u16 sound, float *pitch, float *gain) {
+    // AudioSfx_PlaySfx reads the gain until the sound ends. Use actor storage
+    // so the hum, movement and one-shot sounds can be mixed independently.
+    FN(void (*)(u16, void *, int, float *, float *, void *), 0x801a6bbc)(
+        sound, actor + 0xec, 4, pitch, gain, (void *)0x801d3de8);
+}
+
+INLINE void transientSfx(u8 *actor, u16 sound, int gain) {
+    TransientGain(actor) = flt(gain) / flt(100);
+    mixedSfx(actor, sound, (float *)0x801d3de0, &TransientGain(actor));
+}
+
+INLINE void doorSfx(u8 *actor, int moving, int latching) {
+    if (moving) {
+        MotorOrChargeGain(actor) = flt(43) / flt(100);
+        mixedSfx(actor, 0x2036, (float *)0x801d3de0, &MotorOrChargeGain(actor)); // Metal slide loop
+    } else if (MotorMoving(actor)) {
+        StopGain(actor) = flt(latching ? 72 : 54) / flt(100);
+        mixedSfx(actor, 0x2837, (float *)0x801d3de0, &StopGain(actor)); // Metal stop
+    }
+    MotorMoving(actor) = moving;
 }
 
 INLINE void focus(u8 *actor, int height) {
@@ -241,20 +275,14 @@ INLINE void cutscene(u8 *actor, u8 *play, int tick) {
         int side = tick & 1 ? 1 : -1;
         lightning(play, -72 + side * 23, 45 + tick % 17, -15, 35 + tick / 2, side * 0x1600, 0, 0);
         sparkles(play, -72, 35, 25, tick, 0);
-    } else if (tick >= 39 && tick <= 57 && tick % 6 == 3) {
-        int x = lerp(-65, 103, tick - 39, 18);
+    } else if (tick >= TRANSFER_TICK && tick <= RECEIVE_TICK && tick % 6 == 3) {
+        int x = lerp(-65, 103, tick - TRANSFER_TICK, RECEIVE_TICK - TRANSFER_TICK);
         lightning(play, x, 72, -20, 69, -0x3a00, 1, 0);
         sparkles(play, x, 54, 38, tick, 0);
     } else if (tick == 58 || tick == 64 || tick == 72 || tick == 81) {
         lightning(play, 97, 63, -13, tick < 70 ? 66 : 38, 0x2900, 0, fault);
         lightning(play, 135, 49, -10, 48, -0x1300, 0, fault);
         sparkles(play, 118, 24, 35, tick, fault);
-    }
-
-    if (tick == 39) {
-        sfx(actor, 0x28e1); // Electric explosion
-    } else if (tick == 61 && fault) {
-        sfx(actor, 0x282e); // Lightning
     }
 }
 
@@ -410,7 +438,7 @@ void update(u8 *actor, u8 *play, QuestInfo *info) {
                     actor, play, open, 0, actor + 0x148);
                 Tick(seth) = 0;
                 saveStage(play, state == SEALED_LIVE ? WARP_LIVE : WARP_CLEAR);
-                sfx(actor, 0x289e);
+                sfx(actor, 0x4808); // Terminal confirmation
             } else if (usable(play)) {
                 AT(u16, actor, 0x116) = info->terminalText;
                 offer(actor, play, 65, 0);
@@ -421,7 +449,7 @@ void update(u8 *actor, u8 *play, QuestInfo *info) {
     } else if (role == FLY) {
         if (state == APPROACH_LIVE) {
             if (AT(u8, actor, COLLIDER + 0x11) & 2) {
-                sfx(actor, 0x38a3);
+                transientSfx(actor, 0x38a3, 70);
                 saveStage(play, APPROACH_CLEAR);
                 Flags(actor) &= ~ATTENTION;
                 return;
@@ -451,33 +479,36 @@ void update(u8 *actor, u8 *play, QuestInfo *info) {
             Flags(actor) &= ~ATTENTION;
         }
     } else if (role == POD_A) {
-        if (isWarping(state) && tick == 13) {
-            sfx(actor, 0x2847); // Gathering light
-        } else if (isWarping(state) && tick >= 21 && tick <= 40) {
-            sfx(actor, 0x20ed); // Tower energy, sustained until discharge
-        } else if (isWarping(state) && tick == 41) {
-            sfx(actor, 0x28a6); // Warp in
-        } else if (isApproaching(state) && tick == DOOR_OPEN_TICK) {
-            sfx(actor, 0x2859);
-        } else if (isSealed(state) && tick == SEALED_TICK - 2) {
-            sfx(actor, 0x285a);
+        int opening = isApproaching(state) && tick >= DOOR_OPEN_TICK && tick < DOOR_OPEN_TICK + A_OPEN_DURATION;
+        int closing = isSealed(state) && tick >= DOOR_CLOSE_TICK && tick < SEALED_TICK;
+        doorSfx(actor, opening || closing, isSealed(state));
+        if (isWarping(state) && tick >= 16 && tick < TRANSFER_TICK) {
+            ChargePitch(actor) = eased(79, 112, tick - 16, TRANSFER_TICK - 16) / flt(100);
+            MotorOrChargeGain(actor) = eased(28, 64, tick - 16, TRANSFER_TICK - 16) / flt(100);
+            mixedSfx(actor, 0x20ed, &ChargePitch(actor), &MotorOrChargeGain(actor)); // Tower energy loop
+        } else if (isWarping(state) && tick == TRANSFER_TICK) {
+            transientSfx(actor, 0x28e1, 49); // Electric discharge at the sending pod
         }
-    } else if (role == POD_B && isWarping(state)) {
-        if (tick == 56) {
-            sfx(actor, 0x28a7); // Warp out
-        } else if (tick == POD_B_OPEN_TICK) {
-            sfx(actor, 0x2859);
-        } else if (tick == POD_B_OPEN_TICK + 20) {
-            sfx(actor, 0x2837);
+    } else if (role == POD_B) {
+        doorSfx(actor, isWarping(state) && tick >= POD_B_OPEN_TICK && tick < POD_B_OPEN_TICK + B_OPEN_DURATION, 0);
+        if (isWarping(state) && tick == RECEIVE_TICK) {
+            if (state == WARP_LIVE) {
+                transientSfx(actor, 0x28e1, 61); // The receiving pod shorts out
+            } else {
+                transientSfx(actor, 0x28a7, 62); // Warp out at the receiving pod
+            }
         }
     } else if (role == CORPSE) {
         if (state == WARP_LIVE || state == FAILED || state == FAILURE_SEEN) {
-            int fall = state == WARP_LIVE ? tick - (POD_B_EXIT_TICK + 6) : 25;
-            float travel = phase(fall, 25);
+            int fall = state == WARP_LIVE ? tick - CORPSE_FALL_TICK : CORPSE_FALL_DURATION;
+            float travel = phase(fall, CORPSE_FALL_DURATION);
             setPosition(actor, 118, 0, -40);
             Y(actor) = flt(25) * (flt(1) - travel * travel);
             Z(actor) += flt(81) * travel;
             focus(actor, 22);
+            if (state == WARP_LIVE && fall == CORPSE_FALL_DURATION) {
+                transientSfx(actor, 0x28d5, 65); // Impact as the body reaches the floor
+            }
             if (state == FAILED) {
                 updateTalk(actor, play, info, TATL, 1);
             }
@@ -507,19 +538,19 @@ void draw(u8 *actor, u8 *play, QuestInfo *info) {
             model = info->seth[pose];
         }
     } else if (role == POD_A) {
-        int open = isApproaching(state) ? integer(eased(0, POD_OPEN_POSE, tick - DOOR_OPEN_TICK, 31)) : 0;
+        int open = isApproaching(state) ? integer(eased(0, POD_OPEN_POSE, tick - DOOR_OPEN_TICK, A_OPEN_DURATION)) : 0;
         if (isSealed(state)) {
             open = integer(eased(POD_OPEN_POSE, 0, tick - DOOR_CLOSE_TICK, SEALED_TICK - DOOR_CLOSE_TICK));
         }
         model = info->pod[open];
     } else if (role == POD_B) {
-        int open = isWarping(state) ? integer(eased(0, POD_OPEN_POSE, tick - POD_B_OPEN_TICK, 20))
+        int open = isWarping(state) ? integer(eased(0, POD_OPEN_POSE, tick - POD_B_OPEN_TICK, B_OPEN_DURATION))
                                     : state >= FAILED ? POD_OPEN_POSE : 0;
         model = info->pod[open];
     } else if (role == FLY && state == APPROACH_LIVE) {
         FN(void (*)(void *, u32), 0x800bdd44)(play, info->fly[0]);
         model = info->fly[1 + (tick & 3)];
-    } else if (role == CORPSE && ((state == WARP_LIVE && tick >= POD_B_EXIT_TICK + 6) ||
+    } else if (role == CORPSE && ((state == WARP_LIVE && tick >= CORPSE_FALL_TICK) ||
                                 state == FAILED || state == FAILURE_SEEN)) {
         model = info->corpse;
     }

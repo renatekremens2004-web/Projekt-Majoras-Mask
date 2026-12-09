@@ -32,7 +32,7 @@ def material_info(material):
     return None, rgb(color)
 
 
-def bake(objects, depsgraph, use_exterior_coords=False, simplify=False, units=50):
+def bake(objects, depsgraph, use_exterior_coords=False, simplify=False, units=50, quantize=True):
     materials, faces = {}, []
     for obj in objects:
         if simplify and len(obj.data.polygons) > 500:
@@ -53,7 +53,9 @@ def bake(objects, depsgraph, use_exterior_coords=False, simplify=False, units=50
             for index in triangle.loops:
                 vert = mesh.vertices[mesh.loops[index].vertex_index]
                 x, y, z = evaluated.matrix_world @ vert.co
-                point = [round(x * units), round(z * units), round(-y * units)]
+                point = [x * units, z * units, -y * units]
+                if quantize:
+                    point = [round(value) for value in point]
                 if use_exterior_coords:
                     point[0] -= 390
                     point[2] += 600

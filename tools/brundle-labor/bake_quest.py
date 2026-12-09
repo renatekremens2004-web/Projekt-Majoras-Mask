@@ -13,9 +13,9 @@ from bake_native import ASSETS, bake
 SETH_HEIGHT = 62
 SETH_ORIGIN = (-95, 0, 80)
 POD_ORIGIN = (-72, 0, -72)
-POD_SCALE = 0.8
+POD_SCALE = 0.75
 POD_POSES = 23
-POD_DECIMATION = (0.145, 0.155, 0.135, 0.67, 0.67, 0.67, 1)
+POD_DECIMATION = (0.175, 0.18, 0.16, 0.66, 0.66, 0.66, 1)
 
 
 def localize(geometry, origin, scale=1):
@@ -29,17 +29,18 @@ def bake_pod(pods, graph):
     parts = []
     for pod, ratio in zip(pods, POD_DECIMATION):
         if ratio < 1:
+            weld = pod.modifiers.new("Join duplicate pod seam vertices", "WELD")
+            weld.merge_threshold = 0.004
             modifier = pod.modifiers.new("N64 pod triangle budget", "DECIMATE")
             modifier.ratio = ratio
             graph.update()
-        part = localize(bake([pod], graph), POD_ORIGIN, POD_SCALE)
-        # Retain the indicator colors. Cool the formerly blown-out window
-        # and lift the charcoal shell so the open door is easier to read.
+        part = localize(bake([pod], graph, quantize=False), POD_ORIGIN, POD_SCALE)
+        # Keep the display lamps distinct from the cooler smoked glass and the steel frame.
         for material, face in part["faces"]:
             if material in ("Material_2_001", "Material_4"):
-                tint = (0.53, 0.66, 0.76)
+                tint = (0.45, 0.60, 0.69)
             elif part["materials"][material][1] == [43, 43, 43]:
-                tint = (1.22, 1.27, 1.31)
+                tint = (1.47, 1.55, 1.64)
             else:
                 continue
             for vertex in face:

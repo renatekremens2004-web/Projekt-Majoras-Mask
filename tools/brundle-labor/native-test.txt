@@ -100,3 +100,29 @@ bei 3.550 Proben im Tauwetter und 1.257.744 bei 3.200 Proben im Winter gemessen.
 
 Der überarbeitete BPS-Komplettpatch ergibt dieselbe geprüfte 64-MiB-ROM
 mit SHA-256 0f3f3571e9d6e2c74d2b76e800586a6ade2c23f9bd10684f3787d7ead01dcf13.
+
+Feinschliff der Telepods
+
+Die gemeinsame Raumdatei umfaßt 335.712 Bytes. Das geschweißte Pod-Modell
+hat 2.568 Dreiecke und wird für beide Pods verwendet. Die Kollisionskörper
+sind im gleichen Verhältnis verkleinert. Die Türanimation verwendet
+weiterhin 23 Posen. Der komplette Build benötigt 8 MiB RDRAM.
+
+Die Audioanforderungen wurden im PAL-Emulator geprüft. Sie enthalten das
+Metallgleiten während der Türbewegung, den Anschlag, die ansteigende
+Aufladung und die versetzten Geräusche für Senden und Empfang. Die
+aufgezeichnete PCM-Spur beider Varianten erreicht kein digitales Clipping.
+Der Synth-Lead und die wiederhergestellten Ladendaten sind bytegleich.
+
+Beide Ausgänge wurden vom Bergdorf aus mit Controller-Eingaben gespielt.
+Die Aufnahmen zeigen alle Dialoge und Laufwege bis zum erneuten Betreten
+des Labors in PAL-Spielgeschwindigkeit. Nach der Rückkehr blieben das
+jeweilige Ergebnis sowie die 200 Rubine im Erfolgsfall erhalten.
+
+Die kleinste freie Zelda-Arena über den gesamten Ablauf lag bei
+1.147.168 Bytes im Tauwetter und 1.260.480 Bytes im Winter. Es gab keine
+fehlgeschlagene Zuweisung.
+
+Der BPS-Komplettpatch ergibt auf der unveränderten PAL-Rev.-1-ROM dieselbe
+geprüfte 64-MiB-ROM mit SHA-256
+062ef41cb60f2a1d49520675deb8c744095c091e0c7f1b67c406e327aa60dffb.
