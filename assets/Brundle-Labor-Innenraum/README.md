@@ -67,3 +67,5 @@ blender --background --python tools/brundle-labor/verify_interior.py -- /tmp/bru
 `Musik.json` weist dem Labor die Majora’s-Mask-Fassung von Planktons Laborthema zu. Sie benutzt die ursprünglichen Klangdaten der MM-Musikbank 3 aus der vorhandenen PAL-ROM: sieben Stimmen, 120 BPM und ein 32-Sekunden-Loop. Beim Verlassen soll die Musik des Zielortes wieder übernommen werden. MIDI, Instrumentzuordnung und Quellenbeleg liegen unter `assets/Planktons-Labor-Musik/MM-Fassung`.
 
 Die MP3 demonstriert zwei vollständige Loops mit zwei Sekunden Ausklang. Sie wurde außerhalb des Spiels mit den extrahierten MM-Samples gerendert. Der native Raum, der N64-Sequenzexport und die Anbindung an einen freien BGM-Eintrag sind weiterhin ausstehend; die Zuordnung in `Musik.json` ist noch kein laufender ROM-Patch.
+
+Die Instrumentierung wurde anschließend in zwei kräftigeren Besetzungen A/B überarbeitet. `Musik.json` verweist auf A als aktuelle Arbeitsfassung und B als Alternative; Einzelheiten und der Vergleich zur ersten Fassung stehen unter `assets/Planktons-Labor-Musik/MM-Fassung/Kraftvoll/README.md`.

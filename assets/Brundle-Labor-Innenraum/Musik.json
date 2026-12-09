@@ -1,9 +1,9 @@
 {
   "room_id": "brundle_lab",
-  "music_title": "Planktons Labor — Majora’s-Mask-Fassung",
-  "midi": "assets/Planktons-Labor-Musik/MM-Fassung/Brundle-Labor-MM.mid",
+  "music_title": "Planktons Labor — MM, kräftige Besetzung A",
+  "midi": "assets/Planktons-Labor-Musik/MM-Fassung/Kraftvoll/Brundle-Labor-MM-Kraftvoll-A.mid",
   "soundfont_preview": "assets/Planktons-Labor-Musik/MM-Fassung/Majoras-Mask-Musikbank-3.sf2",
-  "preview_mp3": "media/Brundle-Labor-MM-Hoerprobe.mp3",
+  "preview_mp3": "media/Brundle-Labor-MM-Kraftvoll-A.mp3",
   "native_soundfont_id": 3,
   "bpm": 120,
   "ppqn": 48,
@@ -12,7 +12,14 @@
   "loop_seconds": 32,
   "scope": "inside_brundle_lab_only",
   "on_exit": "restore_destination_scene_music",
-  "status": "music_prepared_and_assigned; native_room_and_sequence_port_pending",
+  "status": "stronger_instrumentation_working_version; native_room_and_sequence_port_pending",
   "native_sequence_file": null,
-  "native_sequence_id": null
+  "native_sequence_id": null,
+  "previous_midi": "assets/Planktons-Labor-Musik/MM-Fassung/Brundle-Labor-MM.mid",
+  "working_variant": "A",
+  "alternative_variant": {
+    "variant": "B",
+    "midi": "assets/Planktons-Labor-Musik/MM-Fassung/Kraftvoll/Brundle-Labor-MM-Kraftvoll-B.mid",
+    "preview_mp3": "media/Brundle-Labor-MM-Kraftvoll-B.mp3"
+  }
 }

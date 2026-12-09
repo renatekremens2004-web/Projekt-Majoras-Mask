@@ -1,0 +1,43 @@
+{
+  "matched_listening_level_lufs": -17.4,
+  "variants": {
+    "A": {
+      "target_lufs": -17.4,
+      "input": {
+        "input_i": "-14.67",
+        "input_tp": "-0.70",
+        "input_lra": "6.30",
+        "input_thresh": "-24.68"
+      },
+      "linear_gain_db": -2.7299999999999986,
+      "output": {
+        "input_i": "-17.66",
+        "input_tp": "-3.70",
+        "input_lra": "6.30",
+        "input_thresh": "-27.67"
+      },
+      "eq_applied": false,
+      "compression_applied": false,
+      "source_duration_seconds": 66
+    },
+    "B": {
+      "target_lufs": -17.4,
+      "input": {
+        "input_i": "-16.45",
+        "input_tp": "-0.71",
+        "input_lra": "4.10",
+        "input_thresh": "-26.85"
+      },
+      "linear_gain_db": -0.9499999999999993,
+      "output": {
+        "input_i": "-17.67",
+        "input_tp": "-1.92",
+        "input_lra": "4.00",
+        "input_thresh": "-28.07"
+      },
+      "eq_applied": false,
+      "compression_applied": false,
+      "source_duration_seconds": 66
+    }
+  }
+}

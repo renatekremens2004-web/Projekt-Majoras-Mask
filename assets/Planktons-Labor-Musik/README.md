@@ -48,3 +48,7 @@ python3 tools/plankton-music/mm_samples.py basis/mm-pal-rev1.z64 /tmp/mm-labor-s
 python3 tools/plankton-music/arrange_mm.py /tmp/mm-labor-samples assets/Planktons-Labor-Musik/Planktons-Labor-DS.mid /tmp/mm-labor-musik
 python3 tools/plankton-music/render_preview.py /tmp/mm-labor-musik/Brundle-Labor-MM.mid /tmp/mm-labor-musik/Majoras-Mask-Musikbank-3.sf2 /tmp/mm-labor-musik/Hoerprobe.wav
 ```
+
+## Kräftigere Instrumentbesetzung
+
+Die anschließend angelegten Fassungen A/B unter `MM-Fassung/Kraftvoll` ersetzen die Instrumente sämtlicher sieben Stimmen und passen deren Balance an. A ist die aktuelle Labor-Arbeitsfassung, B eine anders besetzte Vergleichsfassung. Die erste MM-Fassung bleibt erhalten. Die dortige README beschreibt Programme, Lautstärken, unveränderte Noten und die aufeinander abgestimmten MP3-Pegel.

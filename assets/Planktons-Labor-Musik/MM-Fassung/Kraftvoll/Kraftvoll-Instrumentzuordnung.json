@@ -1,0 +1,144 @@
+{
+  "source_midi_sha256": "7f2e9e0ee938ea131db4cf1fd1eabe20c54d75a03535a5b9b58e5174e6001f55",
+  "sample_source": "Same original native MM PAL soundfont 3 as V1; no DS or external instrument samples",
+  "previous_voice_programs": [
+    15,
+    8,
+    1,
+    2,
+    0,
+    10,
+    15
+  ],
+  "changes": "Every voice receives a different native MM instrument, with explicit per-track balancing. Source pitches, velocities, timing, rests, loop and echo-note pattern are preserved.",
+  "auditions": "Both auditions target the same integrated loudness for comparison. No EQ, octave doubling or new percussion is added.",
+  "variants": {
+    "A": {
+      "description": "Brighter lead, sustained chord body, more fundamental in bass",
+      "voices": [
+        {
+          "channel": 0,
+          "role": "Hauptmelodie",
+          "native_mm_font": 3,
+          "native_mm_program": 3,
+          "track_volume": 110
+        },
+        {
+          "channel": 1,
+          "role": "Akkorde",
+          "native_mm_font": 3,
+          "native_mm_program": 6,
+          "track_volume": 95
+        },
+        {
+          "channel": 2,
+          "role": "Basslinie",
+          "native_mm_font": 3,
+          "native_mm_program": 13,
+          "track_volume": 115
+        },
+        {
+          "channel": 3,
+          "role": "Hohe Gegenstimme",
+          "native_mm_font": 3,
+          "native_mm_program": 7,
+          "track_volume": 72
+        },
+        {
+          "channel": 4,
+          "role": "Akzente",
+          "native_mm_font": 3,
+          "native_mm_program": 1,
+          "track_volume": 100
+        },
+        {
+          "channel": 5,
+          "role": "Begleitfigur",
+          "native_mm_font": 3,
+          "native_mm_program": 0,
+          "track_volume": 100
+        },
+        {
+          "channel": 6,
+          "role": "Vorhandene Echostimme",
+          "native_mm_font": 3,
+          "native_mm_program": 3,
+          "track_volume": 72
+        }
+      ],
+      "note_fingerprint_matches_original": true,
+      "note_count": 635,
+      "note_off_count": 635,
+      "tempo_bpm": 120,
+      "loop_seconds": 32,
+      "loop_ticks": 3072,
+      "extra_notes_added": 0,
+      "transposition_changed": false,
+      "midi_sha256": "0ba4ca43ec971fcef991fc4ffce72e6167c24f05bf7aa5ba0b2ad528bb576e0d"
+    },
+    "B": {
+      "description": "Different lead and chord colours, sustained dark bass, percussive accents",
+      "voices": [
+        {
+          "channel": 0,
+          "role": "Hauptmelodie",
+          "native_mm_font": 3,
+          "native_mm_program": 7,
+          "track_volume": 105
+        },
+        {
+          "channel": 1,
+          "role": "Akkorde",
+          "native_mm_font": 3,
+          "native_mm_program": 5,
+          "track_volume": 100
+        },
+        {
+          "channel": 2,
+          "role": "Basslinie",
+          "native_mm_font": 3,
+          "native_mm_program": 14,
+          "track_volume": 116
+        },
+        {
+          "channel": 3,
+          "role": "Hohe Gegenstimme",
+          "native_mm_font": 3,
+          "native_mm_program": 4,
+          "track_volume": 76
+        },
+        {
+          "channel": 4,
+          "role": "Akzente",
+          "native_mm_font": 3,
+          "native_mm_program": 8,
+          "track_volume": 108
+        },
+        {
+          "channel": 5,
+          "role": "Begleitfigur",
+          "native_mm_font": 3,
+          "native_mm_program": 6,
+          "track_volume": 100
+        },
+        {
+          "channel": 6,
+          "role": "Vorhandene Echostimme",
+          "native_mm_font": 3,
+          "native_mm_program": 7,
+          "track_volume": 72
+        }
+      ],
+      "note_fingerprint_matches_original": true,
+      "note_count": 635,
+      "note_off_count": 635,
+      "tempo_bpm": 120,
+      "loop_seconds": 32,
+      "loop_ticks": 3072,
+      "extra_notes_added": 0,
+      "transposition_changed": false,
+      "midi_sha256": "60950203e232692513ffa2b2628f9da7b724b35df85d0206be358d786812e2c2"
+    }
+  },
+  "native_room_integration": false
+}
