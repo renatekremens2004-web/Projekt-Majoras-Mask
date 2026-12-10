@@ -1,4 +1,4 @@
-"""Extract native MM PAL Rev 1 music font 3 and decode its VADPCM samples.
+"""Extract native MM PAL Rev 1 music fonts and decode its VADPCM samples.
 Format/decoder reference: ZeldaRET MM tools/audio/sampleconv, CC0-1.0.
 Only the existing source ROM's sample data and predictor books are used.
 """
@@ -6,7 +6,7 @@ import struct,json,math,sys,argparse,hashlib
 from pathlib import Path
 import numpy as np
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'tools/joko-klaas'));import romio
-ap=argparse.ArgumentParser();ap.add_argument('rom',type=Path);ap.add_argument('output',type=Path);args=ap.parse_args();source=args.rom.read_bytes();assert hashlib.sha256(source).hexdigest()=='f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297'
+ap=argparse.ArgumentParser();ap.add_argument('rom',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--fonts',default='3');args=ap.parse_args();source=args.rom.read_bytes();assert hashlib.sha256(source).hexdigest()=='f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297'
 romio.DMA_OFFSET=0x1a8d0;r=romio.Rom(source);code=bytes(r.read(49));ab=bytes(r.read(3));at=bytes(r.read(5));samples={};instruments=[]
 def decode(blob,sp,sbank):
  bits,addr,lp,bp=struct.unpack_from('>4I',blob,sp);codec=bits>>28;size=bits&0xffffff;assert codec in [0,3];key=(sbank,addr,size)
@@ -32,7 +32,7 @@ def decode(blob,sp,sbank):
  return key
 assert code[0x132a30:0x132a40]==struct.pack('>HHIII',41,0,0,0,0)
 assert code[0x1336f0:0x133700]==struct.pack('>HHIII',3,0,0,0,0)
-for font in [3]:
+for font in map(int,args.fonts.split(',')):
  off,size,medium,cache,bankword,counts,sfx=struct.unpack_from('>IIbbHHH',code,0x132a40+font*16);blob=ab[off:off+size];ni=counts>>8;bank=bankword>>8
  for program in range(ni):
   ptr=struct.unpack_from('>I',blob,8+program*4)[0]
@@ -48,4 +48,4 @@ for i,(key,s)in enumerate(samples.items()):s['id']=i;np.save(OUT/(str(i)+'.npy')
 for inst in instruments:
  for region in inst['regions']:region['sample']=samples[tuple(region['sample'])]['id']
 (OUT/'instruments.json').write_text(json.dumps(instruments,indent=2));(OUT/'samples.json').write_text(json.dumps([{k:v for k,v in s.items()if k!='pcm'}for s in samples.values()],indent=2))
-(OUT/'source.json').write_text(json.dumps({'rom_sha256':hashlib.sha256(source).hexdigest(),'audiobank_dma':3,'audiotable_dma':5,'code_dma':49,'native_soundfont_id':3,'original_audiobank_sha256':hashlib.sha256(ab).hexdigest(),'original_audiotable_sha256':hashlib.sha256(at).hexdigest()},indent=2)+'\n')
+(OUT/'source.json').write_text(json.dumps({'rom_sha256':hashlib.sha256(source).hexdigest(),'audiobank_dma':3,'audiotable_dma':5,'code_dma':49,'native_soundfont_ids':list(map(int,args.fonts.split(','))),'original_audiobank_sha256':hashlib.sha256(ab).hexdigest(),'original_audiotable_sha256':hashlib.sha256(at).hexdigest()},indent=2)+'\n')
