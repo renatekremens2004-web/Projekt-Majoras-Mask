@@ -18,7 +18,7 @@ def main():
    sm=source_samples[reg['sample']];cents=1200*math.log2(reg['tuning']);coarse=round(cents/100);fine=round(cents-100*coarse);assert -120<=coarse<=120
    ibag.append(struct.pack('<HH',len(igen),0));lo,hi=reg['range'];igen.extend([gen(43,lo|(hi<<8)),gen(58,60),gen(51,coarse),gen(52,fine),gen(54,1 if sm['looped']else 0),gen(34,-10800),gen(36,-12000),gen(37,0),gen(38,-4000),gen(53,sid[reg['sample']])]);zones+=1
  phdr.append(struct.pack('<20sHHHIII',name('EOP'),0,0,len(pbag),0,0,0));pbag.append(struct.pack('<HH',len(pgen),0));pgen.append(gen(0,0));ihdr.append(struct.pack('<20sH',name('EOI'),zones));ibag.append(struct.pack('<HH',len(igen),0));igen.append(gen(0,0))
- info=listchunk(b'INFO',chunk(b'ifil',struct.pack('<HH',2,1))+chunk(b'isng',b'EMU8000\0')+chunk(b'INAM',b'Majoras Mask PAL selected original samples\0'))
+ info=listchunk(b'INFO',chunk(b'ifil',struct.pack('<HH',2,1))+chunk(b'isng',b'EMU8000\0')+chunk(b'INAM',b'Majoras Mask PAL selected original samples\0\0'))
  sdta=listchunk(b'sdta',chunk(b'smpl',struct.pack(f'<{len(data)}h',*data)))
  pdta=listchunk(b'pdta',b''.join(chunk(tag,payload)for tag,payload in [(b'phdr',b''.join(phdr)),(b'pbag',b''.join(pbag)),(b'pmod',bytes(10)),(b'pgen',b''.join(pgen)),(b'inst',b''.join(ihdr)),(b'ibag',b''.join(ibag)),(b'imod',bytes(10)),(b'igen',b''.join(igen)),(b'shdr',b''.join(shdr))]))
  (out/'patches.json').write_text(json.dumps({f'{i["font"]}:{i["program"]}':n for n,i in enumerate(insts)},indent=2));sfpath=out/'MM-Auswahl.sf2';sfpath.write_bytes(chunk(b'RIFF',b'sfbk'+info+sdta+pdta))
