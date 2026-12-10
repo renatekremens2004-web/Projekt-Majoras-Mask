@@ -1,0 +1,60 @@
+{
+  "baseline": "First MM arrangement, not V3/V4",
+  "editedWindowsSeconds": [
+    [
+      0,
+      8
+    ],
+    [
+      15,
+      26
+    ],
+    [
+      52,
+      55
+    ],
+    [
+      73,
+      146
+    ],
+    [
+      162,
+      164
+    ]
+  ],
+  "protectedSections": [
+    {
+      "start": 8,
+      "end": 15,
+      "identicalNoteEvents": 528,
+      "pitchesDurationsVelocitiesProgramsVolumePanReverbIdentical": true
+    },
+    {
+      "start": 26,
+      "end": 52,
+      "identicalNoteEvents": 1573,
+      "pitchesDurationsVelocitiesProgramsVolumePanReverbIdentical": true
+    },
+    {
+      "start": 55,
+      "end": 73,
+      "identicalNoteEvents": 1140,
+      "pitchesDurationsVelocitiesProgramsVolumePanReverbIdentical": true
+    },
+    {
+      "start": 146,
+      "end": 162,
+      "identicalNoteEvents": 1058,
+      "pitchesDurationsVelocitiesProgramsVolumePanReverbIdentical": true
+    },
+    {
+      "start": 164,
+      "end": 201.15,
+      "identicalNoteEvents": 2318,
+      "pitchesDurationsVelocitiesProgramsVolumePanReverbIdentical": true
+    }
+  ],
+  "sameOriginalMMFont3": true,
+  "nativeMasterVolumeUnchanged": 90,
+  "bassOnlyInBadSections": true
+}
