@@ -86,7 +86,7 @@ def snapshots(m):
 x=[r for r in snapshots(base)if r[0]<A];y=[r for r in snapshots(new)if r[0]<A];assert x==y
 new.save(out/'Spider-Dance-MM-V8.mid');seq64=args.seq64;p=out/'Spider-Dance-MM-V8'
 subprocess.run([seq64,'--in='+str(p.with_suffix('.mid')),'--out='+str(p.with_suffix('.mus')),'--abi=zelda','--dialect=communitymusic','--smartloop=true','--mastervol=72','--usecalls=false'],check=True,stdout=(out/'convert.log').open('w'))
-s=p.with_suffix('.mus').read_text();match=re.search(r'(start_chn14:\n)(.*?)(?=^\w+:)',s,re.S|re.M);assert match;body=re.sub(r'instr 0\b','instr 129',match[2]);body=re.sub(r'instr 1\b','instr 130',body);s=s[:match.start(2)]+body+s[match.end(2):];p.with_suffix('.mus').write_text(s)
+s=p.with_suffix('.mus').read_text();match=re.search(r'(start_chn14:\n)(.*?)(?=^\w+:)',s,re.S|re.M);assert match;body=re.sub(r'instr 0\b','instr 129',match[2]);body=re.sub(r'instr 1\b','instr 130',body);s=s[:match.start(2)]+body+s[match.end(2):];p.with_suffix('.mus').write_text(s.rstrip()+'\n')
 subprocess.run([seq64,'--in='+str(p.with_suffix('.mus')),'--out='+str(p.with_suffix('.aseq')),'--abi=zelda','--dialect=communitymusic'],check=True,stdout=(out/'assemble.log').open('w'))
 b=Builder(args.current_rom.read_bytes());seq=p.with_suffix('.aseq').read_bytes();place(b,1585,seq+bytes(-len(seq)%16),compress=False);struct.pack_into('>2I',b.code,0x132ef0+104*16,b.r.entries[1585][2]-b.r.entries[4][2],len(seq));place(b,49,b.code,grow=False);romio.repair_checksum(b.r.data);(out/'test.z64').write_bytes(b.r.data)
 for j in range(2,128):
