@@ -1,0 +1,19 @@
+{
+  "triangles": 364,
+  "textureTiles": 3,
+  "bytes": 12400,
+  "tileSpan": 31,
+  "sharedEdgeTexels": 1,
+  "degenerateTrianglesRemoved": 0,
+  "stitchedSourceEdges": 0,
+  "insertedBoundaryPoints": 0,
+  "display": 12368,
+  "rig": 12400,
+  "pool": 14512,
+  "bones": 44,
+  "frames": 24,
+  "sourceTriangles": 364,
+  "sourceAnimation": "spider.walk",
+  "uniqueMatrices": 815,
+  "worldLegspan": 145
+}

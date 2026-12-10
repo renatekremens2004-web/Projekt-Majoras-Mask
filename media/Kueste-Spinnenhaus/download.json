@@ -1,0 +1,7 @@
+{
+  "patchSHA256": "eca6dd24ff213ef3d6d8db6afb73dd583056a7444a8a4a92b8da24b029042b90",
+  "patchBytes": 45827169,
+  "targetROM_SHA256": "c2be12f55fee94fe980424f17f97e14edbc40a45918f3c2de1976da7f239ff4e",
+  "cleanROM_SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "fullBPSApplyByteIdentical": true
+}

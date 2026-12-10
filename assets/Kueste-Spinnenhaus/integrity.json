@@ -1,0 +1,174 @@
+{
+  "tokenProducers": [
+    {
+      "room": 0,
+      "flag": 12,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 0,
+      "flag": 13,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 0,
+      "flag": 15,
+      "kind": "giant"
+    },
+    {
+      "room": 0,
+      "flag": 16,
+      "kind": "giant"
+    },
+    {
+      "room": 1,
+      "flag": 5,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 1,
+      "flag": 6,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 1,
+      "flag": 14,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 1,
+      "flag": 23,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 1,
+      "flag": 24,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 1,
+      "flag": 27,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 1,
+      "flag": 29,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 1,
+      "flag": 30,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 1,
+      "flag": 11,
+      "kind": "giant"
+    },
+    {
+      "room": 1,
+      "flag": 17,
+      "kind": "giant"
+    },
+    {
+      "room": 2,
+      "flag": 2,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 2,
+      "flag": 3,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 2,
+      "flag": 4,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 2,
+      "flag": 8,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 2,
+      "flag": 21,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 2,
+      "flag": 28,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 2,
+      "flag": 20,
+      "kind": "giant"
+    },
+    {
+      "room": 2,
+      "flag": 18,
+      "kind": "giant"
+    },
+    {
+      "room": 3,
+      "flag": 7,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 3,
+      "flag": 25,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 3,
+      "flag": 19,
+      "kind": "giant"
+    },
+    {
+      "room": 5,
+      "flag": 22,
+      "kind": "crate"
+    },
+    {
+      "room": 5,
+      "flag": 1,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 5,
+      "flag": 9,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 5,
+      "flag": 10,
+      "kind": "Skulltula"
+    },
+    {
+      "room": 5,
+      "flag": 26,
+      "kind": "giant"
+    }
+  ],
+  "ordinary": 22,
+  "giants": 8,
+  "total": 30,
+  "flagsUnique": true,
+  "priorQuestFilesUnchanged": true,
+  "guideTailUnchanged": true,
+  "changedDMA": [
+    2,
+    49,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1318,
+    1585
+  ],
+  "newActorDMA": 1586,
+  "sourceSHA256": "6e5d9e54ebdc717332395b4e709bda811d2463c5c89eda161d00e794ab26c464",
+  "targetSHA256": "c2be12f55fee94fe980424f17f97e14edbc40a45918f3c2de1976da7f239ff4e"
+}

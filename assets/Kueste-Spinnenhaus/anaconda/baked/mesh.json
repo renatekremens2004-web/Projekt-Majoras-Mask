@@ -1,0 +1,19 @@
+{
+  "triangles": 850,
+  "textureTiles": 1,
+  "bytes": 19056,
+  "tileSpan": 31,
+  "sharedEdgeTexels": 1,
+  "degenerateTrianglesRemoved": 0,
+  "stitchedSourceEdges": 0,
+  "insertedBoundaryPoints": 0,
+  "display": 19040,
+  "rig": 19056,
+  "pool": 21312,
+  "bones": 47,
+  "frames": 24,
+  "sourceTriangles": 850,
+  "sourceAnimation": "f_walk_Z-up to Y-up",
+  "uniqueMatrices": 609,
+  "worldLegspan": 130
+}

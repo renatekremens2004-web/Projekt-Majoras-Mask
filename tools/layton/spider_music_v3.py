@@ -1,9 +1,9 @@
 from pathlib import Path
 import sys,struct,json,hashlib,subprocess
 import mido
-ROOT=Path('/workspace/Projekt-Majoras-Mask');sys.path.insert(0,str(ROOT/'tools/layton'));from reader import *
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'tools/layton'));from reader import *
 from build_native import Builder
-OUT=Path('/tmp/spider-v3');SOURCE=next(Path('/workspace/attachments').rglob('Undertale_-_Spider_Dance_(Full_Orchestra)_Use_2nd_Audio_Source.mid'))
+OUT=None;SOURCE=None
 # Preserve font32's complete original drum kit/instruments; append the first arrangement's exact melodic instruments.
 def font(b):
  ab=bytes(b.r.read(3));code=b.code;blobs={};counts={}
@@ -119,13 +119,21 @@ def arrange(mapping):
  (OUT/'music.json').write_text(json.dumps(info,indent=2));return info
 
 if __name__=='__main__':
- b=Builder(Path('/tmp/layton/combined/test.z64').read_bytes());bank,mapping,n,nd=font(b);info=arrange(mapping);seq64='/tmp/layton/seq64/seq64_console';prefix=OUT/'Spider-Dance-MM-Orchester-V3'
+ import argparse,shutil
+ ap=argparse.ArgumentParser(description='Restore the first orchestral source with original MM samples and real MM drums.')
+ ap.add_argument('source_midi',type=Path);ap.add_argument('baseline_rom',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--seq64',default=shutil.which('seq64_console'));ap.add_argument('--audition',action='store_true');args=ap.parse_args()
+ assert args.seq64,'Pass --seq64 /path/to/seq64_console'
+ SOURCE=args.source_midi;OUT=args.output;OUT.mkdir(parents=True,exist_ok=True)
+ raw=args.baseline_rom.read_bytes();assert hashlib.sha256(raw).hexdigest()=='6e5d9e54ebdc717332395b4e709bda811d2463c5c89eda161d00e794ab26c464','Expected verified fitted-hat Layton baseline'
+ b=Builder(raw);bank,mapping,n,nd=font(b);info=arrange(mapping);seq64=args.seq64;prefix=OUT/'Spider-Dance-MM-Orchester-V3'
  for a,z,opts in [('mid','mus',['--smartloop=true','--mastervol=88','--usecalls=false']),('mus','aseq',[])]:
   subprocess.run([seq64,'--in='+str(prefix.with_suffix('.'+a)),'--out='+str(prefix.with_suffix('.'+z)),'--abi=zelda','--dialect=communitymusic',*opts],check=True,stdout=(OUT/(a+'.log')).open('w'))
  sequence=prefix.with_suffix('.aseq').read_bytes();blob=bank+sequence;blob+=bytes(-len(blob)%16);place(b,1585,blob,compress=False);physical=b.r.entries[1585][2]
  struct.pack_into('>2I',b.code,0x132a40+32*16,physical-b.r.entries[3][2],len(bank));struct.pack_into('>H',b.code,0x132a40+32*16+12,n<<8|nd)
  struct.pack_into('>2I',b.code,0x132ef0+104*16,physical+len(bank)-b.r.entries[4][2],len(sequence));fp=0x132cd0+struct.unpack_from('>H',b.code,0x132cd0+104*2)[0];b.code[fp+1]=32
  place(b,49,b.code,grow=False);romio.repair_checksum(b.r.data);(OUT/'test.z64').write_bytes(b.r.data)
+ if not args.audition:
+  print(info);print('bank',len(bank),'sequence',len(sequence),'instruments',n,'drums',nd);sys.exit(0)
  for j in range(2,128):
   if j!=104:struct.pack_into('>2I',b.code,0x132ef0+j*16,0x3f470,16)
  struct.pack_into('>2I',b.code,0x801a6bbc-0x800a5fe0,0x03e00008,0);place(b,49,b.code,grow=False);romio.repair_checksum(b.r.data);(OUT/'audition.z64').write_bytes(b.r.data)

@@ -1,0 +1,71 @@
+{
+  "tests": [
+    {
+      "originalTokenFlag": 11,
+      "nativeBowKill": true,
+      "exactlyOneToken": true,
+      "reentryNoRespawn": true,
+      "freeBytes": 1050768,
+      "allocationFailures": 0
+    },
+    {
+      "originalTokenFlag": 15,
+      "nativeBowKill": true,
+      "exactlyOneToken": true,
+      "reentryNoRespawn": true,
+      "freeBytes": 1040592,
+      "allocationFailures": 0
+    },
+    {
+      "originalTokenFlag": 16,
+      "nativeBowKill": true,
+      "exactlyOneToken": true,
+      "reentryNoRespawn": true,
+      "freeBytes": 1040592,
+      "allocationFailures": 0
+    },
+    {
+      "originalTokenFlag": 17,
+      "nativeBowKill": true,
+      "exactlyOneToken": true,
+      "reentryNoRespawn": true,
+      "freeBytes": 1050768,
+      "allocationFailures": 0
+    },
+    {
+      "originalTokenFlag": 18,
+      "nativeBowKill": true,
+      "exactlyOneToken": true,
+      "reentryNoRespawn": true,
+      "freeBytes": 1059088,
+      "allocationFailures": 0
+    },
+    {
+      "originalTokenFlag": 19,
+      "nativeBowKill": true,
+      "exactlyOneToken": true,
+      "reentryNoRespawn": true,
+      "freeBytes": 1050672,
+      "allocationFailures": 0
+    },
+    {
+      "originalTokenFlag": 20,
+      "nativeBowKill": true,
+      "exactlyOneToken": true,
+      "reentryNoRespawn": true,
+      "freeBytes": 1059088,
+      "allocationFailures": 0
+    },
+    {
+      "originalTokenFlag": 26,
+      "nativeBowKill": true,
+      "exactlyOneToken": true,
+      "reentryNoRespawn": true,
+      "freeBytes": 1054624,
+      "allocationFailures": 0
+    }
+  ],
+  "thirtiethToken": true,
+  "minimumFreeBytes": 1040592,
+  "setup": "Private test ROMs change only entrance spawn room/position and camera; all combat, AC arrow collision, inventory increment and room reload run in native game code. The downloadable production patch retains all original entrances and cameras."
+}

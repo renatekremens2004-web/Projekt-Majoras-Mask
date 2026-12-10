@@ -1,0 +1,19 @@
+{
+  "triangles": 306,
+  "textureTiles": 1,
+  "bytes": 8144,
+  "tileSpan": 31,
+  "sharedEdgeTexels": 1,
+  "degenerateTrianglesRemoved": 4,
+  "stitchedSourceEdges": 0,
+  "insertedBoundaryPoints": 0,
+  "display": 8128,
+  "rig": 8144,
+  "pool": 9440,
+  "bones": 27,
+  "frames": 24,
+  "sourceTriangles": 310,
+  "sourceAnimation": "SpiderHub|Walk2|Animation Base Layer",
+  "uniqueMatrices": 621,
+  "worldLegspan": 130
+}
