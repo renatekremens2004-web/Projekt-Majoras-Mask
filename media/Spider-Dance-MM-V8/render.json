@@ -1,0 +1,54 @@
+{
+  "nativeGameAudio": true,
+  "masterVolume": 72,
+  "previousMasterVolume": 90,
+  "exportGainDb": 0,
+  "MP3UsesActualGameLevel": true,
+  "decodedPeak": 13602,
+  "clippedSamples": 0,
+  "seconds": 201.28,
+  "levels": [
+    {
+      "start": 36,
+      "end": 52,
+      "nativeRMS": 2044.347628666392,
+      "nativePeak": 11139,
+      "changeFromV7dB": -3.8558168545452434
+    },
+    {
+      "start": 55,
+      "end": 73,
+      "nativeRMS": 2054.140855973248,
+      "nativePeak": 10691,
+      "changeFromV7dB": -3.760017321135793
+    },
+    {
+      "start": 120,
+      "end": 146,
+      "nativeRMS": 1865.77320706905,
+      "nativePeak": 9272,
+      "changeFromV7dB": -2.976563299004304
+    },
+    {
+      "start": 146,
+      "end": 164,
+      "nativeRMS": 1643.675890071333,
+      "nativePeak": 8936,
+      "changeFromV7dB": -2.9495478252728495
+    },
+    {
+      "start": 164,
+      "end": 183,
+      "nativeRMS": 1972.4988105443203,
+      "nativePeak": 10365,
+      "changeFromV7dB": -3.7058129659140215
+    },
+    {
+      "start": 183,
+      "end": 201,
+      "nativeRMS": 2541.885762764492,
+      "nativePeak": 13587,
+      "changeFromV7dB": -3.5244299484605968
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "productionRomSHA256": "7bee0290d136e9bf51e9238581dd73b076d55edf916dce4c4d8042e3719e30f5",
+  "productionSize": 134217728,
+  "reproducibleBuild": true,
+  "unmodifiedDMAFilesCompared": 1579,
+  "changedDMASlots": [
+    2,
+    49,
+    1585
+  ],
+  "coreChangesRestrictedToSequence104Entry": true,
+  "allOriginalFontDataAndFontMappingsUnchanged": true,
+  "guidePagesAbove64MiBIdentical": true,
+  "bpsFullyAppliedAndByteCompared": true,
+  "sourcePAL11SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "recordings": "Native Mupen64Plus Next,960x720,50fps; separate test save/start positions; actual controller arrows; no camera manipulation or injected collision hits."
+}

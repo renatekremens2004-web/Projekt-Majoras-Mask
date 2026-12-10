@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Kueste-Granny",
+    "nativeAudioPeak": 28903,
+    "clippedSamples": 0,
+    "result": [
+      "RESULT stage=2 min_free=1037648 failed=0"
+    ],
+    "tokenCounts": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "Kueste-Anaconda",
+    "nativeAudioPeak": 28953,
+    "clippedSamples": 0,
+    "result": [
+      "RESULT stage=2 min_free=1037648 failed=0"
+    ],
+    "tokenCounts": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "Kueste-Schwarze-Spinne",
+    "nativeAudioPeak": 31664,
+    "clippedSamples": 0,
+    "result": [
+      "RESULT stage=2 min_free=1059088 failed=0"
+    ],
+    "tokenCounts": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "Sumpf-Riesenspinne",
+    "nativeAudioPeak": 24064,
+    "clippedSamples": 0,
+    "result": [
+      "RESULT stage=2 min_free=922512 failed=0"
+    ],
+    "tokenCounts": [
+      "0",
+      "5"
+    ]
+  }
+]
