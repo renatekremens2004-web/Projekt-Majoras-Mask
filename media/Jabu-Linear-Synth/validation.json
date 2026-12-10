@@ -1,0 +1,33 @@
+{
+  "productionSHA256": "c3c622ebe1534aaf922614196614caeb6ff4e63ccf0d234f67ad3b64a1848f44",
+  "patchSHA256": "b9c389afbd0f5677220d555b35a4db6f802d51ea84f46eceba22ff3c22494917",
+  "sourcePAL11SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "romBytes": 134217728,
+  "patchBytes": 46786160,
+  "changedDMA": [
+    2,
+    49,
+    1560,
+    1561,
+    1583,
+    1584,
+    1587
+  ],
+  "originalMMFontPrograms0Through16Preserved": true,
+  "approvedLabProgram16Preserved": true,
+  "newJabuProgram": 17,
+  "all141GuidePagesIdentical": true,
+  "SpiderDanceV10AndCoastalSpidersIdentical": true,
+  "patchFullyAppliedAndByteCompared": true,
+  "VaderDeferred": true,
+  "roomCentresX": [
+    0,
+    0,
+    0
+  ],
+  "roomZOffsets": [
+    0,
+    -600,
+    -1200
+  ]
+}

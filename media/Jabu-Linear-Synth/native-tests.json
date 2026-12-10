@@ -1,0 +1,64 @@
+[
+  {
+    "day": 1,
+    "roomsSeen": 7,
+    "waypoints": 5,
+    "minFree": 1092768,
+    "failedFrames": 0,
+    "stage": 3,
+    "videoFrames": 2751,
+    "maximumLateralDeviation": 0.2,
+    "audioPeak": 21486,
+    "music": "New synth mix",
+    "straightThroughAllThreeRoomsAndBack": true
+  },
+  {
+    "day": 2,
+    "roomsSeen": 7,
+    "waypoints": 5,
+    "minFree": 1092768,
+    "failedFrames": 0,
+    "stage": 3,
+    "videoFrames": 2751,
+    "maximumLateralDeviation": 0.2,
+    "audioPeak": 20926,
+    "music": "New synth mix",
+    "straightThroughAllThreeRoomsAndBack": true
+  },
+  {
+    "day": 3,
+    "roomsSeen": 7,
+    "waypoints": 5,
+    "minFree": 1092768,
+    "failedFrames": 0,
+    "stage": 3,
+    "videoFrames": 2753,
+    "maximumLateralDeviation": 0.2,
+    "audioPeak": 20820,
+    "music": "New synth mix",
+    "straightThroughAllThreeRoomsAndBack": true
+  },
+  {
+    "name": "Native door entry and ceiling leap",
+    "ceilingAnchor": 478,
+    "landingY": 120,
+    "normalDoorUsed": true,
+    "minFree": 924672,
+    "failedFrames": 0,
+    "audioPeak": 32768,
+    "nativeDoorTransientClippedSamples": 30,
+    "animationStates": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "Bow kill after leap",
+    "tokens": 5,
+    "originalFlags": "0x21600001",
+    "nativeControllerInputOnly": true
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "Jabu-Tag-2.log": {
+    "bytes": 19498,
+    "sha256": "4d1c09c84304559f1692c9a3977c07e4545dae6fe5e24c3d9f5589c433aa5f7e"
+  },
+  "Jabu-Tag-1.log": {
+    "bytes": 19498,
+    "sha256": "29719dd66254d33f97180617ceb834dce11d5ae37e113be138932f72c8eb5ebd"
+  },
+  "navigation.json": {
+    "bytes": 543,
+    "sha256": "8caa32109015a6a8a8d6cd8f608a219cd8e80d4d36ef732c4c4634cc64deadbe"
+  },
+  "Zweiter-Magen.png": {
+    "bytes": 929775,
+    "sha256": "d325653fd82d58a512335cd93d6c1cabc0220ac6de64b51e6d648e6c87348564"
+  },
+  "Sumpfspinne-Sprung.png": {
+    "bytes": 830194,
+    "sha256": "395bcfdb218599d2381f6a1a1fbba874875f439ac5309cec034d94318599e46a"
+  },
+  "audio-audit.json": {
+    "bytes": 3074,
+    "sha256": "a08509bd85b0a38ed211c6cf005cc667d9593e6d79d48dc889d0c304c89d022e"
+  },
+  "native-tests.json": {
+    "bytes": 1327,
+    "sha256": "7008cb3630a9e5200f46f803862ff6dca9b9d194d2b863ddd57ebf15d05e3854"
+  },
+  "Bull-Worm-Synth-Spielpegel.mp3": {
+    "bytes": 2135814,
+    "sha256": "434bdc8344e762fcc0471341e31968826aa4155a65011a089bcb6589de72fb96"
+  },
+  "Sumpfspinne-Bogentest-720p.mp4": {
+    "bytes": 3985525,
+    "sha256": "d63c45d3e0c452ab969f146edb7f8b64d33dda13c8395be7ab7b70b8de712b33"
+  },
+  "Jabu-Tag-3.log": {
+    "bytes": 19498,
+    "sha256": "e376f7ca91ce8a07f500ea3bdbf4a861e3e30bc2be569a23b72cdb3d79f59e32"
+  },
+  "Erster-Magen.png": {
+    "bytes": 1220974,
+    "sha256": "44f39ae9a137153c91722aa2e58cb7d73e588993a6eeb030d4402e4dd20055ee"
+  },
+  "Jabu-Gerade-Tag-2-720p.mp4": {
+    "bytes": 20638034,
+    "sha256": "bf27de1d09b7d7fad0783c0a6ebd97f646e6b2d44fa4bd27cff35728319a7e4e"
+  },
+  "README.md": {
+    "bytes": 6239,
+    "sha256": "6f54b2bc2a917dc5bac973ef64cc811dcd867790f1d4e408da97802e7afa2947"
+  },
+  "Dritter-Magen.png": {
+    "bytes": 938523,
+    "sha256": "b28c7c5da1b420f21658682b8ea5d942776ee065b6d9c4626fa7df8a1c285587"
+  },
+  "Jabu-Linear-Synth-PAL11.bps": {
+    "bytes": 46786160,
+    "sha256": "b9c389afbd0f5677220d555b35a4db6f802d51ea84f46eceba22ff3c22494917"
+  },
+  "audio-install.json": {
+    "bytes": 283,
+    "sha256": "e5895b9bc441314dbe01c62a2e731c8b9d686df2cb8da6f2dbb3549f6ed652f7"
+  },
+  "Sumpfspinne-Deckensprung-720p.mp4": {
+    "bytes": 3770708,
+    "sha256": "dbae2737f9eff30641284145b1925172497b05eb034a4dea21e4a5dbc48ecdbe"
+  },
+  "Jabu-Gerade-Tag-3-720p.mp4": {
+    "bytes": 20560256,
+    "sha256": "edb910204378b6d4cab2a3793cd3ede86febc8d088684d506939c5e520d7bfba"
+  },
+  "Sumpfspinne-Deckensprung.log": {
+    "bytes": 8628,
+    "sha256": "d59772ac39d76e6ba8b0c0a70dd3bb8c6ce66865606d9828cb08d7ee8f2a5db2"
+  },
+  "Sumpfspinne-Bogentest.log": {
+    "bytes": 6753,
+    "sha256": "ccff354fd026c903a1537a8e8d50aa96218ff578a56554867ca923383c98dbbf"
+  },
+  "arrangement.json": {
+    "bytes": 2969,
+    "sha256": "aa019fa63fdada1b5f1ba4bde51a20c4a1165a34258ac609b873b2a527eb9f32"
+  },
+  "validation.json": {
+    "bytes": 779,
+    "sha256": "fe22dadf68b2286411f56a2ba4fb7d90e3d4b73a89ef065dd892fb34a114937b"
+  },
+  "Jabu-Gerade-Tag-1-720p.mp4": {
+    "bytes": 20728352,
+    "sha256": "eea809bf7528f2458e39c554f37dd377a5acb00b508d84bd858806a8904d773d"
+  },
+  "Bull-Worm-Synth.mid": {
+    "bytes": 16852,
+    "sha256": "dec6e1a79c4622a52d15e594797d12c4f8f4c211f259859034defaacf594a5e4"
+  }
+}

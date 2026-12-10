@@ -1,4 +1,4 @@
-/* Offline floor-connected 40-unit grid. Shared data, no per-frame allocations. */
+/* Offline floor-connected 50-unit grid. Shared data, no per-frame allocations. */
 INLINE void swampMove(u8*a,u8*p,Models*i,int tick){
  u8*nav=(u8*)i+i->scripts[0];int n=AT(int,nav,0);if(n<1||n>255)return;u8*nodes=nav+4,*hops=nodes+n*6;u8*pl=AT(u8*,p,0x1ccc);
  float x=AT(float,a,0x24),y=AT(float,a,0x28),z=AT(float,a,0x2c),px=AT(float,pl,0x24),pz=AT(float,pl,0x2c);int here=0,target=0;float best=flt(9999999),pb=best;

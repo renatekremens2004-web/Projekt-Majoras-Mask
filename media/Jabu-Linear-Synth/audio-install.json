@@ -1,0 +1,13 @@
+{
+  "loopSamples": 1176000,
+  "sampleRate": 22050,
+  "seconds": 53.333333333333336,
+  "ADPCMBytes": 661500,
+  "fontBytes": 6528,
+  "JabuProgram": 17,
+  "labProgram16Preserved": true,
+  "musicRom": 77222752,
+  "sequenceBytes": 48,
+  "streamingVoices": 1,
+  "nativeMasterVolume": 127
+}

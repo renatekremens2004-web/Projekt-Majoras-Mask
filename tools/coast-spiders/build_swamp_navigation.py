@@ -19,24 +19,31 @@ def floor(x,z):
  return max(ys)if ys else None
 def wallnear(x,z):
  for vv in walls:
-  pts=vv[:,[0,2]]
-  for a,c in zip(pts,np.roll(pts,1,axis=0)):
-   d=c-a;dd=np.dot(d,d)
+  # Slice sloping walls at the spider's actual body heights. Projecting an
+  # entire ceiling triangle incorrectly made the middle of the room impassable.
+  for height in (132,148):
+   pts=[]
+   for a,c in zip(vv,np.roll(vv,1,axis=0)):
+    if (a[1]<=height<c[1])or(c[1]<=height<a[1]):
+     q=a+(c-a)*(height-a[1])/(c[1]-a[1]);pts.append(q[[0,2]])
+   if len(pts)!=2:continue
+   a,c=pts;d=c-a;dd=np.dot(d,d)
    if dd<1:continue
    t=np.clip(np.dot(np.array([x,z])-a,d)/dd,0,1)
    if np.linalg.norm(np.array([x,z])-a-t*d)<36:return True
  return False
+
 nodes=[]
-for z in range(-2960,-2050,40):
- for x in range(-510,251,40):
+for z in range(-2770,-2210,50):
+ for x in range(-250,251,50):
   y=floor(x,z)
   if y is not None and not wallnear(x,z):nodes.append((x,round(y),z))
-ix={(x,z):i for i,(x,y,z)in enumerate(nodes)};adj=[[ix[(x+dx,z+dz)]for dx,dz in ((40,0),(-40,0),(0,40),(0,-40))if (x+dx,z+dz)in ix]for x,y,z in nodes];start=min(range(len(nodes)),key=lambda i:(nodes[i][0]+190)**2+(nodes[i][2]+2610)**2);seen={start};todo=[start]
+ix={(x,z):i for i,(x,y,z)in enumerate(nodes)};adj=[[ix[(x+dx,z+dz)]for dx,dz in ((50,0),(-50,0),(0,50),(0,-50))if (x+dx,z+dz)in ix]for x,y,z in nodes];start=min(range(len(nodes)),key=lambda i:nodes[i][0]**2+(nodes[i][2]+2370)**2);seen={start};todo=[start]
 for i in todo:
  for j in adj[i]:
   if j not in seen:seen.add(j);todo.append(j)
 nodes=[nodes[i]for i in sorted(seen)];assert len(nodes)<256
-ix={(x,z):i for i,(x,y,z)in enumerate(nodes)};adj=[[ix[(x+dx,z+dz)]for dx,dz in ((40,0),(-40,0),(0,40),(0,-40))if (x+dx,z+dz)in ix]for x,y,z in nodes];n=len(nodes);hops=bytearray(n*n)
+ix={(x,z):i for i,(x,y,z)in enumerate(nodes)};adj=[[ix[(x+dx,z+dz)]for dx,dz in ((50,0),(-50,0),(0,50),(0,-50))if (x+dx,z+dz)in ix]for x,y,z in nodes];n=len(nodes);hops=bytearray(n*n)
 for src in range(n):
  todo=[src];seen={src};first={src:src}
  for i in todo:
