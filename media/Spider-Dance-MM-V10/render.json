@@ -1,0 +1,115 @@
+{
+  "nativeGameAudio": true,
+  "masterVolume": 72,
+  "exportGainDb": 0,
+  "peak": 12211,
+  "clippedSamples": 0,
+  "seconds": 201.28,
+  "levels": [
+    {
+      "start": 0,
+      "end": 8,
+      "nativeRMS": 1342.2192430803477,
+      "nativePeak": 6314,
+      "changeFromV8dB": 1.461764300303727
+    },
+    {
+      "start": 8,
+      "end": 18,
+      "nativeRMS": 1899.6752578376029,
+      "nativePeak": 11547,
+      "changeFromV8dB": 2.6728155722397378
+    },
+    {
+      "start": 18,
+      "end": 26,
+      "nativeRMS": 1279.6435626202485,
+      "nativePeak": 6157,
+      "changeFromV8dB": -1.1400812942796708
+    },
+    {
+      "start": 26,
+      "end": 35,
+      "nativeRMS": 1863.2049056473418,
+      "nativePeak": 8698,
+      "changeFromV8dB": 2.1291078014743587
+    },
+    {
+      "start": 36,
+      "end": 52,
+      "nativeRMS": 2027.0450885765836,
+      "nativePeak": 11155,
+      "changeFromV8dB": -0.07382675604756897
+    },
+    {
+      "start": 55,
+      "end": 73,
+      "nativeRMS": 2016.2414781860577,
+      "nativePeak": 12211,
+      "changeFromV8dB": -0.1617535156702139
+    },
+    {
+      "start": 73,
+      "end": 91,
+      "nativeRMS": 1168.4845430244682,
+      "nativePeak": 6372,
+      "changeFromV8dB": 0.43940629556489313
+    },
+    {
+      "start": 91,
+      "end": 110,
+      "nativeRMS": 1577.3749252832317,
+      "nativePeak": 8274,
+      "changeFromV8dB": 2.490391802275558
+    },
+    {
+      "start": 103,
+      "end": 107,
+      "nativeRMS": 1725.998843156854,
+      "nativePeak": 8274,
+      "changeFromV8dB": 1.6643030847471154
+    },
+    {
+      "start": 137,
+      "end": 146,
+      "nativeRMS": 2099.7759535179666,
+      "nativePeak": 9293,
+      "changeFromV8dB": 0.46065406542072035
+    },
+    {
+      "start": 146,
+      "end": 155,
+      "nativeRMS": 1640.6683618802215,
+      "nativePeak": 7973,
+      "changeFromV8dB": -0.029388466420547252
+    },
+    {
+      "start": 155,
+      "end": 162.28,
+      "nativeRMS": 2288.430667748027,
+      "nativePeak": 10891,
+      "changeFromV8dB": 2.1837868010246138
+    },
+    {
+      "start": 162.28,
+      "end": 164.57,
+      "nativeRMS": 1768.807850209731,
+      "nativePeak": 7904,
+      "changeFromV8dB": 4.2250351953114675
+    },
+    {
+      "start": 164.57,
+      "end": 183,
+      "nativeRMS": 1838.422859312477,
+      "nativePeak": 8433,
+      "changeFromV8dB": -0.6530496838378492
+    },
+    {
+      "start": 183,
+      "end": 201.14,
+      "nativeRMS": 1940.3028608915,
+      "nativePeak": 11175,
+      "changeFromV8dB": -2.3295860306876177
+    }
+  ]
+}
