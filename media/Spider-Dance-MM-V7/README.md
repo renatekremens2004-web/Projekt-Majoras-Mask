@@ -1,0 +1,5 @@
+V7 verändert nur0:18–0:25 von V6: scharfen Reed-Lead durch originale MM-Streicher ersetzt, Gegenstimme leiser, klarerer Marimba-Puls, tiefe Reed-Begleitung zu tiefen Streichern, Dreiecksbass zu rundem Sinusbass. Die lange Crash-Kette (ursprünglich GM52 China-Cymbal auf fast jedem Schlag) wird zu kurzen geschlossenen Hi-Hats; der letzte Crash bei24.86Sekunden bleibt als Akzent. Noten und Timing der Melodien bleiben erhalten.10414 Noten außerhalb des Abschnitts wurden einschließlich aller effektiven Klangparameter exakt mit V6 verglichen. Alle Räume, Quests, Spinnen, Guide-Seiten und Soundfont-Daten bleiben unverändert.
+
+Vergleich: erste9Sekunden=V6-Ausschnitt17–26Sekunden, dann0.5Sekunden Pause, dann derselbe Ausschnitt aus V7. Beide mit exakt+3dB Mastergain ohne separate Normalisierung. Vollständige MP3: native MM-Audioengine,3:21,320kbit/s,kein Clipping. MIDI-Bassprogramme0/1 werden nur im nativen MML zu129(Dreieck) und130(Sinus) aufgelöst.
+
+Kumulativen BPS-Patch direkt auf saubere europäische MM Revision1/PAL1.1 anwenden. Vorversionen bleiben erhalten.

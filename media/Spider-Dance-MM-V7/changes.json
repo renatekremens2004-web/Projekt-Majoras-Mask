@@ -1,0 +1,17 @@
+{
+  "base": "V6",
+  "editedSeconds": [
+    18,
+    25
+  ],
+  "unchangedOutsideNoteEvents": 10414,
+  "outsidePitchesDurationsProgramsLevelsPanReverbBankIdentical": true,
+  "changes": [
+    "Repeated crash replaced by short closed hat, final crash accent retained",
+    "Lead reed2 replaced by MM strings14",
+    "Counter strings softened, marimba pulse clearer",
+    "Low reed6 replaced by low strings13",
+    "Triangle bass129 replaced by sine130 only inside18\u201325"
+  ],
+  "nativeMasterVolume": 90
+}

@@ -1,0 +1,8 @@
+{
+  "targetROM_SHA256": "4253d4d945548a99fad148f3273def032f1c395847d8b18821ff56bdb6fc3d6b",
+  "patchSHA256": "2946e175bd17c5ae5eff46277b8b45eaa959d077404c3d447b39ee9a5c06f885",
+  "fullBPSApplyByteIdentical": true,
+  "allSceneAndActorFilesIdenticalToV6": true,
+  "guidePagesUnchanged": true,
+  "allFontsAndOtherMusicMappingsUnchanged": true
+}

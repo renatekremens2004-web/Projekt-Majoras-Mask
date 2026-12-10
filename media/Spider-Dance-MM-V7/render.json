@@ -1,0 +1,32 @@
+{
+  "nativeCapture": true,
+  "masterGainDb": 3,
+  "sameMasterGainAsFirstMP3": true,
+  "nativePeak": 20485,
+  "decodedPeak": 28898,
+  "clippedSamples": 0,
+  "seconds": 201.28,
+  "protectedSectionLevelCheck": [
+    {
+      "start": 36,
+      "end": 52,
+      "nativeRMSDifferenceDb": 0.0432
+    },
+    {
+      "start": 55,
+      "end": 73,
+      "nativeRMSDifferenceDb": -0.0541
+    },
+    {
+      "start": 146,
+      "end": 162,
+      "nativeRMSDifferenceDb": 0.1864
+    },
+    {
+      "start": 164,
+      "end": 190,
+      "nativeRMSDifferenceDb": 0.0912
+    }
+  ],
+  "mp3SHA256": "57e6c4bc8018f22ec16fc24e9992565c5f79ee89ce800757c96accdeb6a37821"
+}
