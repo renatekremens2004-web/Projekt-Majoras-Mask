@@ -1,0 +1,20 @@
+{
+  "file": "Spider-Dance-MM-Spinnenhaus.mp3",
+  "sha256": "7f1ab9598b77c4b44ef4a15fbd17e27f91ad748fd3db50eb719fbf62b6212c8a",
+  "source": "Native MM game audio; production Spider Dance sequence and soundfont; other music and SFX silenced in a private export-only ROM copy. No changes to the released patch.",
+  "durationSeconds": 201.28,
+  "sampleRate": 44100,
+  "channels": 2,
+  "codec": "MP3 320 kbit/s",
+  "gainDb": 3,
+  "endFadeSeconds": 0.1,
+  "decodedPeak": 27519,
+  "decodedClippedSamples": 0,
+  "nativeLoopVerification": {
+    "firstAudibleSample": 390015,
+    "envelopeLoopSeconds": 201.28,
+    "envelopeCorrelation": 0.9580165643681106,
+    "rate": 44100,
+    "channels": 2
+  }
+}
