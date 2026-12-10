@@ -1,0 +1,11 @@
+{
+  "activeRelease": "README.md",
+  "activeMusic": "Bull-Worm-MM-Klar-Spielaufnahme.mp3",
+  "MMsamplesOnly": true,
+  "DSsamplesAllowed": false,
+  "nativeMIDIBankAdded": false,
+  "enginePlayback": "Rendered 32000 Hz ADPCM loop, one streamed voice",
+  "knownJabuGraphicsCornerIssue": true,
+  "graphicsFullyFixed": false,
+  "ROM_SHA256": "1d8653256ccaea29b0ef7a2eb992c92f8e928150fb356d8148187eee8316b5a2"
+}

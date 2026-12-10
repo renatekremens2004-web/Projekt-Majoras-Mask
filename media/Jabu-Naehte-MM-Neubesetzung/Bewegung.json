@@ -1,0 +1,306 @@
+{
+  "uniquePoses": 8,
+  "metadataPointers": 16,
+  "nativeInterpolation": true,
+  "interpolationSubsteps": 6,
+  "tripleBufferCount": 3,
+  "animatedBytesPerPose": 11888,
+  "allPoseUVandColorsIdentical": true,
+  "sampleRearVertex": 251,
+  "sampleFloorVertex": 3,
+  "rearPoses": [
+    [
+      145,
+      -94,
+      -247
+    ],
+    [
+      146,
+      -91,
+      -248
+    ],
+    [
+      150,
+      -92,
+      -252
+    ],
+    [
+      154,
+      -95,
+      -256
+    ],
+    [
+      157,
+      -100,
+      -259
+    ],
+    [
+      156,
+      -103,
+      -258
+    ],
+    [
+      152,
+      -102,
+      -254
+    ],
+    [
+      148,
+      -99,
+      -250
+    ]
+  ],
+  "actualNativeRoomDisplayListBufferRead": true,
+  "stationaryPlayer": true,
+  "observations": [
+    {
+      "tick": 26,
+      "rearVertex": [
+        156,
+        -101,
+        -258
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 34,
+      "rearVertex": [
+        153,
+        -102,
+        -255
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 42,
+      "rearVertex": [
+        148,
+        -99,
+        -250
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 51,
+      "rearVertex": [
+        145,
+        -92,
+        -247
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 59,
+      "rearVertex": [
+        149,
+        -91,
+        -251
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 67,
+      "rearVertex": [
+        154,
+        -95,
+        -256
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 76,
+      "rearVertex": [
+        156,
+        -102,
+        -258
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 84,
+      "rearVertex": [
+        152,
+        -102,
+        -254
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 92,
+      "rearVertex": [
+        147,
+        -97,
+        -249
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 101,
+      "rearVertex": [
+        145,
+        -91,
+        -247
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 109,
+      "rearVertex": [
+        150,
+        -92,
+        -252
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 117,
+      "rearVertex": [
+        155,
+        -97,
+        -257
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 126,
+      "rearVertex": [
+        156,
+        -103,
+        -258
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 134,
+      "rearVertex": [
+        150,
+        -101,
+        -252
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 142,
+      "rearVertex": [
+        146,
+        -95,
+        -248
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 151,
+      "rearVertex": [
+        146,
+        -91,
+        -248
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 159,
+      "rearVertex": [
+        152,
+        -93,
+        -254
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 167,
+      "rearVertex": [
+        156,
+        -99,
+        -258
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    },
+    {
+      "tick": 176,
+      "rearVertex": [
+        154,
+        -102,
+        -256
+      ],
+      "floorVertex": [
+        -60,
+        -320,
+        29
+      ]
+    }
+  ],
+  "floorUnchangedInNativeRun": true,
+  "rearVertexMovesInNativeRun": true
+}

@@ -1,9 +1,11 @@
 {
-  "activeMusic": "Bull-Worm-MM-Biss-Spielaufnahme.mp3",
+  "activeRelease": "../Jabu-Naehte-MM-Neubesetzung/README.md",
+  "activeMusic": "../Jabu-Naehte-MM-Neubesetzung/Bull-Worm-MM-Klar-Spielaufnahme.mp3",
   "MMsamplesOnly": true,
   "DSsamplesAllowed": false,
   "nativeMIDIBankAdded": false,
-  "enginePlayback": "Rendered audio loop",
+  "enginePlayback": "Rendered 32000 Hz ADPCM loop, one streamed voice",
   "knownJabuGraphicsCornerIssue": true,
-  "ROM_SHA256": "8c5d383838a6aadac222be0d32da854cf19f7ee5f4351fe605a8569a991890d3"
+  "graphicsFullyFixed": false,
+  "ROM_SHA256": "1d8653256ccaea29b0ef7a2eb992c92f8e928150fb356d8148187eee8316b5a2"
 }

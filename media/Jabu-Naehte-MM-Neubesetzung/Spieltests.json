@@ -1,0 +1,45 @@
+{
+  "ROM_SHA256": "1d8653256ccaea29b0ef7a2eb992c92f8e928150fb356d8148187eee8316b5a2",
+  "nativeRAMBytes": 8388608,
+  "continuousPlayerWalk": true,
+  "runtimeTeleportsDuringRecording": false,
+  "normalPALPlayback": true,
+  "video": {
+    "width": 960,
+    "height": 720,
+    "fps": 50,
+    "duration": 60.06
+  },
+  "dayTests": [
+    {
+      "day": 1,
+      "roomsSeen": 7,
+      "waypoints": 5,
+      "minFree": 817312,
+      "failedFrames": 0,
+      "stage": 3,
+      "videoFrames": 3003
+    },
+    {
+      "day": 2,
+      "roomsSeen": 7,
+      "waypoints": 5,
+      "minFree": 817312,
+      "failedFrames": 0,
+      "stage": 3,
+      "videoFrames": 0
+    },
+    {
+      "day": 3,
+      "roomsSeen": 7,
+      "waypoints": 5,
+      "minFree": 817312,
+      "failedFrames": 0,
+      "stage": 3,
+      "videoFrames": 0
+    }
+  ],
+  "minimumFreeGameHeapBytes": 817312,
+  "knownSmallBlackEdgeTrianglesRemain": true,
+  "graphicsFullyFixed": false
+}

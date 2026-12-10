@@ -1,0 +1,44 @@
+{
+  "productionSHA256": "1d8653256ccaea29b0ef7a2eb992c92f8e928150fb356d8148187eee8316b5a2",
+  "previousReleaseSHA256": "8c5d383838a6aadac222be0d32da854cf19f7ee5f4351fe605a8569a991890d3",
+  "patchSHA256": "a5307006ae0465651f6ad7a8b1a48a42b360cf78912532bb842f0545a241c52f",
+  "sourcePAL11SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "romBytes": 134217728,
+  "patchBytes": 47444202,
+  "changedDMA": [
+    2,
+    49,
+    1560,
+    1561,
+    1583,
+    1587
+  ],
+  "originalMMFontPrograms0Through16Preserved": true,
+  "approvedLabProgram16Preserved": true,
+  "newJabuProgram": 17,
+  "all141GuidePagesIdentical": true,
+  "SpiderDanceV10Unchanged": true,
+  "patchFullyAppliedAndByteCompared": true,
+  "VaderDeferred": true,
+  "roomCentresX": [
+    0,
+    0,
+    0
+  ],
+  "roomZOffsets": [
+    0,
+    -600,
+    -1200
+  ],
+  "roomPoseCount": 8,
+  "interpolationSubsteps": 6,
+  "nativeMusicSampleRate": 32000,
+  "floorAndStreamingAperturesStatic": true,
+  "nativeAttackCollider": true,
+  "attackDamageHealthUnits": 8,
+  "healthUnitsPerHeart": 16,
+  "swordHits": 2,
+  "arrowHits": 1,
+  "swampTokenReward": 5,
+  "coastRewardPerSpider": 1
+}
