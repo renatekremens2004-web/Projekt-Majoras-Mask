@@ -1,0 +1,8 @@
+{
+  "targetROM_SHA256": "5b4944fbea5765ef4e0c4f938a139d1bba762bbd02a10e5a672792ffddda0f41",
+  "patchSHA256": "7723a9fe2a7db52f8ba4b6bbf22bfe175248b7109daa884030a7078347ed0aab",
+  "fullBPSApplyByteIdentical": true,
+  "tokens": 30,
+  "maxSpidersPerRoom": 3,
+  "minimumFreeBytesTested": 1037648
+}

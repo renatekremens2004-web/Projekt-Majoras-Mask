@@ -1,0 +1,5 @@
+V4 korrigiert die Melodieführung: originale Streicherstimme29 mit allen780 Noten auf einem klaren originalen MM-Instrument im Vordergrund. Begleitung auf sechs melodische Parts reduziert, hohe Nebenstimme eine Oktave tiefer und zurückgenommen, eigener Sinusbass und originale MM-Drums. Keine zusätzlich kopierten Schlagzeugmuster. Isolierte Melodie und vollständiger Mix separat nativ aufgenommen. FFT-Vergleich:660/665 auswertbare monophone Noten innerhalb35Cent. Technische Messung, kein subjektives Hörurteil. Kein Clipping im MP3.
+
+Spinnen15 und16 auf freie Original-Kollisionsflächen im Speiseraum versetzt. Neue unverdeckte native720p-Bilder. Tests: Bogentreffer, genau ein Token, kein Respawn nach Neuladen, mindestens1037648Byte Heap frei, null Allocationsfehler. Übrige sechs Spinnen und insgesamt30Tokens erhalten. Testaufnahmen starten Link vor den jeweiligen Spinnen; kein durchgängiger Lösungsweg.
+
+Kumulativer BPS-Patch für saubere europäische MM Revision1/PAL1.1. Vorversionen bleiben erhalten.

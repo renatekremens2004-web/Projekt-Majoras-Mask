@@ -1,3 +1,5 @@
+Aktueller Stand V4: Spinnen15 und16 stehen frei im Speiseraum. Dort sind nun maximal drei Instanzen geladen; gemessen mindestens1037648Byte Heap frei. Musik und neue Messungen siehe media/Spider-Dance-MM-V4. Die folgende V3-Beschreibung dient als ursprüngliche Dokumentation.
+
 # Schädelküsten-Spinnenhaus / Spider Dance V3
 
 Acht der dreißig ursprünglichen Token werden von großen Spinnen vergeben: vier Granny-Spinnen, drei Anaconda-Spinnen und eine schwarze Spinne. Alle verwenden die gelieferten Modelle und deren originale Laufanimationen. Das vierte, weniger gruselige Walk-Cycle-Modell ist als Quelle archiviert.

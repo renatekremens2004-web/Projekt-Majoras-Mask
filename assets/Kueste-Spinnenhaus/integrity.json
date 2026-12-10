@@ -11,16 +11,6 @@
       "kind": "Skulltula"
     },
     {
-      "room": 0,
-      "flag": 15,
-      "kind": "giant"
-    },
-    {
-      "room": 0,
-      "flag": 16,
-      "kind": "giant"
-    },
-    {
       "room": 1,
       "flag": 5,
       "kind": "Skulltula"
@@ -122,6 +112,16 @@
     },
     {
       "room": 3,
+      "flag": 15,
+      "kind": "giant"
+    },
+    {
+      "room": 3,
+      "flag": 16,
+      "kind": "giant"
+    },
+    {
+      "room": 3,
       "flag": 19,
       "kind": "giant"
     },
@@ -170,5 +170,5 @@
   ],
   "newActorDMA": 1586,
   "sourceSHA256": "6e5d9e54ebdc717332395b4e709bda811d2463c5c89eda161d00e794ab26c464",
-  "targetSHA256": "c2be12f55fee94fe980424f17f97e14edbc40a45918f3c2de1976da7f239ff4e"
+  "targetSHA256": "5b4944fbea5765ef4e0c4f938a139d1bba762bbd02a10e5a672792ffddda0f41"
 }

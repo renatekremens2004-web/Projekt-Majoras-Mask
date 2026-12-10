@@ -7,7 +7,7 @@ from build_native import Builder,append,add_dma,headers,segment_ptr,write_scene,
 from build import object_text
 ACTOR=0x40
 # room, original flag, model, floor position. Shared model data, private original token flags.
-SPIDERS=[(0,15,0,(-140,180,-720)),(0,16,1,(100,180,-890)),(1,11,0,(-30,-120,-1590)),(1,17,1,(-60,180,-1140)),(2,20,0,(-890,180,-1030)),(2,18,2,(-470,180,-1190)),(3,19,0,(580,-120,-1150)),(5,26,1,(-650,-120,-1610))]
+SPIDERS=[(3,15,0,(280,-120,-1130)),(3,16,1,(280,-120,-1390)),(1,11,0,(-30,-120,-1590)),(1,17,1,(-60,180,-1140)),(2,20,0,(-890,180,-1030)),(2,18,2,(-470,180,-1190)),(3,19,0,(580,-120,-1150)),(5,26,1,(-650,-120,-1610))]
 FLAGS={r[1]for r in SPIDERS}
 def install(b,root):
  code,sym=object_text(root/'actor.o');ts=(160+len(code)+15)&~15;data=bytearray(ts);data[160:160+len(code)]=code;profile=append(data,bytes(32),16);info=append(data,bytes(3*68),16)

@@ -3,8 +3,8 @@ GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile
 Hardware request context 3 version 3.3 bottom=1
 mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
 mupen64plus: Name: ZELDA MAJORA'S MASK 
-mupen64plus: MD5: 6650E91C80F20C57C35E5C120C534671
-mupen64plus: CRC: 90FC06AE 8625BBBD
+mupen64plus: MD5: 2F44264378CBD0408F267E3ED6133EDE
+mupen64plus: CRC: 948FABEE 520E91AC
 mupen64plus: Imagetype: .z64 (native)
 mupen64plus: Rom size: 134217728 bytes (or 128 Mb or 1024 Megabits)
 mupen64plus: ClockRate = F
@@ -25,31 +25,36 @@ mupen64plus: Init new dynarec
 SYSTEM RAM 8388608
 SCENE 8 day=1 stage=0 room=0
 SCENE 8 day=2 stage=1 room=0
-KOGORO 8042ef80 schedule=0 x=99.666664 y=180.000000 z=-890.000000
-SPIDER f=575 state=2 xyz=97.0,180.0,-890.0 player=110.0,180.0,-837.7 flags=75
+KOGORO 8042d150 schedule=0 x=279.333344 y=-120.000000 z=-1390.000000
+SPIDER f=575 state=2 xyz=276.7,-120.0,-1390.0 player=280.0,-120.0,-1260.0 flags=75
 BOW count=0 ammo=30 flags=0 hit=9 target=0
-SCENE 28 day=2 stage=2 room=0
+SCENE 28 day=2 stage=2 room=3
 YAW c000 anim=2 schedule=26
-SPIDER f=600 state=2 xyz=94.0,180.0,-890.0 player=110.0,180.0,-837.7 flags=75
-BOW count=0 ammo=30 flags=0 hit=9 target=8042ef80
-SPIDER f=625 state=2 xyz=91.3,180.0,-890.0 player=110.0,180.0,-837.7 flags=75
-BOW count=0 ammo=30 flags=0 hit=9 target=8042ef80
-SPIDER f=650 state=2 xyz=88.7,180.0,-890.0 player=110.0,180.0,-837.7 flags=75
-BOW count=0 ammo=30 flags=0 hit=9 target=8042ef80
-SPIDER f=675 state=2 xyz=87.7,180.0,-890.0 player=110.0,180.0,-837.7 flags=75
-BOW count=0 ammo=30 flags=0 hit=9 target=8042ef80
-SCENE 28 day=2 stage=2 room=0
+SPIDER f=600 state=2 xyz=274.0,-120.0,-1390.0 player=280.0,-120.0,-1260.0 flags=75
+BOW count=0 ammo=30 flags=0 hit=9 target=8042d150
+VIDEO 600 960 720 genuine hardware frame
+SPIDER f=625 state=2 xyz=271.3,-120.0,-1390.0 player=280.0,-120.0,-1260.0 flags=75
+BOW count=0 ammo=30 flags=0 hit=9 target=8042d150
+SPIDER f=650 state=2 xyz=268.3,-120.0,-1390.0 player=280.0,-120.0,-1260.0 flags=75
+BOW count=0 ammo=30 flags=0 hit=9 target=8042d150
+SPIDER f=675 state=2 xyz=267.7,-120.0,-1390.0 player=280.0,-120.0,-1260.0 flags=75
+BOW count=0 ammo=30 flags=0 hit=9 target=8042d150
+SCENE 28 day=2 stage=2 room=3
 YAW 4000 anim=2 schedule=59
-SPIDER f=700 state=2 xyz=90.3,180.0,-890.0 player=110.0,180.0,-837.7 flags=75
-BOW count=0 ammo=30 flags=0 hit=9 target=8042ef80
-SPIDER f=725 state=3 xyz=92.7,180.0,-890.0 player=110.0,180.0,-837.7 flags=74
-BOW count=1 ammo=29 flags=10000 hit=b target=8042ef80
-SPIDER f=750 state=3 xyz=92.7,180.0,-890.0 player=110.0,180.0,-837.7 flags=74
+SPIDER f=700 state=2 xyz=270.3,-120.0,-1390.0 player=280.0,-120.0,-1260.0 flags=75
+BOW count=0 ammo=30 flags=0 hit=9 target=8042d150
+VIDEO 700 960 720 genuine hardware frame
+SPIDER f=725 state=3 xyz=272.7,-120.0,-1390.0 player=280.0,-120.0,-1260.0 flags=74
 BOW count=1 ammo=29 flags=10000 hit=b target=0
-SCENE 28 day=2 stage=2 room=0
-SCENE 28 day=2 stage=2 room=0
+SPIDER f=750 state=3 xyz=272.7,-120.0,-1390.0 player=280.0,-120.0,-1260.0 flags=74
+BOW count=1 ammo=29 flags=10000 hit=b target=0
+SCENE 28 day=2 stage=2 room=3
+VIDEO 800 960 720 genuine hardware frame
+SCENE 28 day=2 stage=2 room=3
+VIDEO 900 960 720 genuine hardware frame
+VIDEO 1000 960 720 genuine hardware frame
 REENTRY npc=0 count=1 flags=10000
-RESULT stage=3 min_free=1040592 failed=0
+RESULT stage=3 min_free=1037648 failed=0
 mupen64plus: Stopping emulation.
 mupen64plus: R4300 emulator finished.
 mupen64plus: Rom closed.

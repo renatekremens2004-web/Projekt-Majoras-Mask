@@ -1,0 +1,11 @@
+{
+  "nativeLoopSeconds": 201.2825396825397,
+  "loopCorrelation": 0.9143237838452115,
+  "firstAudibleSample": 390007,
+  "nativePeak": 25703,
+  "masterGain": 1.0726372254712722,
+  "decodedMP3Peak": 27562,
+  "clippedSamples": 0,
+  "nativeSampleRate": 44100,
+  "bitrate": 320000
+}
