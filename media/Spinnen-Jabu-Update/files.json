@@ -8,12 +8,12 @@
     "sha256": "3b63df5bd30b1e085f332b25e06f2d21eb8258d419048fbb830e47343295eb49"
   },
   "Sumpf-Schneller-Lauf.log": {
-    "bytes": 6864,
-    "sha256": "b714dca68a689e07fed79a5f14dc2df954d517f8dde70f8f6ea53278333e50d2"
+    "bytes": 6863,
+    "sha256": "a36d783be71b54c8be7f814a3ec443bf21a9b4a0cd4c1e22ef01e5024cbe1ecc"
   },
   "Jabu-Mund-Rachen.log": {
-    "bytes": 5076,
-    "sha256": "4c4bd49a3293b399f7f1ca4fef5329f9302b92de9b3a3e77df8710d134bcb422"
+    "bytes": 5075,
+    "sha256": "13a6cd3b89c1977d205fadbb34cb2ac05195f6da5885cce46bf1ca90ebd5f6f2"
   },
   "Spinnen-Jabu-Musik-V10-PAL11.bps": {
     "bytes": 45835393,
@@ -36,8 +36,8 @@
     "sha256": "2087198bac100f0323e8f55d5cc73d29ea0f55dc832c3cfc2ef0d0c1395e7b7b"
   },
   "Kueste-Anaconda.log": {
-    "bytes": 6707,
-    "sha256": "a1e3d89b24caf4f9d82f212554bbdc8ebf88c8e24f440fce29bf404ba10e1151"
+    "bytes": 6706,
+    "sha256": "4e5f19e2c0f0a2cd8ad1941b50bc96ddc496ada32eebaee94e2619578ad22986"
   },
   "README.md": {
     "bytes": 6882,
@@ -76,8 +76,8 @@
     "sha256": "7b400db6c252993ef75c5c19783aa6db823bd9758e6e06316668ff633fd10896"
   },
   "Kueste-Schwarze-Spinne.log": {
-    "bytes": 6726,
-    "sha256": "de285ed9c4238b77204c7ae3f3441cc51d22fea93341dee7e45d8c5f6445fe70"
+    "bytes": 6725,
+    "sha256": "25246c6283e86cb4501d08abccba3af14b0fb6d105925907e89128445e986ca3"
   },
   "Jabu-MM.mus": {
     "bytes": 21700,
@@ -100,7 +100,7 @@
     "sha256": "b24f9e345db961d13d9d0bcc2290bb900150db436025407b9d2f64aebc71f278"
   },
   "Kueste-Abseilen.log": {
-    "bytes": 6705,
-    "sha256": "5fe139bedee96712b8495f540efad82e082384c6883d43225346d56cd8d088c1"
+    "bytes": 6704,
+    "sha256": "071a91ef769d705ecd932f4b9678ba15581e6c395516708dada1db3900585e4d"
   }
 }
