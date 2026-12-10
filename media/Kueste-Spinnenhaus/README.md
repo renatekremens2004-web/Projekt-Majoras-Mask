@@ -1,0 +1,1 @@
+Native Aufnahmen aus Majora’s Mask, 960×720. Für die Funktionsprüfung wurde Link am jeweiligen Testpunkt gestartet; keine Aufnahme eines durchgehenden Lösungswegs. Acht originale Token werden durch acht große Spinnen ersetzt. Insgesamt bleiben 30 erhalten.
