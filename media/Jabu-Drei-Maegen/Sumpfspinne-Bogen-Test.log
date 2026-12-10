@@ -1,0 +1,129 @@
+mupen64plus: Using full mem base
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK 
+mupen64plus: MD5: 49C87FBEB683F5EF2C51186220DB6043
+mupen64plus: CRC: 8346D18E D15FA3B9
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 134217728 bytes (or 128 Mb or 1024 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+SYSTEM RAM 8388608
+SCENE 8 day=1 stage=0 room=0
+SCENE 8 day=2 stage=1 room=0
+KOGORO 80447e60 schedule=0 x=-228.403519 y=120.000000 z=-2502.851318
+SPIDER f=575 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=0
+SCENE 27 day=2 stage=2 room=5
+YAW fd33 anim=0 schedule=0
+SPIDER f=600 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=0
+VIDEO 600 960 720 genuine hardware frame
+SPIDER f=625 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=0
+SPIDER f=650 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SPIDER f=675 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SCENE 27 day=2 stage=2 room=5
+YAW fd33 anim=0 schedule=0
+SPIDER f=700 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+VIDEO 700 960 720 genuine hardware frame
+SPIDER f=725 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SPIDER f=750 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SPIDER f=775 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SCENE 27 day=2 stage=2 room=5
+YAW fd33 anim=0 schedule=0
+SPIDER f=800 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+VIDEO 800 960 720 genuine hardware frame
+SPIDER f=825 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SPIDER f=850 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SPIDER f=875 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SCENE 27 day=2 stage=2 room=5
+YAW fd33 anim=0 schedule=0
+SPIDER f=900 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+VIDEO 900 960 720 genuine hardware frame
+SPIDER f=925 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SPIDER f=950 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SPIDER f=975 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SCENE 27 day=2 stage=2 room=5
+YAW fd33 anim=0 schedule=0
+SPIDER f=1000 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+VIDEO 1000 960 720 genuine hardware frame
+SPIDER f=1025 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SPIDER f=1050 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SPIDER f=1075 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SCENE 27 day=2 stage=2 room=5
+YAW fd33 anim=0 schedule=0
+SPIDER f=1100 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+VIDEO 1100 960 720 genuine hardware frame
+SPIDER f=1125 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SPIDER f=1150 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SPIDER f=1175 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SCENE 27 day=2 stage=2 room=5
+YAW fd33 anim=0 schedule=0
+SPIDER f=1200 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+VIDEO 1200 960 720 genuine hardware frame
+SPIDER f=1225 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SPIDER f=1250 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SPIDER f=1275 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+SCENE 27 day=2 stage=2 room=5
+YAW fd33 anim=0 schedule=0
+SPIDER f=1300 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=51
+BOW count=0 ammo=30 flags=0 hit=9 target=80447e60
+VIDEO 1300 960 720 genuine hardware frame
+SPIDER f=1325 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=50
+BOW count=5 ammo=29 flags=21600001 hit=b target=0
+SPIDER f=1350 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=50
+BOW count=5 ammo=29 flags=21600001 hit=b target=0
+SPIDER f=1375 state=0 xyz=-228.7,120.0,-2498.7 player=-190.0,120.0,-2470.0 flags=50
+BOW count=5 ammo=29 flags=21600001 hit=b target=0
+SCENE 27 day=2 stage=2 room=5
+VIDEO 1400 960 720 genuine hardware frame
+SCENE 27 day=2 stage=2 room=5
+VIDEO 1500 960 720 genuine hardware frame
+SCENE 27 day=2 stage=2 room=5
+VIDEO 1600 960 720 genuine hardware frame
+RESULT stage=2 min_free=961424 failed=0
+mupen64plus: Stopping emulation.
+mupen64plus: R4300 emulator finished.
+mupen64plus: Rom closed.
+plugin_start_gfx

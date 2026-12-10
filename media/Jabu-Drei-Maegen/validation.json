@@ -1,0 +1,47 @@
+{
+  "VaderDeferred": true,
+  "roomActorRoles": [
+    [
+      0,
+      31,
+      8,
+      9,
+      12
+    ],
+    [
+      1,
+      10,
+      13
+    ],
+    [
+      2,
+      11
+    ]
+  ],
+  "productionSHA256": "33aaeed674f0111b2b680e8c69a2c7e291344c507caa07c11e76b057ef66bc2b",
+  "patchSHA256": "ce2bad4cc6fa6cd011174daf588d8f2e7ebb2b9f1c64d0be125b5203f3931a3f",
+  "sourcePAL11SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "romBytes": 134217728,
+  "patchBytes": 46335600,
+  "changedDMA": [
+    2,
+    41,
+    46,
+    49,
+    1560,
+    1561,
+    1583,
+    1584,
+    1587
+  ],
+  "unchangedDMACompared": 1574,
+  "originalMMFontDataAndFontMappingsUnchangedInROM": true,
+  "guidePages": 141,
+  "allGuidePagesByteIdentical": true,
+  "playerOverlayAndCoastalSpidersUnchanged": true,
+  "SpiderDanceV10NativeSequenceIdentical": true,
+  "allOriginalMessagesBytePreserved": true,
+  "patchFullyAppliedAndByteCompared": true,
+  "reproducibleRoomAndFinalRebuildByteIdentical": true,
+  "originalMessageCountPreserved": 4697
+}

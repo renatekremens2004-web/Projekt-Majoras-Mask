@@ -1,0 +1,72 @@
+[
+  {
+    "day": 1,
+    "roomsSeen": 7,
+    "waypoints": 14,
+    "minFree": 949888,
+    "failedFrames": 0,
+    "stage": 3,
+    "videoFrames": 3895,
+    "audioPeak": 24135,
+    "clippedSamples": 0,
+    "width": 960,
+    "height": 720,
+    "fps": 50,
+    "nativeControllerOnlyAfterCaptureStarts": true,
+    "start": "original mouth spawn",
+    "backgroundAliasRestoredOnExit": true
+  },
+  {
+    "day": 2,
+    "roomsSeen": 7,
+    "waypoints": 14,
+    "minFree": 949888,
+    "failedFrames": 0,
+    "stage": 3,
+    "videoFrames": 3280,
+    "audioPeak": 23858,
+    "clippedSamples": 0,
+    "width": 960,
+    "height": 720,
+    "fps": 50,
+    "nativeControllerOnlyAfterCaptureStarts": true,
+    "start": "test save at first junction",
+    "backgroundAliasRestoredOnExit": true
+  },
+  {
+    "day": 3,
+    "roomsSeen": 7,
+    "waypoints": 14,
+    "minFree": 949888,
+    "failedFrames": 0,
+    "stage": 3,
+    "videoFrames": 3285,
+    "audioPeak": 23995,
+    "clippedSamples": 0,
+    "width": 960,
+    "height": 720,
+    "fps": 50,
+    "nativeControllerOnlyAfterCaptureStarts": true,
+    "start": "test save at first junction",
+    "backgroundAliasRestoredOnExit": true
+  },
+  {
+    "name": "Swamp navigation",
+    "rangeXZ": [
+      480.0,
+      363.0999999999999
+    ],
+    "speedUnitsPerUpdate": 4.2,
+    "nativeFloorConnectedNavigationNodes": 36,
+    "audioPeak": 24552,
+    "clippedSamples": 0,
+    "minFree": 971008,
+    "failedFrames": 0
+  },
+  {
+    "name": "Swamp bow kill",
+    "tokens": 5,
+    "originalFlags": "0x21600001",
+    "nativeInputOnly": true
+  }
+]

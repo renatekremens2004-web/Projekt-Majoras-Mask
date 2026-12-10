@@ -1,0 +1,134 @@
+{
+  "Bull-Worm-Original.sf2": {
+    "bytes": 2105592,
+    "sha256": "892b90386683602b9af01ac3365f5c414616df9246820cdf753c816f156b897f"
+  },
+  "Jabu-Tag-2.log": {
+    "bytes": 21926,
+    "sha256": "50aadcf8f69ba755ffde706294f2fd881715ead4023af8853e0422c9863feaa1"
+  },
+  "Jabu-Tag-1.log": {
+    "bytes": 26393,
+    "sha256": "8c566d8d68d1572b44943c01a59d5e596ee58fd05ee2a11397118c535d022667"
+  },
+  "Jabu-Tag-2-720p.mp4": {
+    "bytes": 23226735,
+    "sha256": "bb74c64351aecc5ca800eebea22b901381c1f5f99a312f712d169714889ce7fb"
+  },
+  "Woody-Detail.png": {
+    "bytes": 692201,
+    "sha256": "612d0dc96cb4ee80771ff3c5d645f37cff477c825940325c5c30d624bcd7a976"
+  },
+  "Sumpfspinne-Verfolgung.log": {
+    "bytes": 11873,
+    "sha256": "49bf27411d6fca38664a0e9fadefb5a6129f76114675e399c7ed6c277eaf926e"
+  },
+  "Jabu-Drei-Maegen-PAL11.bps": {
+    "bytes": 46335600,
+    "sha256": "ce2bad4cc6fa6cd011174daf588d8f2e7ebb2b9f1c64d0be125b5203f3931a3f"
+  },
+  "props-meta.json": {
+    "bytes": 886,
+    "sha256": "7ea3f95e5e6130ec5ea7f85033aa878f193b8e067e6e600bee70e22802a2acef"
+  },
+  "Woody-Taja.png": {
+    "bytes": 621850,
+    "sha256": "c7c3f98ccc8cb9da1fb0d359ebc148e5500c1e1bb7e58dd22e501d32ca5f9fca"
+  },
+  "Fernseher-Taja-Tag-3.png": {
+    "bytes": 553778,
+    "sha256": "660bf494cfcac762abe1ec1e6e18e13edf1d6125797be58daa41a031852789b0"
+  },
+  "Bull-Worm-MM-Spielpegel.mp3": {
+    "bytes": 2138949,
+    "sha256": "6008f21a0d3e5cbfc6ae3b5beab46063f67d19478237f7780f6355981fcb8138"
+  },
+  "Fernseher-Taja-Tag-2.png": {
+    "bytes": 554029,
+    "sha256": "2683effa79b4336fc80fabff961b6aad6f47bb7abd43db46e889a86a46bbb681"
+  },
+  "audio-audit.json": {
+    "bytes": 3068,
+    "sha256": "cf4bd33f062b045d46db012bb4157f941194c6d4bc6dbd9165dd29b043cc50c5"
+  },
+  "native-tests.json": {
+    "bytes": 1559,
+    "sha256": "ee0c2aee78f2c3dc8aae538e6d0d14ae19367403c3833d9cf61470270609c6ae"
+  },
+  "Sumpfspinne-Bogen-Test.log": {
+    "bytes": 6864,
+    "sha256": "90eac6f5d7e61409ad0203e9effa22d87b41fbb6ecf598eb8a439a9bf3f478ad"
+  },
+  "Bull-Worm-MM.mus": {
+    "bytes": 24084,
+    "sha256": "3a07b827772744a587735b3496de7ee0d3440393eb2cf1b2726de8a1579492fa"
+  },
+  "nav.json": {
+    "bytes": 696,
+    "sha256": "3fe8d6a8c4307c5ab2d5c4ecb014c35efe87e2a398484a9ed51dd039a72ff183"
+  },
+  "extraction.json": {
+    "bytes": 3782,
+    "sha256": "698738892179692ab90adcf36509a90fa31a4bbc1ca4ed5ecbe22a00ff40b0a8"
+  },
+  "Jabu-Tag-3.log": {
+    "bytes": 21926,
+    "sha256": "649c77ad5cd6df488d2c5d75d08f093c643ce23a451360959cb24943e79eefd0"
+  },
+  "README.md": {
+    "bytes": 5510,
+    "sha256": "911858c7f2b74af0433834cec2af1151b503dcee77ac3cfdd902c7e0e9877ee6"
+  },
+  "Bull-Worm-MM.aseq": {
+    "bytes": 2873,
+    "sha256": "18b1bc87985350df90f06e5c10604ec928a41ba51c9a36076893f7ffc9dedddf"
+  },
+  "Fernseher-Detail.png": {
+    "bytes": 355584,
+    "sha256": "46e416a4ce2860a4cb7a77bc3fcc5a1a6744eaad6aa72dd9b8ef03ecc2b39b39"
+  },
+  "Raab-Erster-Magen.png": {
+    "bytes": 771092,
+    "sha256": "17d009772f37b487c495fc2a8b6f68926b1fe5d226b385be93fe49d3587cb7d5"
+  },
+  "Sumpfspinne-Verfolgung-720p.mp4": {
+    "bytes": 8503898,
+    "sha256": "cc6387e0f47b808e4b996a67ea018bf5e8d5363616a8a4975d24c6ba4e55ab15"
+  },
+  "Bull-Worm-Original.mid": {
+    "bytes": 16394,
+    "sha256": "ba00d5cdcdfb3c7ab2f55f59aa9d1d87f653f200ccba81f5946eeda8ad5c4cd8"
+  },
+  "Fernseher-Taja-Tag-1.png": {
+    "bytes": 576242,
+    "sha256": "fb6f5b5ff7a52305e92c4b8d27bee6a8ef1652674e7431aaa1c02002ea841296"
+  },
+  "Knochen-Dritter-Magen.png": {
+    "bytes": 955158,
+    "sha256": "faf23f15d803befc99437ebf8df0091a8a36ad642d3b782ae615345c04de94b3"
+  },
+  "validation.json": {
+    "bytes": 1039,
+    "sha256": "392997064431a2ec1e37ceff69e3e26d37690c14b16bc16ce941d5a74ef7a34b"
+  },
+  "Skelett-Zweiter-Magen.png": {
+    "bytes": 955346,
+    "sha256": "c509a0c7daf8aa0636940473d96ebca642ac35fe7a9144853795efc86230d9ee"
+  },
+  "Bull-Worm-Original-DS-Vorschau.mp3": {
+    "bytes": 2135814,
+    "sha256": "0fdc5e9b9260d0c0126781cd75065316f4fe972adfcf5f814e16b6990913328c"
+  },
+  "Jabu-Tag-3-720p.mp4": {
+    "bytes": 23223090,
+    "sha256": "c19fce95cdcb806b197fe1a4033669bdd481ce1cfc198c9e1f54ccac34d88358"
+  },
+  "Jabu-Tag-1-720p.mp4": {
+    "bytes": 27457834,
+    "sha256": "87fb40bdcfdb8d5037f973d93e8c2cebb1c136cc00af73c8a0c102730a85bdeb"
+  },
+  "Sumpfspinne-Verfolgung.png": {
+    "bytes": 630121,
+    "sha256": "8d8f5856468be92dd7374ad2383e34c99d48ca13c688fd59b87651a3d79e2065"
+  }
+}

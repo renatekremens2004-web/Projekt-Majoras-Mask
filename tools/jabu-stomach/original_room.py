@@ -94,7 +94,7 @@ def collision(scene):
     return faces
 
 
-def adapt_display(room):
+def adapt_display(room, post=None, center=(0,-320,0)):
     _,_,shape = get_command(room,0,0x0a)
     entries = unpack_from('>I',room,shape+4)[0]&0xffffff
     root,transparent = unpack_from('>2I',room,entries)
@@ -103,6 +103,8 @@ def adapt_display(room):
         [0,0,-SCALE,0], [0,SCALE,0,0], [SCALE,0,0,0],
         [4685*SCALE,-320+340*SCALE,180+1060*SCALE,1],
     ]
+    if post is not None:
+        transform = matrix_product(transform,post)
     baseline = segment_ptr(3,append(room,write_matrix(transform),16))
     matrices = set()
     commands = set()
@@ -142,7 +144,8 @@ def adapt_display(room):
 
     animation = []
     for frame in range(FRAMES):
-        pulse = [[1.005,0,0,0],[0,.8*sin(2*pi*frame/FRAMES),0,0],[0,0,1.005,0],[0,0,0,1]]
+        sx=1+.006*cos(2*pi*frame/FRAMES); sy=1+.018*sin(2*pi*frame/FRAMES)
+        pulse = [[sx,0,0,0],[0,sy,0,0],[0,0,sx,0],[center[0]*(1-sx),center[1]*(1-sy),center[2]*(1-sx),1]]
         pulse_address = segment_ptr(3,append(room,write_matrix(pulse),16))
         addresses = sorted(commands)
         copied_at = append(room,bytes(len(addresses)*8),8)

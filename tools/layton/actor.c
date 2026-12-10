@@ -11,13 +11,14 @@ INLINE void emit(Gfx**p,u32 a,u32 b){(*p)->a=a;(*p)->b=b;++*p;}
 #define WHICH 0x1ac
 #define FIVE 0x21600001u
 #include "../coast-spiders/movement.h"
+#include "../coast-spiders/swamp_navigation.h"
 INLINE int giant(u8*a){return AT(u16,a,0x1c)&1;}
 INLINE Models* chosen(u8*a,Models*i){return i+giant(a);}
 void init(u8*a,u8*p,Models*i){
  i=chosen(a,i);AT(int,a,TALK)=AT(int,a,DEAD)=AT(int,a,WHICH)=AT(int,a,0x148)=0;
  if(giant(a)){AT(u32,a,4)=0x11;AT(u8,a,0xb7)=1;if((AT(u32,p,0x1e68)&FIVE)==FIVE){AT(int,a,DEAD)=-1;AT(u32,a,0x138)=AT(u32,a,0x13c)=0;AT(u32,a,4)&=~1;return;}}
  AT(float,a,0x58)=AT(float,a,0x5c)=AT(float,a,0x60)=flt(1)/flt(16);
- AT(int,a,TICK)=AT(int,a,BUFFER)=AT(int,a,MOVE_PHASE)=0;AT(float,a,MOVE_SPEED)=flt(0);
+ AT(int,a,TICK)=AT(int,a,BUFFER)=AT(int,a,MOVE_PHASE)=AT(int,a,0x1b8)=0;AT(float,a,MOVE_SPEED)=flt(0);
  FN(void(*)(void*,float,void*,float),0x800b3b14)(a+0xbc,flt(0),(void*)0x800b3f30,flt(12));
  FN(int(*)(void*,void*,void*,void*),0x800e1134)(p,a+COLL,a,i->collider);
 }
@@ -36,7 +37,7 @@ void update(u8*a,u8*p,Models*i){
    FN(void(*)(u16,void*,int,void*,void*,void*),0x801a6bbc)(0x3885,a+0xec,4,(void*)0x801d3de0,(void*)0x801d3de0,(void*)0x801d3de8);
    AT(int,a,DEAD)=1;AT(u32,a,4)&=~1;return;
   }
-  spiderMove(a,p,AT(int,a,TICK),3,1);
+  swampMove(a,p,i,AT(int,a,TICK));
   FN(void(*)(void*,void*),0x800e7bb8)(a,a+COLL);
   FN(int(*)(void*,void*,void*),0x800e2500)(p,p+0x18884,a+COLL);
  }else{
