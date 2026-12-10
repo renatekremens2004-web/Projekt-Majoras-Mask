@@ -1,0 +1,151 @@
+{
+  "sourceFile": "Spider_Dance_\u2013_Toby_Fox_Spider_Dance.mid",
+  "sourceSHA256": "972ed62dcd4d38bd4e0f57d27b74155c00ee8a1f0a14d8aad38b93c502b2e676",
+  "sourceSeconds": 105.339306,
+  "arrangedSeconds": 105.339306,
+  "parts": [
+    {
+      "sourceTrack": 0,
+      "channel": 0,
+      "nativeInstrument": 135,
+      "volume": 108,
+      "pan": 58,
+      "notes": 304
+    },
+    {
+      "sourceTrack": 1,
+      "channel": 1,
+      "nativeInstrument": 131,
+      "volume": 76,
+      "pan": 58,
+      "notes": 117
+    },
+    {
+      "sourceTrack": 2,
+      "channel": 2,
+      "nativeInstrument": 130,
+      "volume": 80,
+      "pan": 74,
+      "notes": 87
+    },
+    {
+      "sourceTrack": 4,
+      "channel": 3,
+      "nativeInstrument": 128,
+      "volume": 82,
+      "pan": 74,
+      "notes": 147
+    },
+    {
+      "sourceTrack": 6,
+      "channel": 4,
+      "nativeInstrument": 131,
+      "volume": 96,
+      "pan": 67,
+      "notes": 230
+    },
+    {
+      "sourceTrack": 7,
+      "channel": 5,
+      "nativeInstrument": 129,
+      "volume": 82,
+      "pan": 64,
+      "notes": 58
+    },
+    {
+      "sourceTrack": 8,
+      "channel": 6,
+      "nativeInstrument": 129,
+      "volume": 78,
+      "pan": 50,
+      "notes": 20
+    },
+    {
+      "sourceTrack": 9,
+      "channel": 7,
+      "nativeInstrument": 129,
+      "volume": 81,
+      "pan": 50,
+      "notes": 128
+    },
+    {
+      "sourceTrack": 10,
+      "channel": 8,
+      "nativeInstrument": 129,
+      "volume": 75,
+      "pan": 78,
+      "notes": 184
+    },
+    {
+      "sourceTrack": 11,
+      "channel": 10,
+      "nativeInstrument": 128,
+      "volume": 67,
+      "pan": 72,
+      "notes": 250
+    },
+    {
+      "sourceTrack": 12,
+      "channel": 11,
+      "nativeInstrument": 128,
+      "volume": 54,
+      "pan": 94,
+      "notes": 32
+    },
+    {
+      "sourceTrack": 14,
+      "channel": 12,
+      "nativeInstrument": 135,
+      "volume": 82,
+      "pan": 48,
+      "notes": 349
+    },
+    {
+      "sourceTrack": 15,
+      "channel": 13,
+      "nativeInstrument": 131,
+      "volume": 86,
+      "pan": 52,
+      "notes": 248
+    },
+    {
+      "sourceTrack": 16,
+      "channel": 14,
+      "nativeInstrument": 131,
+      "volume": 112,
+      "pan": 64,
+      "notes": 319
+    },
+    {
+      "sourceTrack": 17,
+      "channel": 15,
+      "nativeInstrument": 130,
+      "volume": 90,
+      "pan": 64,
+      "notes": 621
+    },
+    {
+      "sourceTrack": 18,
+      "channel": 9,
+      "nativeInstrument": 127,
+      "volume": 127,
+      "pan": 64,
+      "notes": 1189
+    }
+  ],
+  "nativeDrumFont": 32,
+  "nativeDrumIndices": {
+    "kick": 10,
+    "snare": 20,
+    "closedHat": 23,
+    "openHat": 16
+  },
+  "maxSimultaneousNotes": 13,
+  "noteCount": 4283,
+  "extraMelodyOrBassNotes": 0,
+  "addedPercussionNotes": 792,
+  "changes": "Native MM synthesis instead of random orchestral samples. MM drum kit32, actual kick/snare/hi-hats. Rebalance parts/velocities, retain source CC2 articulation as expression, low reverb. The existing source eight-bar drum groove continues after an eight-bar intro and through the final section; no new drum pattern or melody is composed.",
+  "allSourceMelodyAndBassPitchesDurationsAndStartsPreserved": true,
+  "nativeMasterVolume": 75,
+  "nativeTempoBpm": 230
+}

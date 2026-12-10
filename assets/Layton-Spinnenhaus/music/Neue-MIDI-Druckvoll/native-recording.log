@@ -1,0 +1,158 @@
+mupen64plus: Using full mem base
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK 
+mupen64plus: MD5: 5F86B0E2675C14E2C2EC7EA9F18B4915
+mupen64plus: CRC: 776C4B6D 4C2E586E
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 134217728 bytes (or 128 Mb or 1024 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+SYSTEM RAM 8388608
+SCENE 8 day=1 stage=0 room=0
+SCENE 8 day=2 stage=1 room=0
+MUSIC ACTIVE f=551
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=1000 seconds=19.257
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=2000 seconds=39.303
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=3000 seconds=59.349
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=4000 seconds=79.393
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=5000 seconds=99.440
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=6000 seconds=119.484
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=7000 seconds=139.531
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=8000 seconds=159.576
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=9000 seconds=179.621
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=10000 seconds=199.666
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=11000 seconds=219.712
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+RESULT stage=2 min_free=4294967295 failed=0
+mupen64plus: Stopping emulation.
+mupen64plus: R4300 emulator finished.
+mupen64plus: Rom closed.
+plugin_start_gfx

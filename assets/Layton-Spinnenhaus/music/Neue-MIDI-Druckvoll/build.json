@@ -1,0 +1,16 @@
+{
+  "baseROM_SHA256": "6e5d9e54ebdc717332395b4e709bda811d2463c5c89eda161d00e794ab26c464",
+  "targetROM_SHA256": "61fcc3bee625ab0ad690f29af986f6fbd725aa5c3904b08af3473146d0a0246e",
+  "patchSHA256": "68bb6fbebe1078d716c35a573c3727f1d4f7ecd6685e14e56d3657f81f4c03e3",
+  "changedPayloads": [
+    0,
+    2,
+    49,
+    1585
+  ],
+  "allOtherQuestModelGuideAndMusicPayloadsPreserved": true,
+  "nativeFont": 32,
+  "nativeSequence": 104,
+  "sequenceBytes": 8672,
+  "bpsFullyAppliedAndVerified": true
+}

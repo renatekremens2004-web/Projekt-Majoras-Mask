@@ -1,0 +1,16 @@
+{
+  "nativeLoopSeconds": 105.41,
+  "loopCorrelation": 0.8731836295805726,
+  "trimStartSeconds": 8.84,
+  "nativePeak": 19543,
+  "clippedNativeSamples": 0,
+  "mp3GainDb": 2.9889089823239248,
+  "sourceNotes": 3491,
+  "continuedSourcePercussionNotes": 792,
+  "simultaneousNotesPeak": 13,
+  "nativeTempoBpm": 230,
+  "decodedMP3Peak": 27534,
+  "decodedMP3ClippedSamples": 0,
+  "mp3Seconds": 105.41,
+  "MP3_SHA256": "32e93a936c8e16c2baee1d576029dfdbd125e3e849add7ae98cbecb12cf71072"
+}
