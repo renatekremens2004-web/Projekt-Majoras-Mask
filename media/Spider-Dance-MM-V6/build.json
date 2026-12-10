@@ -1,0 +1,9 @@
+{
+  "targetROM_SHA256": "38ca68cfeccae5ea84a0d7cb1fea7bf5df0d980f11b113e2affb9994b9593363",
+  "patchSHA256": "497caae1e2b635852245a83eccb97b4335dbd46fa9035b9564e99c605b2ad82f",
+  "fullBPSApplyByteIdentical": true,
+  "allSceneAndActorFilesIdenticalToV5": true,
+  "guidePagesUnchanged": true,
+  "allOriginalFontMetadataAndSamplesUnchanged": true,
+  "otherSequenceFontMappingsUnchanged": true
+}
