@@ -1,0 +1,115 @@
+{
+  "source": "Undertale_-_Spider_Dance_(Full_Orchestra)_Use_2nd_Audio_Source.mid",
+  "sourceSHA256": "b22ccb35a2ccf10ed1a7b2a2374ac945083bd5afbfb14d7889aa7d55828014a3",
+  "seconds": 201.142656,
+  "parts": [
+    {
+      "part": "Original source 0: MM3 program 8",
+      "notes": 627,
+      "program": 21,
+      "volume": 110,
+      "capacity": 1
+    },
+    {
+      "part": "Original source 2: MM3 program 10",
+      "notes": 353,
+      "program": 22,
+      "volume": 65,
+      "capacity": 2
+    },
+    {
+      "part": "Original source 4: MM3 program 3",
+      "notes": 567,
+      "program": 18,
+      "volume": 74,
+      "capacity": 2
+    },
+    {
+      "part": "Original source 7: MM3 program 6",
+      "notes": 443,
+      "program": 19,
+      "volume": 66,
+      "capacity": 1
+    },
+    {
+      "part": "Original source 9: MM3 program 7",
+      "notes": 366,
+      "program": 20,
+      "volume": 68,
+      "capacity": 1
+    },
+    {
+      "part": "Original source 12: MM3 program 11",
+      "notes": 412,
+      "program": 23,
+      "volume": 64,
+      "capacity": 2
+    },
+    {
+      "part": "Original source 16: MM3 program 0",
+      "notes": 735,
+      "program": 16,
+      "volume": 116,
+      "capacity": 1
+    },
+    {
+      "part": "Original source 17: MM3 program 15",
+      "notes": 516,
+      "program": 26,
+      "volume": 82,
+      "capacity": 1
+    },
+    {
+      "part": "Original source 19: MM3 program 10",
+      "notes": 870,
+      "program": 22,
+      "volume": 65,
+      "capacity": 2
+    },
+    {
+      "part": "Original source 20: MM3 program 1",
+      "notes": 1595,
+      "program": 17,
+      "volume": 99,
+      "capacity": 3
+    },
+    {
+      "part": "Original source 27: MM3 program 8",
+      "notes": 494,
+      "program": 21,
+      "volume": 65,
+      "capacity": 2
+    },
+    {
+      "part": "Original source 29: MM3 program 14",
+      "notes": 780,
+      "program": 25,
+      "volume": 71,
+      "capacity": 2
+    },
+    {
+      "part": "Original source 32: MM3 program 13",
+      "notes": 714,
+      "program": 24,
+      "volume": 65,
+      "capacity": 2
+    },
+    {
+      "part": "Recovered original low strings31",
+      "notes": 479,
+      "program": 25,
+      "volume": 58,
+      "capacity": 2
+    },
+    {
+      "part": "Original MM32 kick snare hats + source groove",
+      "notes": 2343,
+      "program": 127,
+      "volume": 99,
+      "capacity": 3
+    }
+  ],
+  "maxVoices": 18,
+  "continuedSourceDrumNotes": 423,
+  "changes": "Original first-arrangement MM3 melodic timbres. Recover original bass and low strings, rebalance weak section velocities. Actual original MM32 kick/snare/hats; continue source rhythm through sparse bars. No newly composed melody."
+}
