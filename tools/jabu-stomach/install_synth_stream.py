@@ -4,7 +4,7 @@ import sys,struct,subprocess,wave,json
 T=Path(__file__).resolve().parents[1];sys.path[:0]=[str(T/'layton'),str(T/'brundle-labor')]
 from reader import *
 from build_native import Builder,append
-b=Builder(Path(sys.argv[1]).read_bytes());p=Path(sys.argv[3]);p.mkdir(parents=True,exist_ok=True);rate=22050;length=round((80*60/90)*rate)//16*16
+b=Builder(Path(sys.argv[1]).read_bytes());p=Path(sys.argv[3]);p.mkdir(parents=True,exist_ok=True);rate=32000;length=round((80*60/90)*rate)//16*16
 subprocess.run(['ffmpeg','-v','error','-y','-i',sys.argv[2],'-ar',str(rate),'-ac','1','-c:a','pcm_s16le',str(p/'loop.wav')],check=True)
 with wave.open(str(p/'loop.wav'),'rb')as w:pcm=w.readframes(length)
 with wave.open(str(p/'loop.wav'),'wb')as w:w.setparams((1,2,rate,length,'NONE',''));w.writeframes(pcm)

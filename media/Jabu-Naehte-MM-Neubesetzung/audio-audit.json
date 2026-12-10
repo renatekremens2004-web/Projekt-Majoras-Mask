@@ -1,222 +1,222 @@
 {
   "nativeGameAudio": true,
   "extraExportGain": 0,
-  "peak": 16353,
-  "rms": 4331.756564910568,
-  "loopSeconds": 53.34204081632653,
-  "captureFirstNonzeroSeconds": 0.5533106575963719,
+  "peak": 16338,
+  "rms": 4011.5878566999822,
+  "loopSeconds": 53.341315192743764,
+  "captureFirstNonzeroSeconds": 0.5737414965986395,
   "fullLoopAudibilityPerSecond": [
     {
       "second": 0,
-      "rms": 4678.05
+      "rms": 4460.97
     },
     {
       "second": 1,
-      "rms": 3872.07
+      "rms": 3772.99
     },
     {
       "second": 2,
-      "rms": 4789.38
+      "rms": 4514.8
     },
     {
       "second": 3,
-      "rms": 3917.22
+      "rms": 3694.6
     },
     {
       "second": 4,
-      "rms": 4520.5
+      "rms": 4177.53
     },
     {
       "second": 5,
-      "rms": 4321.82
+      "rms": 4168.64
     },
     {
       "second": 6,
-      "rms": 4452.3
+      "rms": 4221.11
     },
     {
       "second": 7,
-      "rms": 4074.53
+      "rms": 3677.22
     },
     {
       "second": 8,
-      "rms": 4600.22
+      "rms": 4449.36
     },
     {
       "second": 9,
-      "rms": 4049.86
+      "rms": 3902.33
     },
     {
       "second": 10,
-      "rms": 4783.73
+      "rms": 4306.77
     },
     {
       "second": 11,
-      "rms": 5386.73
+      "rms": 4633.05
     },
     {
       "second": 12,
-      "rms": 4502.1
+      "rms": 4036.17
     },
     {
       "second": 13,
-      "rms": 4459.92
+      "rms": 4068.1
     },
     {
       "second": 14,
-      "rms": 5257.84
+      "rms": 4607.87
     },
     {
       "second": 15,
-      "rms": 3459.03
+      "rms": 3184.47
     },
     {
       "second": 16,
-      "rms": 5272.85
+      "rms": 4784.96
     },
     {
       "second": 17,
-      "rms": 5198.17
+      "rms": 4612.29
     },
     {
       "second": 18,
-      "rms": 5128.23
+      "rms": 4568.25
     },
     {
       "second": 19,
-      "rms": 4938.97
+      "rms": 4015.46
     },
     {
       "second": 20,
-      "rms": 4396.29
+      "rms": 3911.25
     },
     {
       "second": 21,
-      "rms": 4046.86
+      "rms": 3648.69
     },
     {
       "second": 22,
-      "rms": 4826.48
+      "rms": 4614.39
     },
     {
       "second": 23,
-      "rms": 3504.59
+      "rms": 3358.8
     },
     {
       "second": 24,
-      "rms": 5155.35
+      "rms": 4868.26
     },
     {
       "second": 25,
-      "rms": 4303.67
+      "rms": 4015.47
     },
     {
       "second": 26,
-      "rms": 4424.14
+      "rms": 4118.33
     },
     {
       "second": 27,
-      "rms": 4326.45
+      "rms": 4126.91
     },
     {
       "second": 28,
-      "rms": 5009.63
+      "rms": 4850.84
     },
     {
       "second": 29,
-      "rms": 3812.28
+      "rms": 3637.94
     },
     {
       "second": 30,
-      "rms": 4714.01
+      "rms": 4885.75
     },
     {
       "second": 31,
-      "rms": 4610.23
+      "rms": 4590.44
     },
     {
       "second": 32,
-      "rms": 4834.02
+      "rms": 4219.26
     },
     {
       "second": 33,
-      "rms": 3821.21
+      "rms": 3717.63
     },
     {
       "second": 34,
-      "rms": 4370.41
+      "rms": 3919.65
     },
     {
       "second": 35,
-      "rms": 4107.9
+      "rms": 3639.05
     },
     {
       "second": 36,
-      "rms": 4423.57
+      "rms": 4248.31
     },
     {
       "second": 37,
-      "rms": 4213.27
+      "rms": 3858.59
     },
     {
       "second": 38,
-      "rms": 4462.57
+      "rms": 4116.45
     },
     {
       "second": 39,
-      "rms": 3596.11
+      "rms": 3388.78
     },
     {
       "second": 40,
-      "rms": 4665.62
+      "rms": 4285.1
     },
     {
       "second": 41,
-      "rms": 3886.25
+      "rms": 3713.46
     },
     {
       "second": 42,
-      "rms": 3519.61
+      "rms": 3211.38
     },
     {
       "second": 43,
-      "rms": 3481.16
+      "rms": 3230.71
     },
     {
       "second": 44,
-      "rms": 4141.13
+      "rms": 3874.54
     },
     {
       "second": 45,
-      "rms": 3758.68
+      "rms": 3556.34
     },
     {
       "second": 46,
-      "rms": 4350.51
+      "rms": 3936.07
     },
     {
       "second": 47,
-      "rms": 1778.14
+      "rms": 1348.55
     },
     {
       "second": 48,
-      "rms": 4377.34
+      "rms": 4086.15
     },
     {
       "second": 49,
-      "rms": 4032.49
+      "rms": 3750.55
     },
     {
       "second": 50,
-      "rms": 4254.95
+      "rms": 4041.4
     },
     {
       "second": 51,
-      "rms": 3703.18
+      "rms": 3476.87
     },
     {
       "second": 52,
-      "rms": 3278.93
+      "rms": 2813.21
     }
   ]
 }
