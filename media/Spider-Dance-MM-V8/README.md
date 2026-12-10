@@ -1,3 +1,5 @@
+**Historischer Stand. Die Instrumentbezeichnungen dieser Fassung waren teilweise falsch; korrigierte tatsächliche MM-Instrumente und aktuelle Musik: [V10](../Spider-Dance-MM-V10/README.md). V9 wurde vom Nutzer abgelehnt.**
+
 # Spider Dance V8 und Spinnenaufnahmen
 
 Der Abschnitt **2:00 bis zum Ende (3:21)** der ursprünglichen Orchester-MIDI wurde neu besetzt und gemischt. Hauptmelodie (Quellspur 29) mit originalen MM-Streichern; ursprüngliche Bassstimmen 28/31/33 und Gegenstimme 30 wieder durchgehend berücksichtigt. Hohe Flöten-/Glockenfiguren eine Oktave tiefer, dichte Begleitfiguren unter der Melodie zurückgenommen; kurze MM-Hi-Hats statt wiederholtem Crash-Teppich, einzelne Schlussakzente. Phrasen haben unterschiedliche Pegel und einen Anstieg zum Schluss. Keine neu komponierte Melodie.

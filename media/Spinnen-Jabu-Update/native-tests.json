@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Kueste-Abseilen",
+    "tokensAfterKill": 1,
+    "expectedOriginalFlags": "0x8000",
+    "nativeAudioPeak": 26408,
+    "clippedSamples": 0,
+    "freeBytesMin": 1034800,
+    "failedAllocationsOrFrames": 0,
+    "width": 960,
+    "height": 720,
+    "fps": 50,
+    "controllerOnlyCombat": true
+  },
+  {
+    "name": "Kueste-Anaconda",
+    "tokensAfterKill": 1,
+    "expectedOriginalFlags": "0x10000",
+    "nativeAudioPeak": 24897,
+    "clippedSamples": 0,
+    "freeBytesMin": 1034800,
+    "failedAllocationsOrFrames": 0,
+    "width": 960,
+    "height": 720,
+    "fps": 50,
+    "controllerOnlyCombat": true
+  },
+  {
+    "name": "Kueste-Schwarze-Spinne",
+    "tokensAfterKill": 1,
+    "expectedOriginalFlags": "0x40000",
+    "nativeAudioPeak": 24168,
+    "clippedSamples": 0,
+    "freeBytesMin": 1056496,
+    "failedAllocationsOrFrames": 0,
+    "width": 960,
+    "height": 720,
+    "fps": 50,
+    "controllerOnlyCombat": true
+  },
+  {
+    "name": "Sumpf-Schneller-Lauf",
+    "tokensAfterKill": 5,
+    "expectedOriginalFlags": "0x21600001",
+    "nativeAudioPeak": 26348,
+    "clippedSamples": 0,
+    "freeBytesMin": 963056,
+    "failedAllocationsOrFrames": 0,
+    "width": 960,
+    "height": 720,
+    "fps": 50,
+    "controllerOnlyCombat": true
+  },
+  {
+    "name": "Jabu-Mund-Rachen",
+    "nativeAudioPeak": 8217,
+    "clippedSamples": 0,
+    "freeBytesMin": 645424,
+    "failedAllocationsOrFrames": 0,
+    "walkedThroughJointBothDirections": true,
+    "nativeSceneMusicMappingActivatedAndRestored": true,
+    "recordingStartsInsideMouth": "test save at (0,-200,650)",
+    "testExitAfterRecording": "transition to coast tests destruction/restoration, not included in video",
+    "nativeTestExitCode": 0
+  }
+]

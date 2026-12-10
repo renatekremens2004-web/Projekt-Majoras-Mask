@@ -1,0 +1,1463 @@
+; Nintendo 64 Music Macro Language (Audioseq) (.mus) sequence: Jabu-OoT
+; Converted by SEQ64 V2.4.0 [https://github.com/sauraen/seq64]
+
+; Sequence Header
+
+_start:
+    mutebhv 32
+    mutescale 50
+    initchan 0x021D
+tsec0:
+    startchan 0, tsec0_chn0
+    startchan 2, tsec0_chn2
+    startchan 3, tsec0_chn3
+    startchan 4, tsec0_chn4
+    startchan 9, tsec0_chn9
+    svol 62
+    tempo 76
+    delay 3072
+    jump tsec0
+    disablechan 0x021D
+    end
+; Section total ticks: 3072
+
+; Channel Headers
+
+; tsec0
+
+tsec0_chn0:
+    shortoff
+    startlayer 0, tsec0_chn0_ly0
+    cvol 76
+    notepriority 2
+    cpan 0
+    reverb 20
+    instr 0
+    cdelay 4
+    cvol 54
+    cdelay 8
+    cvol 54
+    cdelay 8
+    cvol 55
+    cdelay 8
+    cvol 56
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 60
+    cdelay 8
+    cvol 62
+    cdelay 8
+    cvol 62
+    cdelay 8
+    cvol 63
+    cdelay 8
+    cvol 63
+    cdelay 8
+    cvol 63
+    cdelay 8
+    cvol 62
+    cdelay 8
+    cvol 60
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 60
+    cdelay 8
+    cvol 60
+    cdelay 8
+    cvol 62
+    cdelay 12
+    cvol 64
+    cdelay 12
+    cvol 64
+    cdelay 8
+    cvol 64
+    cdelay 12
+    cvol 64
+    cdelay 8
+    cvol 67
+    cdelay 12
+    cvol 67
+    cdelay 8
+    cvol 68
+    cdelay 8
+    cvol 70
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 71
+    cdelay 12
+    cvol 71
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 72
+    cdelay 12
+    cvol 72
+    cdelay 8
+    cvol 72
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 70
+    cdelay 8
+    cvol 68
+    cdelay 8
+    cvol 66
+    cdelay 12
+    cvol 64
+    cdelay 12
+    cvol 63
+    cdelay 12
+    cvol 62
+    cdelay 8
+    cvol 60
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 57
+    cdelay 8
+    cvol 57
+    cdelay 8
+    cvol 57
+    cdelay 8
+    cvol 57
+    cdelay 12
+    cvol 57
+    cdelay 8
+    cvol 57
+    cdelay 8
+    cvol 57
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 60
+    cdelay 8
+    cvol 60
+    cdelay 8
+    cvol 60
+    cdelay 8
+    cvol 60
+    cdelay 8
+    cvol 62
+    cdelay 8
+    cvol 62
+    cdelay 8
+    cvol 62
+    cdelay 8
+    cvol 60
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 57
+    cdelay 8
+    cvol 55
+    cdelay 8
+    cvol 53
+    delay 16
+    cvol 51
+    cdelay 8
+    cvol 49
+    cdelay 12
+    cvol 48
+    delay 20
+    cvol 46
+    delay 16
+    cvol 44
+    cdelay 12
+    cvol 44
+    delay 20
+    cvol 40
+    delay 36
+    cvol 40
+    delay 36
+    cvol 36
+    cdelay 12
+    cvol 34
+    cdelay 8
+    cvol 34
+    cdelay 8
+    cvol 34
+    cdelay 8
+    cvol 34
+    cdelay 12
+    cvol 34
+    cdelay 8
+    cvol 36
+    cdelay 8
+    cvol 36
+    cdelay 8
+    cvol 37
+    cdelay 8
+    cvol 37
+    cdelay 8
+    cvol 40
+    cdelay 8
+    cvol 40
+    cdelay 8
+    cvol 41
+    cdelay 8
+    cvol 44
+    cdelay 8
+    cvol 46
+    cdelay 8
+    cvol 47
+    cdelay 8
+    cvol 47
+    cdelay 8
+    cvol 47
+    cdelay 8
+    cvol 48
+    cdelay 8
+    cvol 48
+    cdelay 8
+    cvol 48
+    cdelay 8
+    cvol 49
+    cdelay 8
+    cvol 50
+    cdelay 8
+    cvol 51
+    cdelay 8
+    cvol 53
+    cdelay 8
+    cvol 54
+    cdelay 8
+    cvol 54
+    cdelay 8
+    cvol 54
+    cdelay 8
+    cvol 54
+    cdelay 8
+    cvol 54
+    cdelay 8
+    cvol 54
+    cdelay 8
+    cvol 53
+    cdelay 12
+    cvol 53
+    cdelay 8
+    cvol 53
+    cdelay 12
+    cvol 53
+    cdelay 8
+    cvol 53
+    cdelay 8
+    cvol 53
+    cdelay 8
+    cvol 53
+    cdelay 8
+    cvol 54
+    cdelay 8
+    cvol 55
+    cdelay 8
+    cvol 56
+    cdelay 8
+    cvol 57
+    cdelay 12
+    cvol 59
+    cdelay 8
+    cvol 60
+    cdelay 8
+    cvol 62
+    cdelay 8
+    cvol 64
+    cdelay 8
+    cvol 66
+    cdelay 8
+    cvol 67
+    cdelay 8
+    cvol 70
+    cdelay 8
+    cvol 70
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 72
+    cdelay 8
+    cvol 73
+    cdelay 8
+    cvol 73
+    cdelay 8
+    cvol 73
+    delay 16
+    cvol 73
+    cdelay 8
+    cvol 72
+    cdelay 8
+    cvol 72
+    cdelay 8
+    cvol 72
+    cdelay 8
+    cvol 70
+    cdelay 12
+    cvol 67
+    cdelay 8
+    cvol 64
+    cdelay 8
+    cvol 64
+    cdelay 8
+    cvol 64
+    cdelay 8
+    cvol 64
+    cdelay 8
+    cvol 63
+    cdelay 8
+    cvol 63
+    cdelay 8
+    cvol 63
+    cdelay 8
+    cvol 63
+    cdelay 8
+    cvol 63
+    cdelay 8
+    cvol 63
+    cdelay 8
+    cvol 63
+    cdelay 8
+    cvol 63
+    cdelay 8
+    cvol 63
+    cdelay 8
+    cvol 62
+    cdelay 8
+    cvol 60
+    cdelay 8
+    cvol 59
+    delay 24
+    cvol 58
+    cdelay 8
+    cvol 57
+    cdelay 8
+    cvol 57
+    delay 24
+    cvol 56
+    cdelay 8
+    cvol 55
+    cdelay 12
+    cvol 51
+    cdelay 8
+    cvol 50
+    cdelay 8
+    cvol 48
+    cdelay 12
+    cvol 46
+    cdelay 8
+    cvol 46
+    cdelay 12
+    cvol 45
+    cdelay 8
+    cvol 45
+    delay 20
+    cvol 44
+    cdelay 8
+    cvol 44
+    cdelay 12
+    cvol 44
+    delay 28
+    cvol 45
+    cdelay 8
+    cvol 46
+    cdelay 8
+    cvol 46
+    cdelay 8
+    cvol 47
+    cdelay 8
+    cvol 47
+    cdelay 12
+    cvol 48
+    cdelay 8
+    cvol 49
+    cdelay 8
+    cvol 49
+    cdelay 12
+    cvol 49
+    cdelay 8
+    cvol 49
+    cdelay 12
+    cvol 48
+    delay 32
+    cvol 45
+    cdelay 8
+    cvol 45
+    cdelay 8
+    cvol 45
+    cdelay 8
+    cvol 45
+    cdelay 8
+    cvol 47
+    cdelay 8
+    cvol 48
+    cdelay 8
+    cvol 49
+    cdelay 8
+    cvol 51
+    cdelay 8
+    cvol 53
+    cdelay 12
+    cvol 55
+    cdelay 8
+    cvol 56
+    cdelay 8
+    cvol 57
+    cdelay 8
+    cvol 57
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 57
+    cdelay 8
+    cvol 57
+    cdelay 8
+    cvol 55
+    cdelay 8
+    cvol 54
+    cdelay 8
+    cvol 53
+    cdelay 8
+    cvol 51
+    cdelay 12
+    cvol 49
+    cdelay 8
+    cvol 48
+    cdelay 8
+    cvol 47
+    cdelay 8
+    cvol 46
+    cdelay 12
+    cvol 45
+    delay 32
+    cvol 41
+    delay 16
+    cvol 40
+    cdelay 8
+    cvol 40
+    cdelay 8
+    cvol 38
+    cdelay 8
+    cvol 38
+    cdelay 8
+    cvol 38
+    cdelay 8
+    cvol 38
+    cdelay 8
+    cvol 38
+    cdelay 8
+    cvol 38
+    cdelay 8
+    cvol 38
+    cdelay 8
+    cvol 37
+    cdelay 8
+    cvol 36
+    cdelay 12
+    cvol 34
+    cdelay 8
+    cvol 34
+    cdelay 8
+    cvol 34
+    cdelay 8
+    cvol 34
+    cdelay 8
+    cvol 34
+    cdelay 8
+    cvol 34
+    cdelay 8
+    cvol 37
+    cdelay 8
+    cvol 38
+    cdelay 8
+    cvol 40
+    cdelay 8
+    cvol 40
+    cdelay 8
+    cvol 41
+    cdelay 8
+    cvol 42
+    cdelay 8
+    cvol 44
+    cdelay 8
+    cvol 45
+    cdelay 8
+    cvol 46
+    cdelay 8
+    cvol 47
+    cdelay 8
+    cvol 48
+    cdelay 8
+    cvol 49
+    delay 28
+    cvol 50
+    cdelay 12
+    cvol 53
+    cdelay 8
+    cvol 53
+    cdelay 8
+    cvol 53
+    cdelay 12
+    cvol 54
+    cdelay 12
+    cvol 54
+    cdelay 8
+    cvol 54
+    cdelay 8
+    cvol 54
+    cdelay 8
+    cvol 55
+    cdelay 8
+    cvol 56
+    cdelay 8
+    cvol 57
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 60
+    cdelay 8
+    cvol 63
+    cdelay 8
+    cvol 64
+    cdelay 8
+    cvol 64
+    delay 20
+    cvol 67
+    cdelay 12
+    cvol 70
+    cdelay 8
+    cvol 70
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 72
+    cdelay 8
+    cvol 72
+    cdelay 8
+    cvol 72
+    cdelay 8
+    cvol 72
+    cdelay 8
+    cvol 72
+    cdelay 8
+    cvol 72
+    cdelay 8
+    cvol 72
+    cdelay 8
+    cvol 71
+    cdelay 8
+    cvol 70
+    cdelay 8
+    cvol 67
+    cdelay 8
+    cvol 66
+    cdelay 8
+    cvol 64
+    cdelay 8
+    cvol 64
+    cdelay 8
+    cvol 63
+    cdelay 8
+    cvol 62
+    cdelay 8
+    cvol 62
+    cdelay 8
+    cvol 62
+    delay 16
+    cvol 60
+    cdelay 12
+    cvol 60
+    cdelay 8
+    cvol 60
+    cdelay 8
+    cvol 59
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 58
+    cdelay 8
+    cvol 57
+    cdelay 8
+    cvol 57
+    cdelay 8
+    cvol 56
+    cdelay 8
+    cvol 55
+    cdelay 8
+    cvol 54
+    cdelay 8
+    cvol 54
+    cdelay 8
+    cvol 53
+    cdelay 8
+    cvol 51
+    cdelay 8
+    cvol 50
+    cdelay 8
+    cvol 49
+    cdelay 8
+    cvol 49
+    cdelay 8
+    cvol 48
+    cdelay 8
+    cvol 47
+    cdelay 8
+    cvol 46
+    cdelay 8
+    cvol 46
+    cdelay 8
+    cvol 45
+    cdelay 8
+    cvol 44
+    cdelay 8
+    cvol 44
+    cdelay 8
+    cvol 42
+    cdelay 8
+    cvol 42
+    cdelay 8
+    cvol 42
+    cdelay 8
+    cvol 42
+    cdelay 8
+    cvol 42
+    cdelay 8
+    cvol 44
+    cdelay 8
+    cvol 44
+    cdelay 8
+    cvol 44
+    cdelay 8
+    cvol 44
+    cdelay 8
+    cvol 44
+    cdelay 4
+    end
+; Section total ticks: 3072
+
+tsec0_chn2:
+    shortoff
+    startlayer 0, tsec0_chn2_ly0
+    startlayer 1, tsec0_chn2_ly1
+    startlayer 2, tsec0_chn2_ly2
+    cvol 20
+    notepriority 3
+    cpan 70
+    reverb 35
+    instr 15
+    setfilter tsec0_ldstbl23
+    copyfilter 16
+    cdelay 6
+    cvol 21
+    cdelay 6
+    cvol 25
+    cdelay 6
+    cvol 26
+    cdelay 8
+    cvol 28
+    cdelay 6
+    cvol 31
+    cdelay 1
+    copyfilter 32
+    cdelay 5
+    cvol 34
+    cdelay 6
+    cvol 36
+    cdelay 6
+    cvol 41
+    cdelay 1
+    copyfilter 48
+    cdelay 5
+    cvol 43
+    cdelay 6
+    cvol 44
+    copyfilter 64
+    cdelay 6
+    cvol 48
+    cdelay 2
+    copyfilter 80
+    cdelay 6
+    copyfilter 96
+    cvol 49
+    cdelay 4
+    copyfilter 112
+    cdelay 2
+    cvol 51
+    cdelay 1
+    copyfilter 128
+    cdelay 3
+    copyfilter 144
+    cdelay 2
+    cvol 52
+    copyfilter 160
+    cdelay 2
+    copyfilter 176
+    cdelay 2
+    copyfilter 192
+    cdelay 1
+    copyfilter 208
+    cdelay 2
+    copyfilter 224
+    cdelay 1
+    copyfilter 240
+    cvol 56
+    cdelay 1
+    copyfilter 224
+    cdelay 1
+    copyfilter 208
+    cdelay 1
+    copyfilter 192
+    cdelay 2
+    copyfilter 176
+    cdelay 1
+    cvol 57
+    cdelay 1
+    copyfilter 160
+    cdelay 2
+    copyfilter 144
+    cdelay 3
+    copyfilter 128
+    cdelay 2
+    cvol 57
+    cdelay 1
+    copyfilter 112
+    cdelay 5
+    cvol 57
+    copyfilter 96
+    cdelay 5
+    copyfilter 80
+    cdelay 1
+    cvol 57
+    cdelay 6
+    cvol 57
+    cdelay 1
+    copyfilter 64
+    cdelay 5
+    cvol 57
+    cdelay 6
+    cvol 56
+    cdelay 1
+    copyfilter 48
+    cdelay 5
+    cvol 52
+    cdelay 6
+    cvol 51
+    cdelay 6
+    cvol 48
+    cdelay 1
+    copyfilter 32
+    cdelay 5
+    cvol 46
+    cdelay 6
+    cvol 43
+    cdelay 6
+    cvol 42
+    cdelay 6
+    cvol 41
+    cdelay 6
+    cvol 39
+    cdelay 4
+    call tsec0_chn2_call121
+    call tsec0_chn2_call122
+    call tsec0_chn2_call121
+    call tsec0_chn2_call124
+    call tsec0_chn2_call121
+    call tsec0_chn2_call124
+    call tsec0_chn2_call121
+    call tsec0_chn2_call124
+    call tsec0_chn2_call121
+    call tsec0_chn2_call124
+    call tsec0_chn2_call121
+    call tsec0_chn2_call124
+    call tsec0_chn2_call121
+    call tsec0_chn2_call122
+    call tsec0_chn2_call121
+    end
+; Section total ticks: 3072
+
+tsec0_chn3:
+    shortoff
+    startlayer 0, tsec0_chn3_ly0
+    startlayer 1, tsec0_chn3_ly1
+    cvol 84
+    notepriority 2
+    cpan 80
+    reverb 32
+    instr 10
+    delay 3072
+    end
+; Section total ticks: 3072
+
+tsec0_chn4:
+    shortoff
+    startlayer 0, tsec0_chn4_ly0
+    startlayer 1, tsec0_chn4_ly1
+    cvol 79
+    notepriority 2
+    cpan 48
+    reverb 30
+    instr 11
+    delay 3072
+    end
+; Section total ticks: 3072
+
+tsec0_chn9:
+    bank 1
+    shortoff
+    startlayer 0, tsec0_chn9_ly0
+    startlayer 1, tsec0_chn9_ly1
+    cvol 54
+    notepriority 2
+    cpan 64
+    reverb 12
+    instr 127
+    panmix 0
+    delay 384
+    call tsec0_chn9_call10
+    call tsec0_chn9_call10
+    call tsec0_chn9_call10
+    call tsec0_chn9_call10
+    call tsec0_chn9_call10
+    call tsec0_chn9_call10
+    call tsec0_chn9_call10
+    end
+; Section total ticks: 3072
+
+; Note Layers
+
+tsec0_chn0_ly0:
+    notedv 39, 192, 127
+    notevg 39, 122, 0
+    notevg 39, 127, 0
+    notevg 39, 122, 0
+    notevg 39, 102, 0
+    notevg 39, 83, 0
+    notevg 39, 116, 0
+    notevg 39, 107, 0
+    notevg 39, 127, 0
+    notevg 39, 127, 0
+    notevg 39, 124, 0
+    notevg 39, 107, 0
+    notevg 39, 118, 0
+    notevg 39, 127, 0
+    notevg 39, 127, 0
+    notevg 39, 127, 0
+    end
+; Section total ticks: 3072
+
+tsec0_chn2_ly0:
+    notedv 41, 192, 50
+    notevg 45, 50, 0
+    notevg 41, 50, 0
+    notevg 45, 50, 0
+    notevg 44, 50, 0
+    notevg 47, 50, 0
+    notevg 44, 50, 0
+    notevg 47, 50, 0
+    notevg 41, 50, 0
+    notevg 45, 50, 0
+    notevg 41, 50, 0
+    notevg 45, 50, 0
+    notevg 44, 50, 0
+    notevg 47, 50, 0
+    notevg 44, 50, 0
+    notevg 47, 50, 0
+    end
+; Section total ticks: 3072
+
+tsec0_chn2_ly1:
+    notedv 47, 192, 50
+    notevg 49, 50, 0
+    notevg 47, 50, 0
+    notevg 49, 50, 0
+    notevg 50, 50, 0
+    notevg 51, 50, 0
+    notevg 50, 50, 0
+    notevg 51, 50, 0
+    notevg 47, 50, 0
+    notevg 49, 50, 0
+    notevg 47, 50, 0
+    notevg 49, 50, 0
+    notevg 50, 50, 0
+    notevg 51, 50, 0
+    notevg 50, 50, 0
+    notevg 51, 50, 0
+    end
+; Section total ticks: 3072
+
+tsec0_chn2_ly2:
+    notedv 43, 192, 50
+    notevg 43, 50, 0
+    notevg 43, 50, 0
+    notevg 43, 50, 0
+    notevg 46, 50, 0
+    notevg 45, 50, 0
+    notevg 46, 50, 0
+    notevg 45, 50, 0
+    notevg 43, 50, 0
+    notevg 43, 50, 0
+    notevg 43, 50, 0
+    notevg 43, 50, 0
+    notevg 46, 50, 0
+    notevg 45, 50, 0
+    notevg 46, 50, 0
+    notevg 45, 50, 0
+    end
+; Section total ticks: 3072
+
+tsec0_chn3_ly0:
+    ldelay 177
+    notedvg 32, 216, 86, 123
+    notedvg 24, 319, 78, 215
+    notedvg 41, 175, 44, 116
+    notedvg 41, 30, 98, 26
+    notedvg 35, 289, 87, 130
+    notedvg 26, 403, 100, 94
+    notedvg 32, 318, 88, 196
+    notedvg 32, 364, 82, 232
+    notedvg 35, 406, 76, 156
+    notedv 24, 52, 78
+    ldelay 1
+    end
+; Section total ticks: 2750
+
+tsec0_chn3_ly1:
+    ldelay 445
+    notedvg 29, 1230, 67, 224
+    notedvg 31, 283, 92, 137
+    notedvg 24, 791, 98, 189
+    notedv 29, 155, 67
+    ldelay 2
+    end
+; Section total ticks: 2906
+
+tsec0_chn4_ly0:
+    ldelay 187
+    notedvg 32, 216, 60, 123
+    notedvg 24, 319, 55, 215
+    notedvg 41, 175, 31, 116
+    notedvg 41, 30, 69, 26
+    notedvg 35, 289, 61, 130
+    notedvg 26, 403, 70, 94
+    notedvg 32, 318, 62, 196
+    notedvg 32, 364, 57, 232
+    notedvg 35, 406, 53, 156
+    notedv 24, 52, 55
+    ldelay 1
+    end
+; Section total ticks: 2760
+
+tsec0_chn4_ly1:
+    ldelay 455
+    notedvg 29, 1230, 47, 224
+    notedvg 31, 283, 64, 137
+    notedvg 24, 791, 69, 189
+    notedv 29, 155, 47
+    ldelay 2
+    end
+; Section total ticks: 2916
+
+tsec0_chn9_ly0:
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    call tsec0_chn9_ly0_call0
+    end
+; Section total ticks: 3072
+
+tsec0_chn9_ly1:
+    ldelay 88
+    notedvg 10, 67, 68, 234
+    notedvg 10, 125, 52, 207
+    call tsec0_chn9_ly1_call3
+    call tsec0_chn9_ly1_call3
+    call tsec0_chn9_ly1_call3
+    call tsec0_chn9_ly1_call3
+    call tsec0_chn9_ly1_call3
+    call tsec0_chn9_ly1_call3
+    call tsec0_chn9_ly1_call3
+    call tsec0_chn9_ly1_call3
+    call tsec0_chn9_ly1_call3
+    call tsec0_chn9_ly1_call3
+    call tsec0_chn9_ly1_call3
+    call tsec0_chn9_ly1_call3
+    call tsec0_chn9_ly1_call3
+    call tsec0_chn9_ly1_call3
+    notedvg 10, 67, 68, 234
+    notedv 10, 24, 52
+    ldelay 1
+    end
+; Section total ticks: 3060
+
+; Channel Headers
+
+tsec0_chn2_call121:
+    copyfilter 16
+    cdelay 2
+    cvol 39
+    cdelay 6
+    cvol 41
+    cdelay 6
+    cvol 43
+    cdelay 6
+    cvol 46
+    cdelay 6
+    cvol 48
+    cdelay 6
+    cvol 51
+    cdelay 1
+    copyfilter 32
+    cdelay 5
+    cvol 52
+    cdelay 6
+    cvol 56
+    cdelay 6
+    cvol 56
+    cdelay 1
+    copyfilter 48
+    cdelay 7
+    cvol 57
+    cdelay 4
+    copyfilter 64
+    cdelay 2
+    cvol 57
+    cdelay 6
+    cvol 57
+    copyfilter 80
+    cdelay 6
+    copyfilter 96
+    cvol 57
+    cdelay 4
+    copyfilter 112
+    cdelay 2
+    cvol 57
+    cdelay 1
+    copyfilter 128
+    cdelay 3
+    copyfilter 144
+    cdelay 2
+    cvol 56
+    copyfilter 160
+    cdelay 2
+    copyfilter 176
+    cdelay 2
+    copyfilter 192
+    cdelay 1
+    copyfilter 208
+    cdelay 1
+    cvol 56
+    cdelay 1
+    copyfilter 224
+    cdelay 1
+    copyfilter 240
+    cdelay 1
+    copyfilter 224
+    cdelay 1
+    copyfilter 208
+    cdelay 1
+    copyfilter 192
+    cdelay 2
+    copyfilter 176
+    cdelay 1
+    cvol 54
+    cdelay 1
+    copyfilter 160
+    cdelay 2
+    copyfilter 144
+    cdelay 3
+    cvol 52
+    copyfilter 128
+    cdelay 3
+    copyfilter 112
+    cdelay 3
+    cvol 51
+    cdelay 2
+    copyfilter 96
+    cdelay 5
+    copyfilter 80
+    cdelay 1
+    cvol 49
+    cdelay 6
+    cvol 49
+    cdelay 1
+    copyfilter 64
+    cdelay 5
+    cvol 48
+    cdelay 7
+    copyfilter 48
+    cdelay 1
+    cvol 46
+    cdelay 6
+    cvol 44
+    cdelay 6
+    cvol 43
+    cdelay 5
+    copyfilter 32
+    cdelay 1
+    cvol 42
+    cdelay 6
+    cvol 39
+    cdelay 6
+    cvol 36
+    cdelay 6
+    cvol 34
+    cdelay 6
+    cvol 31
+    cdelay 6
+    cvol 27
+    cdelay 2
+    end
+; Section total ticks: 192
+
+tsec0_chn2_call122:
+    cvol 20
+    copyfilter 16
+    cdelay 6
+    cvol 21
+    cdelay 6
+    cvol 25
+    cdelay 6
+    cvol 26
+    cdelay 8
+    cvol 28
+    cdelay 6
+    cvol 31
+    cdelay 1
+    copyfilter 32
+    cdelay 5
+    cvol 34
+    cdelay 6
+    cvol 36
+    cdelay 6
+    cvol 41
+    cdelay 1
+    copyfilter 48
+    cdelay 5
+    cvol 43
+    cdelay 6
+    cvol 44
+    copyfilter 64
+    cdelay 6
+    cvol 48
+    cdelay 2
+    copyfilter 80
+    cdelay 6
+    cvol 49
+    copyfilter 96
+    cdelay 4
+    copyfilter 112
+    cdelay 2
+    cvol 51
+    cdelay 1
+    copyfilter 128
+    cdelay 3
+    copyfilter 144
+    cdelay 2
+    cvol 52
+    copyfilter 160
+    cdelay 2
+    copyfilter 176
+    cdelay 2
+    copyfilter 192
+    cdelay 1
+    copyfilter 208
+    cdelay 2
+    copyfilter 224
+    cdelay 1
+    copyfilter 240
+    cvol 56
+    cdelay 1
+    copyfilter 224
+    cdelay 1
+    copyfilter 208
+    cdelay 1
+    copyfilter 192
+    cdelay 2
+    copyfilter 176
+    cdelay 1
+    cvol 57
+    cdelay 1
+    copyfilter 160
+    cdelay 2
+    copyfilter 144
+    cdelay 3
+    copyfilter 128
+    cdelay 2
+    cvol 57
+    cdelay 1
+    copyfilter 112
+    cdelay 5
+    cvol 57
+    copyfilter 96
+    cdelay 5
+    copyfilter 80
+    cdelay 1
+    cvol 57
+    cdelay 6
+    cvol 57
+    cdelay 1
+    copyfilter 64
+    cdelay 5
+    cvol 57
+    cdelay 6
+    cvol 56
+    cdelay 1
+    copyfilter 48
+    cdelay 5
+    cvol 52
+    cdelay 6
+    cvol 51
+    cdelay 6
+    cvol 48
+    cdelay 1
+    copyfilter 32
+    cdelay 5
+    cvol 46
+    cdelay 6
+    cvol 43
+    cdelay 6
+    cvol 42
+    cdelay 6
+    cvol 41
+    cdelay 6
+    cvol 39
+    cdelay 4
+    end
+; Section total ticks: 192
+
+tsec0_chn2_call124:
+    cvol 20
+    copyfilter 16
+    cdelay 6
+    cvol 21
+    cdelay 6
+    cvol 25
+    cdelay 6
+    cvol 26
+    cdelay 8
+    cvol 28
+    cdelay 6
+    cvol 31
+    cdelay 1
+    copyfilter 32
+    cdelay 5
+    cvol 34
+    cdelay 6
+    cvol 36
+    cdelay 6
+    cvol 41
+    cdelay 1
+    copyfilter 48
+    cdelay 5
+    cvol 43
+    cdelay 6
+    cvol 44
+    copyfilter 64
+    cdelay 6
+    cvol 48
+    cdelay 2
+    copyfilter 80
+    cdelay 6
+    copyfilter 96
+    cvol 49
+    cdelay 4
+    copyfilter 112
+    cdelay 2
+    cvol 51
+    cdelay 1
+    copyfilter 128
+    cdelay 3
+    copyfilter 144
+    cdelay 2
+    cvol 52
+    copyfilter 160
+    cdelay 2
+    copyfilter 176
+    cdelay 2
+    copyfilter 192
+    cdelay 1
+    copyfilter 208
+    cdelay 2
+    copyfilter 224
+    cdelay 1
+    copyfilter 240
+    cvol 56
+    cdelay 1
+    copyfilter 224
+    cdelay 1
+    copyfilter 208
+    cdelay 1
+    copyfilter 192
+    cdelay 2
+    copyfilter 176
+    cdelay 1
+    cvol 57
+    cdelay 1
+    copyfilter 160
+    cdelay 2
+    copyfilter 144
+    cdelay 3
+    copyfilter 128
+    cdelay 2
+    cvol 57
+    cdelay 1
+    copyfilter 112
+    cdelay 5
+    cvol 57
+    copyfilter 96
+    cdelay 5
+    copyfilter 80
+    cdelay 1
+    cvol 57
+    cdelay 6
+    cvol 57
+    cdelay 1
+    copyfilter 64
+    cdelay 5
+    cvol 57
+    cdelay 6
+    cvol 56
+    cdelay 1
+    copyfilter 48
+    cdelay 5
+    cvol 52
+    cdelay 6
+    cvol 51
+    cdelay 6
+    cvol 48
+    cdelay 1
+    copyfilter 32
+    cdelay 5
+    cvol 46
+    cdelay 6
+    cvol 43
+    cdelay 6
+    cvol 42
+    cdelay 6
+    cvol 41
+    cdelay 6
+    cvol 39
+    cdelay 4
+    end
+; Section total ticks: 192
+
+tsec0_chn9_call10:
+    cvol 54
+    cpan 64
+    instr 127
+    panmix 0
+    delay 384
+    end
+; Section total ticks: 384
+
+; Note Layers
+
+tsec0_chn9_ly0_call0:
+    notedv 10, 36, 127
+    notedv 10, 6, 78
+    notevg 10, 66, 0
+    notedvg 20, 32, 54, 16
+    notedvg 20, 18, 15, 86
+    notedvg 10, 34, 110, 76
+    notedv 10, 6, 106
+    notevg 10, 86, 0
+    notedvg 20, 38, 66, 176
+    notedv 20, 10, 30
+    end
+; Section total ticks: 192
+
+; Calls
+
+tsec0_chn9_ly1_call3:
+    notedvg 10, 67, 68, 234
+    notedvg 10, 125, 52, 207
+    end
+; Section total ticks: 192
+
+_ldstbl22:
+#u8 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+
+tsec0_ldstbl23:
+#u8 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00

@@ -10,13 +10,14 @@ INLINE void emit(Gfx**p,u32 a,u32 b){(*p)->a=a;(*p)->b=b;++*p;}
 #define DEAD 0x1a8
 #define WHICH 0x1ac
 #define FIVE 0x21600001u
+#include "../coast-spiders/movement.h"
 INLINE int giant(u8*a){return AT(u16,a,0x1c)&1;}
 INLINE Models* chosen(u8*a,Models*i){return i+giant(a);}
 void init(u8*a,u8*p,Models*i){
  i=chosen(a,i);AT(int,a,TALK)=AT(int,a,DEAD)=AT(int,a,WHICH)=AT(int,a,0x148)=0;
  if(giant(a)){AT(u32,a,4)=0x11;AT(u8,a,0xb7)=1;if((AT(u32,p,0x1e68)&FIVE)==FIVE){AT(int,a,DEAD)=-1;AT(u32,a,0x138)=AT(u32,a,0x13c)=0;AT(u32,a,4)&=~1;return;}}
  AT(float,a,0x58)=AT(float,a,0x5c)=AT(float,a,0x60)=flt(1)/flt(16);
- AT(int,a,TICK)=AT(int,a,BUFFER)=0;
+ AT(int,a,TICK)=AT(int,a,BUFFER)=AT(int,a,MOVE_PHASE)=0;AT(float,a,MOVE_SPEED)=flt(0);
  FN(void(*)(void*,float,void*,float),0x800b3b14)(a+0xbc,flt(0),(void*)0x800b3f30,flt(12));
  FN(int(*)(void*,void*,void*,void*),0x800e1134)(p,a+COLL,a,i->collider);
 }
@@ -35,10 +36,7 @@ void update(u8*a,u8*p,Models*i){
    FN(void(*)(u16,void*,int,void*,void*,void*),0x801a6bbc)(0x3885,a+0xec,4,(void*)0x801d3de0,(void*)0x801d3de0,(void*)0x801d3de8);
    AT(int,a,DEAD)=1;AT(u32,a,4)&=~1;return;
   }
-  // Short patrol on the clear upper-room floor; no doorway travel.
-  int phase=AT(int,a,TICK)%240;int x=phase<120?phase:240-phase;
-  AT(float,a,0x24)=AT(float,a,8)+flt(x-60)/flt(2);
-  AT(s16,a,0xbe)=phase<120?0x4000:-0x4000;
+  spiderMove(a,p,AT(int,a,TICK),3,1);
   FN(void(*)(void*,void*),0x800e7bb8)(a,a+COLL);
   FN(int(*)(void*,void*,void*),0x800e2500)(p,p+0x18884,a+COLL);
  }else{
@@ -61,8 +59,8 @@ void update(u8*a,u8*p,Models*i){
 }
 void draw(u8*a,u8*p,Models*i){
  if(AT(int,a,DEAD))return;i=chosen(a,i);
- u8*mesh=(u8*)i+i->mesh;int tick=AT(int,a,TICK);int f=(tick/2)%i->frames,g=(f+1)%i->frames;
- int mix=tick&1;AT(int,a,BUFFER)^=1;u8*dst=a+MAT+AT(int,a,BUFFER)*i->bones*64;
+ u8*mesh=(u8*)i+i->mesh;int tick=AT(int,a,TICK);int f=(giant(a)?tick*(AT(float,a,MOVE_SPEED)>flt(1)?3:1):tick/2)%i->frames,g=(f+1)%i->frames;
+ int mix=giant(a)?0:tick&1;AT(int,a,BUFFER)^=1;u8*dst=a+MAT+AT(int,a,BUFFER)*i->bones*64;
  u8*s0=mesh+i->rig+f*i->bones*2,*s1=mesh+i->rig+g*i->bones*2;
  for(int j=0;j<i->bones;j++)for(int k=0;k<16;k++){
   int row=k&3,col=k>>2,x,y;

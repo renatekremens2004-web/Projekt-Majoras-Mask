@@ -3,7 +3,10 @@ from pathlib import Path
 import sys,json,numpy as np
 from struct import pack
 T=Path(__file__).resolve().parents[1];sys.path.insert(0,str(T/'doctor'));import mesh
-root,out=map(Path,sys.argv[1:]);s=json.loads((root/'source.json').read_text());out.mkdir(parents=True,exist_ok=True);bones=len(s['bones']);poses=np.array(s['poses']);c=np.array([[1,0,0,0],[0,0,1,0],[0,-1,0,0],[0,0,0,1.]])
+root,out=map(Path,sys.argv[1:]);s=json.loads((root/'source.json').read_text());out.mkdir(parents=True,exist_ok=True);bones=len(s['bones']);poses=np.array(s['poses']);c=np.eye(4) if root.name=='granny' else np.array([[1,0,0,0],[0,0,1,0],[0,-1,0,0],[0,0,0,1.]])
+# Granny's imported coordinates use Y up. Anaconda faces +X; normalize forward to +Z.
+if root.name=='anaconda':c=np.array([[0,0,-1,0],[0,1,0,0],[1,0,0,0],[0,0,0,1.]])@c
+
 points=[]
 for mat,face in s['triangles']:
  for p,n,uv,w in face:points.append((c@poses[0,np.argmax(w)]@np.r_[p,1])[:3])

@@ -1,0 +1,106 @@
+{
+  "Kueste-Spinnen-Abseilen-und-Krabbeln-720p.mp4": {
+    "bytes": 15999488,
+    "sha256": "005f6e3bc6fe3b3106f58f0b269746fdc4e0aaedde89584ec75446f4c4ae1aed"
+  },
+  "Jabu-Mund-Rachen.png": {
+    "bytes": 767280,
+    "sha256": "3b63df5bd30b1e085f332b25e06f2d21eb8258d419048fbb830e47343295eb49"
+  },
+  "Sumpf-Schneller-Lauf.log": {
+    "bytes": 6864,
+    "sha256": "b714dca68a689e07fed79a5f14dc2df954d517f8dde70f8f6ea53278333e50d2"
+  },
+  "Jabu-Mund-Rachen.log": {
+    "bytes": 5076,
+    "sha256": "4c4bd49a3293b399f7f1ca4fef5329f9302b92de9b3a3e77df8710d134bcb422"
+  },
+  "Spinnen-Jabu-Musik-V10-PAL11.bps": {
+    "bytes": 45835393,
+    "sha256": "d80a19e64719d2fe2ac3ab75d7022372595d296928a957e8edeb2242ea9cf9ba"
+  },
+  "native-tests.json": {
+    "bytes": 1718,
+    "sha256": "d24ddcbc70f082c40a7e054aeb9d81453e2baa7cd7ce045ebf529f5a5d074d1c"
+  },
+  "Kueste-Abseilen.png": {
+    "bytes": 617740,
+    "sha256": "fdbe2f6a5c9bb383a803a9a53fecfea8d15e72c6731abc8ba07bbfcfacc4a7ca"
+  },
+  "Kueste-Schwarze-Spinne.png": {
+    "bytes": 689475,
+    "sha256": "a8e84a764b970ebccfbc090fa1992bc75a925bac93eb55c8fbe0910262651d97"
+  },
+  "Kueste-Abseilen-720p.mp4": {
+    "bytes": 5643493,
+    "sha256": "2087198bac100f0323e8f55d5cc73d29ea0f55dc832c3cfc2ef0d0c1395e7b7b"
+  },
+  "Kueste-Anaconda.log": {
+    "bytes": 6707,
+    "sha256": "a1e3d89b24caf4f9d82f212554bbdc8ebf88c8e24f440fce29bf404ba10e1151"
+  },
+  "README.md": {
+    "bytes": 6882,
+    "sha256": "342191142ff95e3e2fb5fd57a523b28f3051757e2086b197a8666b35c3073ea1"
+  },
+  "Sumpf-Schneller-Lauf.png": {
+    "bytes": 675338,
+    "sha256": "980132a68853fce26246c0388712e1b4216d27cd61ea6ff2ee56080a827f991d"
+  },
+  "Jabu-MM.aseq": {
+    "bytes": 2466,
+    "sha256": "c8d78cf87dfddf0624ba465360c1f2043e4001eec3d6091072e5052bb3a7756e"
+  },
+  "Jabu-Mund-Rachen-MM-Musik-720p.mp4": {
+    "bytes": 5306533,
+    "sha256": "d4048b917e39ac29d878926b22a1dcd6011fef655a8b0a247f5c3e28abdb4b98"
+  },
+  "Kueste-Anaconda.png": {
+    "bytes": 707573,
+    "sha256": "1a104669baa065b3b1d974e00e0bcad741a4f3b56d20f2723d0371d8dc5acf7e"
+  },
+  "jabu-build.json": {
+    "bytes": 728,
+    "sha256": "39d8af960d76135b4c066400ad6cb8c2faac91bed6b60e508531f500ab0ef2e4"
+  },
+  "Kueste-Schwarze-Spinne-720p.mp4": {
+    "bytes": 4415490,
+    "sha256": "503fcdf28ee4c4f43ea8ded1834bc8d162f587e65347fafc169d0fae533dd903"
+  },
+  "rigs.json": {
+    "bytes": 2109,
+    "sha256": "2a9a45114220846ba7e6c180ee2742d06d47a6a40263d0faa30ad8a4c7c35ea6"
+  },
+  "Jabu-Thema-MM-Spielpegel.mp3": {
+    "bytes": 2025055,
+    "sha256": "7b400db6c252993ef75c5c19783aa6db823bd9758e6e06316668ff633fd10896"
+  },
+  "Kueste-Schwarze-Spinne.log": {
+    "bytes": 6726,
+    "sha256": "de285ed9c4238b77204c7ae3f3441cc51d22fea93341dee7e45d8c5f6445fe70"
+  },
+  "Jabu-MM.mus": {
+    "bytes": 21700,
+    "sha256": "ad62ef2bd164fcb1980c1df3be72a1e129a5207e71f10630829e426679fccd0c"
+  },
+  "spider-build.txt": {
+    "bytes": 183,
+    "sha256": "3ce1848150dcf286d038e5a525d1563db191ca4cbc6055ffb3f228692fcc0929"
+  },
+  "Kueste-Anaconda-720p.mp4": {
+    "bytes": 5942671,
+    "sha256": "1d2ea9cdcea35335ea3f9224705c9410c17497127fef900fa2125d02e0ce7a26"
+  },
+  "validation.json": {
+    "bytes": 811,
+    "sha256": "20a17f4d135accad649a615960a6d74f15b164fa56027ef471dcce3d1ee7a746"
+  },
+  "Sumpf-Schneller-Lauf-720p.mp4": {
+    "bytes": 4065806,
+    "sha256": "b24f9e345db961d13d9d0bcc2290bb900150db436025407b9d2f64aebc71f278"
+  },
+  "Kueste-Abseilen.log": {
+    "bytes": 6705,
+    "sha256": "5fe139bedee96712b8495f540efad82e082384c6883d43225346d56cd8d088c1"
+  }
+}

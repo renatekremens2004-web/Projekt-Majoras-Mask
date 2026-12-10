@@ -1,0 +1,27 @@
+{
+  "roomBytes": 236780,
+  "sceneBytes": 98236,
+  "nativeJabuLoopBytes": 2466,
+  "nativeLoopSeconds": 50.526315789473685,
+  "musicMaster": 62,
+  "nativeMMFonts": [
+    3,
+    32
+  ],
+  "originalScoreTempoAndNoteLayers": true,
+  "musicDMASlot": 1587,
+  "musicPhysical": 15597936,
+  "roomActorSlot": 1583,
+  "roomOnlyAliasMappingRestoredOnExit": true,
+  "mouthJointZ": 430,
+  "mouthJointFloorY": -200,
+  "mouthJointFloorX": [
+    -60,
+    60
+  ],
+  "mouthJointMaxWidth": 160,
+  "mouthJointHeight": 160,
+  "originalMouthTexturePointersRelocatedToRoom": true,
+  "mouthTint": "wine red; neutral teeth preserved",
+  "componentBeforeFinalMusicAndActorUpdatesSHA256": "93533ff5d8ae11147a6164f8d236f102e6972020fbec5dcebc7eb55c91e19a5e"
+}

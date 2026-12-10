@@ -1,0 +1,103 @@
+{
+  "method": "Separate native-engine renders of leading score voices and backing, not a listening rating. Each render keeps the same MM fonts, tempo, notes, priority and sequence level.",
+  "leadingChannels": [
+    0,
+    1,
+    6,
+    8,
+    12
+  ],
+  "windows": [
+    {
+      "start": 0,
+      "end": 8,
+      "nativeRMS": 1342.22,
+      "melodyRMS": 664.3,
+      "backingRMS": 1156.72
+    },
+    {
+      "start": 8,
+      "end": 18,
+      "nativeRMS": 1899.68,
+      "melodyRMS": 996.0,
+      "backingRMS": 1619.27
+    },
+    {
+      "start": 18,
+      "end": 26,
+      "nativeRMS": 1279.64,
+      "melodyRMS": 658.07,
+      "backingRMS": 1140.41
+    },
+    {
+      "start": 26,
+      "end": 35,
+      "nativeRMS": 1863.2,
+      "melodyRMS": 1021.38,
+      "backingRMS": 1616.23
+    },
+    {
+      "start": 36,
+      "end": 52,
+      "nativeRMS": 2027.05,
+      "melodyRMS": 1224.35,
+      "backingRMS": 1627.22
+    },
+    {
+      "start": 55,
+      "end": 73,
+      "nativeRMS": 2016.24,
+      "melodyRMS": 1147.17,
+      "backingRMS": 1661.29
+    },
+    {
+      "start": 73,
+      "end": 91,
+      "nativeRMS": 1168.48,
+      "melodyRMS": 838.36,
+      "backingRMS": 790.45
+    },
+    {
+      "start": 91,
+      "end": 110,
+      "nativeRMS": 1577.37,
+      "melodyRMS": 1500.95,
+      "backingRMS": 492.83
+    },
+    {
+      "start": 103,
+      "end": 107,
+      "nativeRMS": 1726.0,
+      "melodyRMS": 1608.59,
+      "backingRMS": 555.43
+    },
+    {
+      "start": 146,
+      "end": 155,
+      "nativeRMS": 1640.67,
+      "melodyRMS": 684.33,
+      "backingRMS": 1425.53
+    },
+    {
+      "start": 155,
+      "end": 162.28,
+      "nativeRMS": 2288.43,
+      "melodyRMS": 1069.69,
+      "backingRMS": 1938.46
+    },
+    {
+      "start": 162.28,
+      "end": 164.57,
+      "nativeRMS": 1768.81,
+      "melodyRMS": 1226.08,
+      "backingRMS": 1347.65
+    },
+    {
+      "start": 183,
+      "end": 201.14,
+      "nativeRMS": 1940.3,
+      "melodyRMS": 1208.28,
+      "backingRMS": 1580.38
+    }
+  ]
+}

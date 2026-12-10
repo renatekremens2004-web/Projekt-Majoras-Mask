@@ -1,0 +1,28 @@
+{
+  "productionSHA256": "1b6d862f1cff61ab1ca6b6ae1e74c1a1d69cc7b31cfb1f157402f1b8f24d5e8b",
+  "patchSHA256": "d80a19e64719d2fe2ac3ab75d7022372595d296928a957e8edeb2242ea9cf9ba",
+  "sourcePAL11SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "romBytes": 134217728,
+  "patchBytes": 45835393,
+  "changedExistingDMA": [
+    2,
+    49,
+    1560,
+    1561,
+    1583,
+    1584,
+    1585,
+    1586
+  ],
+  "newDMA": [
+    1587
+  ],
+  "unchangedDMACompared": 1574,
+  "codeChangesLimitedToThreeActorsScene1AndSequence104": true,
+  "originalSequence86ROMAliasUnchanged": true,
+  "allOriginalFontDataAndFontMappingsUnchangedInROM": true,
+  "guidePagesAbove64MiBIdentical": true,
+  "patchFullyAppliedAndByteCompared": true,
+  "V10NativeSequenceIdentical": true,
+  "musicBuildReproducible": true
+}

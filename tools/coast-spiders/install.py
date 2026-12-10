@@ -12,10 +12,10 @@ FLAGS={r[1]for r in SPIDERS}
 def install(b,root):
  code,sym=object_text(root/'actor.o');ts=(160+len(code)+15)&~15;data=bytearray(ts);data[160:160+len(code)]=code;profile=append(data,bytes(32),16);info=append(data,bytes(3*68),16)
  for role,name in enumerate(('granny','anaconda','spider')):
-  m=json.loads((root/name/'baked/mesh.json').read_text());at=info+role*68;anchor=append(data,(root/name/'baked/mesh.bin').read_bytes(),16);pack_into('>6I',data,at,anchor-at,m['display'],m['rig'],m['frames'],m['bones'],m['pool']);collider=bytearray(44);collider[:6]=bytes([0,0,9,0,0,1]);pack_into('>I',collider,0x14,0x3820);collider[0x1d]=1;pack_into('>3h',collider,32,36,48,0);data[at+24:at+68]=collider
+  m=json.loads((root/name/'baked/mesh.json').read_text());at=info+role*68;anchor=append(data,(root/name/'baked/mesh.bin').read_bytes(),16);pack_into('>6I',data,at,anchor-at,m['display'],m['rig'],m['frames'],m['bones'],m['pool']);collider=bytearray(44);collider[:6]=bytes([0,0,9,0,0,1]);pack_into('>I',collider,0x14,0x3820);collider[0x1d]=1;pack_into('>3h',collider,32,36,80 if role==0 else 48,0);data[at+24:at+68]=collider
  for j,name in enumerate(('init','destroy','update','draw')):
   origin=j*40;delta=(160+sym[name]-origin-24)//4;pack_into('>10I',data,origin,0x27bdffe0,0xafbf001c,0x04110001,0,0x27e60000|((info-origin-16)&65535),0x04110000|(delta&65535),0,0x8fbf001c,0x03e00008,0x27bd0020)
- base=0x80c80000;pack_into('>HBBIHHI4I',data,profile,ACTOR,4,0,0x30,1,0,0x1e0+47*128,*(base+j*40 for j in range(4)));data.extend(bytes(-len(data)%16));ft=pack('>9I',ts,len(data)-ts,0,0,4,*[0x82000000|(profile-ts+j)for j in(16,20,24,28)]);ft+=bytes(-(len(ft)+4)%16);data.extend(ft+pack('>I',len(ft)+4));overlay_slot,vr=add_dma(b,data);entry=0x109b20+ACTOR*32;assert b.code[entry:entry+32]==bytes(32);pack_into('>8I',b.code,entry,*vr,base,base+len(data),0,base+profile,0,0)
+ base=0x80c80000;pack_into('>HBBIHHI4I',data,profile,ACTOR,5,0,0x30,1,0,0x1e0+47*128+256,*(base+j*40 for j in range(4)));data.extend(bytes(-len(data)%16));ft=pack('>9I',ts,len(data)-ts,0,0,4,*[0x82000000|(profile-ts+j)for j in(16,20,24,28)]);ft+=bytes(-(len(ft)+4)%16);data.extend(ft+pack('>I',len(ft)+4));overlay_slot,vr=add_dma(b,data);entry=0x109b20+ACTOR*32;assert b.code[entry:entry+32]==bytes(32);pack_into('>8I',b.code,entry,*vr,base,base+len(data),0,base+profile,0,0)
  scene=bytearray(b.r.read(1312));removed=[];changed=[];ordinary=set();unique_lists=0
  for roomno in(0,1,2,3,5):
   slot=1313+roomno;room=bytearray(b.r.read(slot));old=b.r.entries[slot][:2];lists={}
@@ -45,6 +45,6 @@ def install(b,root):
  assert sorted(set(f for r,f in removed))==[15,16,17,18],removed
  assert sorted(set((r,t,f)for r,t,f in changed))==[(1,'pot',11),(2,'picture',20),(3,'picture',19),(3,'trigger',16),(3,'trigger',17),(3,'trigger',18),(5,'pot',26)],changed
  assert not ordinary&FLAGS
- write_scene(b,0x28,place(b,1312,scene));return dict(spiders=SPIDERS,removed=removed,changed=changed,originalTokenFlags=sorted(FLAGS),eachGiantTokens=1,totalTokens=30,nativeActorBytes=len(data),perInstanceBytes=0x1e0+47*128,sharedModels=3,instanceCount=8,modelTriangles=[310,850,364],scene=0x28,actor=ACTOR,overlaySlot=overlay_slot)
+ write_scene(b,0x28,place(b,1312,scene));return dict(spiders=SPIDERS,removed=removed,changed=changed,originalTokenFlags=sorted(FLAGS),eachGiantTokens=1,totalTokens=30,nativeActorBytes=len(data),perInstanceBytes=0x1e0+47*128+256,sharedModels=3,instanceCount=8,modelTriangles=[310,850,364],scene=0x28,actor=ACTOR,overlaySlot=overlay_slot)
 if __name__=='__main__':
  source,root,out=map(Path,sys.argv[1:]);b=Builder(source.read_bytes());result=install(b,root);place(b,49,b.code,grow=False);romio.repair_checksum(b.r.data);out.write_bytes(b.r.data);(root/'build.json').write_text(json.dumps(result,indent=2));print(result)

@@ -1,0 +1,78 @@
+mupen64plus: Using full mem base
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK 
+mupen64plus: MD5: 35D391854AA8AF850335AFB3D4961946
+mupen64plus: CRC: 85F09B0E A3C37F78
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 134217728 bytes (or 128 Mb or 1024 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+SYSTEM RAM 8388608
+START f=495 scene=1 day=1 x 0.0 y -200.0 z 650.0
+PRIVATE_MUSIC seen=1 restored=0 rom=ee0170 size=2466 fontmap=204
+VIDEO 500 960 720 genuine hardware frame
+FRAME 525 s=3 scene=1 x=0.0 y=-200.0 z=650.0 speed=0.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+FRAME 560 s=3 scene=1 x=0.0 y=-200.0 z=650.0 speed=0.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+FRAME 595 s=3 scene=1 x=0.0 y=-200.0 z=650.0 speed=0.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+PRIVATE_MUSIC seen=1 restored=0 rom=ee0170 size=2466 fontmap=204
+VIDEO 600 960 720 genuine hardware frame
+FRAME 630 s=3 scene=1 x=0.0 y=-200.0 z=650.0 speed=0.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+FRAME 665 s=3 scene=1 x=0.0 y=-200.0 z=596.0 speed=6.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+PRIVATE_MUSIC seen=1 restored=0 rom=ee0170 size=2466 fontmap=204
+FRAME 700 s=3 scene=1 x=0.0 y=-200.0 z=488.0 speed=6.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+VIDEO 700 960 720 genuine hardware frame
+FRAME 735 s=3 scene=1 x=0.0 y=-210.5 z=380.0 speed=6.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+FRAME 770 s=3 scene=1 x=0.0 y=-224.5 z=281.3 speed=5.9 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+PRIVATE_MUSIC seen=1 restored=0 rom=ee0170 size=2466 fontmap=204
+VIDEO 800 960 720 genuine hardware frame
+FRAME 805 s=3 scene=1 x=0.0 y=-263.9 z=175.5 speed=5.8 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+FRAME 840 s=3 scene=1 x=3.0 y=-307.5 z=71.8 speed=5.7 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+LAND f=861 x=2.8 y=-320.0 z=34.6
+FRAME 875 s=4 scene=1 x=1.9 y=-320.0 z=23.4 speed=0.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+PRIVATE_MUSIC seen=1 restored=0 rom=ee0170 size=2466 fontmap=204
+VIDEO 900 960 720 genuine hardware frame
+FRAME 910 s=4 scene=1 x=1.9 y=-320.0 z=23.4 speed=0.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+FRAME 945 s=4 scene=1 x=1.9 y=-320.0 z=23.4 speed=0.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+FRAME 980 s=4 scene=1 x=1.9 y=-320.0 z=23.4 speed=0.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+PRIVATE_MUSIC seen=1 restored=0 rom=ee0170 size=2466 fontmap=204
+VIDEO 1000 960 720 genuine hardware frame
+FRAME 1015 s=5 scene=1 x=65.0 y=-320.0 z=34.0 speed=6.0 bg=289 action=9150008 mode=0 player=0 cs=-1 day=1
+FRAME 1050 s=5 scene=1 x=36.1 y=-310.2 z=62.9 speed=4.0 bg=89 action=9150008 mode=0 player=0 cs=-1 day=1
+WALL 0 32 35 34 -23170 0 -23170 88 [84 -224 40] [84 -320 40] [56 -294 68]
+FRAME 1085 s=5 scene=1 x=36.5 y=-275.1 z=147.4 speed=5.4 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+PRIVATE_MUSIC seen=1 restored=0 rom=ee0170 size=2466 fontmap=204
+VIDEO 1100 960 720 genuine hardware frame
+FRAME 1120 s=5 scene=1 x=36.8 y=-236.0 z=243.4 speed=5.5 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+FRAME 1155 s=5 scene=1 x=37.4 y=-217.3 z=348.4 speed=6.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+FRAME 1190 s=5 scene=1 x=38.2 y=-200.0 z=447.4 speed=6.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+PRIVATE_MUSIC seen=1 restored=0 rom=ee0170 size=2466 fontmap=204
+VIDEO 1200 960 720 genuine hardware frame
+FRAME 1225 s=5 scene=1 x=39.0 y=-200.0 z=555.4 speed=6.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+FRAME 1260 s=5 scene=1 x=39.7 y=-200.0 z=663.4 speed=6.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+SEAM_RETURN f=1260 x=39.7 y=-200.0 z=663.4
+FRAME 1295 s=6 scene=1 x=40.0 y=-200.0 z=685.9 speed=0.0 bg=81 action=9150008 mode=0 player=0 cs=-1 day=1
+PRIVATE_MUSIC seen=1 restored=0 rom=ee0170 size=2466 fontmap=204
+VIDEO 1300 960 720 genuine hardware frame
+PRIVATE_MUSIC seen=1 restored=0 rom=3c size=0 fontmap=1ad
+PRIVATE_MUSIC seen=1 restored=1 rom=3c size=0 fontmap=1ad
+RESULT stage=7 entered=0 slide=0 min_free=645424 failed=0
+mupen64plus: Stopping emulation.
+mupen64plus: R4300 emulator finished.
+mupen64plus: Rom closed.
+MUSIC_RESTORE seen=1 restored=1
+plugin_start_gfx

@@ -1,0 +1,7 @@
+Restored original Test 69 inner mouth and throat before the OoT stomach.
+Native emulator route from mouth to stomach and back to the coast completed.
+RESULT stage=6 slide=33 min_free=864512 failed=0
+8 MiB RDRAM, Mupen64Plus and GLideN64.
+MP4 records the continuous route, 129.64 seconds, 640x480.
+Cumulative BPS applied to clean PAL Rev. 1 source and matched final output.
+ROM SHA256 07046bfc6ef465aa8f59b113a18471675237d1cfc87db3093c8c917bdce68f6a
