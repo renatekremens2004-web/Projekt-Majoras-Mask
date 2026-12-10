@@ -11,6 +11,7 @@ INLINE void emit(Gfx**p,u32 a,u32 b){(*p)->a=a;(*p)->b=b;++*p;}
 #define WHICH 0x1ac
 #define FIVE 0x21600001u
 #include "../coast-spiders/movement.h"
+#include "../coast-spiders/combat.h"
 #include "../coast-spiders/swamp_navigation.h"
 #include "../coast-spiders/swamp_ambush.h"
 INLINE int giant(u8*a){return AT(u16,a,0x1c)&1;}
@@ -22,7 +23,7 @@ void init(u8*a,u8*p,Models*i){
  AT(int,a,TICK)=AT(int,a,BUFFER)=AT(int,a,MOVE_PHASE)=AT(int,a,0x1b8)=0;AT(float,a,MOVE_SPEED)=flt(0);
  FN(void(*)(void*,float,void*,float),0x800b3b14)(a+0xbc,flt(0),(void*)0x800b3f30,flt(12));
  FN(int(*)(void*,void*,void*,void*),0x800e1134)(p,a+COLL,a,i->collider);
- if(giant(a))ambushInit(a);
+ if(giant(a)){combatInit(a);ambushInit(a);AT(int,p,0x1cb0+AT(u8,a,2)*12+8)=1;AT(u8,a,2)=5;}
 }
 void destroy(u8*a,u8*p,Models*i){if(AT(int,a,DEAD)<0)return;FN(void(*)(void*,void*),0x800e0fac)(p,a+COLL);}
 void update(u8*a,u8*p,Models*i){
@@ -30,7 +31,7 @@ void update(u8*a,u8*p,Models*i){
  AT(float,a,0x3c)=AT(float,a,0x24);AT(float,a,0x40)=AT(float,a,0x28)+flt(giant(a)?18:60);AT(float,a,0x44)=AT(float,a,0x2c);
  if(giant(a)){
   if(AT(int,a,DEAD)){if(++AT(int,a,DEAD)>24)AT(u32,a,0x138)=AT(u32,a,0x13c)=0;AT(u32,a,4)&=~1;return;}
-  if(AT(u8,a,COLL+0x11)&2){
+  if(combatHit(a)){
    u32 missing=FIVE&~AT(u32,p,0x1e68);int count=0;
    for(int j=0;j<30;j++)if(missing&(1u<<j)){FN(void(*)(void*,int),0x800b5c00)(p,j);count++;}
    for(int j=0;j<count;j++)FN(void(*)(void*,int),0x80112d7c)(p,0x6e);
@@ -39,9 +40,8 @@ void update(u8*a,u8*p,Models*i){
    FN(void(*)(u16,void*,int,void*,void*,void*),0x801a6bbc)(0x3885,a+0xec,4,(void*)0x801d3de0,(void*)0x801d3de0,(void*)0x801d3de8);
    AT(int,a,DEAD)=1;AT(u32,a,4)&=~1;return;
   }
-  if(!swampAmbush(a,p,i))swampMove(a,p,i,AT(int,a,TICK));
-  FN(void(*)(void*,void*),0x800e7bb8)(a,a+COLL);
-  FN(int(*)(void*,void*,void*),0x800e2500)(p,p+0x18884,a+COLL);
+  int falling=swampAmbush(a,p,i);if(!falling&&!combatMove(a,p))swampMove(a,p,i,AT(int,a,TICK));
+  combatRegister(a,p,!falling);
  }else{
   int n=AT(u8,SAVE,0x98)==0x36?2:FN(int(*)(int),0x8012f5dc)(0x27)>=30?1:0;
   if(AT(int,a,TALK)){

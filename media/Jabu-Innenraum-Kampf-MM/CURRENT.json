@@ -1,0 +1,9 @@
+{
+  "activeMusic": "Bull-Worm-MM-Biss-Spielaufnahme.mp3",
+  "MMsamplesOnly": true,
+  "DSsamplesAllowed": false,
+  "nativeMIDIBankAdded": false,
+  "enginePlayback": "Rendered audio loop",
+  "knownJabuGraphicsCornerIssue": true,
+  "ROM_SHA256": "8c5d383838a6aadac222be0d32da854cf19f7ee5f4351fe605a8569a991890d3"
+}

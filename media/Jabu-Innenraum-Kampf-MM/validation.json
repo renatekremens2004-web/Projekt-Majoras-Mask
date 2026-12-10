@@ -1,0 +1,44 @@
+{
+  "productionSHA256": "8c5d383838a6aadac222be0d32da854cf19f7ee5f4351fe605a8569a991890d3",
+  "previousReleaseSHA256": "c3c622ebe1534aaf922614196614caeb6ff4e63ccf0d234f67ad3b64a1848f44",
+  "patchSHA256": "28f5d38f6b1ea60936e52044de5da8d40348bbd66faa1cf4887279dc0f835115",
+  "sourcePAL11SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "romBytes": 134217728,
+  "patchBytes": 47349966,
+  "changedDMA": [
+    2,
+    49,
+    1560,
+    1561,
+    1583,
+    1584,
+    1586,
+    1587
+  ],
+  "originalMMFontPrograms0Through16Preserved": true,
+  "approvedLabProgram16Preserved": true,
+  "newJabuProgram": 17,
+  "all141GuidePagesIdentical": true,
+  "SpiderDanceV10Unchanged": true,
+  "patchFullyAppliedAndByteCompared": true,
+  "VaderDeferred": true,
+  "roomCentresX": [
+    0,
+    0,
+    0
+  ],
+  "roomZOffsets": [
+    0,
+    -600,
+    -1200
+  ],
+  "roomPoseCount": 16,
+  "floorAndStreamingAperturesStatic": true,
+  "nativeAttackCollider": true,
+  "attackDamageHealthUnits": 8,
+  "healthUnitsPerHeart": 16,
+  "swordHits": 2,
+  "arrowHits": 1,
+  "swampTokenReward": 5,
+  "coastRewardPerSpider": 1
+}

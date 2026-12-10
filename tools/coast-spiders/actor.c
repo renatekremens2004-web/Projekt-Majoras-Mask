@@ -9,6 +9,7 @@ typedef struct{u32 a,b;}Gfx;
 #define MAT 0x1e0
 #define WEB (0x1e0+47*128)
 #include "movement.h"
+#include "combat.h"
 INLINE int flag(u8*a){return AT(u16,a,0x1c)&31;}
 INLINE Model* model(u8*a,Model*i){return i+(AT(u16,a,0x1c)>>5);}
 INLINE void kill(u8*a){AT(u32,a,0x138)=AT(u32,a,0x13c)=0;AT(u32,a,4)&=~1;AT(u16,a,0x118)=0;}
@@ -18,7 +19,7 @@ void init(u8*a,u8*p,Model*i){
  i=model(a,i);AT(int,a,STATE)=AT(int,a,TIMER)=AT(int,a,TICK)=AT(int,a,BUFFER)=AT(int,a,MOVE_PHASE)=0;AT(float,a,MOVE_SPEED)=flt(0);
  AT(u32,a,4)=0x30;AT(u8,a,0x1f)=2;AT(u8,a,0xb7)=2;AT(float,a,0x58)=AT(float,a,0x5c)=AT(float,a,0x60)=flt(1)/flt(16);
  FN(void(*)(void*,float,void*,float),0x800b3b14)(a+0xbc,flt(0),(void*)0x800b3f30,flt(16));
- FN(int(*)(void*,void*,void*,void*),0x800e1134)(p,a+COLL,a,i->collider);
+ FN(int(*)(void*,void*,void*,void*),0x800e1134)(p,a+COLL,a,i->collider);combatInit(a);
 }
 void destroy(u8*a,u8*p,Model*i){if(AT(int,a,STATE)<0)return;FN(void(*)(void*,void*),0x800e0fac)(p,a+COLL);}
 void update(u8*a,u8*p,Model*i){
@@ -26,15 +27,15 @@ void update(u8*a,u8*p,Model*i){
  if(!state){float dx=AT(float,pl,0x24)-AT(float,a,8),dz=AT(float,pl,0x2c)-AT(float,a,0x10),dy=AT(float,pl,0x28)-AT(float,a,0xc);
   if(dx*dx+dz*dz<flt(260*260)&&absf(dy)<flt(90)){AT(int,a,STATE)=1;AT(int,a,TIMER)=0;AT(float,a,0x28)=AT(float,a,0xc)+flt(flag(a)==11?174:180);AT(u32,a,4)|=1;sfx(a,0x39c2);}return;}
  if(state==3){if(++AT(int,a,TIMER)>12)kill(a);else{float scale=flt(12-AT(int,a,TIMER))/flt(192);AT(float,a,0x58)=AT(float,a,0x5c)=AT(float,a,0x60)=scale;}return;}
- if(AT(u8,a,COLL+0x11)&2){
+ if(combatHit(a)){
   int f=flag(a);if(!(AT(u32,p,0x1e68)&(1u<<f))){FN(void(*)(void*,int),0x800b5c00)(p,f);FN(void(*)(void*,int),0x80112d7c)(p,0x6e);int all=FN(int(*)(int),0x8012f5dc)(0x28)>=30;FN(void(*)(void*,int,void*),0x80151df4)(p,all?0xfc:0x52,0);FN(void(*)(int),0x801a3f5c)(all?0x922:0x39);}
   AT(int,a,STATE)=3;AT(int,a,TIMER)=0;AT(u32,a,4)&=~1;sfx(a,0x3885);return;
  }
  int tick=++AT(int,a,TIMER);
  if(state==1){AT(float,a,0x28)-=tick<=80?flt(1):flt(44)/flt(10)+flt(tick-80)/flt(20);if(AT(float,a,0x28)<=AT(float,a,0xc)){AT(float,a,0x28)=AT(float,a,0xc);AT(int,a,STATE)=2;AT(int,a,TIMER)=0;sfx(a,0x39e9);}}
- else spiderMove(a,p,tick,flag(a),0);
+ else if(!combatMove(a,p))spiderMove(a,p,tick,flag(a),0);
  AT(float,a,0x3c)=AT(float,a,0x24);AT(float,a,0x40)=AT(float,a,0x28)+flt((AT(u16,a,0x1c)>>5)==0?53:28);AT(float,a,0x44)=AT(float,a,0x2c);
- FN(void(*)(void*,void*),0x800e7bb8)(a,a+COLL);FN(int(*)(void*,void*,void*),0x800e2500)(p,p+0x18884,a+COLL);
+ combatRegister(a,p,state==2);
 }
 INLINE void emit(Gfx**p,u32 a,u32 b){(*p)->a=a;(*p)->b=b;++*p;}
 void draw(u8*a,u8*p,Model*i){

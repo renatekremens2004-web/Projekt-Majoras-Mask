@@ -83,6 +83,7 @@ def build_scene(original, room_address, faces, oot_scene):
     assert scene[exits:exits+2] == b'\x12\x00'
     _,n,old_lights = get_command(oot_scene,0,0x0F)
     lights = bytearray(oot_scene[old_lights:old_lights+n*22])
+    for at in range(0,len(lights),22):lights[at+15:at+18]=bytes((30,7,10))
     lighting = append(scene,lights)
     commands = [
         command(6,0,segment_ptr(2,spawn_map)),command(0,1,segment_ptr(2,spawn)),

@@ -21,7 +21,7 @@ struct.pack_into('>4BIIfIfIf',font,ins,0,0,127,0xf5,env,0,0,so,rate/32000,0,0);s
 seq=bytearray.fromhex('dd3c db7f d70001 900010 fdffff fb000a 00 c111 c4 df7f dd40 d400 88001d ea 67ffff7f fb001d');seq.extend(bytes(-len(seq)%16));seqStart=len(payload);payload.extend(seq)
 place(b,1587,payload,compress=False);physical=b.r.entries[1587][2];struct.pack_into('>4I',font,so,0x08000000|len(sample),physical,lo,bo);payload[fontStart:fontStart+len(font)]=font;place(b,1587,payload,grow=False,compress=False)
 struct.pack_into('>2I',b.code,e,physical+fontStart-ab,len(font));b.code[e+12]=18
-# The persistent room controller's last sixteen bytes describe music ROM/size and hint IDs.
+# Keep the stable music fields at +232; later renderer fields follow the hint IDs.
 ov=bytearray(b.r.read(1583));info=16+struct.unpack_from('>h',ov,18)[0];struct.pack_into('>2I',ov,info+232,physical+seqStart,len(seq));place(b,1583,ov,grow=False)
 place(b,49,b.code,grow=False);romio.repair_checksum(b.r.data);Path(sys.argv[4]).write_bytes(b.r.data)
 report={'loopSamples':length,'sampleRate':rate,'seconds':length/rate,'ADPCMBytes':len(sample),'fontBytes':len(font),'JabuProgram':17,'labProgram16Preserved':True,'musicRom':physical+seqStart,'sequenceBytes':len(seq),'streamingVoices':1,'nativeMasterVolume':127};(p/'install.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

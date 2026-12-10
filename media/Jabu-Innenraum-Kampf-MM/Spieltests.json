@@ -1,0 +1,66 @@
+{
+  "JabuDay1WithCurrentMusic": {
+    "day": 1,
+    "roomsSeen": 7,
+    "waypoints": 5,
+    "minFree": 667984,
+    "failedFrames": 0,
+    "stage": 3,
+    "videoFrames": 3003
+  },
+  "JabuDay2": {
+    "day": 2,
+    "roomsSeen": 7,
+    "waypoints": 5,
+    "minFree": 667984,
+    "failedFrames": 0,
+    "stage": 3,
+    "videoFrames": 3003
+  },
+  "JabuDay3": {
+    "day": 3,
+    "roomsSeen": 7,
+    "waypoints": 5,
+    "minFree": 667984,
+    "failedFrames": 0,
+    "stage": 3,
+    "videoFrames": 3005
+  },
+  "combat": {
+    "swampSword": {
+      "minPlayerHealth": 80,
+      "maxTokens": 5,
+      "spiderKilled": true,
+      "result": "RESULT stage=2 min_free=968560 failed=0"
+    },
+    "swampShield": {
+      "minPlayerHealth": 128,
+      "maxTokens": 0,
+      "spiderKilled": false,
+      "result": "RESULT stage=2 min_free=968560 failed=0"
+    },
+    "coastAnaconda": {
+      "minPlayerHealth": 80,
+      "maxTokens": 1,
+      "spiderKilled": true,
+      "result": "RESULT stage=2 min_free=1033520 failed=0"
+    },
+    "coastGranny": {
+      "minPlayerHealth": 96,
+      "maxTokens": 1,
+      "spiderKilled": true,
+      "result": "RESULT stage=2 min_free=1033520 failed=0"
+    },
+    "coastBlack": {
+      "minPlayerHealth": 96,
+      "maxTokens": 1,
+      "spiderKilled": true,
+      "result": "RESULT stage=2 min_free=1055216 failed=0"
+    }
+  },
+  "knownIssue": "Black graphics triangles remain visible near the upper-left frame edge in Jabu.",
+  "combatOverlaysByteIdenticalToRecordedCases": true,
+  "activeMusic": "Bull-Worm-MM-Biss-Spielaufnahme.mp3",
+  "MMsamplesOnly": true,
+  "enginePlayback": "Pre-rendered ADPCM loop; not live MIDI playback"
+}

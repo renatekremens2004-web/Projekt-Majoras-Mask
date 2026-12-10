@@ -1,6 +1,7 @@
 """Bake the supplied room's rest-pose matrices, retaining its native materials."""
 from struct import pack,unpack_from
 import numpy as np
+import math
 from original_room import read_matrix,point,write_matrix
 from build_native import append,segment_ptr,get_command
 from helpers import batches,tri_bits
@@ -26,7 +27,7 @@ def subtract_door(poly):
 
 def bake(room,index):
  _,_,shape=get_command(room,0,0xa);entries=unpack_from('>I',room,shape+4)[0]&0xffffff;root=unpack_from('>I',room,entries)[0]
- bounds=[];cache={};matrix=np.eye(4);calls=[];faces=[];rear=0;count=0
+ bounds=[];cache={};matrix=np.eye(4);calls=[];faces=[];rear=0;count=0;vertex_data=bytearray();blocks={}
  identity=segment_ptr(3,append(room,write_matrix(np.eye(4).tolist()),16));calls.append((0xda380003,identity))
  def emit_triangle(v):
   nonlocal rear,count
@@ -46,7 +47,9 @@ def bake(room,index):
      tri.append(tuple(int(round(q))for q in p))
     if np.linalg.norm(np.cross(np.subtract(tri[1][:3],tri[0][:3]),np.subtract(tri[2][:3],tri[0][:3])))>0:triangles.append(tri)
   for vertices,tt in batches(triangles):
-   ptr=segment_ptr(3,append(room,b''.join(pack('>3hH2h4B',*p[:3],0,*p[3:])for p in vertices),16));calls.append((0x01000000|(len(vertices)<<12)|(len(vertices)<<1),ptr))
+   raw=b''.join(pack('>3hH2h4B',*p[:3],0,*p[3:])for p in vertices)
+   if raw not in blocks:blocks[raw]=append(vertex_data,raw,16)
+   ptr=segment_ptr(13,blocks[raw]);calls.append((0x01000000|(len(vertices)<<12)|(len(vertices)<<1),ptr))
    for i in range(0,len(tt),2):calls.append((0x06000000|tri_bits(*tt[i]),tri_bits(*tt[i+1]))if i+1<len(tt)else(0x05000000|tri_bits(*tt[i]),0))
    count+=len(tt)
  def walk(ptr):
@@ -69,9 +72,34 @@ def bake(room,index):
     walk(b)
     if a&0x10000:break
    elif op==0xdf:break
-   elif op!=0xd8:calls.append((a,b))
+   elif op not in(0xd8,3):calls.append((a,b))
    at+=8
- walk(root);calls.append((0xdf000000,0));dl=segment_ptr(3,append(room,b''.join(pack('>2I',*v)for v in calls),8));return dl,{'triangles':count,'rearTriangles':rear,'bounds':[np.min(bounds,axis=0).tolist(),np.max(bounds,axis=0).tolist()],'zPlanes':sorted(set(round(p[2],1)for p in bounds))}
+ walk(root);calls.append((0xdf000000,0))
+ # Static floor and doorway triangles need only one vertex copy.
+ animated=bytearray();relocate={};static_bytes=0
+ for raw,off in blocks.items():
+  fixed=True
+  for at in range(0,len(raw),16):
+   x,y,z=unpack_from('>3h',raw,at);ly=y+40*index;lz=z+600*index
+   if ly>-310 and -235<lz<100:fixed=False
+  if fixed:relocate[off]=segment_ptr(3,append(room,raw,16));static_bytes+=len(raw)
+  else:relocate[off]=segment_ptr(13,append(animated,raw,16))
+ calls=[(a,relocate[b&0xffffff])if a>>24==1 and b>>24==13 else(a,b)for a,b in calls]
+ vertex_data=animated
+ dl=segment_ptr(3,append(room,b''.join(pack('>2I',*v)for v in calls),8))
+ # One shared material/display-list topology, sixteen small vertex poses.
+ # Never deform the floor, mouth seam, or either streaming aperture.
+ poses=[]
+ for frame in range(16):
+  raw=bytearray(vertex_data);phase=2*math.pi*(frame/16+index/6)
+  for at in range(0,len(raw),16):
+   x,y,z=unpack_from('>3h',raw,at);ly=y+40*index;lz=z+600*index
+   height=np.clip((ly+310)/85,0,1);seam=min(np.clip((100-lz)/55,0,1),np.clip((lz+235)/55,0,1));weight=float(height*seam)
+   wave=math.sin(phase+lz*.007)
+   xx=x*(1+.024*weight*wave);yy=y+4.5*weight*math.sin(phase+.5);zz=z+2.5*weight*wave
+   raw[at:at+6]=pack('>3h',round(xx),round(yy),round(zz))
+  poses.append(segment_ptr(3,append(room,raw,16)))
+ return dl,poses,{'triangles':count,'rearTriangles':rear,'staticVertexBytes':static_bytes,'vertexBytesPerPose':len(vertex_data),'poseCount':16,'maxWallDisplacement':7,'floorAndAperturesStatic':True,'bounds':[np.min(bounds,axis=0).tolist(),np.max(bounds,axis=0).tolist()],'zPlanes':sorted(set(round(p[2],1)for p in bounds))}
 
 def collision_faces(source,index):
  from original_room import collision
