@@ -1,0 +1,55 @@
+{
+  "baseSHA256": "11fb0e245f73349061f9d05a4b9dc1943a050d0f77caafcdb699816903f4e56b",
+  "quest": {
+    "removed": [
+      [
+        1,
+        0
+      ],
+      [
+        4,
+        22
+      ],
+      [
+        5,
+        21
+      ],
+      [
+        5,
+        24
+      ],
+      [
+        5,
+        29
+      ]
+    ],
+    "nativeActorBytes": 266976,
+    "dialogueIds": {
+      "waiting": 12248,
+      "reward": 12249,
+      "thanks": 12250,
+      "five": 12251,
+      "partial": 12252
+    }
+  },
+  "music": {
+    "sequenceId": 104,
+    "bytes": 20928,
+    "font": 3,
+    "slot": 1585
+  },
+  "hat": {
+    "wornBytes": 5920,
+    "itemGetBytes": 5496,
+    "truthSlotRetained": true,
+    "inventoryIconFromSuppliedHat": true
+  },
+  "guide": {
+    "pages": 141,
+    "playerBss": 204864,
+    "wrapper": "0x80862290",
+    "coreCave": "0x801d60b0"
+  },
+  "targetSHA256": "6e5d9e54ebdc717332395b4e709bda811d2463c5c89eda161d00e794ab26c464",
+  "romBytes": 134217728
+}

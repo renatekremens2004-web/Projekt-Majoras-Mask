@@ -1,0 +1,19 @@
+{
+  "releaseROM_SHA256": "6e5d9e54ebdc717332395b4e709bda811d2463c5c89eda161d00e794ab26c464",
+  "BPS_SHA256": "f8e2de9beaeca5f38f405d3a20f5663329c20cd89adbdb9bfdaf6f629e5f63ed",
+  "nativeRenderer": "Mupen64Plus-Next + GLideN64, actual960x720, PAL50Hz output",
+  "normalPlayerCamera": true,
+  "nativeAssertions": {
+    "tokens25NoHat": true,
+    "tokens30NativeReward": true,
+    "inventoryTruthSlot36": true,
+    "guideOpenNextPageZoomCloseResume": true,
+    "hatRunsAndTurnsAttachedToHead": true,
+    "oneArrowTokens0To5Ammo30To29": true,
+    "roomReentryNoSpiderStill5": true,
+    "partialSave27To30WithTwoOldFlags": true,
+    "nativeHeapAllocationFailures": 0,
+    "minimumFreeHeapBytes": 922512
+  },
+  "testSetup": "Prepared save counters and initial scene/room positions; not a full collection walkthrough."
+}

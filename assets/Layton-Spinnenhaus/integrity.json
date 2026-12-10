@@ -1,0 +1,27 @@
+{
+  "changedExistingPayloads": [
+    0,
+    2,
+    19,
+    20,
+    21,
+    22,
+    27,
+    41,
+    46,
+    49,
+    56,
+    678,
+    811,
+    1305,
+    1306,
+    1307,
+    1310,
+    1311
+  ],
+  "newDmaFiles": 2,
+  "otherActiveExistingPayloadsUnchanged": 1562,
+  "laboratorySequenceAndFontUnchanged": true,
+  "allOriginalAudioBanksUnchanged": true,
+  "virtualRangesDisjoint": true
+}

@@ -138,7 +138,7 @@ def tardis(root):
  result=convert({('Tardis',str(path/'tardis_.png')):faces},False)
  result[2].update(sourceTriangles=len(records),duplicateTrianglesRemoved=len(records)-len(unique),separatedFacePlanes=sum(r>0 for r in ranks.values()),maxDepthBiasWorld=max(ranks.values())/8)
  return result
-def convert(groups,rigged,shared_joints=True,vertex_transform=None,texture_sizes=None):
+def convert(groups,rigged,shared_joints=True,vertex_transform=None,texture_sizes=None,bone_count=20):
  mesh=bytearray();parts=[];count=0;tiles=0;degenerate=0;inserted=0;vertices_shared={}
  edges,mismatched=edge_cuts(groups,texture_sizes)if rigged else({},0)
  if rigged:
@@ -146,7 +146,7 @@ def convert(groups,rigged,shared_joints=True,vertex_transform=None,texture_sizes
   for tris in groups.values():
    for tri in tris:
     for p in tri:
-     xyz=tuple(round(round(x,6))for x in p[2:5]);joint=max(range(20),key=lambda j:round(p[8+j],6));original[xyz][joint]+=1
+     xyz=tuple(round(round(x,6))for x in p[2:5]);joint=max(range(bone_count),key=lambda j:round(p[8+j],6));original[xyz][joint]+=1
   vertices_shared={xyz:(xyz,max(v,key=lambda j:(v[j],-j)))for xyz,v in original.items()}
  def add(raw):
   mesh.extend(bytes(-len(mesh)%16));o=len(mesh);mesh.extend(raw);return o
@@ -171,9 +171,9 @@ def convert(groups,rigged,shared_joints=True,vertex_transform=None,texture_sizes
      for tri in clipped:
       vs=[]
       for p in tri:
-       key=tuple(round(round(x,6))for x in p[2:5]);joint=max(range(20),key=lambda j:round(p[8+j],6))
+       key=tuple(round(round(x,6))for x in p[2:5]);joint=max(range(bone_count),key=lambda j:round(p[8+j],6))
        xyz,joint=vertices_shared.setdefault(key,(key,joint))if shared_joints else(key,joint)
-       vs.append((*p[:2],*xyz,*p[5:8],*[int(j==joint)for j in range(20)]))
+       vs.append((*p[:2],*xyz,*p[5:8],*[int(j==joint)for j in range(bone_count)]))
       a,b,c=vs;u=[b[k]-a[k]for k in range(2,5)];v=[c[k]-a[k]for k in range(2,5)]
       cross=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]
       if any(cross):clean.append(tuple(vs))
@@ -203,7 +203,7 @@ def convert(groups,rigged,shared_joints=True,vertex_transform=None,texture_sizes
     cmds=[(0xe7000000,0),(0xe3001001,0),(0xd9f9c9ff,0),(0xd9ffffff,0x20000),(0xfa000000,0xffffffff),(0xfb000000,0xffffffff),(0xfc127fff,0xfffff239),(0xd7000002,0xffffffff),(0xfd100000,0x0b000000|tex),(0xe2001e01,0),(0xf5100000,0x07094250),(0xe6000000,0),(0xf3000000,0x073ff100),(0xe7000000,0),(0xf5101000,0x00094250),(0xf2000000,0x0007c07c)]
     if not rigged:cmds[3]=(0xd9ffffff,0x20400)
     for vertices,tris in batches(clipped):
-     joints=[max(range(20),key=lambda j:round(v[8+j],6))if rigged else 0 for v in vertices]
+     joints=[max(range(bone_count),key=lambda j:round(v[8+j],6))if rigged else 0 for v in vertices]
      order=sorted(range(len(vertices)),key=lambda j:joints[j]);remap={old:new for new,old in enumerate(order)}
      tris=[tuple(remap[k]for k in tri)for tri in tris];vertices=[vertices[k]for k in order];joints=[joints[k]for k in order]
      raw=bytearray()

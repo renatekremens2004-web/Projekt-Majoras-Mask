@@ -1,0 +1,124 @@
+{
+  "sourceSHA256": "b22ccb35a2ccf10ed1a7b2a2374ac945083bd5afbfb14d7889aa7d55828014a3",
+  "sourceSeconds": 201.142656,
+  "arrangedSeconds": 201.14265599999996,
+  "parts": [
+    {
+      "sourcePart": 0,
+      "nativeProgram": 8,
+      "notes": 627,
+      "sourceNotes": 627,
+      "maxVoices": 1,
+      "volume": 110
+    },
+    {
+      "sourcePart": 2,
+      "nativeProgram": 10,
+      "notes": 353,
+      "sourceNotes": 353,
+      "maxVoices": 2,
+      "volume": 65
+    },
+    {
+      "sourcePart": 4,
+      "nativeProgram": 3,
+      "notes": 567,
+      "sourceNotes": 567,
+      "maxVoices": 2,
+      "volume": 74
+    },
+    {
+      "sourcePart": 7,
+      "nativeProgram": 6,
+      "notes": 443,
+      "sourceNotes": 443,
+      "maxVoices": 1,
+      "volume": 60
+    },
+    {
+      "sourcePart": 9,
+      "nativeProgram": 7,
+      "notes": 366,
+      "sourceNotes": 366,
+      "maxVoices": 1,
+      "volume": 68
+    },
+    {
+      "sourcePart": 12,
+      "nativeProgram": 11,
+      "notes": 412,
+      "sourceNotes": 412,
+      "maxVoices": 2,
+      "volume": 64
+    },
+    {
+      "sourcePart": 16,
+      "nativeProgram": 0,
+      "notes": 414,
+      "sourceNotes": 414,
+      "maxVoices": 1,
+      "volume": 116
+    },
+    {
+      "sourcePart": 17,
+      "nativeProgram": 15,
+      "notes": 516,
+      "sourceNotes": 523,
+      "maxVoices": 1,
+      "volume": 76
+    },
+    {
+      "sourcePart": 19,
+      "nativeProgram": 10,
+      "notes": 870,
+      "sourceNotes": 870,
+      "maxVoices": 2,
+      "volume": 60
+    },
+    {
+      "sourcePart": 20,
+      "nativeProgram": 1,
+      "notes": 1595,
+      "sourceNotes": 1595,
+      "maxVoices": 3,
+      "volume": 95
+    },
+    {
+      "sourcePart": 27,
+      "nativeProgram": 8,
+      "notes": 494,
+      "sourceNotes": 494,
+      "maxVoices": 2,
+      "volume": 65
+    },
+    {
+      "sourcePart": 29,
+      "nativeProgram": 14,
+      "notes": 780,
+      "sourceNotes": 780,
+      "maxVoices": 2,
+      "volume": 65
+    },
+    {
+      "sourcePart": 32,
+      "nativeProgram": 13,
+      "notes": 714,
+      "sourceNotes": 714,
+      "maxVoices": 2,
+      "volume": 58
+    },
+    {
+      "sourcePart": 26,
+      "nativeProgram": 127,
+      "notes": 1455,
+      "sourceNotes": 1455,
+      "maxVoices": 3,
+      "volume": 90
+    }
+  ],
+  "maxSimultaneousNotes": 17,
+  "nativeFont": 3,
+  "sampleSource": "Existing original MM PAL music font 3; original laboratory stream program16 untouched",
+  "arrangement": "Existing source notes and durations; remove duplicate orchestra parts, retain melody, bass, countermelodies, keyboard figures and percussion. No added notes.",
+  "perPartCapacity": 25
+}

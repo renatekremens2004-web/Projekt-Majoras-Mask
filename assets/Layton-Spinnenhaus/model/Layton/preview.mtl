@@ -1,0 +1,9 @@
+newmtl DefaultLib.c101_01a
+Kd 1 1 1
+map_Kd c101_01.png
+newmtl DefaultLib.c101_02
+Kd 1 1 1
+map_Kd 71D374B2.png
+newmtl DefaultLib.c101_01b
+Kd 1 1 1
+map_Kd c101_01.png

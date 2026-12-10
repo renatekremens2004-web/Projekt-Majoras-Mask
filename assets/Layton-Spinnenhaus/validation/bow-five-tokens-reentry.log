@@ -1,0 +1,61 @@
+mupen64plus: Using full mem base
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK 
+mupen64plus: MD5: 361704330C3E44F0A69122E9FA31D5F6
+mupen64plus: CRC: 4275CDED 075E099F
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 134217728 bytes (or 128 Mb or 1024 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+SYSTEM RAM 8388608
+SCENE 8 day=1 stage=0 room=0
+SCENE 8 day=2 stage=1 room=0
+KOGORO 80451670 schedule=0 x=-204.000000 y=120.000000 z=-2610.000000
+BOW count=0 ammo=30 flags=0 hit=9 target=0
+SCENE 27 day=2 stage=2 room=5
+YAW 4000 anim=4064326080 schedule=0
+BOW count=0 ammo=30 flags=0 hit=9 target=80451670
+VIDEO 600 960 720 genuine hardware frame
+BOW count=0 ammo=30 flags=0 hit=9 target=80451670
+BOW count=0 ammo=30 flags=0 hit=9 target=80451670
+BOW count=0 ammo=30 flags=0 hit=9 target=80451670
+SCENE 27 day=2 stage=2 room=5
+YAW 4000 anim=3925912576 schedule=0
+BOW count=0 ammo=30 flags=0 hit=9 target=80451670
+VIDEO 700 960 720 genuine hardware frame
+BOW count=0 ammo=30 flags=0 hit=9 target=80451670
+BOW count=0 ammo=30 flags=0 hit=9 target=80451670
+BOW count=0 ammo=30 flags=0 hit=9 target=80451670
+SCENE 27 day=2 stage=2 room=5
+YAW 4000 anim=4152411264 schedule=0
+BOW count=0 ammo=30 flags=0 hit=9 target=80451670
+VIDEO 800 960 720 genuine hardware frame
+BOW count=5 ammo=29 flags=21600001 hit=b target=0
+BOW count=5 ammo=29 flags=21600001 hit=b target=0
+BOW count=5 ammo=29 flags=21600001 hit=b target=0
+SCENE 27 day=2 stage=2 room=5
+VIDEO 900 960 720 genuine hardware frame
+SCENE 27 day=2 stage=2 room=5
+VIDEO 1000 960 720 genuine hardware frame
+VIDEO 1100 960 720 genuine hardware frame
+REENTRY npc=0 count=5 flags=21600001
+RESULT stage=3 min_free=922512 failed=0
+mupen64plus: Stopping emulation.
+mupen64plus: R4300 emulator finished.
+mupen64plus: Rom closed.
+plugin_start_gfx
