@@ -1,0 +1,30 @@
+{
+  "SpongeBob-MM-Vier-Themen.zip": {
+    "bytes": 9046440,
+    "SHA256": "bbdfbdcf6e0b7980e39bd5ee57eb45ffdca2ee9000bf906380b049725488ae7e"
+  },
+  "Level-Completed-MM.mp3": {
+    "bytes": 170501,
+    "SHA256": "8bf78218bac90a8d3b6c207cc57c7034dfb900b8672ae65d88bba5efa6ac8162"
+  },
+  "BMovie-Level-MM.mp3": {
+    "bytes": 3547608,
+    "SHA256": "58073309499a7d13b04fead99fb3763690d3ad518e71b0b824794b6800d2caf0"
+  },
+  "README.md": {
+    "bytes": 3036,
+    "SHA256": "958c4238e64cfaa7dfc3ed2fed748780434a0abf29cc35e9faf768c2612e9eb5"
+  },
+  "Invincible-MM.mp3": {
+    "bytes": 1282267,
+    "SHA256": "9311d356a452eba0062cd7672785074fd376a40dda923741a0ac13697d91fac5"
+  },
+  "arrangements.json": {
+    "bytes": 45456,
+    "SHA256": "d9608d4d719ceeb0b17a49feb8ff238c86b6f9cfc62939a58f80cc4d28dd4362"
+  },
+  "BMovie-Chase-MM.mp3": {
+    "bytes": 1922792,
+    "SHA256": "e66a2237eca09e51f0b2c25dfc734ccc587f9f9bcc22c9a6c7861f0f67658341"
+  }
+}

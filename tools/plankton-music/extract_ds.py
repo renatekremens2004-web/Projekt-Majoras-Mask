@@ -15,7 +15,7 @@ class ModulationDelay(ss.SequenceEvent):
         event=cls(t);event.value=int.from_bytes(data[startOffset+1:startOffset+3],'little');return event
 ss._EVENT_TYPES[0xe0]=ModulationDelay
 
-def export_midi(seq,path):
+def export_midi(seq,path,require_loop=True):
     seq.parse();events=seq.events;indices={id(e):i for i,e in enumerate(events)}
     starts={0:0};starts.update({e.trackNumber:indices[id(e.firstEvent)]for e in events if e.type==0x93})
     mid=mido.MidiFile(type=1,ticks_per_beat=48);conductor=[(0,mido.MetaMessage('track_name',name='Original DS tempo / loop'))];reports=[]
@@ -53,14 +53,21 @@ def export_midi(seq,path):
                 controls[hex(op)]+=1;add(mido.MetaMessage('text',text=f'NITRO {op:02X} {e.value}'))
             else:raise ValueError(f'Unsupported command {op:02x} in track {number}')
         else:raise ValueError('Sequence execution did not terminate')
-        assert not stack and loop and loop[1]>loop[0]
+        assert not stack
+        assert loop is None or loop[1]>loop[0]
+        assert not require_loop or loop is not None
         last=max([t]+[tick for tick,msg in messages]);messages.append((last,mido.MetaMessage('end_of_track')))
         mid.tracks.append(to_track(messages));reports.append({'voice':number,'note_count':notes,'programs':sorted(programs),'loop_ticks':loop,'end_tick_with_note_tails':last,'source_modulation_commands_preserved_as_text':dict(controls)})
-    loops={tuple(r['loop_ticks'])for r in reports};assert len(loops)==1,loops
-    a,z=next(iter(loops));conductor.extend([(a,mido.MetaMessage('marker',text='loopStart')),(z,mido.MetaMessage('marker',text='loopEnd')),(z,mido.MetaMessage('end_of_track'))]);mid.tracks.insert(0,to_track(conductor));mid.save(path)
+    loops={None if r['loop_ticks'] is None else tuple(r['loop_ticks'])for r in reports};assert len(loops)==1,loops
+    common=next(iter(loops))
+    if common is not None:
+        a,z=common;conductor.extend([(a,mido.MetaMessage('marker',text='loopStart')),(z,mido.MetaMessage('marker',text='loopEnd')),(z,mido.MetaMessage('end_of_track'))])
+    else:
+        z=max(r['end_tick_with_note_tails']for r in reports);conductor.append((z,mido.MetaMessage('end_of_track')))
+    mid.tracks.insert(0,to_track(conductor));mid.save(path)
     reopened=mido.MidiFile(path);on=sum(m.type=='note_on'and m.velocity>0 for tr in reopened.tracks for m in tr);off=sum(m.type=='note_off'for tr in reopened.tracks for m in tr)
     assert on==off==sum(r['note_count']for r in reports)
-    return {'midi_type':1,'ticks_per_quarter_note':48,'voices':reports,'note_count':on,'note_off_count':off,'duration_seconds':reopened.length,'loop_ticks':[a,z],'midi_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'modulation_limit':'DS LFO commands are retained as timestamped text; portable MIDI playback does not reproduce the Nitro LFO exactly.'}
+    return {'midi_type':1,'ticks_per_quarter_note':48,'voices':reports,'note_count':on,'note_off_count':off,'duration_seconds':reopened.length,'loop_ticks':list(common)if common is not None else None,'midi_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'modulation_limit':'DS LFO commands are retained as timestamped text; portable MIDI playback does not reproduce the Nitro LFO exactly.'}
 
 def to_track(events):
     events=sorted(enumerate(events),key=lambda p:(p[1][0],0 if p[1][1].type=='note_off'else 1,p[0]));track=mido.MidiTrack();prev=0
