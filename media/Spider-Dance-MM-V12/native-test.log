@@ -1,0 +1,292 @@
+mupen64plus: Using full mem base
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK 
+mupen64plus: MD5: 886BB0C12DB0AC482DD3AE469807ED98
+mupen64plus: CRC: 04C5CBCA B7B8FB3E
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 134217728 bytes (or 128 Mb or 1024 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+SYSTEM RAM 8388608
+SCENE 8 day=1 stage=0 room=0
+SCENE 8 day=2 stage=1 room=0
+MUSIC ACTIVE f=551
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=1000 seconds=19.255 clock=81e3
+SEQ 1fc910 flags=80 tempo=48 delay=29992 tick=9 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=2000 seconds=39.301 clock=85cd
+SEQ 1fc910 flags=80 tempo=48 delay=29976 tick=25 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=3000 seconds=59.347 clock=89b4
+SEQ 1fc910 flags=80 tempo=48 delay=29960 tick=41 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=4000 seconds=79.393 clock=8d9b
+SEQ 1fc910 flags=80 tempo=48 delay=29944 tick=57 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=5000 seconds=99.438 clock=9185
+SEQ 1fc910 flags=80 tempo=48 delay=29928 tick=73 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=6000 seconds=119.483 clock=956c
+SEQ 1fc910 flags=80 tempo=48 delay=29912 tick=89 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=7000 seconds=139.530 clock=9953
+SEQ 1fc910 flags=80 tempo=48 delay=29896 tick=105 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=8000 seconds=159.576 clock=9d3d
+SEQ 1fc910 flags=80 tempo=48 delay=29879 tick=122 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=9000 seconds=179.622 clock=a124
+SEQ 1fc910 flags=80 tempo=48 delay=29863 tick=138 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=10000 seconds=199.667 clock=a50b
+SEQ 1fc910 flags=80 tempo=48 delay=29847 tick=154 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=11000 seconds=219.712 clock=a8f5
+SEQ 1fc910 flags=80 tempo=48 delay=29831 tick=170 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=12000 seconds=239.758 clock=acdc
+SEQ 1fc910 flags=80 tempo=48 delay=29815 tick=186 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=13000 seconds=259.805 clock=b0c3
+SEQ 1fc910 flags=80 tempo=48 delay=29799 tick=202 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=14000 seconds=279.850 clock=b4ad
+SEQ 1fc910 flags=80 tempo=48 delay=29783 tick=218 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=15000 seconds=299.896 clock=b894
+SEQ 1fc910 flags=80 tempo=48 delay=29767 tick=234 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=16000 seconds=319.942 clock=bc7b
+SEQ 1fc910 flags=80 tempo=48 delay=29751 tick=250 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=17000 seconds=339.987 clock=c02f
+SEQ 1fc910 flags=80 tempo=48 delay=29735 tick=266 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=18000 seconds=360.032 clock=c3c2
+SEQ 1fc910 flags=80 tempo=48 delay=29719 tick=282 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=19000 seconds=380.077 clock=c7a9
+SEQ 1fc910 flags=80 tempo=48 delay=29703 tick=298 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=20000 seconds=400.123 clock=cb93
+SEQ 1fc910 flags=80 tempo=48 delay=29687 tick=314 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=21000 seconds=420.168 clock=cf7a
+SEQ 1fc910 flags=80 tempo=48 delay=29671 tick=330 vol=1.000000
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+SCENE 27 day=2 stage=2 room=0
+MUSIC f=22000 seconds=440.214 clock=d361
+SEQ 1fc910 flags=80 tempo=48 delay=29655 tick=346 vol=1.000000
+RESULT stage=2 min_free=979712 failed=0
+mupen64plus: Stopping emulation.
+mupen64plus: R4300 emulator finished.
+mupen64plus: Rom closed.
+plugin_start_gfx

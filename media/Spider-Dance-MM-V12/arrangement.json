@@ -1,0 +1,757 @@
+{
+  "version": "V12",
+  "legacyV10InsertsRemoved": true,
+  "focusedSectionChanges": [
+    {
+      "start": 18.0,
+      "end": 27.0,
+      "outerFadesSeconds": 0.4,
+      "existingLowFigurePart": 31,
+      "MMbassPatch": "3:7",
+      "bassTranspose": -12,
+      "leadExtra": 0.12,
+      "patternsExtra": 0.3,
+      "harmonyExtra": 0.1,
+      "existingBassExtra": 0.15,
+      "newComposedNotes": 0
+    },
+    {
+      "start": 88.0,
+      "end": 110.0,
+      "outerFadesSeconds": 0.4,
+      "existingKeyboardArpeggioPart": 19,
+      "keyboardMMbassPatch": "8:5",
+      "keyboardBassTranspose": -24,
+      "existingPiccoloMelodyPart": 0,
+      "lowerStringPatch": "3:11",
+      "lowerStringTranspose": -24,
+      "keyAttackPatch": "3:15",
+      "leadExtra": 0.1,
+      "patternsExtra": 0.1,
+      "drumsExtra": 0.2,
+      "newComposedNotes": 0
+    }
+  ],
+  "outsideRequestedSectionsPCMIdenticalToV11": true,
+  "sourceMIDI_SHA256": "b22ccb35a2ccf10ed1a7b2a2374ac945083bd5afbfb14d7889aa7d55828014a3",
+  "weakPassageIntensity": [
+    [
+      0.0,
+      8.0,
+      1.12
+    ],
+    [
+      18.0,
+      26.0,
+      1.12
+    ],
+    [
+      91.42848,
+      109.714176,
+      1.65
+    ]
+  ],
+  "newUnprotectedPeakBeforeSafety": 0.47567057609558105,
+  "leadHandoffParts": [
+    29,
+    0,
+    8,
+    19,
+    3
+  ],
+  "sourceScoreNotes": 17134,
+  "scorePartsRendered": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+  ],
+  "sourceNoteOnsetsPreserved": true,
+  "newComposedMelodiesOrRhythms": 0,
+  "MMsamplesOnly": true,
+  "DSPCMUsed": false,
+  "generatedOscillatorAudioUsed": false,
+  "protectedNativePCM": [],
+  "fullSeconds": 201.14265306122448,
+  "sampleRate": 44100,
+  "peak": 15587,
+  "RMS": 2199.587773392596,
+  "parts": [
+    {
+      "part": 0,
+      "MMpatch": "3:11",
+      "octaveOrTranspose": -12,
+      "notes": 627,
+      "extendedPhraseGates": 358,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 1,
+      "MMpatch": "3:12",
+      "octaveOrTranspose": 0,
+      "notes": 533,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 2,
+      "MMpatch": "3:12",
+      "octaveOrTranspose": 0,
+      "notes": 353,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 3,
+      "MMpatch": "19:1",
+      "octaveOrTranspose": 0,
+      "notes": 500,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 4,
+      "MMpatch": "3:13",
+      "octaveOrTranspose": 0,
+      "notes": 567,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 5,
+      "MMpatch": "3:13",
+      "octaveOrTranspose": 0,
+      "notes": 325,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 6,
+      "MMpatch": "3:3",
+      "octaveOrTranspose": 0,
+      "notes": 630,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 7,
+      "MMpatch": "3:13",
+      "octaveOrTranspose": 0,
+      "notes": 443,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 8,
+      "MMpatch": "3:11",
+      "octaveOrTranspose": 0,
+      "notes": 544,
+      "extendedPhraseGates": 117,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 9,
+      "MMpatch": "3:4",
+      "octaveOrTranspose": 0,
+      "notes": 366,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 10,
+      "MMpatch": "3:7",
+      "octaveOrTranspose": 0,
+      "notes": 269,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 11,
+      "MMpatch": "3:4",
+      "octaveOrTranspose": 0,
+      "notes": 363,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 12,
+      "MMpatch": "3:5",
+      "octaveOrTranspose": 0,
+      "notes": 412,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 13,
+      "MMpatch": "3:6",
+      "octaveOrTranspose": 0,
+      "notes": 278,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 14,
+      "MMpatch": "3:6",
+      "octaveOrTranspose": 0,
+      "notes": 250,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 15,
+      "MMpatch": "3:7",
+      "octaveOrTranspose": 0,
+      "notes": 319,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 16,
+      "MMpatch": "8:5",
+      "octaveOrTranspose": 0,
+      "notes": 414,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 17,
+      "MMpatch": "3:8",
+      "octaveOrTranspose": -12,
+      "notes": 523,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 18,
+      "MMpatch": "3:15",
+      "octaveOrTranspose": -12,
+      "notes": 457,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 19,
+      "MMpatch": "19:1",
+      "octaveOrTranspose": 0,
+      "notes": 870,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 20,
+      "MMpatch": "3:15",
+      "octaveOrTranspose": 0,
+      "notes": 1595,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 8,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 21,
+      "MMpatch": "32:134",
+      "octaveOrTranspose": 12,
+      "notes": 131,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 22,
+      "MMpatch": "3:8",
+      "octaveOrTranspose": 0,
+      "notes": 43,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 27,
+      "MMpatch": "19:1",
+      "octaveOrTranspose": 0,
+      "notes": 494,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 28,
+      "MMpatch": "3:13",
+      "octaveOrTranspose": 0,
+      "notes": 663,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 29,
+      "MMpatch": "3:11",
+      "octaveOrTranspose": 0,
+      "notes": 780,
+      "extendedPhraseGates": 147,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 30,
+      "MMpatch": "3:10",
+      "octaveOrTranspose": 0,
+      "notes": 641,
+      "extendedPhraseGates": 140,
+      "maxAuditionVoices": 3,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 31,
+      "MMpatch": "3:10",
+      "octaveOrTranspose": 0,
+      "notes": 646,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 32,
+      "MMpatch": "3:10",
+      "octaveOrTranspose": 0,
+      "notes": 714,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 19,
+      "MMpatch": "3:11",
+      "octaveOrTranspose": 0,
+      "notes": 870,
+      "extendedPhraseGates": 272,
+      "maxAuditionVoices": 4,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 3,
+      "MMpatch": "3:11",
+      "octaveOrTranspose": 0,
+      "notes": 500,
+      "extendedPhraseGates": 140,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 33,
+      "MMpatch": "3:7",
+      "octaveOrTranspose": 0,
+      "notes": 389,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 33,
+      "MMpatch": "8:5",
+      "octaveOrTranspose": 0,
+      "notes": 389,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 33,
+      "MMpatch": "19:0",
+      "octaveOrTranspose": 0,
+      "notes": 389,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 31,
+      "MMpatch": "8:5",
+      "octaveOrTranspose": -12,
+      "notes": 646,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 31,
+      "MMpatch": "19:0",
+      "octaveOrTranspose": -12,
+      "notes": 646,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 23,
+      "MMpatch": "32:151",
+      "octaveOrTranspose": 0,
+      "notes": 31,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 23,
+      "MMpatch": "32:151",
+      "octaveOrTranspose": 0,
+      "notes": 3,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 24,
+      "MMpatch": "32:151",
+      "octaveOrTranspose": 0,
+      "notes": 247,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 25,
+      "MMpatch": "32:166",
+      "octaveOrTranspose": 0,
+      "notes": 259,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 3,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 26,
+      "MMpatch": "32:138",
+      "octaveOrTranspose": 0,
+      "notes": 334,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 26,
+      "MMpatch": "32:138",
+      "octaveOrTranspose": 0,
+      "notes": 88,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 26,
+      "MMpatch": "32:148",
+      "octaveOrTranspose": 0,
+      "notes": 84,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 26,
+      "MMpatch": "32:148",
+      "octaveOrTranspose": 0,
+      "notes": 166,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 26,
+      "MMpatch": "32:151",
+      "octaveOrTranspose": 0,
+      "notes": 510,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 26,
+      "MMpatch": "32:134",
+      "octaveOrTranspose": 0,
+      "notes": 88,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 26,
+      "MMpatch": "32:136",
+      "octaveOrTranspose": 0,
+      "notes": 8,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 26,
+      "MMpatch": "32:144",
+      "octaveOrTranspose": 0,
+      "notes": 48,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 26,
+      "MMpatch": "32:137",
+      "octaveOrTranspose": 0,
+      "notes": 12,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 26,
+      "MMpatch": "32:166",
+      "octaveOrTranspose": 0,
+      "notes": 45,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 26,
+      "MMpatch": "32:165",
+      "octaveOrTranspose": 0,
+      "notes": 8,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 26,
+      "MMpatch": "32:166",
+      "octaveOrTranspose": 0,
+      "notes": 64,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 31,
+      "MMpatch": "3:7",
+      "octaveOrTranspose": -12,
+      "notes": 646,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 1,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 19,
+      "MMpatch": "8:5",
+      "octaveOrTranspose": -24,
+      "notes": 870,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 0,
+      "MMpatch": "3:11",
+      "octaveOrTranspose": -24,
+      "notes": 627,
+      "extendedPhraseGates": 358,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    },
+    {
+      "part": 19,
+      "MMpatch": "3:15",
+      "octaveOrTranspose": 0,
+      "notes": 870,
+      "extendedPhraseGates": 0,
+      "maxAuditionVoices": 2,
+      "originalOnsetsPreserved": true
+    }
+  ],
+  "windows": [
+    {
+      "start": 0,
+      "end": 8,
+      "RMS": 1865.2664288899985,
+      "previousRMS": 1865.2664288899985,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 9.068635940551758
+    },
+    {
+      "start": 8,
+      "end": 18,
+      "RMS": 1850.8849645516605,
+      "previousRMS": 1846.9427062355726,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 3.199557065963745
+    },
+    {
+      "start": 18,
+      "end": 26,
+      "RMS": 2251.7297311054995,
+      "previousRMS": 1881.092152399547,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 8.984330177307129
+    },
+    {
+      "start": 26,
+      "end": 35,
+      "RMS": 1936.3142348026756,
+      "previousRMS": 1875.501439017742,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 2.5722732543945312
+    },
+    {
+      "start": 36,
+      "end": 52,
+      "RMS": 2283.186627694614,
+      "previousRMS": 2027.0450885765836,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 2.60556960105896
+    },
+    {
+      "start": 55,
+      "end": 73,
+      "RMS": 2708.873640660474,
+      "previousRMS": 2016.2414781860577,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 1.2709550857543945
+    },
+    {
+      "start": 73,
+      "end": 91,
+      "RMS": 1670.193994281582,
+      "previousRMS": 1624.5890268550622,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 6.201869964599609
+    },
+    {
+      "start": 91,
+      "end": 110,
+      "RMS": 2496.000522581989,
+      "previousRMS": 1663.6870706970585,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 5.487820625305176
+    },
+    {
+      "start": 103,
+      "end": 107,
+      "RMS": 2536.2617817049763,
+      "previousRMS": 1678.0791121326681,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 4.937796115875244
+    },
+    {
+      "start": 120,
+      "end": 137,
+      "RMS": 2180.179633167525,
+      "previousRMS": 2180.179633167525,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 5.473301887512207
+    },
+    {
+      "start": 137,
+      "end": 146,
+      "RMS": 1867.7570605426995,
+      "previousRMS": 1867.7570605426995,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 2.358962059020996
+    },
+    {
+      "start": 146,
+      "end": 155,
+      "RMS": 1740.1972911082087,
+      "previousRMS": 1740.1972911082087,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 3.535127878189087
+    },
+    {
+      "start": 155,
+      "end": 162.28,
+      "RMS": 1918.282895031787,
+      "previousRMS": 1918.282895031787,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 0.23959101736545563
+    },
+    {
+      "start": 162.28,
+      "end": 164.57,
+      "RMS": 1601.6091439250854,
+      "previousRMS": 1601.6091439250854,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 5.46681022644043
+    },
+    {
+      "start": 164.57,
+      "end": 183,
+      "RMS": 2185.938013296114,
+      "previousRMS": 2185.938013296114,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 3.514008045196533
+    },
+    {
+      "start": 183,
+      "end": 201.14,
+      "RMS": 2376.6683060848713,
+      "previousRMS": 2376.6683060848713,
+      "baseOrchestrationLeadPresenceVsHarmonicBacking_dB": 4.3301191329956055
+    }
+  ],
+  "previewIsExternalMMRenderWithPreservedNativePassages": false,
+  "requestedSectionLevels": [
+    {
+      "start": 18,
+      "end": 27,
+      "RMS": 2261.2726582086257,
+      "previousRMS": 1879.9350709298628
+    },
+    {
+      "start": 36,
+      "end": 52,
+      "RMS": 2283.186627694614,
+      "previousRMS": 2027.0450885765836
+    },
+    {
+      "start": 55,
+      "end": 73,
+      "RMS": 2708.873640660474,
+      "previousRMS": 2016.2414781860577
+    },
+    {
+      "start": 88,
+      "end": 110,
+      "RMS": 2422.0690261317777,
+      "previousRMS": 1677.20280515665
+    }
+  ],
+  "previousAuditionSHA256": "03157ae2241964ab8dc172d6393d59268ff132c72ad36b9b021af1e869c1bfbf"
+}

@@ -1,0 +1,38 @@
+{
+  "native-test.log": {
+    "bytes": 10143,
+    "SHA256": "a1e27c8cf1eaaa71fcaf772aa8c924cefc44651baaf2775e75bdf052d4db0c8c"
+  },
+  "Spider-Dance-MM-V12-Spielton.mp3": {
+    "bytes": 8050118,
+    "SHA256": "13c625edd47413c848d803111bff1510250a362e9f864ac45c8f8f897ad9a6a6"
+  },
+  "README.md": {
+    "bytes": 2872,
+    "SHA256": "ee7faf68cdddb1b43feac747e5bc9edc3bf180033089260b313035d5caf25f54"
+  },
+  "installation.json": {
+    "bytes": 1566,
+    "SHA256": "936c53f9d1bf16d08a067538418ceb4d5d6b0ee08f98c9a0935d1bc28a786bf7"
+  },
+  "Spider-Dance-MM-V12-PAL11.bps": {
+    "bytes": 55551771,
+    "SHA256": "31174dac4f67db733d7fc1a4aebcc820c1ab83a87fc512f5dc3821e600af603e"
+  },
+  "Spider-Dance-MM-V12.mp3": {
+    "bytes": 8047907,
+    "SHA256": "fe6d7b689ad13846c9242e27e0e4da95128e15f2cbf70184209da3f3c96986bc"
+  },
+  "native-audit.json": {
+    "bytes": 2681,
+    "SHA256": "fde7f5c1dda2192a25decff4a519bc591e1238cf82f1437bebe894652a20561d"
+  },
+  "arrangement.json": {
+    "bytes": 17412,
+    "SHA256": "b2fa0b51b5108428878a7e9c60cc90cdafdd2327c881e9749c828d20f0fa5f01"
+  },
+  "Spider-Dance-MM-V12-Quellen.zip": {
+    "bytes": 8932784,
+    "SHA256": "62ead3d31821a59756273b1181937e8b1f09fd259a37fb35f5b34f29e07ac594"
+  }
+}

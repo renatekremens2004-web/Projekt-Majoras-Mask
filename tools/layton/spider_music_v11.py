@@ -1,6 +1,8 @@
-"""Full-score MM audition with clear handoffs and untouched approved PCM passages.
+"""Full-score MM audition with clear handoffs and optional legacy PCM passages.
 
-OUT ORIGINAL.mid MM.sf2 PATCHES.json PREVIOUS_NATIVE.raw
+OUT ORIGINAL.mid MM.sf2 PATCHES.json PREVIOUS_NATIVE.raw [--new-throughout]
+With --new-throughout, PREVIOUS is the V11 WAV; remove the V10 inserts and
+strengthen 18-27 seconds with the score's existing bass and backing notes.
 Original notes are rendered per score part, so MIDI ports and the game's old
 channel reduction cannot cut off or omit an independent orchestral part.
 """
@@ -13,8 +15,11 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 
-assert len(sys.argv)==6, __doc__
-out, source, font, patchfile, previous = map(Path,sys.argv[1:])
+assert len(sys.argv) in (6,7), __doc__
+new_throughout=len(sys.argv)==7
+assert not new_throughout or sys.argv[6]=='--new-throughout'
+version='V12' if new_throughout else 'V11'
+out, source, font, patchfile, previous = map(Path,sys.argv[1:6])
 out.mkdir(parents=True,exist_ok=True)
 score=mido.MidiFile(source);patches=json.loads(patchfile.read_text())
 tempos={e.tempo for t in score.tracks for e in t if e.type=='set_tempo'}
@@ -210,7 +215,8 @@ for a in range(0,length,bar):energy.append(float(np.sqrt(np.mean(mix[a:a+bar]**2
 energy=np.array(energy);median=float(np.median(energy[energy>1e-8]));correction=np.clip((median/np.maximum(energy,1e-8))**.35,.8,1.35)
 curve=np.interp(np.arange(length),np.arange(len(energy))*bar+bar*.5,correction)
 gain=.066/max(float(np.sqrt(np.mean(mix**2))),1e-10)
-mix*=np.asarray(curve*gain,np.float32)[:,None]
+applied_gain=np.asarray(curve*gain,np.float32)
+mix*=applied_gain[:,None]
 # The score intentionally thins out for its piccolo/vibraphone solo. Project
 # those existing notes rather than inventing a bass or drum line in its rests.
 intensity=[(0.,8.,1.12),(18.,26.,1.12),(91.42848,109.714176,1.65)]
@@ -219,14 +225,44 @@ for a,z,mult in intensity:
     if aa>=fade:g[aa-fade:aa]=.5-.5*np.cos(np.linspace(0,np.pi,fade))
     g[zz:min(length,zz+fade)]=(.5+.5*np.cos(np.linspace(0,np.pi,fade)))[:max(0,min(fade,length-zz))]
     mix*=1+(mult-1)*g[:,None]
+    applied_gain*=1+(mult-1)*g
+section_changes=[]
+if new_throughout:
+    # The score's double bass rests here, while viola/low strings carry the
+    # running bass figure. Reinforce those SAME notes with MM tuba; no new riff.
+    a,z=18.,27.;aa,zz=round(a*rate),round(z*rate);fade=round(.40*rate)
+    pressure=np.zeros(length,np.float32);pressure[aa:zz]=1
+    pressure[aa-fade:aa]=.5-.5*np.cos(np.linspace(0,np.pi,fade))
+    pressure[zz:zz+fade]=.5+.5*np.cos(np.linspace(0,np.pi,fade))
+    tuba_drive=level(band(render(31,'3:7',-12),28,1800),.155)
+    delta=.12*groups['lead']+.30*groups['patterns']+.10*groups['harmony']+.15*groups['bass']
+    delta+=tuba_drive[:,None]*math.sqrt(.5)
+    mix+=delta*(pressure*applied_gain)[:,None]
+    section_changes=[{'start':a,'end':z,'outerFadesSeconds':.4,'existingLowFigurePart':31,'MMbassPatch':'3:7','bassTranspose':-12,'leadExtra':.12,'patternsExtra':.30,'harmonyExtra':.10,'existingBassExtra':.15,'newComposedNotes':0}]
+    # The original score pares back to piccolo/vibraphone here. Keep their
+    # actual phrases, but give the existing keyboard figure a bass-guitar
+    # register and the upper melody a lower string body, instead of a thin solo.
+    a,z=88.,110.;aa,zz=round(a*rate),round(z*rate)
+    pressure=np.zeros(length,np.float32);pressure[aa:zz]=1
+    pressure[aa-fade:aa]=.5-.5*np.cos(np.linspace(0,np.pi,fade))
+    pressure[zz:zz+fade]=.5+.5*np.cos(np.linspace(0,np.pi,fade))
+    arp_body=level(band(render(19,'8:5',-24),32,2600),.18)
+    solo_body=level(band(render(0,'3:11',-24,connected=True),160,4000),.115)
+    key_attack=level(band(render(19,'3:15'),500,6000),.065)
+    delta=(arp_body+solo_body+key_attack)[:,None]*math.sqrt(.5)
+    delta=delta+.10*groups['lead']+.10*groups['patterns']+.20*groups['drums']
+    mix+=delta*(pressure*applied_gain)[:,None]
+    section_changes.append({'start':a,'end':z,'outerFadesSeconds':.4,'existingKeyboardArpeggioPart':19,'keyboardMMbassPatch':'8:5','keyboardBassTranspose':-24,'existingPiccoloMelodyPart':0,'lowerStringPatch':'3:11','lowerStringTranspose':-24,'keyAttackPatch':'3:15','leadExtra':.10,'patternsExtra':.10,'drumsExtra':.20,'newComposedNotes':0})
 peak=float(abs(mix).max())
 if peak>.75:mix*=.75/peak
 
 reference=np.load(previous) if previous.suffix=='.npz' else None
-old=reference['pcm'] if reference is not None else np.fromfile(previous,dtype='<i2').reshape(-1,2)
+if previous.suffix=='.wav':
+    old_rate,old=wavfile.read(previous);assert old_rate==rate and old.dtype==np.int16
+else:old=reference['pcm'] if reference is not None else np.fromfile(previous,dtype='<i2').reshape(-1,2)
 assert len(old)>=length
 old=old[:length]
-protected=[(36.,52.),(55.,73.)];blend=np.zeros(length,np.float32)
+protected=[] if new_throughout else [(36.,52.),(55.,73.)];blend=np.zeros(length,np.float32)
 for a,z in protected:
     start,end=round(a*rate),round(z*rate);fade=round(.40*rate)
     blend[start:end]=1
@@ -239,12 +275,23 @@ for a,z in protected:
     aa,zz=round(a*rate),round(z*rate);assert np.array_equal(pcm[aa:zz],old[aa:zz])
     preserved.append({'start':a,'end':z,'PCMIdentical':True,'SHA256':hashlib.sha256(pcm[aa:zz].tobytes()).hexdigest()})
 assert abs(pcm.astype(float)).max()<32767
-wavfile.write(out/'Spider-Dance-MM-V11.wav',rate,pcm)
+unchanged_outside=None
+if new_throughout:
+    changed=np.zeros(length,bool)
+    for a,z in [(17.6,27.4),(35.6,52.4),(54.6,73.4),(87.6,110.4)]:changed[round(a*rate):round(z*rate)]=True
+    unchanged_outside=bool(np.array_equal(pcm[~changed],old[~changed]))
+    assert unchanged_outside, 'Unexpected change outside requested sections'
+wavfile.write(out/('Spider-Dance-MM-'+version+'.wav'),rate,pcm)
 windows=[]
 for a,z in [(0,8),(8,18),(18,26),(26,35),(36,52),(55,73),(73,91),(91,110),(103,107),(120,137),(137,146),(146,155),(155,162.28),(162.28,164.57),(164.57,183),(183,201.14)]:
     aa,zz=round(a*rate),round(z*rate);chunk=pcm[aa:zz].astype(float);prior=old[aa:zz].astype(float)
     l=band(groups['lead'][aa:zz],1200,4400);b=band((groups['harmony']+groups['patterns'])[aa:zz],1200,4400)
-    windows.append({'start':a,'end':z,'RMS':float(np.sqrt(np.mean(chunk**2))),'previousRMS':float(reference['priorRMS'][len(windows)]) if reference is not None else float(np.sqrt(np.mean(prior**2))),'leadPresenceVsHarmonicBacking_dB':None if (a,z)in protected else float(10*np.log10((np.mean(l*l)+1e-15)/(np.mean(b*b)+1e-15)))})
-report={'sourceMIDI_SHA256':hashlib.sha256(source.read_bytes()).hexdigest(),'weakPassageIntensity':intensity,'newUnprotectedPeakBeforeSafety':peak,'leadHandoffParts':[29,0,8,19,3],'sourceScoreNotes':sum(e.type=='note_on'and e.velocity>0 for t in score.tracks for e in t),'scorePartsRendered':sorted({a['part']for a in audits}),'sourceNoteOnsetsPreserved':True,'newComposedMelodiesOrRhythms':0,'MMsamplesOnly':True,'DSPCMUsed':False,'generatedOscillatorAudioUsed':False,'protectedNativePCM':preserved,'fullSeconds':len(pcm)/rate,'sampleRate':rate,'peak':int(abs(pcm.astype(float)).max()),'RMS':float(np.sqrt(np.mean(pcm.astype(float)**2))),'parts':audits,'windows':windows,'previewIsExternalMMRenderWithPreservedNativePassages':True}
+    windows.append({'start':a,'end':z,'RMS':float(np.sqrt(np.mean(chunk**2))),'previousRMS':float(reference['priorRMS'][len(windows)]) if reference is not None else float(np.sqrt(np.mean(prior**2))),('baseOrchestrationLeadPresenceVsHarmonicBacking_dB' if new_throughout else 'leadPresenceVsHarmonicBacking_dB'):None if (a,z)in protected else float(10*np.log10((np.mean(l*l)+1e-15)/(np.mean(b*b)+1e-15)))})
+report={'version':version,'previousAuditionSHA256':hashlib.sha256(previous.read_bytes()).hexdigest(),'legacyV10InsertsRemoved':new_throughout,'focusedSectionChanges':section_changes,'outsideRequestedSectionsPCMIdenticalToV11':unchanged_outside,'sourceMIDI_SHA256':hashlib.sha256(source.read_bytes()).hexdigest(),'weakPassageIntensity':intensity,'newUnprotectedPeakBeforeSafety':peak,'leadHandoffParts':[29,0,8,19,3],'sourceScoreNotes':sum(e.type=='note_on'and e.velocity>0 for t in score.tracks for e in t),'scorePartsRendered':sorted({a['part']for a in audits}),'sourceNoteOnsetsPreserved':True,'newComposedMelodiesOrRhythms':0,'MMsamplesOnly':True,'DSPCMUsed':False,'generatedOscillatorAudioUsed':False,'protectedNativePCM':preserved,'fullSeconds':len(pcm)/rate,'sampleRate':rate,'peak':int(abs(pcm.astype(float)).max()),'RMS':float(np.sqrt(np.mean(pcm.astype(float)**2))),'parts':audits,'windows':windows,'previewIsExternalMMRenderWithPreservedNativePassages':not new_throughout}
+if new_throughout:
+    report['requestedSectionLevels']=[]
+    for a,z in [(18,27),(36,52),(55,73),(88,110)]:
+        aa,zz=round(a*rate),round(z*rate)
+        report['requestedSectionLevels'].append({'start':a,'end':z,'RMS':float(np.sqrt(np.mean(pcm[aa:zz].astype(float)**2))),'previousRMS':float(np.sqrt(np.mean(old[aa:zz].astype(float)**2)))})
 (out/'arrangement.json').write_text(json.dumps(report,indent=2))
-print('Full-score audition ready. Protected native PCM passages identical.',flush=True)
+print('Full-score '+version+' ready. Legacy inserts removed.' if new_throughout else 'Full-score V11 ready. Protected native PCM passages identical.',flush=True)

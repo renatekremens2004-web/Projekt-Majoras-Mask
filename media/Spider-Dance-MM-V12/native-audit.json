@@ -1,0 +1,96 @@
+{
+  "ROM_SHA256": "b17eb30af94389bc07628c3ebbbf1343c3bc97f716e684ded78480a6794308c5",
+  "nativeCore": "mupen64plus_next_libretro",
+  "captureSeconds": 441.2570068027211,
+  "captureFirstSoundSeconds": 8.82235827664399,
+  "loopSeconds": 201.1739455782313,
+  "loopCaptured": "second complete loop",
+  "firstVsSecondLoopCorrelation": 0.9982698739867422,
+  "allMeasuredMusicWindowsAudible": true,
+  "eveningTransitionPassedWithNoMusicFade": true,
+  "minimumObservedFreeArenaBytes": 979712,
+  "failedArenaAllocations": 0,
+  "nativeRMS": 2163.842633300897,
+  "nativePeak": 15194,
+  "clippedSamples": 0,
+  "auditionOnlyChanges": "other sequences and SFX silenced in a private fixture; no gain/filtering applied to capture",
+  "windows": [
+    {
+      "start": 0,
+      "end": 8,
+      "nativeRMS": 1843.85340833574,
+      "sourceRMS": 1865.2664288899985,
+      "levelDifference_dB": -0.10028966860940361
+    },
+    {
+      "start": 18,
+      "end": 27,
+      "nativeRMS": 2237.476860531408,
+      "sourceRMS": 2261.2726582086257,
+      "levelDifference_dB": -0.09188757863300426
+    },
+    {
+      "start": 36,
+      "end": 52,
+      "nativeRMS": 2243.290542728335,
+      "sourceRMS": 2283.186627694614,
+      "levelDifference_dB": -0.15311773456792213
+    },
+    {
+      "start": 55,
+      "end": 73,
+      "nativeRMS": 2680.0329687006997,
+      "sourceRMS": 2708.873640660474,
+      "levelDifference_dB": -0.09297221259784161
+    },
+    {
+      "start": 88,
+      "end": 110,
+      "nativeRMS": 2373.653953225907,
+      "sourceRMS": 2422.0690261317777,
+      "levelDifference_dB": -0.17538221840145285
+    },
+    {
+      "start": 103,
+      "end": 107,
+      "nativeRMS": 2484.2859986525987,
+      "sourceRMS": 2536.2617817049763,
+      "levelDifference_dB": -0.1798497155023926
+    },
+    {
+      "start": 120,
+      "end": 137,
+      "nativeRMS": 2147.970362314763,
+      "sourceRMS": 2180.179633167525,
+      "levelDifference_dB": -0.1292798710521132
+    },
+    {
+      "start": 155,
+      "end": 162.28,
+      "nativeRMS": 1882.1463555776984,
+      "sourceRMS": 1918.282895031787,
+      "levelDifference_dB": -0.1651852635047936
+    },
+    {
+      "start": 162.28,
+      "end": 164.57,
+      "nativeRMS": 1574.1114462186526,
+      "sourceRMS": 1601.6091439250854,
+      "levelDifference_dB": -0.1504212540186716
+    },
+    {
+      "start": 164.57,
+      "end": 183,
+      "nativeRMS": 2147.617784487499,
+      "sourceRMS": 2185.938013296114,
+      "levelDifference_dB": -0.15361701552111504
+    },
+    {
+      "start": 183,
+      "end": 201.14,
+      "nativeRMS": 2341.4151817475354,
+      "sourceRMS": 2376.6683060848713,
+      "levelDifference_dB": -0.12980289424474456
+    }
+  ]
+}
