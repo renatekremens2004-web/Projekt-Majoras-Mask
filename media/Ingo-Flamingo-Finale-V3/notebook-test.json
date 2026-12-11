@@ -1,0 +1,10 @@
+{
+  "nativeNotification": true,
+  "nativeWriteSound": true,
+  "savedPersonFlag": true,
+  "noDuplicateNotification": true,
+  "actualPerson22Description": true,
+  "lastRowBounded": true,
+  "scrollBackWorks": true,
+  "cyclePersistenceMask": "0xc000"
+}

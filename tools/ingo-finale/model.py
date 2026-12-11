@@ -27,9 +27,9 @@ def build(source,out):
         if axis==0:m[:3,:3]=[[1,0,0],[0,c,-s],[0,s,c]]
         else:m[:3,:3]=[[c,-s,0],[s,c,0],[0,0,1]]
         return m
-    for mode in range(3):
+    for mode in range(5):
         for frame in range(32):
-            wave=math.sin(frame*math.tau/32);mats=[]
+            wave=math.sin(frame*math.tau/32);u=frame/31;mats=[]
             for j in range(18):
                 a=0.;axis=0
                 if j==1:a=.014*wave
@@ -40,6 +40,19 @@ def build(source,out):
                 if j in(6,16):a=-(1 if j==6 else -1)*(.18 if mode==0 else .015)*wave
                 if j in(8,10,11):a=(.035 if mode==1 else .018)*wave
                 if mode==2 and j in(7,8,9,10):a=-.055+.018*wave
+                if mode>=2:
+                    charge=u*u*(3-2*u)
+                    kick=math.exp(-u*9)*math.sin(u*math.pi*2)
+                    amount=charge if mode==2 else 1 if mode==3 else 1-charge
+                    if j==1:a=-.10*amount + (.16*kick if mode==3 else 0)
+                    if j in(2,12):axis=2;a=(1 if j==2 else -1)*(.78-1.10*amount)
+                    if j in(3,13):axis=2;a=(-1 if j==3 else 1)*(.52-.30*amount)
+                    if j in(4,14):a=.15*amount
+                    if j in(5,15):a=-.23*amount
+                    if j in(6,16):a=.08*amount
+                    if j in(7,8,9,10):a=(.09*amount if mode==2 else -.10*amount)+(.10*kick if mode==3 else 0)
+                    if j==11:a=-.10*amount+(.25*kick if mode==3 else 0)
+                    if j==17:a=.16*amount
                 p=pivots[j]*scale;trans=np.eye(4);trans[:3,3]=p
                 m=(mats[parents[j]]if parents[j]>=0 else np.eye(4))@trans@rot(axis,a)@np.linalg.inv(trans)
                 mats.append(m)
@@ -65,7 +78,7 @@ def build(source,out):
     im.save(out/'Ingo-Portraet.png');im=im.resize((32,32),Image.Resampling.LANCZOS)
     portrait=pack('>1024H',*[((r>>3)<<11)|((g>>3)<<6)|((b>>3)<<1)|1 for r,g,b in im.getdata()])
     (out/'portrait.rgba16').write_bytes(portrait)
-    stats.update(originalTriangles=118,bones=18,walkFrames=32,talkFrames=32,chargeFrames=32,poseBytes=len(poses),heightWorld=80,display=display)
+    stats.update(originalTriangles=118,bones=18,walkFrames=32,talkFrames=32,chargeFrames=32,firingFrames=32,recoveryFrames=32,poseBytes=len(poses),heightWorld=80,display=display)
     (out/'model.json').write_text(json.dumps(stats,indent=2));return mesh,display,poses,portrait,stats
 
 if __name__=='__main__':build(*map(Path,sys.argv[1:]))

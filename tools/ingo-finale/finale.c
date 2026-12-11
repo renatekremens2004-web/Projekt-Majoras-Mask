@@ -17,13 +17,15 @@ INLINE State* state(Finale*i){return (State*)(base(i)+i->state);}
 INLINE void emit(Gfx**p,u32 a,u32 b){(*p)->a=a;(*p)->b=b;++*p;}
 INLINE void seq(u32 cmd){FN(void(*)(u32),0x801a9868)(cmd);}
 INLINE void sound(int id){FN(void(*)(int),0x8019ff78)(id);}
+INLINE void stopSound(int id){FN(void(*)(void*,int),0x801a81e8)((void*)0x801d3dd4,id);}
 INLINE void translate(float x,float y,float z){FN(void(*)(float,float,float,int),0x8018132c)(z,y,-x,0);}
 INLINE void scale(float x,float y,float z){FN(void(*)(float,float,float,int),0x8018142c)(x,y,z,1);}
 INLINE void yaw(int a){FN(void(*)(int,int),0x80181a3c)(a+0x4000,1);}
 INLINE void load(u8*p,Gfx**head){void*m=FN(void*(*)(void*),0x80182ad0)(AT(u8*,p,0));if(m)emit(head,0xda380003,(u32)m&0x1fffffff);}
 INLINE void restore(u8*a,u8*p,Finale*i,State*s){
  if(!s->camera)return;
- seq(0x100100ff);
+ stopSound(0x3a0a);stopSound(0x3a0b);stopSound(0x1833);
+ seq(0x4005007f);seq(0x100100ff);
  for(int j=0;j<4;j++)AT(u32,SEQT,j*4)=s->sequence[j];AT(u16,FONTT,194)=s->font;
  u8*c=(u8*)s->camera;AT(u16,c,0x14a)&=~1u;
  FN(int(*)(void*,int),0x800df888)(c,s->setting);AT(s16,c,0x148)=s->bg;AT(u16,c,0x14c)=s->flags;AT(float,c,0xfc)=s->fov;
@@ -51,13 +53,28 @@ INLINE void camera(u8*a,u8*p,Finale*i,State*s){
  if(shot==1){x=flt(180)+flt(80)*k;y=flt(100)+flt(20)*k;z=flt(-560)+flt(250)*k;at=flt(-820)+flt(150)*k;}
  else if(shot==2){x=flt(140)-flt(15)*k;y=flt(95);z=flt(-350)+flt(20)*k;at=flt(-540);}
  else if(shot==3){x=flt(125)+flt(155)*k;y=flt(95)+flt(40)*k;z=flt(-330)+flt(240)*k;at=flt(-540)+flt(220)*k;}
- else{x=flt(280);y=flt(135);z=flt(-90);at=flt(-320);if(t<90){x+=flt((t*13)%7-3);y+=flt((t*7)%5-2);}}
+ else{
+  int strength=t<8?8:t<30?3:t<60?1:0;
+  int kick=t<8?t*2:t<24?24-t:0;
+  x=flt(280+kick);y=flt(135);z=flt(-90);at=flt(-320);
+  x+=flt(((t*13)%7-3)*strength)/flt(3);y+=flt(((t*7)%5-2)*strength)/flt(3);
+ }
  AT(float,c,0x50)=at;AT(float,c,0x54)=fy;AT(float,c,0x58)=flt(0);
  AT(float,c,0x5c)=AT(float,c,0x74)=z;AT(float,c,0x60)=AT(float,c,0x78)=y;AT(float,c,0x64)=AT(float,c,0x7c)=-x;AT(float,c,0xfc)=flt(shot==2?48:60);
 }
 INLINE void lightning(u8*p,int x,int y,int z,int scale,int yaw){
  float pos[3]={flt(z),flt(y),flt(-x)};u32 white=0xfff0ffff,glow=0xff499eff;
  FN(void(*)(void*,void*,void*,void*,int,int,int,int),0x800b2538)(p,pos,&white,&glow,scale,yaw,7,1);
+}
+typedef struct {float pos[3],velocity[3],accel[3];u32 primary,environment;s16 alphaStep,scale;int life;s16 rotSpeed,yaw;u8 mode;} ImpactSpark;
+INLINE void impact(u8*p,int t){
+ ImpactSpark e;e.primary=0xffffffff;e.environment=0xff61baff;e.alphaStep=-30;e.scale=1500;e.life=16;e.rotSpeed=0x1000;e.yaw=t*1900;e.mode=1;
+ for(int j=0;j<3;j++)e.accel[j]=flt(0);
+ for(int j=0;j<4;j++){
+  e.pos[0]=flt(-140+(t+j*7)%23);e.pos[1]=flt(50+j*14);e.pos[2]=flt(j*11-16);
+  e.velocity[0]=flt(j-1);e.velocity[1]=flt(2+j)/flt(2);e.velocity[2]=flt(j%2?2:-2);
+  FN(void(*)(void*,int,int,void*),0x800b09f4)(p,1,128,&e);
+ }
 }
 void update(u8*a,u8*p,Finale*i){
  State*s=state(i);
@@ -76,7 +93,8 @@ void update(u8*a,u8*p,Finale*i){
  }else if(s->stage==2){
   if(FN(int(*)(void*,void*,void*,void*,void*),0x8010bd58)(a,p,base(i)+i->script,0,&s->script)){s->stage=3;s->tick=0;}
  }else if(s->stage==3){
-  if(s->tick==1)sound(0x1839);
+  if(s->tick==1){seq(0x40050050);sound(0x3a0a);}
+  if(s->tick==45)sound(0x1833);
   if(s->tick%5==0)lightning(p,0,73,-497,30+s->tick,0x4000);
   if(s->tick>=100){
    s->stage=4;s->tick=0;
@@ -85,18 +103,25 @@ void update(u8*a,u8*p,Finale*i){
    int known=AT(u8,SAVE,0xf5b)&128;FN(void(*)(void*,int),0x801520f8)(p,55);
    int shown=FN(int(*)(void*),0x801521e0)(p);
    if(!shown&&!known){FN(void(*)(void*,int,void*),0x80151df4)(p,i->notification,0);sound(0x4855);}
-   sound(0x39d3);
+   stopSound(0x3a0a);stopSound(0x1833);sound(0x3a0b);
   }
  }else if(s->stage==4){
-  if(s->tick<90&&s->tick%4==0){lightning(p,0,65,-480+s->tick%20*16,90,0x4000);lightning(p,20,90,-170,70,s->tick*1600);}
-  int pulse=s->tick<8?s->tick*10:s->tick<75?25+s->tick%5*4:s->tick<100?(100-s->tick)*2:0;
+  int t=s->tick;
+  if(t==60)stopSound(0x3a0b);
+  if(t==4){sound(0x28e1);impact(p,t);}
+  if(t==13){sound(0x183c);impact(p,t);}
+  if(t==22||t==36)impact(p,t);
+  if(t>2&&t<38&&!(t>=4&&t<=6))FN(int(*)(void*),0x80137070)(a+0x190);
+  if(t<25){AT(float,a,0x24)=flt(-160+(t>3?(t-3)*2:0));AT(s16,a,0x15e)=25-t;}
+  if(s->tick<60&&s->tick%4==0){lightning(p,0,65,-480+s->tick%20*16,90,0x4000);lightning(p,20,90,-170,70,s->tick*1600);}
+  int pulse=s->tick<8?s->tick*10:s->tick<18?80-s->tick*2:s->tick<60?20+s->tick%3*3:s->tick<80?(80-s->tick):0;
   AT(u8,p,0x170e9)=pulse>0;AT(u8,p,0x170ea)=255;AT(u8,p,0x170eb)=165;AT(u8,p,0x170ec)=226;AT(u8,p,0x170ed)=pulse;
   if(s->tick>=110&&AT(u8,p,0x1682e)==0){restore(a,p,i,s);s->stage=5;s->tick=0;}
  }
 }
 INLINE void rig(State*s,Finale*i,u8*p,int mode,int frame){
  int tick=AT(u32,p,0x18840),step=tick%3;u32(*dst)[16]=s->matrices[tick%3];
- s16*left=(s16*)(base(i)+i->poses+(mode*32+frame)*18*24);s16*right=(s16*)(base(i)+i->poses+(mode*32+((frame+1)&31))*18*24);
+ s16*left=(s16*)(base(i)+i->poses+(mode*32+frame)*18*24);s16*right=(s16*)(base(i)+i->poses+(mode*32+(mode>=2?(frame<31?frame+1:31):((frame+1)&31)))*18*24);
  for(int j=0;j<18;j++)for(int col=0;col<4;col++)for(int row=0;row<4;row++){
   int n=col*4+row,v=row==3?(col==3?65536:0):((left[j*12+col*3+row]*(3-step)+right[j*12+col*3+row]*step)/3)*(col<3?4:4096);
   AT(u16,dst[j],n*2)=(u32)v>>16;AT(u16,dst[j],32+n*2)=v;
@@ -114,16 +139,19 @@ void draw(u8*a,u8*p,Finale*i){
  load(p,head);emit(head,0xdb06002c,((u32)base(i)+i->mesh)&0x1fffffff);emit(head,0xde000000,0x0b000000|i->leaf);emit(head,0xdb06002c,AT(u32,(u8*)0x801efa00,44));
  if(s->stage==1&&s->tick<70)return;
  int z=s->stage==1&&s->tick<170?-822+(s->tick-70)*285/100:-537;
+ if(s->stage==4&&s->tick<14)z-=((14-s->tick)*s->tick)/4;
  translate(flt(0),flt(0),flt(z));yaw(0);scale(flt(1)/flt(16),flt(1)/flt(16),flt(1)/flt(16));
- int mode=s->stage==1?0:s->stage==2?1:2;rig(s,i,p,mode,(tick/3)&31);
+ int mode=s->stage==1?0:s->stage==2?1:s->stage==3?2:s->tick<60?3:4;
+ int frame=mode<2?(tick/3)&31:mode==2?(s->tick*31/100):mode==3?s->tick:s->tick-60;if(frame>31)frame=31;
+ rig(s,i,p,mode,frame);
  emit(head,0xdb06002c,((u32)base(i)+i->mesh)&0x1fffffff);emit(head,0xdb060030,(u32)s->matrices[tick%3]&0x1fffffff);
  FN(void(*)(void*,u32),0x800bdd44)(p,0x0b000000|i->display);
  emit(head,0xdb06002c,AT(u32,(u8*)0x801efa00,44));emit(head,0xdb060030,AT(u32,(u8*)0x801efa00,48));
- if(s->stage==4&&s->tick<90){
+ if(s->stage==4&&s->tick<60){
   // Majora's own original beam geometry/texture, now fired by the bird.
   Gfx**xlu=(Gfx**)(gfx+0x2c0);Gfx*scroll=s->scroll[tick%3];scroll[0].a=0xf2000000|((tick*11)&255);scroll[0].b=0x0007c0fc;scroll[1].a=0xdf000000;scroll[1].b=0;
   emit(xlu,0xdb060030,(u32)scroll&0x1fffffff);emit(xlu,0xe7000000,0);emit(xlu,0xfa000000,0xffe6f4d0);emit(xlu,0xfb000000,0xff3f9680);
-  float grow=flt(s->tick<10?s->tick:10)/flt(10),width=flt(5+s->tick%6)/flt(100);
+  float grow=flt(s->tick<4?s->tick:4)/flt(4),width=flt(s->tick<12?14-s->tick/2:5+s->tick%4)/flt(100);if(s->tick>45)width*=flt(60-s->tick)/flt(15);
   translate(flt(0),flt(70),flt(-497));yaw(0);scale(width,width,flt(337)*grow/flt(20100));load(p,xlu);emit(xlu,0xde000000,0x0600c7d8);
   emit(xlu,0xfa000000,0xffffffff);emit(xlu,0xfb000000,0xffd0edff);translate(flt(0),flt(70),flt(-497));yaw(0);scale(width/flt(3),width/flt(3),flt(340)*grow/flt(20100));load(p,xlu);emit(xlu,0xde000000,0x0600c7d8);emit(xlu,0xdb060030,AT(u32,(u8*)0x801efa00,48));
  }

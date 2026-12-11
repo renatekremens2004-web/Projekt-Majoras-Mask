@@ -156,7 +156,7 @@ static void run_frame(void) {
 static void crash(int sig){void* calls[32];int n=backtrace(calls,32);backtrace_symbols_fd(calls,n,2);_exit(128+sig);}
 int main(int argc,char **argv){
  signal(SIGSEGV,crash);
- if(argc!=5)return 64;
+ if(argc!=7)return 64;
  const unsigned variant=atoi(argv[2]), record=atoi(argv[3]), total=atoi(argv[4]);
  retro_set_environment(env);retro_set_video_refresh(vid);retro_set_audio_sample(samp);
  retro_set_audio_sample_batch(sound);retro_set_input_poll(poll);retro_set_input_state(input);
@@ -178,7 +178,7 @@ int main(int argc,char **argv){
 
  unsigned stage=0,at=0,save=0x1e6ef0,seen=0,npc=0,lastphase=0,phaseAt=0,ingo=0,notified=0,resumed=0;
  unsigned ended=0,modeSince=0,lastMode=0;
- unsigned stateOff=164576,wrapperOff=89888;
+ unsigned stateOff=strtoul(argv[5],0,0),wrapperOff=strtoul(argv[6],0,0);
  for(frame=0;frame<total;frame++){
   unsigned p=frame>120?play():0;buttons=0;stick_x=stick_y=right_x=right_y=0;
   unsigned scene=p?r16(p+0xa4):0xffff,pl=p?r32(p+0x1ccc):0;

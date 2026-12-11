@@ -208,7 +208,7 @@ for title in TITLES:
     if title=='BMovie-Chase'and REVISION==2:add(1,'3:6','lead',.08,.50,True)
     if title=='Level-Completed':add(0,'3:15','sparkle',.065,.54)
     root,subshift=BASS[title]
-    bass_shift=-12 if REVISION==2 and title!='Level-Completed'else 0
+    bass_shift=(profiles[title].get('bassOctave',-12) if args.profile else -12) if REVISION==2 and title!='Level-Completed'else 0
     if REVISION==2 and title!='Level-Completed':
         guitar=render(root,'8:5',bass_shift);guitar+=.28*band(guitar,550,1800)
         bass=level(band(guitar,25),.305)+level(band(render(root,'19:0',-12),25,105),.075)
