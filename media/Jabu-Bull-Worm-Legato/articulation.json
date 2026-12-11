@@ -1,0 +1,70 @@
+{
+  "originalScoreSHA256": "ba00d5cdcdfb3c7ab2f55f59aa9d1d87f653f200ccba81f5946eeda8ad5c4cd8",
+  "originalNotes": 1385,
+  "addedNotes": 0,
+  "sourceMIDIUnmodified": true,
+  "allPitchesAndNoteOnsetsPreserved": true,
+  "renderedNoteOffsExtendedForConnectedPhrases": {
+    "1": {
+      "MMpatch": "3:7",
+      "extendedNoteOffs": 202,
+      "originalNotes": 221,
+      "adjacentPhraseGate": 0.92,
+      "pitchAndOnsetPreserved": true
+    },
+    "5": {
+      "MMpatch": "3:8",
+      "extendedNoteOffs": 71,
+      "originalNotes": 84,
+      "adjacentPhraseGate": 0.92,
+      "pitchAndOnsetPreserved": true
+    },
+    "6": {
+      "MMpatch": "3:11",
+      "extendedNoteOffs": 20,
+      "originalNotes": 26,
+      "adjacentPhraseGate": 0.92,
+      "pitchAndOnsetPreserved": true
+    }
+  },
+  "releaseSeconds": [
+    [
+      "3:7",
+      -4000,
+      0.18
+    ],
+    [
+      "3:8",
+      -4000,
+      0.18
+    ],
+    [
+      "3:11",
+      -4000,
+      0.24
+    ],
+    [
+      "3:11",
+      -4000,
+      0.24
+    ],
+    [
+      "3:11",
+      -4000,
+      0.24
+    ]
+  ],
+  "MMsamplesOnly": true,
+  "acceptedInstrumentChoicesPreserved": true,
+  "unchangedStemParts": [
+    0,
+    2,
+    3,
+    4,
+    7,
+    8
+  ],
+  "RMS": 0.175,
+  "peak": 0.5819023088441816,
+  "loopSeconds": 53.333333333333336
+}
