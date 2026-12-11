@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Woodfall",
+    "label": "Daemmerwald - Giftwasser und Seerosen",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 0,
+      "seen": 1,
+      "talkSeen": 12224,
+      "minFree": 1057680,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1378864,
+      "objectCapacity": 1413120,
+      "roomsSeenMask": 32
+    }
+  },
+  {
+    "name": "Snowhead",
+    "label": "Vor dem Wizrobe-Raum",
+    "startInNativeClip": 2.06,
+    "duration": 35.0,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 1,
+      "seen": 1,
+      "talkSeen": 12225,
+      "minFree": 628128,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1449968,
+      "objectCapacity": 1638400,
+      "roomsSeenMask": 80
+    }
+  },
+  {
+    "name": "Great-Bay",
+    "label": "Schaedelbucht - innerer Rohrraum",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 2,
+      "seen": 1,
+      "talkSeen": 12226,
+      "minFree": 840000,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1305936,
+      "objectCapacity": 1638400,
+      "roomsSeenMask": 4096
+    }
+  },
+  {
+    "name": "Stone-Tower-Inverted",
+    "label": "Felsenturm - an der Decke",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 4,
+      "seen": 1,
+      "talkSeen": 12228,
+      "minFree": 907232,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1401408,
+      "objectCapacity": 1638400,
+      "roomsSeenMask": 256
+    }
+  },
+  {
+    "name": "Swamp-Spider-House",
+    "label": "Spinnenhaus - Warnung vor der Riesenspinne",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 6,
+      "seen": 1,
+      "talkSeen": 12230,
+      "minFree": 1174480,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1175968,
+      "objectCapacity": 1413120,
+      "roomsSeenMask": 4
+    }
+  },
+  {
+    "name": "Oceanside-Spider-House",
+    "label": "Strandspinnenhaus - Bibliothek",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 7,
+      "seen": 1,
+      "talkSeen": 12231,
+      "minFree": 1025904,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1084704,
+      "objectCapacity": 1413120,
+      "roomsSeenMask": 4
+    }
+  }
+]

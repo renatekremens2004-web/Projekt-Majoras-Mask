@@ -22,12 +22,18 @@ void update(u8*a,u8*p,Guest*i){
  Placement*c=config(a,i);if(!c)return;AT(int,a,TICK)++;
  int inverted=AT(u16,a,0x1c)==4;
  if(AT(float,a,0x98)<flt(180)||AT(int,a,TALK)){int turn=(s16)(AT(s16,a,0x92)-AT(s16,a,0xbe));if(turn>768)turn=768;if(turn< -768)turn=-768;AT(s16,a,0x32)=AT(s16,a,0xbe)+=turn;}
- AT(float,a,0x3c)=AT(float,a,0x24);AT(float,a,0x40)=AT(float,a,0x28)+flt(inverted?-22:32);AT(float,a,0x44)=AT(float,a,0x2c);
  if(AT(int,a,TALK)){
   if(FN(int(*)(void*,void*,void*,void*,void*),0x8010bd58)(a,p,(u8*)i+c->script,0,a+0x1a0))AT(int,a,TALK)=AT(int,a,0x1a0)=0;
  }else if(FN(int(*)(void*,void*),0x800b8254)(a,p)){
   AT(int,a,TALK)=1;AT(int,a,0x1a0)=0;
  }else{AT(u16,a,0x116)=c->text;FN(int(*)(void*,void*,float,int),0x800b8364)(a,p,flt(inverted?150:110),0);}
+ AT(float,a,0x3c)=AT(float,a,0x24);AT(float,a,0x40)=AT(float,a,0x28)+flt(inverted?-22:32);AT(float,a,0x44)=AT(float,a,0x2c);
+ // Keep the native conversation camera below the ceiling and frame the guest.
+ // Only KeepOn3's private target for this conversation is changed, not global settings.
+ if(inverted&&AT(int,a,TALK)){
+  u8*cam=(u8*)AT(u8*,p,0x800+4*AT(s16,p,0x810));
+  if(cam&&AT(s16,cam,0x144)==11&&AT(u8*,cam,0xa8)==a&&AT(u8*,cam,0x3c)==a){AT(float,cam,0x44)=AT(float,a,0x28)-flt(25);AT(float,cam,0x20)=flt(45);}
+ }
  float heldY=AT(float,a,0x28);FN(void(*)(void*,void*,float,float,float,int),0x800b763c)(p,a,flt(0),flt(0),flt(0),4);if(inverted)AT(float,a,0x28)=heldY;
  FN(void(*)(void*,void*),0x800e7bb8)(a,a+COLL);
  FN(int(*)(void*,void*,void*),0x800e26e8)(p,p+0x18884,a+COLL);

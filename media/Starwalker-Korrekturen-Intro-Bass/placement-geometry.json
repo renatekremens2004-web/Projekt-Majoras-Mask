@@ -1,0 +1,81 @@
+[
+  {
+    "name": "Woodfall",
+    "room": 5,
+    "position": [
+      1290,
+      -1185,
+      600
+    ],
+    "wallClearanceFromOrigin": 90.0,
+    "horizontalModelRadiusWithIdleAllowance": 22,
+    "modelClearsStaticWalls": true,
+    "touchingFloor": true
+  },
+  {
+    "name": "Snowhead",
+    "room": 4,
+    "position": [
+      -620,
+      600,
+      -20
+    ],
+    "wallClearanceFromOrigin": 45.04,
+    "horizontalModelRadiusWithIdleAllowance": 22,
+    "modelClearsStaticWalls": true,
+    "touchingFloor": true
+  },
+  {
+    "name": "Great-Bay",
+    "room": 12,
+    "position": [
+      -250,
+      630,
+      -1750
+    ],
+    "wallClearanceFromOrigin": 170.0,
+    "horizontalModelRadiusWithIdleAllowance": 22,
+    "modelClearsStaticWalls": true,
+    "touchingFloor": true
+  },
+  {
+    "name": "Stone-Tower-Inverted",
+    "room": 8,
+    "position": [
+      0,
+      190,
+      -2140
+    ],
+    "wallClearanceFromOrigin": 120.0,
+    "horizontalModelRadiusWithIdleAllowance": 22,
+    "modelClearsStaticWalls": true,
+    "touchingCeiling": true
+  },
+  {
+    "name": "Swamp-Spider-House",
+    "room": 2,
+    "position": [
+      270,
+      180,
+      -1380
+    ],
+    "wallClearanceFromOrigin": 90.0,
+    "horizontalModelRadiusWithIdleAllowance": 22,
+    "modelClearsStaticWalls": true,
+    "touchingFloor": true
+  },
+  {
+    "name": "Oceanside-Spider-House",
+    "room": 2,
+    "position": [
+      -570,
+      180,
+      -895
+    ],
+    "wallClearanceFromOrigin": 40.85,
+    "horizontalModelRadiusWithIdleAllowance": 22,
+    "modelClearsStaticWalls": true,
+    "touchingFloor": true,
+    "minimumLegClearanceOutsideFullSpiderPatrolBounds": 94.99
+  }
+]

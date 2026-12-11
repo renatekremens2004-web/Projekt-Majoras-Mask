@@ -1,0 +1,808 @@
+{
+  "baseSHA256": "027cf82cef6e5f031221890d09038f6fdbe39f4a89abef767aab217f5ce74b37",
+  "romSHA256": "a8c444bd182a15f0ba8b83c1f752e1f0dc9cf13c404afe6239cc95671e353334",
+  "actor": 66,
+  "actorSlot": 1572,
+  "overlayBytes": 2000,
+  "lighting": {
+    "vertices": 756,
+    "triangles": 565,
+    "weldedNormalGroups": 323,
+    "nativeLightingEnabled": true,
+    "positionUVPaletteAndTopologyUnchanged": true
+  },
+  "objectBudgetFix": {
+    "repairedExistingHookReturn": "0x8012f7ec",
+    "selectivePoolBytes": 1638400,
+    "scenes": [
+      73,
+      33,
+      24
+    ],
+    "defaultBytes": 1413120,
+    "otherNativeSceneBudgetsPreserved": true,
+    "hookOffset": 563160,
+    "caveOffset": 1245716,
+    "caveBytes": 48
+  },
+  "placements": [
+    {
+      "name": "Woodfall",
+      "scene": 27,
+      "sceneSlot": 1229,
+      "room": 5,
+      "roomSlot": 1235,
+      "position": [
+        1290,
+        -1185,
+        600
+      ],
+      "text": "Those flesh eating plants are pissing me off.",
+      "textId": 12224,
+      "addedRoomBytes": 37680,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Snowhead",
+      "scene": 33,
+      "sceneSlot": 1262,
+      "room": 4,
+      "roomSlot": 1267,
+      "position": [
+        -620,
+        600,
+        -20
+      ],
+      "text": "This wizard guy is pissing me off.",
+      "textId": 12225,
+      "addedRoomBytes": 38592,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Great-Bay",
+      "scene": 73,
+      "sceneSlot": 1390,
+      "room": 12,
+      "roomSlot": 1403,
+      "position": [
+        -250,
+        630,
+        -1750
+      ],
+      "text": "Those pipes are pissing me off.",
+      "textId": 12226,
+      "addedRoomBytes": 37568,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Stone-Tower",
+      "scene": 22,
+      "sceneSlot": 1196,
+      "room": 7,
+      "roomSlot": 1204,
+      "position": [
+        1150,
+        -20,
+        -2220
+      ],
+      "text": "Those mirrors are pissing me off.",
+      "textId": 12227,
+      "addedRoomBytes": 37808,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Stone-Tower-Inverted",
+      "scene": 24,
+      "sceneSlot": 1211,
+      "room": 8,
+      "roomSlot": 1220,
+      "position": [
+        0,
+        190,
+        -2140
+      ],
+      "text": "Defying gravity is pissing me off.",
+      "textId": 12228,
+      "addedRoomBytes": 37776,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Beneath-the-Well",
+      "scene": 75,
+      "sceneSlot": 1409,
+      "room": 5,
+      "roomSlot": 1415,
+      "position": [
+        -240,
+        0,
+        -2520
+      ],
+      "text": "Those mummies are pissing me off.",
+      "textId": 12229,
+      "addedRoomBytes": 37664,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Swamp-Spider-House",
+      "scene": 39,
+      "sceneSlot": 1305,
+      "room": 2,
+      "roomSlot": 1308,
+      "position": [
+        270,
+        180,
+        -1380
+      ],
+      "text": "That giant spider that hides in this place is pissing me off",
+      "textId": 12230,
+      "addedRoomBytes": 37600,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Oceanside-Spider-House",
+      "scene": 40,
+      "sceneSlot": 1312,
+      "room": 2,
+      "roomSlot": 1315,
+      "position": [
+        -570,
+        180,
+        -895
+      ],
+      "text": "those spiders are still pissing me off",
+      "textId": 12231,
+      "addedRoomBytes": 37632,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Secret-Shrine",
+      "scene": 96,
+      "sceneSlot": 1480,
+      "room": 1,
+      "roomSlot": 1482,
+      "position": [
+        -45,
+        0,
+        720
+      ],
+      "text": "Those random things that look like pretzels and are hanging everywhere are pissing me off.",
+      "textId": 12232,
+      "addedRoomBytes": 37472,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Moon",
+      "scene": 103,
+      "sceneSlot": 1521,
+      "room": 0,
+      "roomSlot": 1522,
+      "position": [
+        -550,
+        -95,
+        -450
+      ],
+      "text": "This surreal meadow inside the moon is pissing me off.",
+      "textId": 12233,
+      "addedRoomBytes": 37616,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Pirates-Fortress",
+      "scene": 20,
+      "sceneSlot": 1192,
+      "room": 0,
+      "roomSlot": 1193,
+      "position": [
+        1810,
+        -80,
+        650
+      ],
+      "text": "Those pirates are turning me on.",
+      "textId": 12234,
+      "addedRoomBytes": 38864,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 3
+    }
+  ],
+  "oldDMAUnchangedOutsideWhitelist": true,
+  "allowedChangedDMA": [
+    2,
+    41,
+    46,
+    49,
+    1192,
+    1193,
+    1196,
+    1204,
+    1211,
+    1220,
+    1229,
+    1235,
+    1262,
+    1267,
+    1305,
+    1308,
+    1312,
+    1315,
+    1390,
+    1403,
+    1409,
+    1415,
+    1480,
+    1482,
+    1521,
+    1522,
+    1572
+  ],
+  "existingMessagesIdentical": 4699,
+  "newMessages": 11,
+  "all141GuidePagesIdentical": true,
+  "nativeAudioDataAndPreviousQuestOverlaysIdentical": true,
+  "onlyAllowedCoreInstructionsChanged": true,
+  "noSaveFlagsWritten": true,
+  "ROM_SHA256": "a8c444bd182a15f0ba8b83c1f752e1f0dc9cf13c404afe6239cc95671e353334",
+  "musicOnlyChangesAfterStarwalker": [
+    2,
+    49,
+    1583,
+    1587
+  ],
+  "labAndOriginalInstruments0Through16Preserved": true,
+  "allStarwalkerRoomsAndQuestDataPreservedDuringMusicUpdate": true,
+  "JabuAudioPointerOnlyOverlayChange": true,
+  "music": {
+    "baseline": "accepted Synthlead/Federbass c51e638",
+    "changedParts": [
+      1,
+      7
+    ],
+    "unchangedAccompanimentParts": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "unchangedAccompanimentSHA256": {
+      "0": "e897bcfc4e9069baf37a54ab0c32a921d1a69208034d65421d023f9e403f7acb",
+      "2": "be4abed1a32a11713b5541faa8f661e526549477c744e62a2a99cea5988da95a",
+      "3": "b28ef174a9ac350779b7aae485f6f386bfe8075687af9bae8f9cc4e3a5ed9465",
+      "4": "ea3bbd42b611ff023b4a072d799d46426418799fbadbefcdf5c11b053c8d819b",
+      "5": "ed74aa2b90903e0cbea58545e0b2faa474759d7591a075679e7aca3512102eb9",
+      "6": "3c65ed7cf7958ed3caba6790af9c9cb88a619520931f643afdfa0bce0ea3704e",
+      "8": "8da94f5a1e8787763cfe56b603ee10bffd81d8f9aa11c7ae68028da0af040362"
+    },
+    "mainLead": "MM 3:11 accepted string/synth replacing the MM 29:5 riff lead",
+    "leadOctaveShift": 0,
+    "bass": [
+      "MM 3:7 tuba",
+      "MM 8:5 bass guitar with stronger attack",
+      "existing MM 19:0 sub lifted from .090 to .105"
+    ],
+    "lateHighAnswerUnchanged": true,
+    "organAndOtherMelodyPartsUnchanged": false,
+    "allOriginalPitchesAndNoteOnsetsPreserved": true,
+    "bassNoteLengthsUnchanged": true,
+    "connectedLeadGateExtensions": 108,
+    "originalScoreSHA256": "ba00d5cdcdfb3c7ab2f55f59aa9d1d87f653f200ccba81f5946eeda8ad5c4cd8",
+    "originalNotes": 1385,
+    "addedNotes": 0,
+    "MMsamplesOnly": true,
+    "RMS": 0.17499999999999996,
+    "peak": 0.526580963292571,
+    "loopSeconds": 53.333333333333336,
+    "changedPartsComparedWithAccepted": [
+      1,
+      7
+    ],
+    "introInstrument": "existing MM 3:11 string/synth replaces only voice 1 before 9.333 s",
+    "originalTubaReturnsAtSeconds": 9.333333333333334,
+    "introCrossfadeStartsAtSeconds": 8.95,
+    "tubaAfterIntroUnchangedBeforeMastering": true,
+    "bassBodyActiveRMS": 0.32,
+    "previousBassBodyActiveRMS": 0.305,
+    "bassGuitarAttackGain": 1.22,
+    "bassTransientBoost": 0.3,
+    "subActiveRMS": 0.105,
+    "previousSubActiveRMS": 0.09,
+    "organAndSevenBackingPartsUnchanged": true
+  },
+  "nativeAudio": {
+    "nativeGameAudio": true,
+    "extraExportGain": 0,
+    "peak": 13303,
+    "rms": 3995.4768409521485,
+    "loopSeconds": 53.341315192743764,
+    "captureFirstNonzeroSeconds": 0.0,
+    "fullLoopAudibilityPerSecond": [
+      {
+        "second": 0,
+        "rms": 4372.96
+      },
+      {
+        "second": 1,
+        "rms": 4584.27
+      },
+      {
+        "second": 2,
+        "rms": 4157.87
+      },
+      {
+        "second": 3,
+        "rms": 4515.37
+      },
+      {
+        "second": 4,
+        "rms": 4358.3
+      },
+      {
+        "second": 5,
+        "rms": 4359.16
+      },
+      {
+        "second": 6,
+        "rms": 4482.35
+      },
+      {
+        "second": 7,
+        "rms": 4244.21
+      },
+      {
+        "second": 8,
+        "rms": 4257.21
+      },
+      {
+        "second": 9,
+        "rms": 3938.95
+      },
+      {
+        "second": 10,
+        "rms": 4157.86
+      },
+      {
+        "second": 11,
+        "rms": 4018.17
+      },
+      {
+        "second": 12,
+        "rms": 3683.85
+      },
+      {
+        "second": 13,
+        "rms": 4058.63
+      },
+      {
+        "second": 14,
+        "rms": 3813.27
+      },
+      {
+        "second": 15,
+        "rms": 3860.93
+      },
+      {
+        "second": 16,
+        "rms": 4055.77
+      },
+      {
+        "second": 17,
+        "rms": 4029.03
+      },
+      {
+        "second": 18,
+        "rms": 4013.91
+      },
+      {
+        "second": 19,
+        "rms": 3920.49
+      },
+      {
+        "second": 20,
+        "rms": 3675.99
+      },
+      {
+        "second": 21,
+        "rms": 4235.93
+      },
+      {
+        "second": 22,
+        "rms": 3867.02
+      },
+      {
+        "second": 23,
+        "rms": 3934.21
+      },
+      {
+        "second": 24,
+        "rms": 4052.04
+      },
+      {
+        "second": 25,
+        "rms": 3876.5
+      },
+      {
+        "second": 26,
+        "rms": 3969.32
+      },
+      {
+        "second": 27,
+        "rms": 4003.69
+      },
+      {
+        "second": 28,
+        "rms": 3848.36
+      },
+      {
+        "second": 29,
+        "rms": 3880.99
+      },
+      {
+        "second": 30,
+        "rms": 4259.0
+      },
+      {
+        "second": 31,
+        "rms": 3999.88
+      },
+      {
+        "second": 32,
+        "rms": 4035.81
+      },
+      {
+        "second": 33,
+        "rms": 4179.51
+      },
+      {
+        "second": 34,
+        "rms": 3864.05
+      },
+      {
+        "second": 35,
+        "rms": 4030.57
+      },
+      {
+        "second": 36,
+        "rms": 4062.78
+      },
+      {
+        "second": 37,
+        "rms": 3966.23
+      },
+      {
+        "second": 38,
+        "rms": 4074.64
+      },
+      {
+        "second": 39,
+        "rms": 4072.55
+      },
+      {
+        "second": 40,
+        "rms": 4029.73
+      },
+      {
+        "second": 41,
+        "rms": 1573.73
+      },
+      {
+        "second": 42,
+        "rms": 3995.16
+      },
+      {
+        "second": 43,
+        "rms": 4245.13
+      },
+      {
+        "second": 44,
+        "rms": 4292.47
+      },
+      {
+        "second": 45,
+        "rms": 4511.19
+      },
+      {
+        "second": 46,
+        "rms": 2808.7
+      },
+      {
+        "second": 47,
+        "rms": 3234.65
+      },
+      {
+        "second": 48,
+        "rms": 4161.96
+      },
+      {
+        "second": 49,
+        "rms": 4215.66
+      },
+      {
+        "second": 50,
+        "rms": 4405.65
+      },
+      {
+        "second": 51,
+        "rms": 3666.89
+      },
+      {
+        "second": 52,
+        "rms": 1864.56
+      }
+    ]
+  },
+  "patchFullyAppliedAndByteCompared": true,
+  "sourcePAL11SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "patchSHA256": "c8435b9c98c1d6118a6ae532efda66db0a2ddc186626f20d6c59fcfe286be553",
+  "patchBytes": 48318208,
+  "romBytes": 134217728,
+  "starwalkerOnlyROM_SHA256": "cb00a6c967af269fecab03d3ea9a21cb797b95d7b97f7911b1e6e9adac838c10",
+  "nativeTests": [
+    {
+      "name": "Woodfall",
+      "label": "Daemmerwald - Giftwasser und Seerosen",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 0,
+        "seen": 1,
+        "talkSeen": 12224,
+        "minFree": 1057680,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1378864,
+        "objectCapacity": 1413120,
+        "roomsSeenMask": 32
+      }
+    },
+    {
+      "name": "Snowhead",
+      "label": "Vor dem Wizrobe-Raum",
+      "startInNativeClip": 2.06,
+      "duration": 35.0,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 1,
+        "seen": 1,
+        "talkSeen": 12225,
+        "minFree": 628128,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1449968,
+        "objectCapacity": 1638400,
+        "roomsSeenMask": 80
+      }
+    },
+    {
+      "name": "Great-Bay",
+      "label": "Schaedelbucht - innerer Rohrraum",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 2,
+        "seen": 1,
+        "talkSeen": 12226,
+        "minFree": 840000,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1305936,
+        "objectCapacity": 1638400,
+        "roomsSeenMask": 4096
+      }
+    },
+    {
+      "name": "Stone-Tower-Inverted",
+      "label": "Felsenturm - an der Decke",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 4,
+        "seen": 1,
+        "talkSeen": 12228,
+        "minFree": 907232,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1401408,
+        "objectCapacity": 1638400,
+        "roomsSeenMask": 256
+      }
+    },
+    {
+      "name": "Swamp-Spider-House",
+      "label": "Spinnenhaus - Warnung vor der Riesenspinne",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 6,
+        "seen": 1,
+        "talkSeen": 12230,
+        "minFree": 1174480,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1175968,
+        "objectCapacity": 1413120,
+        "roomsSeenMask": 4
+      }
+    },
+    {
+      "name": "Oceanside-Spider-House",
+      "label": "Strandspinnenhaus - Bibliothek",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 7,
+        "seen": 1,
+        "talkSeen": 12231,
+        "minFree": 1025904,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1084704,
+        "objectCapacity": 1413120,
+        "roomsSeenMask": 4
+      }
+    }
+  ],
+  "allSixRevisedEncountersTalkable": true,
+  "nativeAllocationsFailed": 0,
+  "objectBufferOverflowFrames": 0,
+  "lowestFreeBytes": 628128,
+  "snowheadRoomsObserved": [
+    4,
+    6
+  ],
+  "placementGeometry": [
+    {
+      "name": "Woodfall",
+      "room": 5,
+      "position": [
+        1290,
+        -1185,
+        600
+      ],
+      "wallClearanceFromOrigin": 90.0,
+      "horizontalModelRadiusWithIdleAllowance": 22,
+      "modelClearsStaticWalls": true,
+      "touchingFloor": true
+    },
+    {
+      "name": "Snowhead",
+      "room": 4,
+      "position": [
+        -620,
+        600,
+        -20
+      ],
+      "wallClearanceFromOrigin": 45.04,
+      "horizontalModelRadiusWithIdleAllowance": 22,
+      "modelClearsStaticWalls": true,
+      "touchingFloor": true
+    },
+    {
+      "name": "Great-Bay",
+      "room": 12,
+      "position": [
+        -250,
+        630,
+        -1750
+      ],
+      "wallClearanceFromOrigin": 170.0,
+      "horizontalModelRadiusWithIdleAllowance": 22,
+      "modelClearsStaticWalls": true,
+      "touchingFloor": true
+    },
+    {
+      "name": "Stone-Tower-Inverted",
+      "room": 8,
+      "position": [
+        0,
+        190,
+        -2140
+      ],
+      "wallClearanceFromOrigin": 120.0,
+      "horizontalModelRadiusWithIdleAllowance": 22,
+      "modelClearsStaticWalls": true,
+      "touchingCeiling": true
+    },
+    {
+      "name": "Swamp-Spider-House",
+      "room": 2,
+      "position": [
+        270,
+        180,
+        -1380
+      ],
+      "wallClearanceFromOrigin": 90.0,
+      "horizontalModelRadiusWithIdleAllowance": 22,
+      "modelClearsStaticWalls": true,
+      "touchingFloor": true
+    },
+    {
+      "name": "Oceanside-Spider-House",
+      "room": 2,
+      "position": [
+        -570,
+        180,
+        -895
+      ],
+      "wallClearanceFromOrigin": 40.85,
+      "horizontalModelRadiusWithIdleAllowance": 22,
+      "modelClearsStaticWalls": true,
+      "touchingFloor": true,
+      "minimumLegClearanceOutsideFullSpiderPatrolBounds": 94.99
+    }
+  ],
+  "fiveUnchangedPlacementRoomsByteIdenticalToPreviousRelease": [
+    "Stone-Tower",
+    "Beneath-the-Well",
+    "Secret-Shrine",
+    "Moon",
+    "Pirates-Fortress"
+  ],
+  "captureResolution": [
+    960,
+    720
+  ],
+  "captureEditing": "continuous encounters, cuts between destinations, labels only",
+  "auditionRMS": 0.175,
+  "nativeAudioExportGain": 0
+}

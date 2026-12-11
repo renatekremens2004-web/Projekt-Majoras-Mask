@@ -14,14 +14,14 @@ from install import Builder,append,get_command,add_dma,write_scene,write_core_an
 ACTOR=0x42
 # name, scene, room, xyz, heading in degrees, concrete complaint
 PLACES=[
- ('Woodfall',0x1b,3,(-1110,-1185,-780),0,'Those flesh eating plants are pissing me off.'),
- ('Snowhead',0x21,4,(-610,600,50),0,'This wizard guy is pissing me off.'),
- ('Great-Bay',0x49,0,(-560,105,90),0,'Those pipes are pissing me off.'),
+ ('Woodfall',0x1b,5,(1290,-1185,600),0,'Those flesh eating plants are pissing me off.'),
+ ('Snowhead',0x21,4,(-620,600,-20),0,'This wizard guy is pissing me off.'),
+ ('Great-Bay',0x49,12,(-250,630,-1750),0,'Those pipes are pissing me off.'),
  ('Stone-Tower',0x16,7,(1150,-20,-2220),0,'Those mirrors are pissing me off.'),
- ('Stone-Tower-Inverted',0x18,2,(-1540,-252,-1280),0,'Defying gravity is pissing me off.'),
+ ('Stone-Tower-Inverted',0x18,8,(0,190,-2140),0,'Defying gravity is pissing me off.'),
  ('Beneath-the-Well',0x4b,5,(-240,0,-2520),0,'Those mummies are pissing me off.'),
- ('Swamp-Spider-House',0x27,2,(270,180,-1380),0,'Those spiders are pissing me off.'),
- ('Oceanside-Spider-House',0x28,2,(-1080,180,-900),0,'Those spiderwebs are pissing me off.'),
+ ('Swamp-Spider-House',0x27,2,(270,180,-1380),0,'That giant spider that hides in this place is pissing me off'),
+ ('Oceanside-Spider-House',0x28,2,(-570,180,-895),0,'those spiders are still pissing me off'),
  ('Secret-Shrine',0x60,1,(-45,0,720),0,'Those random things that look like pretzels and are hanging everywhere are pissing me off.'),
  ('Moon',0x67,0,(-550,-95,-450),0,'This surreal meadow inside the moon is pissing me off.'),
  ('Pirates-Fortress',0x14,0,(1810,-80,650),0,'Those pirates are turning me on.'),

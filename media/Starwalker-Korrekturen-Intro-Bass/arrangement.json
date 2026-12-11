@@ -1,0 +1,59 @@
+{
+  "baseline": "accepted Synthlead/Federbass c51e638",
+  "changedParts": [
+    1,
+    7
+  ],
+  "unchangedAccompanimentParts": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+  ],
+  "unchangedAccompanimentSHA256": {
+    "0": "e897bcfc4e9069baf37a54ab0c32a921d1a69208034d65421d023f9e403f7acb",
+    "2": "be4abed1a32a11713b5541faa8f661e526549477c744e62a2a99cea5988da95a",
+    "3": "b28ef174a9ac350779b7aae485f6f386bfe8075687af9bae8f9cc4e3a5ed9465",
+    "4": "ea3bbd42b611ff023b4a072d799d46426418799fbadbefcdf5c11b053c8d819b",
+    "5": "ed74aa2b90903e0cbea58545e0b2faa474759d7591a075679e7aca3512102eb9",
+    "6": "3c65ed7cf7958ed3caba6790af9c9cb88a619520931f643afdfa0bce0ea3704e",
+    "8": "8da94f5a1e8787763cfe56b603ee10bffd81d8f9aa11c7ae68028da0af040362"
+  },
+  "mainLead": "MM 3:11 accepted string/synth replacing the MM 29:5 riff lead",
+  "leadOctaveShift": 0,
+  "bass": [
+    "MM 3:7 tuba",
+    "MM 8:5 bass guitar with stronger attack",
+    "existing MM 19:0 sub lifted from .090 to .105"
+  ],
+  "lateHighAnswerUnchanged": true,
+  "organAndOtherMelodyPartsUnchanged": false,
+  "allOriginalPitchesAndNoteOnsetsPreserved": true,
+  "bassNoteLengthsUnchanged": true,
+  "connectedLeadGateExtensions": 108,
+  "originalScoreSHA256": "ba00d5cdcdfb3c7ab2f55f59aa9d1d87f653f200ccba81f5946eeda8ad5c4cd8",
+  "originalNotes": 1385,
+  "addedNotes": 0,
+  "MMsamplesOnly": true,
+  "RMS": 0.17499999999999996,
+  "peak": 0.526580963292571,
+  "loopSeconds": 53.333333333333336,
+  "changedPartsComparedWithAccepted": [
+    1,
+    7
+  ],
+  "introInstrument": "existing MM 3:11 string/synth replaces only voice 1 before 9.333 s",
+  "originalTubaReturnsAtSeconds": 9.333333333333334,
+  "introCrossfadeStartsAtSeconds": 8.95,
+  "tubaAfterIntroUnchangedBeforeMastering": true,
+  "bassBodyActiveRMS": 0.32,
+  "previousBassBodyActiveRMS": 0.305,
+  "bassGuitarAttackGain": 1.22,
+  "bassTransientBoost": 0.3,
+  "subActiveRMS": 0.105,
+  "previousSubActiveRMS": 0.09,
+  "organAndSevenBackingPartsUnchanged": true
+}
