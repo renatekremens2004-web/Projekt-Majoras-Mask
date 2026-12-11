@@ -8,16 +8,17 @@ connected-phrase gates. No DS sample audio is read by this renderer.
 from pathlib import Path
 from struct import unpack_from,pack_into
 import ctypes as C
-import hashlib,json,math,sys
+import hashlib,json,math,sys,argparse
 import mido,numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter,sosfilt,lfilter
 
 RATE=44100
-assert len(sys.argv)in(5,6),__doc__
-REVISION=2 if len(sys.argv)==6 and sys.argv[5]=='--rev2' else 1
-assert len(sys.argv)==5 or REVISION==2
-SOURCE,FONT,PATCHFILE,OUT=map(Path,sys.argv[1:5]);OUT.mkdir(parents=True,exist_ok=True)
+parser=argparse.ArgumentParser(description=__doc__)
+for name in ('source','font','patchfile','out'):parser.add_argument(name,type=Path)
+parser.add_argument('--rev2',action='store_true');parser.add_argument('--profile',type=Path)
+args=parser.parse_args();REVISION=2 if args.rev2 else 1
+SOURCE,FONT,PATCHFILE,OUT=args.source,args.font,args.patchfile,args.out;OUT.mkdir(parents=True,exist_ok=True)
 PATCHES=json.loads(PATCHFILE.read_text());EXTRACTION=json.loads((SOURCE/'extraction.json').read_text())
 
 def band(a,lo=None,hi=None):
@@ -93,8 +94,14 @@ if REVISION==2:
 BASS={'BMovie-Level':(7,0),'BMovie-Chase':(0,-12),'Invincible':(2,-12),'Level-Completed':(3,-12)}
 DRUMS={'BMovie-Level':{9:'toms',10:'hat'},'BMovie-Chase':{4:'kit',5:'toms',7:'hat'},'Invincible':{6:'kit'},'Level-Completed':{}}
 
+TITLES=('BMovie-Level','Level-Completed','BMovie-Chase','Invincible')
+if args.profile:
+    profiles=json.loads(args.profile.read_text());TITLES=tuple(profiles)
+    for name,p in profiles.items():
+        CONFIG[name]={int(v):tuple(row)for v,row in p['voices'].items()}
+        BASS[name]=tuple(p['bass']);DRUMS[name]={int(v):kind for v,kind in p['drums'].items()}
 all_reports={}
-for title in('BMovie-Level','Level-Completed','BMovie-Chase','Invincible'):
+for title in TITLES:
     score=mido.MidiFile(SOURCE/(title+'-Original.mid'));ex=EXTRACTION[title]
     tempos={e.tempo for t in score.tracks for e in t if e.type=='set_tempo'};assert len(tempos)==1
     tempo=next(iter(tempos));spt=tempo/1e6/score.ticks_per_beat

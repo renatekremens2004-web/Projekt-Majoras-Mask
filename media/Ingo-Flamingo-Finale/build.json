@@ -1,0 +1,63 @@
+{
+  "baseSHA256": "c25ba31e8bbc02071cc483dc3fb6c89dcdf347cc921c354eb92cc39574a98d37",
+  "romSHA256": "2d87110960563972389f1a81a8c9f3610b585e0fb3244ff263b091dab5c683b2",
+  "messages": [
+    12147,
+    12148,
+    12149
+  ],
+  "notebook": {
+    "peopleBefore": 21,
+    "peopleAfter": 22,
+    "newPersonIndex": 21,
+    "nativeNotificationEvent": 55,
+    "weekEventFlag": "0x6380",
+    "originalPeopleAndPortraitsPreserved": true,
+    "UIExtraRAM": 2048,
+    "descriptionId": 12148,
+    "notificationId": 12149
+  },
+  "music": {
+    "sequenceOffset": 86064336,
+    "sequenceBytes": 73,
+    "privateFontList": 520,
+    "DMA": 29,
+    "samples": 877712,
+    "seconds": 27.4285,
+    "font": 11,
+    "newPrograms": [
+      3,
+      4
+    ],
+    "existingInstrumentsPreserved": true,
+    "existingSequenceRowsUnchanged": true
+  },
+  "model": {
+    "triangles": 250,
+    "textureTiles": 4,
+    "bytes": 23976,
+    "tileSpan": 31,
+    "sharedEdgeTexels": 1,
+    "degenerateTrianglesRemoved": 0,
+    "stitchedSourceEdges": 2,
+    "insertedBoundaryPoints": 4,
+    "originalTriangles": 118,
+    "bones": 18,
+    "walkFrames": 32,
+    "talkFrames": 32,
+    "chargeFrames": 32,
+    "poseBytes": 41472,
+    "heightWorld": 80,
+    "display": 23936
+  },
+  "overlayBytesBefore": 86208,
+  "overlayBytesAfter": 169936,
+  "stateOffset": 161600,
+  "infoOffset": 95728,
+  "wrapperOffset": 89888,
+  "BSS": 0,
+  "nativeOriginalBSSAddressesPreserved": true,
+  "nativeEndingResumed": true,
+  "allEarlierRumoursPreserved": true,
+  "speech": "Hello Hello! Ich bin es. Ich bin Mingo, oder Ingo. Ingo der Flamingo. Das ist mein Name. Du, beziehungsweise Ihr, sind ja schließlich mehrere hier im Raum, habt bestimmt schon von meiner Persona gehört. Kein Wunder, mein Ruf eilt mir nach. Nun, jetzt wo ich hier bin, ist es Zeit dieser beknackten Maske mal ne Lektion zu erteilen, Flamingo Style! Diese Majora's Mask hat schon viel zu viel Terror angerichtet und außerdem Lügen über mich in die Welt gesetzt. Das ist richtig. Ich bin doch ein netter Kerl. Okay. Zeit für das große Finale. Passt auf und seht zu!"
+}
