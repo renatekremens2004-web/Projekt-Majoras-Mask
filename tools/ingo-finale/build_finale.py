@@ -32,7 +32,17 @@ def messages(b):
         raw[tid]=(kind,bytes(bank[start&0xffffff:end&0xffffff]))
     ids=[n for n in range(0x2f00,0x3000)if n not in raw][:3];assert len(ids)==3
     speech,description,notification=ids
-    add={speech:(0,raw[0x2937][1][:11]+wrap(SPEECH)+b'\x19\xbf'),
+    sentences=re.split(r'(?<=[.!?]) +',SPEECH);pages=[];page=''
+    for sentence in sentences:
+        candidate=(page+' '+sentence).strip()
+        if b'\x10' in wrap(candidate):
+            if page:pages.append(wrap(page))
+            assert b'\x10' not in wrap(sentence),sentence
+            page=sentence
+        else:page=candidate
+    if page:pages.append(wrap(page))
+    speech_body=b'\x10'.join(pages)
+    add={speech:(0,raw[0x2937][1][:11]+speech_body+b'\x19\xbf'),
          description:(0,raw[0x21ca][1][:2]+b'\xfe'+raw[0x21ca][1][3:11]+b'\x01Ingo, der Flamingo\x11\x00'+encode('Kam durch eine Tür.')+b'\x11'+encode('Erledigte Majora per Todesstrahl.')+b'\x1a\xbf'),
          notification:(0,raw[0x2134][1][:2]+b'\xfe'+raw[0x2134][1][3:11]+b'Ingo, der Flamingo,\x11\x1f\x00\x0a\x17wurde ins \x01Notizbuch\x11\x00eingetragen!\x18\xbf')}
     assert max(len(v)for _,v in add.values())<=1280
@@ -59,14 +69,24 @@ def main():
     ids,bank=messages(b);speech,description,notification=ids
     mesh,display,poses,portrait,stats=model(source,out/'model')
     # Reuse the native door's original vertices as the dark opening behind it.
-    keep=b.r.read(666);portal=bytearray();at=0x20bb8
-    while True:
-        a,z=unpack_from('>2I',keep,at);at+=8
-        if a>>24==0xfc:a,z=0xfcffffff,0xfffdf6fb
-        if a>>24==0xfa:z=0x000000ff
-        portal+=pack('>2I',a,z)
-        if a>>24==0xdf:break
-    portal_at=append(mesh,portal,16)
+    keep=b.r.read(666)
+    def door_dl(start,black=False):
+        calls=bytearray();at=start
+        while True:
+            a,z=unpack_from('>2I',keep,at);at+=8
+            if a>>24==1:
+                count=(a>>12)&255;verts=bytearray(keep[z&0xffffff:(z&0xffffff)+count*16])
+                for j in range(count):
+                    x,y,zz=unpack_from('>3h',verts,j*16);pack_into('>3h',verts,j*16,x,zz,0 if black else -y)
+                z=0x0b000000|append(mesh,verts,16)
+            elif a>>24==0xde:z=0x0b000000|door_dl(z&0xffffff,black)
+            if a==0xd9ffffff:z&=~0x400
+            if black and a>>24==0xfc:a,z=0xfcffffff,0xfffdf6fb
+            if black and a>>24==0xfa:z=0xff
+            calls+=pack('>2I',a,z)
+            if a>>24==0xdf:break
+        return append(mesh,calls,16)
+    portal_at=door_dl(0x20bb8,True);leaf_at=door_dl(0x20bb8)
     note=notebook.install(b,description,notification,portrait)
     mus=music.install(b,wav,out/'stream')
     obj=out/'finale.o'
@@ -79,11 +99,11 @@ def main():
     # Preserve the full original VRAM extent before adding any executable bytes.
     original_ram_size=unpack_from('>I',b.code,0x109b20+0x12f*32+12)[0]-0x809d96b0
     data=bytearray(old[:footer]);data.extend(bytes(original_ram_size-len(data)));wrappers=append(data,bytes(160),16)
-    helper=append(data,text,16);info=append(data,bytes(60),16)
+    helper=append(data,text,16);info=append(data,bytes(64),16)
     script=append(data,pack('>BH',14,speech)+bytes([12,18,16]),4)
     mesh_at=append(data,mesh,16);poses_at=append(data,poses,16)
     data.extend(bytes(-len(data)%16));state=append(data,bytes(3568),16);bss=0
-    pack_into('>15I',data,info,info,state,0,0,0,0,mesh_at,display,poses_at,script,mus['sequenceOffset'],mus['sequenceBytes'],mus['privateFontList'],notification,portal_at)
+    pack_into('>16I',data,info,info,state,0,0,0,0,mesh_at,display,poses_at,script,mus['sequenceOffset'],mus['sequenceBytes'],mus['privateFontList'],notification,portal_at,leaf_at)
     # Original PAL callbacks, stored as overlay-relative offsets.
     original=[0x809da25c,0x809daad0,0x809deee4,0x809e0ef8];vram=0x809d96b0
     for j,address in enumerate(original):pack_into('>I',data,info+8+j*4,address-vram)

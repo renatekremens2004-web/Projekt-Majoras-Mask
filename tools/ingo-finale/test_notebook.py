@@ -5,7 +5,7 @@ sys.path[:0]=['/tmp/ingo-deps','/tmp/jabu-video-download/tools/brundle-labor']
 from unicorn import *
 from unicorn.mips_const import *
 from build_native import Builder
-b=Builder(Path('/tmp/flamingo-running/finale/final.z64').read_bytes())
+b=Builder(Path(sys.argv[1] if len(sys.argv)>1 else '/tmp/flamingo-running/finale/final.z64').read_bytes())
 u=Uc(UC_ARCH_MIPS,UC_MODE_MIPS32|UC_MODE_BIG_ENDIAN);u.mem_map(0,0x1000000)
 def wr(a,s):u.mem_write(a&0x7fffffff,bytes(s))
 def rd(a,n):return bytes(u.mem_read(a&0x7fffffff,n))

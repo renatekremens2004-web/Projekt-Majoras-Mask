@@ -1,0 +1,20 @@
+{
+  "nativePreparedBossFixture": true,
+  "seen": 1,
+  "ingoFrame": 746,
+  "notified": 1,
+  "resumed": 1323,
+  "minFree": 838352,
+  "failedFrames": 0,
+  "objectOverflowFrames": 0,
+  "nativeEndingScene": "0x2D",
+  "nativeAudioFrames": 3734111,
+  "nativeAudioSeconds": 84.67371882086168,
+  "nativeAudioPeak": 32768,
+  "nativeAudioSaturatedSamples": 69,
+  "audioIsNativeEmulatorCapture": true,
+  "externalMusicOverdub": false,
+  "doorWallPlaneX": -839,
+  "doorOpeningPlaneX": -838.9,
+  "dialoguePageBreaksAtSentenceBoundaries": true
+}

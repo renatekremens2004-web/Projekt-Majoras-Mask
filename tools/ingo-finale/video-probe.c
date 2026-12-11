@@ -74,7 +74,7 @@ static void vid(const void *src,unsigned w,unsigned h,size_t pitch){
    if(frame%100==0)fprintf(stderr,"VIDEO %u %u %u genuine hardware frame\n",frame,w,h);
  }
 }
-static size_t sound(const int16_t *d,size_t n){if(capture&&audio)audio_frames+=fwrite(d,4,n,audio);return n;}
+static size_t sound(const int16_t *d,size_t n){if(n&&frame%200==0)fprintf(stderr,"AUDIO frame=%u n=%zu\n",frame,n);if(capture&&audio)audio_frames+=fwrite(d,4,n,audio);return n;}
 static void samp(int16_t l,int16_t r){int16_t d[]={l,r};sound(d,1);}
 static void poll(void){}
 static int16_t input(unsigned p,unsigned dev,unsigned idx,unsigned id){if(p)return 0;if(dev==RETRO_DEVICE_ANALOG&&idx==RETRO_DEVICE_INDEX_ANALOG_RIGHT)return id==0?right_x:right_y;if(dev==RETRO_DEVICE_ANALOG&&idx==RETRO_DEVICE_INDEX_ANALOG_LEFT)return id==1?stick_y:stick_x;if(dev!=RETRO_DEVICE_JOYPAD)return 0;return id==RETRO_DEVICE_ID_JOYPAD_MASK?buttons:id<16&&((buttons>>id)&1);}
@@ -178,7 +178,7 @@ int main(int argc,char **argv){
 
  unsigned stage=0,at=0,save=0x1e6ef0,seen=0,npc=0,lastphase=0,phaseAt=0,ingo=0,notified=0,resumed=0;
  unsigned ended=0,modeSince=0,lastMode=0;
- unsigned stateOff=161600,wrapperOff=89888;
+ unsigned stateOff=164576,wrapperOff=89888;
  for(frame=0;frame<total;frame++){
   unsigned p=frame>120?play():0;buttons=0;stick_x=stick_y=right_x=right_y=0;
   unsigned scene=p?r16(p+0xa4):0xffff,pl=p?r32(p+0x1ccc):0;

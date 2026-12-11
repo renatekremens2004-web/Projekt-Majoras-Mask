@@ -55,7 +55,9 @@ def install(b,source,out):
     for j in range(128):
         p=fb+unpack_from('>H',b.code,fb+2*j)[0];assert p+1+b.code[p]<=private or p>=private+2
     b.code[private:private+2]=bytes([1,11])
-    return {'sequenceOffset':physical+seq_start-b.r.entries[4][2],
+    # AudioLoad_InitTable relocates sequence rows at boot. This runtime
+    # override must therefore use an absolute cartridge address.
+    return {'sequenceOffset':physical+seq_start,
             'sequenceBytes':len((out/'stream.aseq').read_bytes()),'privateFontList':private-fb,
             'DMA':slot,'samples':length,'seconds':length/32000,'font':11,'newPrograms':[3,4],
             'existingInstrumentsPreserved':True,'existingSequenceRowsUnchanged':True}

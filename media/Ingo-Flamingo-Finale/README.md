@@ -1,3 +1,5 @@
+**Überholt durch [V2 mit Spielton](../Ingo-Flamingo-Finale-V2/README.md).**
+
 # Ingo: Finale und Bombernotizbuch – Teststand
 
 Ingo unterbricht den letzten Todesstoß gegen Majoras Inkarnation des Zorns. Das gelieferte Flamingo-Modell verwendet seine 18 Knochen für Laufbewegungen, Gestik und Aufladen. Die Tür und der Strahl verwenden originale MM-Geometrie. Die 14 Gerüchte sind enthalten.

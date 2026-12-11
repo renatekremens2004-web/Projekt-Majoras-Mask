@@ -3,7 +3,7 @@
 typedef struct {u32 a,b;} Gfx;
 typedef struct {
  u32 self,state,originalInit,originalDestroy,originalUpdate,originalDraw;
- u32 mesh,display,poses,script,musicOffset,musicBytes,fontList,notification,portal;
+ u32 mesh,display,poses,script,musicOffset,musicBytes,fontList,notification,portal,leaf;
 } Finale;
 typedef struct {
  u32 owner,stage,tick,script,sequence[4];u16 font; s16 setting,bg;u16 flags;
@@ -17,9 +17,9 @@ INLINE State* state(Finale*i){return (State*)(base(i)+i->state);}
 INLINE void emit(Gfx**p,u32 a,u32 b){(*p)->a=a;(*p)->b=b;++*p;}
 INLINE void seq(u32 cmd){FN(void(*)(u32),0x801a9868)(cmd);}
 INLINE void sound(int id){FN(void(*)(int),0x8019ff78)(id);}
-INLINE void translate(float x,float y,float z){FN(void(*)(float,float,float,int),0x8018132c)(x,y,z,0);}
+INLINE void translate(float x,float y,float z){FN(void(*)(float,float,float,int),0x8018132c)(z,y,-x,0);}
 INLINE void scale(float x,float y,float z){FN(void(*)(float,float,float,int),0x8018142c)(x,y,z,1);}
-INLINE void yaw(int a){FN(void(*)(int,int),0x80181a3c)(a,1);}
+INLINE void yaw(int a){FN(void(*)(int,int),0x80181a3c)(a+0x4000,1);}
 INLINE void load(u8*p,Gfx**head){void*m=FN(void*(*)(void*),0x80182ad0)(AT(u8*,p,0));if(m)emit(head,0xda380003,(u32)m&0x1fffffff);}
 INLINE void restore(u8*a,u8*p,Finale*i,State*s){
  if(!s->camera)return;
@@ -46,13 +46,17 @@ INLINE void camera(u8*a,u8*p,Finale*i,State*s){
   AT(u32,SEQT,0)=i->musicOffset;AT(u32,SEQT,4)=i->musicBytes;AT(u32,SEQT,8)=0x02020000;AT(u32,SEQT,12)=0;AT(u16,FONTT,194)=i->fontList;seq(97);
  }
  AT(u16,c,0x14a)&=~1u;FN(int(*)(void*,int,int),0x800df6ac)(c,10,3);AT(s16,c,0x148)=-1;AT(u16,c,0x14c)|=1025;
- int shot=s->stage;int x=shot==1?300:shot==2?140:370,y=shot==1?125:shot==2?85:150,z=shot==1?-330:shot==2?-450:-180;
- int atz=shot==1?-760:shot==2?-650:-430;
- AT(float,c,0x50)=flt(0);AT(float,c,0x54)=flt(shot<3?55:65);AT(float,c,0x58)=flt(atz);
- AT(float,c,0x5c)=AT(float,c,0x74)=flt(x);AT(float,c,0x60)=AT(float,c,0x78)=flt(y);AT(float,c,0x64)=AT(float,c,0x7c)=flt(z);AT(float,c,0xfc)=flt(shot==2?48:60);
+ int shot=s->stage,t=s->tick;float k=flt(t<100?t:100)/flt(100);k=k*k*(flt(3)-flt(2)*k);
+ float x,y,z,at,fy=flt(60);
+ if(shot==1){x=flt(180)+flt(80)*k;y=flt(100)+flt(20)*k;z=flt(-560)+flt(250)*k;at=flt(-820)+flt(150)*k;}
+ else if(shot==2){x=flt(140)-flt(15)*k;y=flt(95);z=flt(-350)+flt(20)*k;at=flt(-540);}
+ else if(shot==3){x=flt(125)+flt(155)*k;y=flt(95)+flt(40)*k;z=flt(-330)+flt(240)*k;at=flt(-540)+flt(220)*k;}
+ else{x=flt(280);y=flt(135);z=flt(-90);at=flt(-320);if(t<90){x+=flt((t*13)%7-3);y+=flt((t*7)%5-2);}}
+ AT(float,c,0x50)=at;AT(float,c,0x54)=fy;AT(float,c,0x58)=flt(0);
+ AT(float,c,0x5c)=AT(float,c,0x74)=z;AT(float,c,0x60)=AT(float,c,0x78)=y;AT(float,c,0x64)=AT(float,c,0x7c)=-x;AT(float,c,0xfc)=flt(shot==2?48:60);
 }
 INLINE void lightning(u8*p,int x,int y,int z,int scale,int yaw){
- float pos[3]={flt(x),flt(y),flt(z)};u32 white=0xfff0ffff,glow=0xff499eff;
+ float pos[3]={flt(z),flt(y),flt(-x)};u32 white=0xfff0ffff,glow=0xff499eff;
  FN(void(*)(void*,void*,void*,void*,int,int,int,int),0x800b2538)(p,pos,&white,&glow,scale,yaw,7,1);
 }
 void update(u8*a,u8*p,Finale*i){
@@ -60,21 +64,21 @@ void update(u8*a,u8*p,Finale*i){
  if(s->owner!=(u32)a||s->stage==0||s->stage==5){
   FN(void(*)(void*,void*),base(i)+i->originalUpdate)(a,p);
   if(s->owner==(u32)a&&s->stage==0&&AT(u8,a,0xb7)==0&&AT(s16,a,0x15c)>=999){
-   s->stage=1;s->tick=0;s->script=0;AT(float,a,0x24)=flt(0);AT(float,a,0x28)=flt(0);AT(float,a,0x2c)=flt(-160);AT(s16,a,0xbe)=0x8000;
+   s->stage=1;s->tick=0;s->script=0;AT(float,a,0x24)=flt(-160);AT(float,a,0x28)=flt(0);AT(float,a,0x2c)=flt(0);AT(s16,a,0xbe)=-0x4000;
   }else return;
  }
  if(s->stage==5)return;
  camera(a,p,i,s);s->tick++;
  if(s->stage==1){
-  if(s->tick==12)sound(0x2800);
-  if(s->tick<28&&s->tick%5==0)lightning(p,0,45,-925,35,s->tick*3000);
-  if(s->tick>=140){s->stage=2;s->tick=0;}
+  if(s->tick==24)sound(0x2800);
+  if(s->tick<28&&s->tick%5==0)lightning(p,0,45,-822,35,s->tick*3000);
+  if(s->tick>=180){s->stage=2;s->tick=0;}
  }else if(s->stage==2){
   if(FN(int(*)(void*,void*,void*,void*,void*),0x8010bd58)(a,p,base(i)+i->script,0,&s->script)){s->stage=3;s->tick=0;}
  }else if(s->stage==3){
   if(s->tick==1)sound(0x1839);
-  if(s->tick%5==0)lightning(p,0,73,-600,30+s->tick,0x4000);
-  if(s->tick>=40){
+  if(s->tick%5==0)lightning(p,0,73,-497,30+s->tick,0x4000);
+  if(s->tick>=100){
    s->stage=4;s->tick=0;
    // Register the real person and display the native writing notification at
    // the exact laser onset. Queue processing also sets the saved event flag.
@@ -85,7 +89,7 @@ void update(u8*a,u8*p,Finale*i){
   }
  }else if(s->stage==4){
   if(s->tick<90&&s->tick%4==0){lightning(p,0,65,-480+s->tick%20*16,90,0x4000);lightning(p,20,90,-170,70,s->tick*1600);}
-  int pulse=s->tick<12?s->tick*9:s->tick<80?45+s->tick%5*7:s->tick<100?(100-s->tick)*3:0;
+  int pulse=s->tick<8?s->tick*10:s->tick<75?25+s->tick%5*4:s->tick<100?(100-s->tick)*2:0;
   AT(u8,p,0x170e9)=pulse>0;AT(u8,p,0x170ea)=255;AT(u8,p,0x170eb)=165;AT(u8,p,0x170ec)=226;AT(u8,p,0x170ed)=pulse;
   if(s->tick>=110&&AT(u8,p,0x1682e)==0){restore(a,p,i,s);s->stage=5;s->tick=0;}
  }
@@ -103,13 +107,14 @@ void draw(u8*a,u8*p,Finale*i){
  if(s->owner!=(u32)a||s->stage==0||s->stage==5)return;
  u8*gfx=AT(u8*,p,0);Gfx**head=(Gfx**)(gfx+0x2b0);int tick=AT(u32,p,0x18840);
  FN(void(*)(void*),0x8012c73c)(gfx);
+ emit(head,0xd9fff9ff,0); // Clear inherited boss face culling for both door faces.
  // The door mesh is the native always-loaded wooden MM door.
- translate(flt(-33),flt(0),flt(-936));FN(void(*)(int,int),0x80181508)(-0x4000,1);scale(flt(1)/flt(100),flt(1)/flt(100),flt(1)/flt(100));load(p,head);emit(head,0xdb06002c,((u32)base(i)+i->mesh)&0x1fffffff);emit(head,0xde000000,0x0b000000|i->portal);emit(head,0xdb06002c,AT(u32,(u8*)0x801efa00,44));
- translate(flt(-33),flt(0),flt(-935));yaw(s->stage==1?(s->tick<45?s->tick*300:13500):13500);FN(void(*)(int,int),0x80181508)(-0x4000,1);scale(flt(1)/flt(100),flt(1)/flt(100),flt(1)/flt(100));
- load(p,head);emit(head,0xde000000,0x04020bb8);
- if(s->stage==1&&s->tick<38)return;
- int z=s->stage==1&&s->tick<130?-925+(s->tick-38)*285/92:-640;
- translate(flt(0),flt(0),flt(z));scale(flt(1)/flt(16),flt(1)/flt(16),flt(1)/flt(16));
+ translate(flt(-33),flt(0),flt(-839)+flt(1)/flt(10));yaw(0);scale(flt(1)/flt(100),flt(1)/flt(100),flt(1)/flt(100));load(p,head);emit(head,0xdb06002c,((u32)base(i)+i->mesh)&0x1fffffff);emit(head,0xde000000,0x0b000000|i->portal);emit(head,0xdb06002c,AT(u32,(u8*)0x801efa00,44));
+ translate(flt(-33),flt(0),flt(-836));yaw(s->stage==1?(s->tick<24?0:s->tick<60?-(s->tick-24)*375:-13500):-13500);scale(flt(1)/flt(100),flt(1)/flt(100),flt(1)/flt(100));
+ load(p,head);emit(head,0xdb06002c,((u32)base(i)+i->mesh)&0x1fffffff);emit(head,0xde000000,0x0b000000|i->leaf);emit(head,0xdb06002c,AT(u32,(u8*)0x801efa00,44));
+ if(s->stage==1&&s->tick<70)return;
+ int z=s->stage==1&&s->tick<170?-822+(s->tick-70)*285/100:-537;
+ translate(flt(0),flt(0),flt(z));yaw(0);scale(flt(1)/flt(16),flt(1)/flt(16),flt(1)/flt(16));
  int mode=s->stage==1?0:s->stage==2?1:2;rig(s,i,p,mode,(tick/3)&31);
  emit(head,0xdb06002c,((u32)base(i)+i->mesh)&0x1fffffff);emit(head,0xdb060030,(u32)s->matrices[tick%3]&0x1fffffff);
  FN(void(*)(void*,u32),0x800bdd44)(p,0x0b000000|i->display);
@@ -118,6 +123,8 @@ void draw(u8*a,u8*p,Finale*i){
   // Majora's own original beam geometry/texture, now fired by the bird.
   Gfx**xlu=(Gfx**)(gfx+0x2c0);Gfx*scroll=s->scroll[tick%3];scroll[0].a=0xf2000000|((tick*11)&255);scroll[0].b=0x0007c0fc;scroll[1].a=0xdf000000;scroll[1].b=0;
   emit(xlu,0xdb060030,(u32)scroll&0x1fffffff);emit(xlu,0xe7000000,0);emit(xlu,0xfa000000,0xffe6f4d0);emit(xlu,0xfb000000,0xff3f9680);
-  translate(flt(0),flt(70),flt(-600));scale(flt(1)/flt(20),flt(1)/flt(20),flt(450)/flt(20100));load(p,xlu);emit(xlu,0xde000000,0x0600c7d8);emit(xlu,0xdb060030,AT(u32,(u8*)0x801efa00,48));
+  float grow=flt(s->tick<10?s->tick:10)/flt(10),width=flt(5+s->tick%6)/flt(100);
+  translate(flt(0),flt(70),flt(-497));yaw(0);scale(width,width,flt(337)*grow/flt(20100));load(p,xlu);emit(xlu,0xde000000,0x0600c7d8);
+  emit(xlu,0xfa000000,0xffffffff);emit(xlu,0xfb000000,0xffd0edff);translate(flt(0),flt(70),flt(-497));yaw(0);scale(width/flt(3),width/flt(3),flt(340)*grow/flt(20100));load(p,xlu);emit(xlu,0xde000000,0x0600c7d8);emit(xlu,0xdb060030,AT(u32,(u8*)0x801efa00,48));
  }
 }
