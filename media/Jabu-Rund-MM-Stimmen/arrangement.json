@@ -1,0 +1,193 @@
+{
+  "mixRevision": "New contrasting MM instruments; no blanket background ducking; band-specific separation for every melodic part",
+  "originalNotes": 1385,
+  "sourceAudio": "Only decoded original MM PAL Rev 1 samples, including every percussion sound",
+  "DSAudioUsed": false,
+  "generatedOscillatorAudioUsed": false,
+  "sourceROM_SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "scorePitchesOnsetsDurationsUnchanged": true,
+  "newComposedLines": 0,
+  "MMBassSubDrawbarSemitones": -12,
+  "retainedEarlierOrganPart": "voice4 3:13",
+  "newInstrumentParts": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    7
+  ],
+  "roles": {
+    "0": {
+      "MMsources": [
+        [
+          "29:5",
+          1
+        ]
+      ],
+      "activeRMS": 0.19,
+      "parallelDrive": 0,
+      "lowPassHz": null
+    },
+    "1": {
+      "MMsources": [
+        [
+          "3:7",
+          1
+        ]
+      ],
+      "activeRMS": 0.22,
+      "parallelDrive": 0,
+      "lowPassHz": null
+    },
+    "2": {
+      "MMsources": [
+        [
+          "19:1",
+          1
+        ]
+      ],
+      "activeRMS": 0.18,
+      "parallelDrive": 0,
+      "lowPassHz": null
+    },
+    "3": {
+      "MMsources": [
+        [
+          "3:drum23",
+          1
+        ]
+      ],
+      "activeRMS": 0.04,
+      "parallelDrive": 0,
+      "lowPassHz": null
+    },
+    "4": {
+      "MMsources": [
+        [
+          "3:13",
+          1
+        ]
+      ],
+      "activeRMS": 0.26,
+      "parallelDrive": 0,
+      "lowPassHz": null
+    },
+    "5": {
+      "MMsources": [
+        [
+          "3:8",
+          1
+        ]
+      ],
+      "activeRMS": 0.22,
+      "parallelDrive": 0,
+      "lowPassHz": null
+    },
+    "6": {
+      "MMsources": [
+        [
+          "3:11",
+          1
+        ]
+      ],
+      "activeRMS": 0.235,
+      "parallelDrive": 0,
+      "lowPassHz": null
+    },
+    "7": {
+      "MMsources": [
+        [
+          "29:5",
+          0.65
+        ],
+        [
+          "19:0",
+          0.35
+        ]
+      ],
+      "activeRMS": 0.22,
+      "parallelDrive": 0,
+      "lowPassHz": null
+    },
+    "8": {
+      "MMsources": [
+        [
+          "3:drum10",
+          1
+        ],
+        [
+          "3:drum20",
+          0.92
+        ],
+        [
+          "3:drum23",
+          0.43
+        ]
+      ],
+      "activeRMS": 0.15,
+      "parallelDrive": 0,
+      "lowPassHz": null
+    }
+  },
+  "loopSeconds": 53.333333333333336,
+  "peak": 0.6921609086247782,
+  "RMS": 0.175,
+  "RMSperSecond": [
+    0.179853938242597,
+    0.14821419668369562,
+    0.1792274636964146,
+    0.15553223100972752,
+    0.16556105217109607,
+    0.16747422770934678,
+    0.17413818695021507,
+    0.15281811457472422,
+    0.17754072203032123,
+    0.15359953389246783,
+    0.18583651621703734,
+    0.2039582308035493,
+    0.18215389240128446,
+    0.16913272651636113,
+    0.2035011982738285,
+    0.1461464355189904,
+    0.20505946407872336,
+    0.19228935579648537,
+    0.198929565314222,
+    0.1790222000586154,
+    0.183656512624712,
+    0.17760600160220064,
+    0.20677005839154877,
+    0.15037184812156604,
+    0.2166451877479716,
+    0.17793053367389128,
+    0.18955724936760068,
+    0.1774310263531169,
+    0.21125336743127016,
+    0.15801210056830486,
+    0.20672244483250724,
+    0.2142056569036357,
+    0.19181480959871797,
+    0.14431918467836619,
+    0.16876785168068434,
+    0.1680385612901544,
+    0.17277793636155783,
+    0.17189293420834237,
+    0.1731778722787618,
+    0.13636062963805726,
+    0.1744772209868627,
+    0.14849103285191598,
+    0.14815658892183864,
+    0.15464144059398113,
+    0.1880509741038849,
+    0.1718797904041166,
+    0.1835520095955834,
+    0.059650458772345046,
+    0.18746904424996574,
+    0.18730571041868038,
+    0.19541849083070748,
+    0.15875089265435285,
+    0.12252274429446411,
+    0.048706066158171635
+  ],
+  "voice4RetainedWithoutAddingNotes": true
+}

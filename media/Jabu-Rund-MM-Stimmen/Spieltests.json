@@ -1,0 +1,49 @@
+{
+  "ROM_SHA256": "027cf82cef6e5f031221890d09038f6fdbe39f4a89abef767aab217f5ce74b37",
+  "nativeRAMBytes": 8388608,
+  "continuousPlayerWalk": true,
+  "runtimeTeleportsDuringRecording": false,
+  "normalPALPlayback": true,
+  "video": {
+    "width": 960,
+    "height": 720,
+    "fps": 50,
+    "duration": 61.48
+  },
+  "dayTests": [
+    {
+      "day": 1,
+      "roomsSeen": 7,
+      "waypoints": 5,
+      "minFree": 676416,
+      "failedFrames": 0,
+      "stage": 3,
+      "videoFrames": 3074
+    },
+    {
+      "day": 2,
+      "roomsSeen": 7,
+      "waypoints": 5,
+      "minFree": 676416,
+      "failedFrames": 0,
+      "stage": 3,
+      "videoFrames": 0
+    },
+    {
+      "day": 3,
+      "roomsSeen": 7,
+      "waypoints": 5,
+      "minFree": 676416,
+      "failedFrames": 0,
+      "stage": 3,
+      "videoFrames": 0
+    }
+  ],
+  "minimumFreeGameHeapBytes": 676416,
+  "knownSmallBlackEdgeTrianglesRemain": true,
+  "graphicsFullyFixed": false,
+  "roundCrossSectionPoints": 32,
+  "minimumWalkingChordWidth": 38.516114576,
+  "floorFix": "Do not flatten below-floor wall skirts onto the walking floor",
+  "valveFadeSource": "Unmodified native En_Holl alpha"
+}

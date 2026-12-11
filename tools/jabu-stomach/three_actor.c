@@ -1,5 +1,5 @@
 #include "../doctor/runtime.h"
-typedef struct{u32 frames[3][16];u32 prop[7];u32 text;u8 script[6],pad[2];u32 musicRom,musicSize;u16 tvHint,woodyHint;u32 body[3];} Models;
+typedef struct{u32 frames[3][16];u32 prop[7];u32 text;u8 script[6],pad[2];u32 musicRom,musicSize;u16 tvHint,woodyHint;u32 body[3];u32 caps[3][2];} Models;
 typedef struct{u32 a,b;}Gfx;
 INLINE void emit(Gfx**p,u32 a,u32 b){(*p)->a=a;(*p)->b=b;++*p;}
 #define SEQT ((u8*)(0x800a5fe0+0x132ef0+86*16))
@@ -27,7 +27,7 @@ void update(u8*a,u8*p,Models*m){
  int role=AT(s16,a,0x1c),day=AT(int,SAVE,0x18);
  if(role<3){int room=AT(s8,a,3);u32 seg=0;if(AT(s8,p,0x186e0)==room)seg=AT(u32,p,0x186ec);else if(AT(s8,p,0x186f4)==room)seg=AT(u32,p,0x18700);if(seg){u8*q=(u8*)(seg+(m->body[role]&0xffffff));AT(u32,q,4)=skin_pose(p,m,role,seg);AT(u32,q,20)=AT(u32,(u8*)0x801efa00,52);}return;}
  if(role==31){/* Fit the native fading loading rectangle to this compact throat. */
-  for(u8*q=AT(u8*,p,0x1d2c);q;q=AT(u8*,q,0x12c))if(AT(u16,q,0)==0x18){AT(float,q,0x58)=flt(47)/flt(30000);AT(float,q,0x5c)=flt(2)/flt(1100);AT(float,q,0xc4)=flt(22000);}return;
+  for(u8*q=AT(u8*,p,0x1d2c);q;q=AT(u8*,q,0x12c))if(AT(u16,q,0)==0x18){AT(u32,q,0x13c)=0; /* The controller draws the same native fade as a round flesh valve. */}return;
  }
  if(role>=12&&role<=13){AT(float,a,0x3c)=AT(float,a,0x24);AT(float,a,0x40)=AT(float,a,0x28)+flt(role==12?16:4);AT(float,a,0x44)=AT(float,a,0x2c);return;}
  if(role!=8)return;if(day!=1){AT(u32,a,4)&=~9u;return;}
@@ -38,6 +38,15 @@ void update(u8*a,u8*p,Models*m){
 }
 void draw(u8*a,u8*p,Models*m){
  int role=AT(s16,a,0x1c),day=AT(int,SAVE,0x18);u32 dl=0;
+ if(role==31){
+  int room=AT(s8,p,0x186e0);u32 seg=AT(u32,p,0x186ec);if(room<0||room>2||!seg)return;
+  u8*gfx=AT(u8*,p,0);Gfx**head=(Gfx**)(gfx+0x2c0);
+  for(u8*q=AT(u8*,p,0x1d2c);q;q=AT(u8*,q,0x12c))if(AT(u16,q,0)==0x18){
+   int k=AT(u16,q,0x1c)>>10,alpha=AT(u8,q,0x145);
+   if(k<2&&alpha&&m->caps[room][k]){emit(head,0xe7000000,0);emit(head,0xdb06000c,seg&0x1fffffff);emit(head,0xfa000000,0xc6bebE00u|alpha);emit(head,0xde000000,m->caps[room][k]);emit(head,0xdb06000c,AT(u32,(u8*)0x801efa00,12));}
+  }return;
+ }
+
  if(role<3)return;
  else if(role==8&&day==1)dl=m->prop[0];else if(role==9&&day==1)dl=m->prop[1];else if(role==10&&day==2)dl=m->prop[2];else if(role==11&&day>=3)dl=m->prop[3];else if(role>=12&&role<=14)dl=m->prop[role-8];
  if(!dl)return;int room=AT(s8,a,3);u32 seg=0;if(AT(s8,p,0x186e0)==room)seg=AT(u32,p,0x186ec);else if(AT(s8,p,0x186f4)==room)seg=AT(u32,p,0x18700);if(!seg)return;

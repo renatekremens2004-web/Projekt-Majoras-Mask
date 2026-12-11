@@ -7,11 +7,12 @@ from install import *
 from original_room import write_matrix
 from serial_geometry import bake as bake_serial,collision_faces
 from helpers import batches,tri_bits
+from organic_profiles import oval, RING_SIZE
 from mouth import restore
 from quest_dialogue import text_body
 from build import object_text
 P=Path(sys.argv[3]);baseData=Path(sys.argv[1]).read_bytes();assert hashlib.sha256(baseData).hexdigest()=='1b6d862f1cff61ab1ca6b6ae1e74c1a1d69cc7b31cfb1f157402f1b8f24d5e8b','Use the documented V10 baseline';b=Builder(baseData);mouthRoom=(P/'mouth-room.bin').read_bytes();mouthScene=(P/'mouth-scene.bin').read_bytes();source=(P/'oot-scene.bin').read_bytes();props=json.loads((P/'props-original.json').read_text());props.update(json.loads((P/'props.json').read_text()))
-allfaces=[];frames=[];bodies=[];propDL=[0]*7;rooms=[]
+allfaces=[];frames=[];bodies=[];caps=[];propDL=[0]*7;rooms=[]
 def corridor(room,idx):
  faces=[];tris=[]
  def quad(v,split=True):
@@ -22,48 +23,50 @@ def corridor(room,idx):
     for x in range(nx):
      for y in range(ny):quad([p(x/nx,y/ny),p((x+1)/nx,y/ny),p((x+1)/nx,(y+1)/ny),p(x/nx,(y+1)/ny)],False)
     return
-  v=[tuple(round(n) for n in p)for p in v];faces.append((0,[p[:3]for p in v]))
+  v=[tuple(round(n) for n in p)for p in v]
   a,b,c=v[:3];u=[b[j]-a[j]for j in range(3)];w=[c[j]-a[j]for j in range(3)];normal=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];axis=max(range(3),key=lambda j:abs(normal[j]));uv=(0,2)if axis==1 else(2,1)if axis==0 else(0,1)
-  tris.extend([[(*v[j][:3],0,*(v[j][3:5] if len(v[j])>=5 else (v[j][uv[0]]*14,v[j][uv[1]]*6)),*( (v[j][5],)*3 if len(v[j])>=6 else (200,)*3),255)for j in q]for q in((0,1,2),(0,2,3))])
- def tube(sections,rect_first=False):
-  def ring(q,kind):
-   z,y,w,h=q
-   if z==430:base=[(-60,y,z),(-80,y+20,z),(-80,y+120,z),(-40,y+160,z),(40,y+160,z),(80,y+120,z),(80,y+20,z),(60,y,z)]
-   elif abs(w-40.32)<.01 and h==112:
-    base=[(-30.24,y,z),(-40.32,y+14,z),(-40.32,y+84,z),(-20.16,y+112,z),(20.16,y+112,z),(40.32,y+84,z),(40.32,y+14,z),(30.24,y,z)]
-   elif kind:
-    base=[(-w,y,z),(-w,y+h*.25,z),(-w,y+h*.75,z),(-w,y+h,z),(w,y+h,z),(w,y+h*.75,z),(w,y+h*.25,z),(w,y,z)]
+  for q in((0,1,2),(0,2,3)):
+   a,b,c=[v[j][:3]for j in q]
+   cross=[(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]),(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]),(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])]
+   if not any(cross):continue
+   faces.append((0,[a,b,c]))
+   tris.append([(*v[j][:3],0,*(v[j][3:5] if len(v[j])>=5 else (v[j][uv[0]]*14,v[j][uv[1]]*6)),*((v[j][5],)*3 if len(v[j])>=6 else (200,)*3),255)for j in q])
+ def tube(sections):
+  def ring(q):
+   z,y,rx,ry,kind=q
+   if kind=='mouth':
+    corners=[(-60,y),(-80,y+20),(-80,y+120),(-40,y+160),(40,y+160),(80,y+120),(80,y+20),(60,y)]
+   elif kind=='native':
+    corners=[(-30.24,y),(-40.32,y+14),(-40.32,y+84),(-20.16,y+112),(20.16,y+112),(40.32,y+84),(40.32,y+14),(30.24,y)]
    else:
-    base=[(-w*.75,y,z),(-w,y+h*.125,z),(-w,y+h*.75,z),(-w*.5,y+h,z),(w*.5,y+h,z),(w,y+h*.75,z),(w,y+h*.125,z),(w*.75,y,z)]
-   out=[]
-   for a,b in zip(base,base[1:]+base[:1]):out.extend([a,tuple((x+xx)/2 for x,xx in zip(a,b))])
-   return out
+    return [(x,Y,z)for x,Y in oval(y,rx,ry)]
+   result=[]
+   for a,b in zip(corners,corners[1:]+corners[:1]):
+    result.extend([(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,z)for t in(0,.25,.5,.75)])
+   return result
   rings=[]
-  for n,(s,t)in enumerate(zip(sections,sections[1:])):
-   aa,bb=ring(s,rect_first and n<2),ring(t,rect_first and n<1)
-   # Smoothly blend the cross section, keeping exact supplied mouth boundary.
-   steps=max(2,round(abs(s[0]-t[0])/24))
+  for s,t in zip(sections,sections[1:]):
+   aa,bb=ring(s),ring(t)
+   steps=max(2,round(abs(s[0]-t[0])/20))
    for j in range(steps):
     f=j/steps;smooth=f*f*(3-2*f)
     rings.append([tuple(a[k]+(b[k]-a[k])*(f if k==2 else smooth)for k in range(3))for a,b in zip(aa,bb)])
-  rings.append(ring(sections[-1],False))
-  # Match the source doorway's unwrapped U coordinates; keep a single UV
-  # chart around the entire tube instead of switching projection on each quad.
+  rings.append(ring(sections[-1]))
   native_u=[1234,1326,1687,1897,2199,2409,2770,2862,3282]
-  u=[q for a,b in zip(native_u,native_u[1:]) for q in(a,(a+b)/2)]
+  u=[a+(b-a)*t for a,b in zip(native_u,native_u[1:]) for t in(0,.25,.5,.75)]+[native_u[-1]]
   end_z=sections[-1][0]
   def textured(p,j):
    shade=174+(200-174)*min(1,max(0,(430-p[2])/110)) if idx==0 and sections[0][0]==430 else 200
-   return (*p,u[j] if j<16 else native_u[-1],751+(p[2]-end_z)*6,shade)
+   return (*p,u[j],751+(p[2]-end_z)*6,shade)
   for aa,bb in zip(rings,rings[1:]):
-   for j in range(16):quad([textured(aa[j],j),textured(bb[j],j),textured(bb[(j+1)%16],j+1),textured(aa[(j+1)%16],j+1)])
+   for j in range(RING_SIZE):quad([textured(aa[j],j),textured(bb[j],j),textured(bb[(j+1)%RING_SIZE],j+1),textured(aa[(j+1)%RING_SIZE],j+1)])
  def neck(k):
   z=-600*k;y=-320-40*k
-  tube([(z-250,y,42,82),(z-325,y,42,82),(z-365,y+8,28,72),(z-415,y+18,28,84),(z-470,y+18,40.32,112)],True)
+  tube([(z-250,y,50,60,'oval'),(z-325,y,50,60,'oval'),(z-365,y+8,38,58,'oval'),(z-415,y+18,38,58,'oval'),(z-470.4,y+18,40,60,'native')])
  if idx<2:neck(idx)
  if idx>0:neck(idx-1)
  if idx==0:
-  tube([(430,-200,60,160),(300,-230,46,100),(200,-262,30,64),(129.6,-262,40.32,112)])
+  tube([(430,-200,80,80,'mouth'),(330,-226,58,66,'oval'),(220,-254,46,62,'oval'),(129.6,-262,40,60,'native')])
   dl,mf=restore(room,mouthRoom,mouthScene);faces.extend(mf)
  else:dl=0
  calls=[(0xda380003,segment_ptr(3,append(room,write_matrix([[int(i==j)for j in range(4)]for i in range(4)]),16)))]
@@ -73,9 +76,22 @@ def corridor(room,idx):
   for i in range(0,len(tt),2):calls.append((0x06000000|tri_bits(*tt[i]),tri_bits(*tt[i+1]))if i+1<len(tt)else(0x05000000|tri_bits(*tt[i]),0))
  if dl:calls.extend([(0xe7000000,0),(0xe3000a01,0x00100000),(0xde000000,dl)])
  calls.append((0xdf000000,0));return segment_ptr(3,append(room,b''.join(struct.pack('>2I',*v)for v in calls),8)),faces
+def valve(room,k):
+ floor=-311.72-40*k;z=-370-600*k;profile=oval(floor,38,58)
+ centre=(0,round(floor+49),z-6,0,500,450,150,150,150,255)
+ points=[(round(x),round(y),z,0,round((x+50)*10),round((y-floor)*8),200,200,200,255)for x,y in profile]
+ triangles=[[centre,a,b]for a,b in zip(points,points[1:]+points[:1])]
+ calls=[(0xe7000000,0),(0xda380003,segment_ptr(3,append(room,write_matrix([[int(i==j)for j in range(4)]for i in range(4)]),16)))]
+ calls +=[struct.unpack_from('>2I',room,at)for at in range(0x6e0,0x790,8)if room[at]!=0xfa]
+ calls.extend([(0xd9000000,0x00a00005),(0xe3000a01,0),(0xfc119623,0xff2fffff),(0xe200001c,0x005049d8)])
+ for vv,tt in batches(triangles):
+  address=segment_ptr(3,append(room,b''.join(struct.pack('>3hH2h4B',*v)for v in vv),16));calls.append((0x01000000|(len(vv)<<12)|(len(vv)<<1),address))
+  for i in range(0,len(tt),2):calls.append((0x06000000|tri_bits(*tt[i]),tri_bits(*tt[i+1]))if i+1<len(tt)else(0x05000000|tri_bits(*tt[i]),0))
+ calls.append((0xdf000000,0));return segment_ptr(3,append(room,b''.join(struct.pack('>2I',*v)for v in calls),8))
 for idx in range(3):
  room=bytearray((P/'oot-room9.bin').read_bytes());root,poses,stats=bake_serial(room,idx);frames.extend(poses);allfaces.extend(collision_faces(source,idx));print('original room',idx,stats['triangles'],'rear faces',stats['rearTriangles'])
  dl,faces=corridor(room,idx);allfaces.extend(faces)
+ caps.extend([valve(room,k)if idx in(k,k+1)else 0 for k in range(2)])
  skin=segment_ptr(3,append(room,struct.pack('>8I',0xdb060034,0,0xde000000,root,0xdb060034,0,0xdf000000,0),8));bodies.append(skin)
  dl=segment_ptr(3,append(room,struct.pack('>6I',0xde000000,skin,0xde000000,dl,0xdf000000,0),8))
  names=[('raab',0),('squid',1),('tv',4)]if idx==0 else [('skeleton',2),('woody',5)]if idx==1 else[('bones',3)]
@@ -124,7 +140,7 @@ for off,opcode,which in ((0xb2c74,0x3c070000,0),(0xb2ca0,0x24e70000,0),(0xb2c98,
 bankout=out
 seq=(P/'music/Bull-Worm-MM.aseq').read_bytes();place(b,1587,seq+bytes(-len(seq)%16),grow=False,compress=False);musicRom=b.r.entries[1587][2]
 ent=0x109b20+0x31*32;vstart,vend,base,end,_,prof,_,_=struct.unpack_from('>8I',b.code,ent);raw=bytes(b.r.read(1583));oldinfo=16+struct.unpack_from('>h',raw,18)[0];script=raw[oldinfo+80:oldinfo+90]
-code,sym=object_text(P/'actor.o');ts=(160+len(code)+15)&~15;data=bytearray(ts);data[160:160+len(code)]=code;profile=append(data,raw[prof-base:prof-base+32],16);info=append(data,struct.pack('>55I',*frames,*propDL)+script+bytes(2)+struct.pack('>2I2H',musicRom,len(seq),*(n&255 for n in ids))+struct.pack('>3I',*bodies),16)
+code,sym=object_text(P/'actor.o');ts=(160+len(code)+15)&~15;data=bytearray(ts);data[160:160+len(code)]=code;profile=append(data,raw[prof-base:prof-base+32],16);info=append(data,struct.pack('>55I',*frames,*propDL)+script+bytes(2)+struct.pack('>2I2H',musicRom,len(seq),*(n&255 for n in ids))+struct.pack('>3I',*bodies)+struct.pack('>6I',*caps),16)
 for j,name in enumerate(('init','destroy','update','draw')):
  origin=j*40;distance=(160+sym[name]-origin-24)//4;imm=info-origin-16;struct.pack_into('>10I',data,origin,0x27bdffe0,0xafbf001c,0x04110001,0,0x27e60000|(imm&65535),0x04110000|(distance&65535),0,0x8fbf001c,0x03e00008,0x27bd0020)
 struct.pack_into('>I4I',data,profile+12,0x164,*(base+j*40 for j in range(4)));data.extend(bytes(-len(data)%16));ft=struct.pack('>9I',ts,len(data)-ts,0,0,4,*[0x82000000|(profile-ts+j)for j in(16,20,24,28)]);ft+=bytes(-(len(ft)+4)%16);data.extend(ft+struct.pack('>I',len(ft)+4));vr=place(b,1583,data);struct.pack_into('>8I',b.code,ent,*vr,base,base+len(data),0,base+profile,0,0)

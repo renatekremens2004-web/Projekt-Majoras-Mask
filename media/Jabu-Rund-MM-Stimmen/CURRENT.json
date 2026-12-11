@@ -1,0 +1,11 @@
+{
+  "activeRelease": "README.md",
+  "activeMusic": "Bull-Worm-MM-Neue-Stimmen-Spielaufnahme.mp3",
+  "MMsamplesOnly": true,
+  "DSsamplesAllowed": false,
+  "nativeMIDIBankAdded": false,
+  "enginePlayback": "Rendered 32000 Hz ADPCM loop, one streamed voice",
+  "knownJabuGraphicsCornerIssue": true,
+  "graphicsFullyFixed": false,
+  "ROM_SHA256": "027cf82cef6e5f031221890d09038f6fdbe39f4a89abef767aab217f5ce74b37"
+}

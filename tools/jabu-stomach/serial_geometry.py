@@ -15,15 +15,7 @@ def clip(poly,axis,bound,sign):
    t=da/(da-db);out.append(a+(b-a)*t)
  return out
 
-def subtract_door(poly):
- # Native rear aperture, rectangular and low enough to read as a stomach valve.
- remaining=poly;outside=[]
- for axis,bound,sign in[(0,-42,1),(0,42,-1),(1,-321,1),(1,-238,-1)]:
-  if not remaining:break
-  other=clip(remaining,axis,bound,-sign)
-  if len(other)>2:outside.append(other)
-  remaining=clip(remaining,axis,bound,sign)
- return outside
+from organic_profiles import subtract_aperture as subtract_door, aperture_distance
 
 def bake(room,index):
  _,_,shape=get_command(room,0,0xa);entries=unpack_from('>I',room,shape+4)[0]&0xffffff;root=unpack_from('>I',room,entries)[0]
@@ -40,7 +32,7 @@ def bake(room,index):
    emit_triangle((a,mid,c),depth+1);emit_triangle((mid,b,c),depth+1);return
   vv=[]
   for xyz,uv,col in v:
-   x,y,z=point(*xyz);pos=(round(x*.72),-320 if y< -310 else y,round(z*.72))
+   x,y,z=point(*xyz);pos=(round(x*.72),-320 if abs(y+320)<=1 else y,round(z*.72))
    near=[q for q in welded if sum((a-b)**2 for a,b in zip(pos,q))<=3]
    if near:pos=min(near,key=lambda q:sum((a-b)**2 for a,b in zip(pos,q)))
    else:welded.append(pos)
@@ -103,7 +95,7 @@ def bake(room,index):
   front=float(np.clip((129.6-lz)/60,0,1))
   if index<2 and lz<-235:
    # Distance outside the rectangular opening; all clipped opening edges stay put.
-   aperture=max(abs(x)-42,ly+238,0)
+   aperture=aperture_distance(x,ly)
    front*=float(np.clip(aperture/30,0,1))
   return height*front
  animated=bytearray();relocate={};static_bytes=0

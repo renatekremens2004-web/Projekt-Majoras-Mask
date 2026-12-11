@@ -1,0 +1,149 @@
+{
+  "measurement": "Per-part presence-band RMS versus the other isolated stems, 50 ms windows; diagnostic of masking, not a listening verdict",
+  "versions": {
+    "v8": {
+      "0": {
+        "presenceBandHz": [
+          600,
+          1400
+        ],
+        "activeWindows": 133,
+        "medianOwnToOtherEnergy_dB": 7.34,
+        "p10_dB": -2.36,
+        "peak": 1.145
+      },
+      "1": {
+        "presenceBandHz": [
+          1600,
+          3700
+        ],
+        "activeWindows": 324,
+        "medianOwnToOtherEnergy_dB": -3.47,
+        "p10_dB": -7.79,
+        "peak": 0.859
+      },
+      "2": {
+        "presenceBandHz": [
+          3200,
+          6500
+        ],
+        "activeWindows": 62,
+        "medianOwnToOtherEnergy_dB": -1.94,
+        "p10_dB": -10.88,
+        "peak": 1.194
+      },
+      "4": {
+        "presenceBandHz": [
+          850,
+          1900
+        ],
+        "activeWindows": 126,
+        "medianOwnToOtherEnergy_dB": -1.13,
+        "p10_dB": -7.75,
+        "peak": 0.637
+      },
+      "5": {
+        "presenceBandHz": [
+          1500,
+          3300
+        ],
+        "activeWindows": 174,
+        "medianOwnToOtherEnergy_dB": 1.83,
+        "p10_dB": -3.66,
+        "peak": 0.844
+      },
+      "6": {
+        "presenceBandHz": [
+          3500,
+          8000
+        ],
+        "activeWindows": 54,
+        "medianOwnToOtherEnergy_dB": -6.33,
+        "p10_dB": -13.63,
+        "peak": 0.639
+      },
+      "7": {
+        "presenceBandHz": [
+          80,
+          1400
+        ],
+        "activeWindows": 395,
+        "medianOwnToOtherEnergy_dB": -1.49,
+        "p10_dB": -6.29,
+        "peak": 0.614
+      }
+    },
+    "v9": {
+      "0": {
+        "presenceBandHz": [
+          600,
+          1400
+        ],
+        "activeWindows": 371,
+        "medianOwnToOtherEnergy_dB": -0.1,
+        "p10_dB": -4.16,
+        "peak": 0.693
+      },
+      "1": {
+        "presenceBandHz": [
+          1600,
+          3700
+        ],
+        "activeWindows": 310,
+        "medianOwnToOtherEnergy_dB": 0.55,
+        "p10_dB": -5.36,
+        "peak": 1.857
+      },
+      "2": {
+        "presenceBandHz": [
+          3200,
+          6500
+        ],
+        "activeWindows": 270,
+        "medianOwnToOtherEnergy_dB": -0.81,
+        "p10_dB": -7.88,
+        "peak": 1.365
+      },
+      "4": {
+        "presenceBandHz": [
+          850,
+          1900
+        ],
+        "activeWindows": 125,
+        "medianOwnToOtherEnergy_dB": -2.11,
+        "p10_dB": -7.96,
+        "peak": 1.005
+      },
+      "5": {
+        "presenceBandHz": [
+          1500,
+          3300
+        ],
+        "activeWindows": 97,
+        "medianOwnToOtherEnergy_dB": -2.91,
+        "p10_dB": -8.17,
+        "peak": 1.087
+      },
+      "6": {
+        "presenceBandHz": [
+          3500,
+          8000
+        ],
+        "activeWindows": 88,
+        "medianOwnToOtherEnergy_dB": -2.96,
+        "p10_dB": -9.98,
+        "peak": 1.211
+      },
+      "7": {
+        "presenceBandHz": [
+          80,
+          1400
+        ],
+        "activeWindows": 389,
+        "medianOwnToOtherEnergy_dB": -0.65,
+        "p10_dB": -8.03,
+        "peak": 0.877
+      }
+    }
+  }
+}
