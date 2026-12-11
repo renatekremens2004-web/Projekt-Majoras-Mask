@@ -1,0 +1,521 @@
+{
+  "baseSHA256": "027cf82cef6e5f031221890d09038f6fdbe39f4a89abef767aab217f5ce74b37",
+  "romSHA256": "37ecb43691755076e3a514b9785b77e52fc5d0a744733d67fa0f8c5173c82c79",
+  "actor": 66,
+  "actorSlot": 1572,
+  "overlayBytes": 1760,
+  "lighting": {
+    "vertices": 756,
+    "triangles": 565,
+    "weldedNormalGroups": 323,
+    "nativeLightingEnabled": true,
+    "positionUVPaletteAndTopologyUnchanged": true
+  },
+  "placements": [
+    {
+      "name": "Woodfall",
+      "scene": 27,
+      "sceneSlot": 1229,
+      "room": 2,
+      "roomSlot": 1232,
+      "position": [
+        -35,
+        -1185,
+        2280
+      ],
+      "text": "This water is pissing me off.",
+      "textId": 12224,
+      "addedRoomBytes": 37776,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Snowhead",
+      "scene": 33,
+      "sceneSlot": 1262,
+      "room": 0,
+      "roomSlot": 1263,
+      "position": [
+        -35,
+        0,
+        1890
+      ],
+      "text": "This ice is pissing me off.",
+      "textId": 12225,
+      "addedRoomBytes": 37680,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Great-Bay",
+      "scene": 73,
+      "sceneSlot": 1390,
+      "room": 13,
+      "roomSlot": 1404,
+      "position": [
+        180,
+        -210,
+        2530
+      ],
+      "text": "This water is pissing me off.",
+      "textId": 12226,
+      "addedRoomBytes": 37664,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Stone-Tower",
+      "scene": 22,
+      "sceneSlot": 1196,
+      "room": 0,
+      "roomSlot": 1197,
+      "position": [
+        -32,
+        90,
+        600
+      ],
+      "text": "This stone face is pissing me off.",
+      "textId": 12227,
+      "addedRoomBytes": 37584,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Stone-Tower-Inverted",
+      "scene": 24,
+      "sceneSlot": 1211,
+      "room": 0,
+      "roomSlot": 1212,
+      "position": [
+        -32,
+        -90,
+        600
+      ],
+      "text": "This ceiling is pissing me off.",
+      "textId": 12228,
+      "addedRoomBytes": 37536,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Beneath-the-Well",
+      "scene": 75,
+      "sceneSlot": 1409,
+      "room": 0,
+      "roomSlot": 1410,
+      "position": [
+        -40,
+        0,
+        100
+      ],
+      "text": "Those mummies are pissing me off.",
+      "textId": 12229,
+      "addedRoomBytes": 37440,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Swamp-Spider-House",
+      "scene": 39,
+      "sceneSlot": 1305,
+      "room": 0,
+      "roomSlot": 1306,
+      "position": [
+        120,
+        120,
+        190
+      ],
+      "text": "Those spiders are pissing me off.",
+      "textId": 12230,
+      "addedRoomBytes": 37344,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Oceanside-Spider-House",
+      "scene": 40,
+      "sceneSlot": 1312,
+      "room": 0,
+      "roomSlot": 1313,
+      "position": [
+        90,
+        540,
+        470
+      ],
+      "text": "Those spiderwebs are pissing me off.",
+      "textId": 12231,
+      "addedRoomBytes": 37520,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Secret-Shrine",
+      "scene": 96,
+      "sceneSlot": 1480,
+      "room": 0,
+      "roomSlot": 1481,
+      "position": [
+        100,
+        0,
+        1320
+      ],
+      "text": "Those ghosts are pissing me off.",
+      "textId": 12232,
+      "addedRoomBytes": 37792,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Moon",
+      "scene": 103,
+      "sceneSlot": 1521,
+      "room": 0,
+      "roomSlot": 1522,
+      "position": [
+        -550,
+        -95,
+        -450
+      ],
+      "text": "This tree is pissing me off!",
+      "textId": 12233,
+      "addedRoomBytes": 37616,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Pirates-Fortress",
+      "scene": 20,
+      "sceneSlot": 1192,
+      "room": 0,
+      "roomSlot": 1193,
+      "position": [
+        650,
+        -140,
+        -1000
+      ],
+      "text": "Those pirates are pissing me off.",
+      "textId": 12234,
+      "addedRoomBytes": 38864,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 3
+    }
+  ],
+  "oldDMAUnchangedOutsideWhitelist": true,
+  "allowedChangedDMA": [
+    2,
+    41,
+    46,
+    49,
+    1192,
+    1193,
+    1196,
+    1197,
+    1211,
+    1212,
+    1229,
+    1232,
+    1262,
+    1263,
+    1305,
+    1306,
+    1312,
+    1313,
+    1390,
+    1404,
+    1409,
+    1410,
+    1480,
+    1481,
+    1521,
+    1522,
+    1572
+  ],
+  "existingMessagesIdentical": 4699,
+  "newMessages": 11,
+  "all141GuidePagesIdentical": true,
+  "nativeAudioDataAndPreviousQuestOverlaysIdentical": true,
+  "onlyAllowedCoreInstructionsChanged": true,
+  "noSaveFlagsWritten": true,
+  "patchFullyAppliedAndByteCompared": true,
+  "sourcePAL11SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "patchSHA256": "620724532bd17a92d8272320f7bcca5b808ae629609a92a90268a54fb19686ff",
+  "patchBytes": 48178909,
+  "romBytes": 134217728,
+  "nativeTests": [
+    {
+      "name": "Woodfall",
+      "label": "Daemmerwald-Tempel",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 0,
+        "seen": 1,
+        "talkSeen": 12224,
+        "minFree": 1092672,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183
+      },
+      "testDay": 1,
+      "initialClock": 32768
+    },
+    {
+      "name": "Snowhead",
+      "label": "Pic-Hibernia-Tempel",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 1,
+        "seen": 1,
+        "talkSeen": 12225,
+        "minFree": 984544,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183
+      },
+      "testDay": 1,
+      "initialClock": 32768
+    },
+    {
+      "name": "Great-Bay",
+      "label": "Schaedelbucht-Tempel",
+      "startInNativeClip": 10.46,
+      "duration": 11.63,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 2,
+        "seen": 1,
+        "talkSeen": 12226,
+        "minFree": 970864,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 603
+      },
+      "testDay": 1,
+      "initialClock": 32768
+    },
+    {
+      "name": "Stone-Tower",
+      "label": "Felsenturm-Tempel",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 3,
+        "seen": 1,
+        "talkSeen": 12227,
+        "minFree": 1042656,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183
+      },
+      "testDay": 1,
+      "initialClock": 32768
+    },
+    {
+      "name": "Stone-Tower-Inverted",
+      "label": "Felsenturm - umgedreht",
+      "startInNativeClip": 3.26,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 4,
+        "seen": 1,
+        "talkSeen": 12228,
+        "minFree": 1090672,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 243
+      },
+      "testDay": 1,
+      "initialClock": 32768
+    },
+    {
+      "name": "Beneath-the-Well",
+      "label": "Brunnen",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 5,
+        "seen": 1,
+        "talkSeen": 12229,
+        "minFree": 1191584,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183
+      },
+      "testDay": 1,
+      "initialClock": 32768
+    },
+    {
+      "name": "Swamp-Spider-House",
+      "label": "Spinnenhaus im Sumpf",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 6,
+        "seen": 1,
+        "talkSeen": 12230,
+        "minFree": 990992,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183
+      },
+      "testDay": 1,
+      "initialClock": 32768
+    },
+    {
+      "name": "Oceanside-Spider-House",
+      "label": "Spinnenhaus an der Kueste",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 7,
+        "seen": 1,
+        "talkSeen": 12231,
+        "minFree": 1136320,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183
+      },
+      "testDay": 1,
+      "initialClock": 32768
+    },
+    {
+      "name": "Secret-Shrine",
+      "label": "Geheimer Schrein",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 8,
+        "seen": 1,
+        "talkSeen": 12232,
+        "minFree": 1198112,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183
+      },
+      "testDay": 1,
+      "initialClock": 32768
+    },
+    {
+      "name": "Moon",
+      "label": "Mondwiese",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 9,
+        "seen": 1,
+        "talkSeen": 12233,
+        "minFree": 1224608,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183
+      },
+      "testDay": 1,
+      "initialClock": 32768
+    },
+    {
+      "name": "Pirates-Fortress",
+      "label": "Piratenfestung",
+      "startInNativeClip": 9.26,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 10,
+        "seen": 1,
+        "talkSeen": 12234,
+        "minFree": 1110384,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 543
+      },
+      "testDay": 1,
+      "initialClock": 32768
+    },
+    {
+      "name": "Pirates-Fortress-Nacht",
+      "label": "Piratenfestung - Nacht, Tag 2",
+      "startInNativeClip": 9.26,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 10,
+        "seen": 1,
+        "talkSeen": 12234,
+        "minFree": 1110384,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 543
+      },
+      "testDay": 2,
+      "initialClock": 53248
+    }
+  ],
+  "uniquePlacementIndicesTested": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "capturedScenes": 12,
+  "nativeTestsAllElevenTalkable": true,
+  "lowestFreeBytes": 970864,
+  "nightLightingComparison": {
+    "sameCameraYellowSurfacePixels": 4365,
+    "dayMedianRG": 141.0,
+    "nightMedianRG": 102.5,
+    "nightToDayRatio": 0.7269503546099291
+  },
+  "allTenPreviousLitRoomAssetsIdenticalAfterPiratesAddition": true,
+  "piratesAllThreeActorListsPresent": true,
+  "audioGainProcessing": "none; native game audio, AAC encode only",
+  "clipEditing": "continuous single encounters; cuts only between different captures; location labels added"
+}

@@ -1,0 +1,218 @@
+[
+  {
+    "name": "Woodfall",
+    "label": "Daemmerwald-Tempel",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 0,
+      "seen": 1,
+      "talkSeen": 12224,
+      "minFree": 1092672,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183
+    },
+    "testDay": 1,
+    "initialClock": 32768
+  },
+  {
+    "name": "Snowhead",
+    "label": "Pic-Hibernia-Tempel",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 1,
+      "seen": 1,
+      "talkSeen": 12225,
+      "minFree": 984544,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183
+    },
+    "testDay": 1,
+    "initialClock": 32768
+  },
+  {
+    "name": "Great-Bay",
+    "label": "Schaedelbucht-Tempel",
+    "startInNativeClip": 10.46,
+    "duration": 11.63,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 2,
+      "seen": 1,
+      "talkSeen": 12226,
+      "minFree": 970864,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 603
+    },
+    "testDay": 1,
+    "initialClock": 32768
+  },
+  {
+    "name": "Stone-Tower",
+    "label": "Felsenturm-Tempel",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 3,
+      "seen": 1,
+      "talkSeen": 12227,
+      "minFree": 1042656,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183
+    },
+    "testDay": 1,
+    "initialClock": 32768
+  },
+  {
+    "name": "Stone-Tower-Inverted",
+    "label": "Felsenturm - umgedreht",
+    "startInNativeClip": 3.26,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 4,
+      "seen": 1,
+      "talkSeen": 12228,
+      "minFree": 1090672,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 243
+    },
+    "testDay": 1,
+    "initialClock": 32768
+  },
+  {
+    "name": "Beneath-the-Well",
+    "label": "Brunnen",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 5,
+      "seen": 1,
+      "talkSeen": 12229,
+      "minFree": 1191584,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183
+    },
+    "testDay": 1,
+    "initialClock": 32768
+  },
+  {
+    "name": "Swamp-Spider-House",
+    "label": "Spinnenhaus im Sumpf",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 6,
+      "seen": 1,
+      "talkSeen": 12230,
+      "minFree": 990992,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183
+    },
+    "testDay": 1,
+    "initialClock": 32768
+  },
+  {
+    "name": "Oceanside-Spider-House",
+    "label": "Spinnenhaus an der Kueste",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 7,
+      "seen": 1,
+      "talkSeen": 12231,
+      "minFree": 1136320,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183
+    },
+    "testDay": 1,
+    "initialClock": 32768
+  },
+  {
+    "name": "Secret-Shrine",
+    "label": "Geheimer Schrein",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 8,
+      "seen": 1,
+      "talkSeen": 12232,
+      "minFree": 1198112,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183
+    },
+    "testDay": 1,
+    "initialClock": 32768
+  },
+  {
+    "name": "Moon",
+    "label": "Mondwiese",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 9,
+      "seen": 1,
+      "talkSeen": 12233,
+      "minFree": 1224608,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183
+    },
+    "testDay": 1,
+    "initialClock": 32768
+  },
+  {
+    "name": "Pirates-Fortress",
+    "label": "Piratenfestung",
+    "startInNativeClip": 9.26,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 10,
+      "seen": 1,
+      "talkSeen": 12234,
+      "minFree": 1110384,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 543
+    },
+    "testDay": 1,
+    "initialClock": 32768
+  },
+  {
+    "name": "Pirates-Fortress-Nacht",
+    "label": "Piratenfestung - Nacht, Tag 2",
+    "startInNativeClip": 9.26,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 10,
+      "seen": 1,
+      "talkSeen": 12234,
+      "minFree": 1110384,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 543
+    },
+    "testDay": 2,
+    "initialClock": 53248
+  }
+]

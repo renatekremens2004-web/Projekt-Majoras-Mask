@@ -1,13 +1,15 @@
-"""Add the supplied OoT Starwalker guest to ten native PAL rooms.
+"""Add the supplied OoT Starwalker guest to eleven native PAL rooms.
 No scene collision, puzzles, objects, rewards or save bits are replaced.
 """
 from pathlib import Path
 from struct import pack,pack_into,unpack_from,iter_unpack
 import sys,json,math,hashlib,subprocess
 HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+from lighting import lit_source
 sys.path[:0]=[str(HERE.parent/'layton'),str(HERE.parent/'jabu-stomach')]
 from reader import place
-from install import Builder,append,get_command,add_dma,write_scene,write_core_and_bank,object_text,romio
+from install import Builder,append,get_command,add_dma,write_scene,write_core_and_bank,object_text,romio,headers
 ACTOR=0x42
 # name, scene, room, xyz, heading in degrees, concrete complaint
 PLACES=[
@@ -21,6 +23,7 @@ PLACES=[
  ('Oceanside-Spider-House',0x28,0,(90,540,470),0,'Those spiderwebs are pissing me off.'),
  ('Secret-Shrine',0x60,0,(100,0,1320),0,'Those ghosts are pissing me off.'),
  ('Moon',0x67,0,(-550,-95,-450),0,'This tree is pissing me off!'),
+ ('Pirates-Fortress',0x14,0,(650,-140,-1000),0,'Those pirates are pissing me off.'),
 ]
 def compile_c(source,obj,includes=[]):
  subprocess.run(['/tmp/brundle-zig/ziglang/zig','-cc1','-triple','mips-unknown-unknown','-target-cpu','mips2','-target-abi','o32','-mfloat-abi','hard','-target-feature','-soft-float','-target-feature','+noabicalls','-mrelocation-model','static','-emit-obj','-O2','-ffreestanding','-fno-jump-tables',*sum((['-I'+str(p)]for p in includes),[]),'-o',str(obj),'-x','c',str(source)],check=True,env=__import__('os').environ|{'ZIG_GLOBAL_CACHE_DIR':'/tmp/zig-global'})
@@ -60,7 +63,7 @@ def asset(room,obj):
  rig=append(room,matrices,16)
  return 0x03000000|display,rig,{'modelBytes':sum(sh[i][5]for i in bases),'matrixLoads':loads,'idleFrames':32,'rigBytes':len(matrices)}
 def messages(b):
- bank,table=b.r.read(41),b.r.read(46);used={unpack_from('>H',table,a)[0]for a in range(0,len(table),8)};ids=[n for n in range(0x2fc0,0x3000)if n not in used][:10];assert len(ids)==10
+ bank,table=b.r.read(41),b.r.read(46);used={unpack_from('>H',table,a)[0]for a in range(0,len(table),8)};ids=[n for n in range(0x2fc0,0x3000)if n not in used][:len(PLACES)];assert len(ids)==len(PLACES)
  output,index=bytearray(),bytearray();header=None
  for at in range(0,len(table)-8,8):
   tid,kind,start,end=unpack_from('>HHI4xI',table,at);old=bank[start&0xffffff:end&0xffffff]
@@ -79,19 +82,32 @@ def messages(b):
 
 def main():
  src,out=map(Path,sys.argv[1:]);out.mkdir(parents=True,exist_ok=True)
- wrapper=out/'model.c';wrapper.write_text('#define F3DEX_GBI\n#define F3DEX_GBI_2\n#define _LANGUAGE_C\ntypedef unsigned long long u64;typedef unsigned int u32;typedef unsigned short u16;typedef short s16;\n#include "PR/gbi.h"\n#include "'+str(HERE/'model.inc.c')+'"\n')
+ lit,lighting=lit_source((HERE/'model.inc.c').read_text());(out/'lit-model.inc.c').write_text(lit)
+ wrapper=out/'model.c';wrapper.write_text('#define F3DEX_GBI\n#define F3DEX_GBI_2\n#define _LANGUAGE_C\ntypedef unsigned long long u64;typedef unsigned int u32;typedef unsigned short u16;typedef short s16;\n#include "PR/gbi.h"\n#include "'+str(out.resolve()/'lit-model.inc.c')+'"\n')
  compile_c(wrapper,out/'model.o',[Path('/tmp/brundle-mm-ref/include')]);compile_c(HERE/'actor.c',out/'actor.o')
  b=Builder(src.read_bytes());before=hashlib.sha256(b.source).hexdigest();assert before=='027cf82cef6e5f031221890d09038f6fdbe39f4a89abef767aab217f5ce74b37'
  ids,bank=messages(b);configs=[];report=[]
  for idx,(name,ident,roomid,xyz,yaw,line)in enumerate(PLACES):
   ss,se=unpack_from('>II',b.code,0x11e980+ident*16);slot=next(i for i,e in enumerate(b.r.entries)if e[0]==ss);scene=bytearray(b.r.read(slot));_,n,rp=get_command(scene,0,4);rs,re=unpack_from('>II',scene,rp+roomid*8);rslot=next(i for i,e in enumerate(b.r.entries)if e[0]==rs);room=bytearray(b.r.read(rslot));original_size=len(room)
-  display,rig,stats=asset(room,out/'model.o');off,count,ptr=get_command(room,0,1);actors=room[ptr:ptr+count*16]
-  extra=pack('>H6hH',ACTOR,*xyz,7,(yaw<<7)|127,127,idx);ap=append(room,actors+extra,4);pack_into('>BB2xI',room,off,1,count+1,0x03000000|ap)
-  vr=place(b,rslot,room);pack_into('>II',scene,rp+roomid*8,*vr);sv=place(b,slot,scene);write_scene(b,ident,sv)
+  display,rig,stats=asset(room,out/'model.o')
+  extra=pack('>H6hH',ACTOR,*xyz,7,(yaw<<7)|127,127,idx);lists={}
+  for off,op,count,ptr in list(headers(room,3)):
+   if op!=1:continue
+   ptr&=0xffffff
+   if ptr not in lists:
+    actors=room[ptr:ptr+count*16];lists[ptr]=(append(room,actors+extra,4),count+1)
+   ap,ac=lists[ptr];pack_into('>BB2xI',room,off,1,ac,0x03000000|ap)
+  vr=place(b,rslot,room)
+  for off,op,count,ptr in headers(scene,2):
+   if op!=4:continue
+   for j in range(count):
+    p=(ptr&0xffffff)+j*8
+    if unpack_from('>2I',scene,p)==(rs,re):pack_into('>II',scene,p,*vr)
+  sv=place(b,slot,scene);write_scene(b,ident,sv);stats['actorListVariants']=len(lists)
   configs.append((display,rig,ids[idx],roomid));report.append({'name':name,'scene':ident,'sceneSlot':slot,'room':roomid,'roomSlot':rslot,'position':xyz,'text':line,'textId':ids[idx],'addedRoomBytes':len(room)-original_size,**stats})
  code,symbols=object_text(out/'actor.o');textend=(160+len(code)+15)&~15;data=bytearray(textend);data[160:160+len(code)]=code;profile=append(data,bytes(32),16)
  collider=bytearray(44);collider[:6]=bytes([0,0,0,0x39,0x20,1]);collider[0x1e]=1;pack_into('>3h',collider,32,12,40,0)
- info=append(data,pack('>I',10)+collider+bytes(160),16)
+ info=append(data,pack('>I',len(PLACES))+collider+bytes(len(PLACES)*16),16)
  for idx,(dl,rig,tid,room)in enumerate(configs):
   script=append(data,pack('>BH',14,tid)+bytes([12,18,16]),4);pack_into('>IIHHI',data,info+48+idx*16,dl,rig,tid,room,script-info)
  base=0x80d00000
@@ -103,5 +119,5 @@ def main():
  at=0x109b20+ACTOR*32;assert b.code[at:at+32]==bytes(32)
  newslot=1572;assert b.r.entries[newslot][2:]==(0xffffffff,0xffffffff);vr=place(b,newslot,data);pack_into('>8I',b.code,at,*vr,base,base+len(data),0,base+profile,0,0)
  write_core_and_bank(b,bank);romio.repair_checksum(b.r.data);(out/'final.z64').write_bytes(b.r.data)
- (out/'build.json').write_text(json.dumps({'baseSHA256':before,'romSHA256':hashlib.sha256(b.r.data).hexdigest(),'actor':ACTOR,'actorSlot':newslot,'overlayBytes':len(data),'placements':report},indent=2));print(json.dumps({'actorSlot':newslot,'overlayBytes':len(data),'placements':len(report),'out':str(out)},indent=2))
+ (out/'build.json').write_text(json.dumps({'baseSHA256':before,'romSHA256':hashlib.sha256(b.r.data).hexdigest(),'actor':ACTOR,'actorSlot':newslot,'overlayBytes':len(data),'lighting':lighting,'placements':report},indent=2));print(json.dumps({'actorSlot':newslot,'overlayBytes':len(data),'placements':len(report),'out':str(out)},indent=2))
 if __name__=='__main__':main()

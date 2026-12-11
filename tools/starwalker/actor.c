@@ -1,13 +1,13 @@
 /* Native PAL Rev.1 guest. No save flags, rewards or dungeon state writes. */
 #include "../doctor/runtime.h"
 typedef struct {u32 display,rig;u16 text,room;u32 script;} Placement;
-typedef struct {u32 count;u8 collider[44];Placement places[10];} Guest;
+typedef struct {u32 count;u8 collider[44];Placement places[];} Guest;
 typedef struct {u32 a,b;} Gfx;
 INLINE void emit(Gfx**p,u32 a,u32 b){(*p)->a=a;(*p)->b=b;++*p;}
 #define TALK 0x148
 #define TICK 0x14c
 #define COLL 0x150
-INLINE Placement* config(u8*a,Guest*i){int n=AT(u16,a,0x1c);return n<10?i->places+n:0;}
+INLINE Placement* config(u8*a,Guest*i){int n=AT(u16,a,0x1c);return n<i->count?i->places+n:0;}
 void init(u8*a,u8*p,Guest*i){
  Placement*c=config(a,i);if(!c){FN(void(*)(void*),0x800b670c)(a);return;}
  AT(int,a,TALK)=AT(int,a,TICK)=AT(int,a,0x1a0)=0;

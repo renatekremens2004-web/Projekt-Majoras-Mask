@@ -18,7 +18,7 @@ def texts(x):
   if tid==0xffff:break
   out[tid]=(kind,bank[p&0xffffff:q&0xffffff])
  return out
-old,new=texts(a),texts(b);assert all(new[k]==v for k,v in old.items());assert len(new)-len(old)==10
+old,new=texts(a),texts(b);assert all(new[k]==v for k,v in old.items());assert len(new)-len(old)==len(report['placements'])
 player=a.r.read(56);pages=[]
 for at in range(0,len(player)-24,4):
  n,_,_,cols,rows,_=struct.unpack_from('>6I',player,at)
@@ -30,4 +30,4 @@ for p,n in pages:assert a.r.data[p:p+n]==b.r.data[p:p+n]
 intervals=[(0x109b20+0x42*32,0x109b20+0x43*32)]+[(0x11e980+p['scene']*16,0x11e980+p['scene']*16+8)for p in report['placements']]+[(o,o+4)for o in(0xb2c74,0xb2ca0,0xb2c98,0xb2c9c)]
 assert len(a.code)==len(b.code)
 assert all(any(s<=i<e for s,e in intervals)for i,(x,y)in enumerate(zip(a.code,b.code))if x!=y)
-report.update({'oldDMAUnchangedOutsideWhitelist':True,'allowedChangedDMA':sorted(allowed),'existingMessagesIdentical':len(old),'newMessages':10,'all141GuidePagesIdentical':True,'nativeAudioDataAndPreviousQuestOverlaysIdentical':True,'onlyAllowedCoreInstructionsChanged':True,'noSaveFlagsWritten':True});Path(sys.argv[4]).write_text(json.dumps(report,indent=2));print({k:v for k,v in report.items()if k!='placements'})
+report.update({'oldDMAUnchangedOutsideWhitelist':True,'allowedChangedDMA':sorted(allowed),'existingMessagesIdentical':len(old),'newMessages':len(report['placements']),'all141GuidePagesIdentical':True,'nativeAudioDataAndPreviousQuestOverlaysIdentical':True,'onlyAllowedCoreInstructionsChanged':True,'noSaveFlagsWritten':True});Path(sys.argv[4]).write_text(json.dumps(report,indent=2));print({k:v for k,v in report.items()if k!='placements'})
