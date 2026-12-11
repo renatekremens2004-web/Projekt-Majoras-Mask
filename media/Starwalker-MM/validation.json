@@ -1,0 +1,332 @@
+{
+  "baseSHA256": "027cf82cef6e5f031221890d09038f6fdbe39f4a89abef767aab217f5ce74b37",
+  "romSHA256": "a798db8a22c4202f73806bd13f2c05471814e134bf14b04216af64c9382318c2",
+  "actor": 66,
+  "actorSlot": 1572,
+  "overlayBytes": 1712,
+  "placements": [
+    {
+      "name": "Woodfall",
+      "scene": 27,
+      "sceneSlot": 1229,
+      "room": 2,
+      "roomSlot": 1232,
+      "position": [
+        -35,
+        -1185,
+        2280
+      ],
+      "text": "This water is pissing me off.",
+      "textId": 12224,
+      "addedRoomBytes": 37776,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336
+    },
+    {
+      "name": "Snowhead",
+      "scene": 33,
+      "sceneSlot": 1262,
+      "room": 0,
+      "roomSlot": 1263,
+      "position": [
+        -35,
+        0,
+        1890
+      ],
+      "text": "This ice is pissing me off.",
+      "textId": 12225,
+      "addedRoomBytes": 37680,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336
+    },
+    {
+      "name": "Great-Bay",
+      "scene": 73,
+      "sceneSlot": 1390,
+      "room": 13,
+      "roomSlot": 1404,
+      "position": [
+        180,
+        -210,
+        2530
+      ],
+      "text": "This water is pissing me off.",
+      "textId": 12226,
+      "addedRoomBytes": 37664,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336
+    },
+    {
+      "name": "Stone-Tower",
+      "scene": 22,
+      "sceneSlot": 1196,
+      "room": 0,
+      "roomSlot": 1197,
+      "position": [
+        -32,
+        90,
+        600
+      ],
+      "text": "This stone face is pissing me off.",
+      "textId": 12227,
+      "addedRoomBytes": 37584,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336
+    },
+    {
+      "name": "Stone-Tower-Inverted",
+      "scene": 24,
+      "sceneSlot": 1211,
+      "room": 0,
+      "roomSlot": 1212,
+      "position": [
+        -32,
+        -90,
+        600
+      ],
+      "text": "This ceiling is pissing me off.",
+      "textId": 12228,
+      "addedRoomBytes": 37536,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336
+    },
+    {
+      "name": "Beneath-the-Well",
+      "scene": 75,
+      "sceneSlot": 1409,
+      "room": 0,
+      "roomSlot": 1410,
+      "position": [
+        -40,
+        0,
+        100
+      ],
+      "text": "Those mummies are pissing me off.",
+      "textId": 12229,
+      "addedRoomBytes": 37440,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336
+    },
+    {
+      "name": "Swamp-Spider-House",
+      "scene": 39,
+      "sceneSlot": 1305,
+      "room": 0,
+      "roomSlot": 1306,
+      "position": [
+        120,
+        120,
+        190
+      ],
+      "text": "Those spiders are pissing me off.",
+      "textId": 12230,
+      "addedRoomBytes": 37344,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336
+    },
+    {
+      "name": "Oceanside-Spider-House",
+      "scene": 40,
+      "sceneSlot": 1312,
+      "room": 0,
+      "roomSlot": 1313,
+      "position": [
+        90,
+        540,
+        470
+      ],
+      "text": "Those spiderwebs are pissing me off.",
+      "textId": 12231,
+      "addedRoomBytes": 37520,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336
+    },
+    {
+      "name": "Secret-Shrine",
+      "scene": 96,
+      "sceneSlot": 1480,
+      "room": 0,
+      "roomSlot": 1481,
+      "position": [
+        100,
+        0,
+        1320
+      ],
+      "text": "Those ghosts are pissing me off.",
+      "textId": 12232,
+      "addedRoomBytes": 37792,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336
+    },
+    {
+      "name": "Moon",
+      "scene": 103,
+      "sceneSlot": 1521,
+      "room": 0,
+      "roomSlot": 1522,
+      "position": [
+        -550,
+        -95,
+        -450
+      ],
+      "text": "This tree is pissing me off!",
+      "textId": 12233,
+      "addedRoomBytes": 37616,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336
+    }
+  ],
+  "oldDMAUnchangedOutsideWhitelist": true,
+  "allowedChangedDMA": [
+    2,
+    41,
+    46,
+    49,
+    1196,
+    1197,
+    1211,
+    1212,
+    1229,
+    1232,
+    1262,
+    1263,
+    1305,
+    1306,
+    1312,
+    1313,
+    1390,
+    1404,
+    1409,
+    1410,
+    1480,
+    1481,
+    1521,
+    1522,
+    1572
+  ],
+  "existingMessagesIdentical": 4699,
+  "newMessages": 10,
+  "all141GuidePagesIdentical": true,
+  "nativeAudioDataAndPreviousQuestOverlaysIdentical": true,
+  "onlyAllowedCoreInstructionsChanged": true,
+  "noSaveFlagsWritten": true,
+  "patchFullyAppliedAndByteCompared": true,
+  "sourcePAL11SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "patchSHA256": "19c86d50d4c1eefbf2efe5c9a0494fc0934bd4f611b82014df0086f564237e6f",
+  "patchBytes": 48174801,
+  "romBytes": 134217728,
+  "nativeTests": [
+    {
+      "name": "Beneath-the-Well",
+      "index": 5,
+      "seen": 1,
+      "talkSeen": 12229,
+      "minFree": 1191584,
+      "failedFrames": 0,
+      "stage": 2
+    },
+    {
+      "name": "Great-Bay",
+      "index": 2,
+      "seen": 1,
+      "talkSeen": 12226,
+      "minFree": 970864,
+      "failedFrames": 0,
+      "stage": 2
+    },
+    {
+      "name": "Moon",
+      "index": 9,
+      "seen": 1,
+      "talkSeen": 12233,
+      "minFree": 1224672,
+      "failedFrames": 0,
+      "stage": 2
+    },
+    {
+      "name": "Oceanside-Spider-House",
+      "index": 7,
+      "seen": 1,
+      "talkSeen": 12231,
+      "minFree": 1136384,
+      "failedFrames": 0,
+      "stage": 2
+    },
+    {
+      "name": "Secret-Shrine",
+      "index": 8,
+      "seen": 1,
+      "talkSeen": 12232,
+      "minFree": 1198176,
+      "failedFrames": 0,
+      "stage": 2
+    },
+    {
+      "name": "Snowhead",
+      "index": 1,
+      "seen": 1,
+      "talkSeen": 12225,
+      "minFree": 984544,
+      "failedFrames": 0,
+      "stage": 2
+    },
+    {
+      "name": "Stone-Tower",
+      "index": 3,
+      "seen": 1,
+      "talkSeen": 12227,
+      "minFree": 1042656,
+      "failedFrames": 0,
+      "stage": 2
+    },
+    {
+      "name": "Stone-Tower-Inverted",
+      "index": 4,
+      "seen": 1,
+      "talkSeen": 12228,
+      "minFree": 1090736,
+      "failedFrames": 0,
+      "stage": 2
+    },
+    {
+      "name": "Swamp-Spider-House",
+      "index": 6,
+      "seen": 1,
+      "talkSeen": 12230,
+      "minFree": 991056,
+      "failedFrames": 0,
+      "stage": 2
+    },
+    {
+      "name": "Woodfall",
+      "index": 0,
+      "seen": 1,
+      "talkSeen": 12224,
+      "minFree": 1092672,
+      "failedFrames": 0,
+      "stage": 2
+    }
+  ],
+  "nativeTestsAllTenTalkable": true,
+  "lowestFreeBytes": 970864
+}
