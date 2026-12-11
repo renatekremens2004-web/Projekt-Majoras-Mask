@@ -7,24 +7,26 @@ import sys,json,math,hashlib,subprocess
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from lighting import lit_source
+from object_budget import install as object_budget
 sys.path[:0]=[str(HERE.parent/'layton'),str(HERE.parent/'jabu-stomach')]
 from reader import place
 from install import Builder,append,get_command,add_dma,write_scene,write_core_and_bank,object_text,romio,headers
 ACTOR=0x42
 # name, scene, room, xyz, heading in degrees, concrete complaint
 PLACES=[
- ('Woodfall',0x1b,2,(-35,-1185,2280),0,'This water is pissing me off.'),
- ('Snowhead',0x21,0,(-35,0,1890),0,'This ice is pissing me off.'),
- ('Great-Bay',0x49,13,(180,-210,2530),0,'This water is pissing me off.'),
- ('Stone-Tower',0x16,0,(-32,90,600),0,'This stone face is pissing me off.'),
- ('Stone-Tower-Inverted',0x18,0,(-32,-90,600),0,'This ceiling is pissing me off.'),
- ('Beneath-the-Well',0x4b,0,(-40,0,100),0,'Those mummies are pissing me off.'),
- ('Swamp-Spider-House',0x27,0,(120,120,190),0,'Those spiders are pissing me off.'),
- ('Oceanside-Spider-House',0x28,0,(90,540,470),0,'Those spiderwebs are pissing me off.'),
- ('Secret-Shrine',0x60,0,(100,0,1320),0,'Those ghosts are pissing me off.'),
- ('Moon',0x67,0,(-550,-95,-450),0,'This tree is pissing me off!'),
- ('Pirates-Fortress',0x14,0,(650,-140,-1000),0,'Those pirates are pissing me off.'),
+ ('Woodfall',0x1b,3,(-1110,-1185,-780),0,'Those flesh eating plants are pissing me off.'),
+ ('Snowhead',0x21,4,(-610,600,50),0,'This wizard guy is pissing me off.'),
+ ('Great-Bay',0x49,0,(-560,105,90),0,'Those pipes are pissing me off.'),
+ ('Stone-Tower',0x16,7,(1150,-20,-2220),0,'Those mirrors are pissing me off.'),
+ ('Stone-Tower-Inverted',0x18,2,(-1540,-252,-1280),0,'Defying gravity is pissing me off.'),
+ ('Beneath-the-Well',0x4b,5,(-240,0,-2520),0,'Those mummies are pissing me off.'),
+ ('Swamp-Spider-House',0x27,2,(270,180,-1380),0,'Those spiders are pissing me off.'),
+ ('Oceanside-Spider-House',0x28,2,(-1080,180,-900),0,'Those spiderwebs are pissing me off.'),
+ ('Secret-Shrine',0x60,1,(-45,0,720),0,'Those random things that look like pretzels and are hanging everywhere are pissing me off.'),
+ ('Moon',0x67,0,(-550,-95,-450),0,'This surreal meadow inside the moon is pissing me off.'),
+ ('Pirates-Fortress',0x14,0,(1810,-80,650),0,'Those pirates are turning me on.'),
 ]
+
 def compile_c(source,obj,includes=[]):
  subprocess.run(['/tmp/brundle-zig/ziglang/zig','-cc1','-triple','mips-unknown-unknown','-target-cpu','mips2','-target-abi','o32','-mfloat-abi','hard','-target-feature','-soft-float','-target-feature','+noabicalls','-mrelocation-model','static','-emit-obj','-O2','-ffreestanding','-fno-jump-tables',*sum((['-I'+str(p)]for p in includes),[]),'-o',str(obj),'-x','c',str(source)],check=True,env=__import__('os').environ|{'ZIG_GLOBAL_CACHE_DIR':'/tmp/zig-global'})
 def asset(room,obj):
@@ -65,13 +67,25 @@ def asset(room,obj):
 def messages(b):
  bank,table=b.r.read(41),b.r.read(46);used={unpack_from('>H',table,a)[0]for a in range(0,len(table),8)};ids=[n for n in range(0x2fc0,0x3000)if n not in used][:len(PLACES)];assert len(ids)==len(PLACES)
  output,index=bytearray(),bytearray();header=None
+ import re
+ font=(HERE.parent/'joko-klaas/font_widths.h').read_text().split('sNESFontWidths[160] = {')[1].split('}')[0]
+ widths=[float(n)*.75 for n in re.findall(r'([0-9.]+)f',re.sub(r'/\*.*?\*/|//[^\n]*','',font,flags=re.S))]
+ def complaint(text):
+  lines=['']
+  for word in text.split():
+   t=(lines[-1]+' '+word).lstrip()
+   if sum(widths[ord(c)-32]for c in t)<=218:lines[-1]=t
+   else:lines.append(word)
+  assert len(lines)<=3,(text,lines)
+  return b'\x11'.join(line.encode()for line in lines)
+
  for at in range(0,len(table)-8,8):
   tid,kind,start,end=unpack_from('>HHI4xI',table,at);old=bank[start&0xffffff:end&0xffffff]
   if tid==0x2937:header=old[:11]
   if tid==0xfffc:
    for tid2,p in zip(ids,PLACES):
     # Native two-byte delay preserves the OoT joke's pause before his name.
-    raw=header+p[5].encode()+b'\x11'+b"I'm the original      "+b'\x1f\x00\x18Starwalker\xbf'
+    raw=header+complaint(p[5])+b'\x11'+b"I'm the original      "+b'\x1f\x00\x18Starwalker\xbf'
     index.extend(pack('>HHI',tid2,0,0x07000000|len(output)));output.extend(raw.ljust((len(raw)+3)&~3,b'\0'))
   index.extend(pack('>HHI',tid,kind,0x07000000|len(output)));output.extend(old)
  index.extend(pack('>HHI',0xffff,0,0x07000000|len(output)));before=b.r.entries[46][:2];after=place(b,46,index,compress=False)
@@ -118,6 +132,12 @@ def main():
  data.extend(bytes(-len(data)%16));rel=[0x82000000|(profile-textend+i)for i in(16,20,24,28)];footer=pack('>9I',textend,len(data)-textend,0,0,4,*rel);footer+=bytes(-(len(footer)+4)%16);data.extend(footer+pack('>I',len(footer)+4))
  at=0x109b20+ACTOR*32;assert b.code[at:at+32]==bytes(32)
  newslot=1572;assert b.r.entries[newslot][2:]==(0xffffffff,0xffffffff);vr=place(b,newslot,data);pack_into('>8I',b.code,at,*vr,base,base+len(data),0,base+profile,0,0)
- write_core_and_bank(b,bank);romio.repair_checksum(b.r.data);(out/'final.z64').write_bytes(b.r.data)
- (out/'build.json').write_text(json.dumps({'baseSHA256':before,'romSHA256':hashlib.sha256(b.r.data).hexdigest(),'actor':ACTOR,'actorSlot':newslot,'overlayBytes':len(data),'lighting':lighting,'placements':report},indent=2));print(json.dumps({'actorSlot':newslot,'overlayBytes':len(data),'placements':len(report),'out':str(out)},indent=2))
+ budget=object_budget(b.code);write_core_and_bank(b,bank);romio.repair_checksum(b.r.data)
+ with (out/'final.z64').open('wb')as f:
+  for off in range(0,len(b.r.data),65536):
+   chunk=b.r.data[off:off+65536]
+   if any(chunk):f.write(chunk)
+   else:f.seek(len(chunk),1)
+  f.truncate(len(b.r.data))
+ (out/'build.json').write_text(json.dumps({'baseSHA256':before,'romSHA256':hashlib.sha256(b.r.data).hexdigest(),'actor':ACTOR,'actorSlot':newslot,'overlayBytes':len(data),'lighting':lighting,'objectBudgetFix':budget,'placements':report},indent=2));print(json.dumps({'actorSlot':newslot,'overlayBytes':len(data),'placements':len(report),'out':str(out)},indent=2))
 if __name__=='__main__':main()

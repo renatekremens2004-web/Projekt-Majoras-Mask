@@ -1,0 +1,76 @@
+{
+  "originalScoreSHA256": "ba00d5cdcdfb3c7ab2f55f59aa9d1d87f653f200ccba81f5946eeda8ad5c4cd8",
+  "originalNotes": 1385,
+  "addedNotes": 0,
+  "sourceMIDIUnmodified": true,
+  "renderedNoteOffsExtendedForConnectedPhrases": {
+    "0": {
+      "MMpatch": "3:13",
+      "extendedNoteOffs": 0,
+      "originalNotes": 111,
+      "adjacentPhraseGate": 0.92,
+      "onsetPreserved": true,
+      "octaveShift": 0
+    },
+    "1": {
+      "MMpatch": "3:11",
+      "extendedNoteOffs": 202,
+      "originalNotes": 221,
+      "adjacentPhraseGate": 0.92,
+      "onsetPreserved": true,
+      "octaveShift": 12
+    },
+    "5": {
+      "MMpatch": "3:11",
+      "extendedNoteOffs": 71,
+      "originalNotes": 84,
+      "adjacentPhraseGate": 0.92,
+      "onsetPreserved": true,
+      "octaveShift": 0
+    }
+  },
+  "releaseSeconds": [
+    [
+      "3:7",
+      -4000,
+      0.18
+    ],
+    [
+      "3:8",
+      -4000,
+      0.18
+    ],
+    [
+      "3:11",
+      -4000,
+      0.24
+    ],
+    [
+      "3:11",
+      -4000,
+      0.24
+    ],
+    [
+      "3:11",
+      -4000,
+      0.24
+    ]
+  ],
+  "MMsamplesOnly": true,
+  "highMMLead3_11UsedThroughout": true,
+  "openingBrassReplacedByOrganSupport": true,
+  "voice1OctavePlacement": 12,
+  "competingBackingReduced": true,
+  "unchangedStemParts": [
+    3,
+    4,
+    7,
+    8
+  ],
+  "highVoice6MatchesLegatoPreview": true,
+  "RMS": 0.17499999999999996,
+  "peak": 0.5822798030931859,
+  "loopSeconds": 53.333333333333336,
+  "allNoteOnsetsPreserved": true,
+  "sourcePitchesPreservedExceptLeadOctave": true
+}

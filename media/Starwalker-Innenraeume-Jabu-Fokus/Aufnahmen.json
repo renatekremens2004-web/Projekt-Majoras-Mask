@@ -1,0 +1,222 @@
+[
+  {
+    "name": "Woodfall",
+    "label": "Daemmerwald-Tempel",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 0,
+      "seen": 1,
+      "talkSeen": 12224,
+      "minFree": 1065520,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1378864,
+      "objectCapacity": 1413120,
+      "roomsSeenMask": 8
+    }
+  },
+  {
+    "name": "Snowhead",
+    "label": "Vor dem Wizrobe-Raum",
+    "startInNativeClip": 2.06,
+    "duration": 35.0,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 1,
+      "seen": 1,
+      "talkSeen": 12225,
+      "minFree": 628240,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1449968,
+      "objectCapacity": 1638400,
+      "roomsSeenMask": 80
+    }
+  },
+  {
+    "name": "Great-Bay",
+    "label": "Schaedelbucht-Tempel",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 2,
+      "seen": 1,
+      "talkSeen": 12226,
+      "minFree": 812704,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1310192,
+      "objectCapacity": 1638400,
+      "roomsSeenMask": 1
+    }
+  },
+  {
+    "name": "Stone-Tower",
+    "label": "Felsenturm-Tempel",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 3,
+      "seen": 1,
+      "talkSeen": 12227,
+      "minFree": 1109056,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1402752,
+      "objectCapacity": 1413120,
+      "roomsSeenMask": 128
+    }
+  },
+  {
+    "name": "Stone-Tower-Inverted",
+    "label": "Felsenturm - umgedreht",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 4,
+      "seen": 1,
+      "talkSeen": 12228,
+      "minFree": 875712,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1431040,
+      "objectCapacity": 1638400,
+      "roomsSeenMask": 4
+    }
+  },
+  {
+    "name": "Beneath-the-Well",
+    "label": "Brunnen",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 5,
+      "seen": 1,
+      "talkSeen": 12229,
+      "minFree": 1124624,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1201728,
+      "objectCapacity": 1413120,
+      "roomsSeenMask": 32
+    }
+  },
+  {
+    "name": "Swamp-Spider-House",
+    "label": "Spinnenhaus im Sumpf",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 6,
+      "seen": 1,
+      "talkSeen": 12230,
+      "minFree": 1174592,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1175968,
+      "objectCapacity": 1413120,
+      "roomsSeenMask": 4
+    }
+  },
+  {
+    "name": "Oceanside-Spider-House",
+    "label": "Spinnenhaus an der Kueste",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 7,
+      "seen": 1,
+      "talkSeen": 12231,
+      "minFree": 1026016,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1084704,
+      "objectCapacity": 1413120,
+      "roomsSeenMask": 4
+    }
+  },
+  {
+    "name": "Secret-Shrine",
+    "label": "Geheimer Schrein",
+    "startInNativeClip": 4.46,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 8,
+      "seen": 1,
+      "talkSeen": 12232,
+      "minFree": 1174048,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 303,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1098288,
+      "objectCapacity": 1413120,
+      "roomsSeenMask": 2
+    }
+  },
+  {
+    "name": "Moon",
+    "label": "Mondwiese",
+    "startInNativeClip": 2.06,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 9,
+      "seen": 1,
+      "talkSeen": 12233,
+      "minFree": 1224480,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 183,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 913920,
+      "objectCapacity": 1413120,
+      "roomsSeenMask": 1
+    }
+  },
+  {
+    "name": "Pirates-Fortress",
+    "label": "Piratenfestung",
+    "startInNativeClip": 9.26,
+    "duration": 11.8,
+    "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+    "proof": {
+      "index": 10,
+      "seen": 1,
+      "talkSeen": 12234,
+      "minFree": 1110256,
+      "failedFrames": 0,
+      "stage": 2,
+      "talkBegin": 543,
+      "objectOverflowFrames": 0,
+      "objectMaxUsed": 1010304,
+      "objectCapacity": 1413120,
+      "roomsSeenMask": 1
+    }
+  }
+]

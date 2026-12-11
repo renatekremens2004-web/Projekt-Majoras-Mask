@@ -1,0 +1,848 @@
+{
+  "baseSHA256": "027cf82cef6e5f031221890d09038f6fdbe39f4a89abef767aab217f5ce74b37",
+  "romSHA256": "c1fc41d98f99a527f45cb0687b5f9e7d761a4c3a7ed9da3d5441df241f1cea8b",
+  "actor": 66,
+  "actorSlot": 1572,
+  "overlayBytes": 1888,
+  "lighting": {
+    "vertices": 756,
+    "triangles": 565,
+    "weldedNormalGroups": 323,
+    "nativeLightingEnabled": true,
+    "positionUVPaletteAndTopologyUnchanged": true
+  },
+  "objectBudgetFix": {
+    "repairedExistingHookReturn": "0x8012f7ec",
+    "selectivePoolBytes": 1638400,
+    "scenes": [
+      73,
+      33,
+      24
+    ],
+    "defaultBytes": 1413120,
+    "otherNativeSceneBudgetsPreserved": true,
+    "hookOffset": 563160,
+    "caveOffset": 1245716,
+    "caveBytes": 48
+  },
+  "placements": [
+    {
+      "name": "Woodfall",
+      "scene": 27,
+      "sceneSlot": 1229,
+      "room": 3,
+      "roomSlot": 1233,
+      "position": [
+        -1110,
+        -1185,
+        -780
+      ],
+      "text": "Those flesh eating plants are pissing me off.",
+      "textId": 12224,
+      "addedRoomBytes": 37600,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Snowhead",
+      "scene": 33,
+      "sceneSlot": 1262,
+      "room": 4,
+      "roomSlot": 1267,
+      "position": [
+        -610,
+        600,
+        50
+      ],
+      "text": "This wizard guy is pissing me off.",
+      "textId": 12225,
+      "addedRoomBytes": 38592,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Great-Bay",
+      "scene": 73,
+      "sceneSlot": 1390,
+      "room": 0,
+      "roomSlot": 1391,
+      "position": [
+        -560,
+        105,
+        90
+      ],
+      "text": "Those pipes are pissing me off.",
+      "textId": 12226,
+      "addedRoomBytes": 37600,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Stone-Tower",
+      "scene": 22,
+      "sceneSlot": 1196,
+      "room": 7,
+      "roomSlot": 1204,
+      "position": [
+        1150,
+        -20,
+        -2220
+      ],
+      "text": "Those mirrors are pissing me off.",
+      "textId": 12227,
+      "addedRoomBytes": 37808,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Stone-Tower-Inverted",
+      "scene": 24,
+      "sceneSlot": 1211,
+      "room": 2,
+      "roomSlot": 1214,
+      "position": [
+        -1540,
+        -252,
+        -1280
+      ],
+      "text": "Defying gravity is pissing me off.",
+      "textId": 12228,
+      "addedRoomBytes": 37632,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Beneath-the-Well",
+      "scene": 75,
+      "sceneSlot": 1409,
+      "room": 5,
+      "roomSlot": 1415,
+      "position": [
+        -240,
+        0,
+        -2520
+      ],
+      "text": "Those mummies are pissing me off.",
+      "textId": 12229,
+      "addedRoomBytes": 37664,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Swamp-Spider-House",
+      "scene": 39,
+      "sceneSlot": 1305,
+      "room": 2,
+      "roomSlot": 1308,
+      "position": [
+        270,
+        180,
+        -1380
+      ],
+      "text": "Those spiders are pissing me off.",
+      "textId": 12230,
+      "addedRoomBytes": 37600,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Oceanside-Spider-House",
+      "scene": 40,
+      "sceneSlot": 1312,
+      "room": 2,
+      "roomSlot": 1315,
+      "position": [
+        -1080,
+        180,
+        -900
+      ],
+      "text": "Those spiderwebs are pissing me off.",
+      "textId": 12231,
+      "addedRoomBytes": 37632,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Secret-Shrine",
+      "scene": 96,
+      "sceneSlot": 1480,
+      "room": 1,
+      "roomSlot": 1482,
+      "position": [
+        -45,
+        0,
+        720
+      ],
+      "text": "Those random things that look like pretzels and are hanging everywhere are pissing me off.",
+      "textId": 12232,
+      "addedRoomBytes": 37472,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Moon",
+      "scene": 103,
+      "sceneSlot": 1521,
+      "room": 0,
+      "roomSlot": 1522,
+      "position": [
+        -550,
+        -95,
+        -450
+      ],
+      "text": "This surreal meadow inside the moon is pissing me off.",
+      "textId": 12233,
+      "addedRoomBytes": 37616,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 1
+    },
+    {
+      "name": "Pirates-Fortress",
+      "scene": 20,
+      "sceneSlot": 1192,
+      "room": 0,
+      "roomSlot": 1193,
+      "position": [
+        1810,
+        -80,
+        650
+      ],
+      "text": "Those pirates are turning me on.",
+      "textId": 12234,
+      "addedRoomBytes": 38864,
+      "modelBytes": 18176,
+      "matrixLoads": 94,
+      "idleFrames": 32,
+      "rigBytes": 14336,
+      "actorListVariants": 3
+    }
+  ],
+  "oldDMAUnchangedOutsideWhitelist": true,
+  "allowedChangedDMA": [
+    2,
+    41,
+    46,
+    49,
+    1192,
+    1193,
+    1196,
+    1204,
+    1211,
+    1214,
+    1229,
+    1233,
+    1262,
+    1267,
+    1305,
+    1308,
+    1312,
+    1315,
+    1390,
+    1391,
+    1409,
+    1415,
+    1480,
+    1482,
+    1521,
+    1522,
+    1572
+  ],
+  "existingMessagesIdentical": 4699,
+  "newMessages": 11,
+  "all141GuidePagesIdentical": true,
+  "nativeAudioDataAndPreviousQuestOverlaysIdentical": true,
+  "onlyAllowedCoreInstructionsChanged": true,
+  "noSaveFlagsWritten": true,
+  "ROM_SHA256": "c1fc41d98f99a527f45cb0687b5f9e7d761a4c3a7ed9da3d5441df241f1cea8b",
+  "musicOnlyChangesAfterStarwalker": [
+    2,
+    49,
+    1583,
+    1587
+  ],
+  "labAndOriginalInstruments0Through16Preserved": true,
+  "allStarwalkerRoomsAndQuestDataPreservedDuringMusicUpdate": true,
+  "JabuAudioPointerOnlyOverlayChange": true,
+  "music": {
+    "originalScoreSHA256": "ba00d5cdcdfb3c7ab2f55f59aa9d1d87f653f200ccba81f5946eeda8ad5c4cd8",
+    "originalNotes": 1385,
+    "addedNotes": 0,
+    "sourceMIDIUnmodified": true,
+    "renderedNoteOffsExtendedForConnectedPhrases": {
+      "0": {
+        "MMpatch": "3:13",
+        "extendedNoteOffs": 0,
+        "originalNotes": 111,
+        "adjacentPhraseGate": 0.92,
+        "onsetPreserved": true,
+        "octaveShift": 0
+      },
+      "1": {
+        "MMpatch": "3:11",
+        "extendedNoteOffs": 202,
+        "originalNotes": 221,
+        "adjacentPhraseGate": 0.92,
+        "onsetPreserved": true,
+        "octaveShift": 12
+      },
+      "5": {
+        "MMpatch": "3:11",
+        "extendedNoteOffs": 71,
+        "originalNotes": 84,
+        "adjacentPhraseGate": 0.92,
+        "onsetPreserved": true,
+        "octaveShift": 0
+      }
+    },
+    "releaseSeconds": [
+      [
+        "3:7",
+        -4000,
+        0.18
+      ],
+      [
+        "3:8",
+        -4000,
+        0.18
+      ],
+      [
+        "3:11",
+        -4000,
+        0.24
+      ],
+      [
+        "3:11",
+        -4000,
+        0.24
+      ],
+      [
+        "3:11",
+        -4000,
+        0.24
+      ]
+    ],
+    "MMsamplesOnly": true,
+    "highMMLead3_11UsedThroughout": true,
+    "openingBrassReplacedByOrganSupport": true,
+    "voice1OctavePlacement": 12,
+    "competingBackingReduced": true,
+    "unchangedStemParts": [
+      3,
+      4,
+      7,
+      8
+    ],
+    "highVoice6MatchesLegatoPreview": true,
+    "RMS": 0.17499999999999996,
+    "peak": 0.5822798030931859,
+    "loopSeconds": 53.333333333333336,
+    "allNoteOnsetsPreserved": true,
+    "sourcePitchesPreservedExceptLeadOctave": true
+  },
+  "nativeAudio": {
+    "nativeGameAudio": true,
+    "extraExportGain": 0,
+    "peak": 15647,
+    "rms": 3980.0961401487334,
+    "loopSeconds": 53.341315192743764,
+    "captureFirstNonzeroSeconds": 0.0,
+    "fullLoopAudibilityPerSecond": [
+      {
+        "second": 0,
+        "rms": 4116.91
+      },
+      {
+        "second": 1,
+        "rms": 3905.74
+      },
+      {
+        "second": 2,
+        "rms": 4113.46
+      },
+      {
+        "second": 3,
+        "rms": 3952.11
+      },
+      {
+        "second": 4,
+        "rms": 4155.19
+      },
+      {
+        "second": 5,
+        "rms": 3951.38
+      },
+      {
+        "second": 6,
+        "rms": 4150.58
+      },
+      {
+        "second": 7,
+        "rms": 3980.22
+      },
+      {
+        "second": 8,
+        "rms": 4058.7
+      },
+      {
+        "second": 9,
+        "rms": 3923.89
+      },
+      {
+        "second": 10,
+        "rms": 4061.64
+      },
+      {
+        "second": 11,
+        "rms": 3821.35
+      },
+      {
+        "second": 12,
+        "rms": 3930.58
+      },
+      {
+        "second": 13,
+        "rms": 3950.23
+      },
+      {
+        "second": 14,
+        "rms": 3732.77
+      },
+      {
+        "second": 15,
+        "rms": 4034.89
+      },
+      {
+        "second": 16,
+        "rms": 4215.7
+      },
+      {
+        "second": 17,
+        "rms": 4142.16
+      },
+      {
+        "second": 18,
+        "rms": 4048.71
+      },
+      {
+        "second": 19,
+        "rms": 3977.84
+      },
+      {
+        "second": 20,
+        "rms": 3374.58
+      },
+      {
+        "second": 21,
+        "rms": 4041.49
+      },
+      {
+        "second": 22,
+        "rms": 3808.06
+      },
+      {
+        "second": 23,
+        "rms": 4145.41
+      },
+      {
+        "second": 24,
+        "rms": 4284.09
+      },
+      {
+        "second": 25,
+        "rms": 3178.36
+      },
+      {
+        "second": 26,
+        "rms": 3963.28
+      },
+      {
+        "second": 27,
+        "rms": 4248.64
+      },
+      {
+        "second": 28,
+        "rms": 4255.55
+      },
+      {
+        "second": 29,
+        "rms": 4021.63
+      },
+      {
+        "second": 30,
+        "rms": 4818.56
+      },
+      {
+        "second": 31,
+        "rms": 3376.96
+      },
+      {
+        "second": 32,
+        "rms": 4320.15
+      },
+      {
+        "second": 33,
+        "rms": 4046.53
+      },
+      {
+        "second": 34,
+        "rms": 3716.19
+      },
+      {
+        "second": 35,
+        "rms": 4194.53
+      },
+      {
+        "second": 36,
+        "rms": 3792.57
+      },
+      {
+        "second": 37,
+        "rms": 4067.54
+      },
+      {
+        "second": 38,
+        "rms": 4429.17
+      },
+      {
+        "second": 39,
+        "rms": 4204.93
+      },
+      {
+        "second": 40,
+        "rms": 4370.09
+      },
+      {
+        "second": 41,
+        "rms": 1745.24
+      },
+      {
+        "second": 42,
+        "rms": 4079.95
+      },
+      {
+        "second": 43,
+        "rms": 4176.53
+      },
+      {
+        "second": 44,
+        "rms": 4407.31
+      },
+      {
+        "second": 45,
+        "rms": 4405.65
+      },
+      {
+        "second": 46,
+        "rms": 2767.9
+      },
+      {
+        "second": 47,
+        "rms": 3114.41
+      },
+      {
+        "second": 48,
+        "rms": 4438.31
+      },
+      {
+        "second": 49,
+        "rms": 4185.27
+      },
+      {
+        "second": 50,
+        "rms": 4707.26
+      },
+      {
+        "second": 51,
+        "rms": 3890.78
+      },
+      {
+        "second": 52,
+        "rms": 2377.3
+      }
+    ]
+  },
+  "patchFullyAppliedAndByteCompared": true,
+  "sourcePAL11SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "patchSHA256": "048b83cfc12101f2d3cf1a59e67141a3b580daf52c2c1b7f3c359282f24be137",
+  "patchBytes": 48350963,
+  "romBytes": 134217728,
+  "starwalkerOnlyROM_SHA256": "c1fc41d98f99a527f45cb0687b5f9e7d761a4c3a7ed9da3d5441df241f1cea8b",
+  "nativeTests": [
+    {
+      "name": "Woodfall",
+      "label": "Daemmerwald-Tempel",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 0,
+        "seen": 1,
+        "talkSeen": 12224,
+        "minFree": 1065520,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1378864,
+        "objectCapacity": 1413120,
+        "roomsSeenMask": 8
+      }
+    },
+    {
+      "name": "Snowhead",
+      "label": "Vor dem Wizrobe-Raum",
+      "startInNativeClip": 2.06,
+      "duration": 35.0,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 1,
+        "seen": 1,
+        "talkSeen": 12225,
+        "minFree": 628240,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1449968,
+        "objectCapacity": 1638400,
+        "roomsSeenMask": 80
+      }
+    },
+    {
+      "name": "Great-Bay",
+      "label": "Schaedelbucht-Tempel",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 2,
+        "seen": 1,
+        "talkSeen": 12226,
+        "minFree": 812704,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1310192,
+        "objectCapacity": 1638400,
+        "roomsSeenMask": 1
+      }
+    },
+    {
+      "name": "Stone-Tower",
+      "label": "Felsenturm-Tempel",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 3,
+        "seen": 1,
+        "talkSeen": 12227,
+        "minFree": 1109056,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1402752,
+        "objectCapacity": 1413120,
+        "roomsSeenMask": 128
+      }
+    },
+    {
+      "name": "Stone-Tower-Inverted",
+      "label": "Felsenturm - umgedreht",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 4,
+        "seen": 1,
+        "talkSeen": 12228,
+        "minFree": 875712,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1431040,
+        "objectCapacity": 1638400,
+        "roomsSeenMask": 4
+      }
+    },
+    {
+      "name": "Beneath-the-Well",
+      "label": "Brunnen",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 5,
+        "seen": 1,
+        "talkSeen": 12229,
+        "minFree": 1124624,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1201728,
+        "objectCapacity": 1413120,
+        "roomsSeenMask": 32
+      }
+    },
+    {
+      "name": "Swamp-Spider-House",
+      "label": "Spinnenhaus im Sumpf",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 6,
+        "seen": 1,
+        "talkSeen": 12230,
+        "minFree": 1174592,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1175968,
+        "objectCapacity": 1413120,
+        "roomsSeenMask": 4
+      }
+    },
+    {
+      "name": "Oceanside-Spider-House",
+      "label": "Spinnenhaus an der Kueste",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 7,
+        "seen": 1,
+        "talkSeen": 12231,
+        "minFree": 1026016,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1084704,
+        "objectCapacity": 1413120,
+        "roomsSeenMask": 4
+      }
+    },
+    {
+      "name": "Secret-Shrine",
+      "label": "Geheimer Schrein",
+      "startInNativeClip": 4.46,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 8,
+        "seen": 1,
+        "talkSeen": 12232,
+        "minFree": 1174048,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 303,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1098288,
+        "objectCapacity": 1413120,
+        "roomsSeenMask": 2
+      }
+    },
+    {
+      "name": "Moon",
+      "label": "Mondwiese",
+      "startInNativeClip": 2.06,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 9,
+        "seen": 1,
+        "talkSeen": 12233,
+        "minFree": 1224480,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 183,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 913920,
+        "objectCapacity": 1413120,
+        "roomsSeenMask": 1
+      }
+    },
+    {
+      "name": "Pirates-Fortress",
+      "label": "Piratenfestung",
+      "startInNativeClip": 9.26,
+      "duration": 11.8,
+      "capture": "native Mupen64Plus-Next, 8 MiB RAM",
+      "proof": {
+        "index": 10,
+        "seen": 1,
+        "talkSeen": 12234,
+        "minFree": 1110256,
+        "failedFrames": 0,
+        "stage": 2,
+        "talkBegin": 543,
+        "objectOverflowFrames": 0,
+        "objectMaxUsed": 1010304,
+        "objectCapacity": 1413120,
+        "roomsSeenMask": 1
+      }
+    }
+  ],
+  "uniquePlacementIndicesTested": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "nativeTestsAllElevenTalkable": true,
+  "objectBufferOverflows": 0,
+  "lowestFreeBytes": 628240,
+  "snowheadRoomsObserved": [
+    4,
+    6
+  ],
+  "captureResolution": [
+    960,
+    720
+  ],
+  "clipEditing": "continuous encounters; cuts between locations; location labels only",
+  "nativeAudioExportGain": 0
+}

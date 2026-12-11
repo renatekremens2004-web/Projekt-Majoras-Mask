@@ -23,5 +23,11 @@ place(b,1587,payload,compress=False);physical=b.r.entries[1587][2];struct.pack_i
 struct.pack_into('>2I',b.code,e,physical+fontStart-ab,len(font));b.code[e+12]=18
 # Keep the stable music fields at +232; later renderer fields follow the hint IDs.
 ov=bytearray(b.r.read(1583));info=16+struct.unpack_from('>h',ov,18)[0];struct.pack_into('>2I',ov,info+232,physical+seqStart,len(seq));place(b,1583,ov,grow=False)
-place(b,49,b.code,grow=False);romio.repair_checksum(b.r.data);Path(sys.argv[4]).write_bytes(b.r.data)
+place(b,49,b.code,grow=False);romio.repair_checksum(b.r.data);target=Path(sys.argv[4])
+with target.open('wb')as f:
+ for off in range(0,len(b.r.data),65536):
+  chunk=b.r.data[off:off+65536]
+  if any(chunk):f.write(chunk)
+  else:f.seek(len(chunk),1)
+ f.truncate(len(b.r.data))
 report={'loopSamples':length,'sampleRate':rate,'seconds':length/rate,'ADPCMBytes':len(sample),'fontBytes':len(font),'JabuProgram':17,'labProgram16Preserved':True,'existingJabuStreamReplaced':True,'musicRom':physical+seqStart,'sequenceBytes':len(seq),'streamingVoices':1,'nativeMasterVolume':127};(p/'install.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
