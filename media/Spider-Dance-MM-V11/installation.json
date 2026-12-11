@@ -1,0 +1,64 @@
+{
+  "sourceROM_SHA256": "a804ed4ff5f5802653d77b4985e7793ca63beb9033a051950e1a23c2d257ba7b",
+  "ROM_SHA256": "d1c2856bfd5da085358f81cc54dd435a0d4205f7daca7d01b4b6f277b019a76d",
+  "scoreSeconds": 201.1425,
+  "loopSamples": 6436560,
+  "streamingNotes": 2,
+  "sampleRate": 32000,
+  "nativeMasterVolume": 127,
+  "sourceGain": 1.0,
+  "newFont32Programs": [
+    16,
+    17
+  ],
+  "font32Original16InstrumentsAndAllDrumsPreserved": true,
+  "completeFont3LaboratoryAndBullWormDataUnchanged": true,
+  "allOtherDMAFilesAndQuestDataUnchanged": true,
+  "changedDMA": [
+    2,
+    49,
+    1305,
+    1585
+  ],
+  "coreWhitelist": [
+    [
+      1174512,
+      1174520
+    ],
+    [
+      1256512,
+      1256520
+    ],
+    [
+      1256524,
+      1256525
+    ],
+    [
+      1258864,
+      1258872
+    ],
+    [
+      1257172,
+      1257173
+    ]
+  ],
+  "sampleBytes": [
+    3620566,
+    3620566
+  ],
+  "sequencePhysical": 85364464,
+  "payloadPhysical": 78118720,
+  "payloadBytes": 7245824,
+  "indoorMusicModeNoEveningFade": true,
+  "cleanPAL11_SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "patch_SHA256": "4b3fab75a61b6a5ee8929f0abf38da92ba08b8431cbfe98bb7f285ec5a248fc4",
+  "patchFullyAppliedAndCompared": true,
+  "sceneChanges": [
+    [
+      6,
+      255,
+      19
+    ]
+  ],
+  "coreChangedByteCount": 13
+}

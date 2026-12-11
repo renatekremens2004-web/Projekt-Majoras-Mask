@@ -6,7 +6,7 @@ import struct,json,math,sys,argparse,hashlib
 from pathlib import Path
 import numpy as np
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'tools/joko-klaas'));import romio
-ap=argparse.ArgumentParser();ap.add_argument('rom',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--fonts',default='3');ap.add_argument('--drums',default='',help='Font-3 drum indices, comma separated');args=ap.parse_args();source=args.rom.read_bytes();assert hashlib.sha256(source).hexdigest()=='f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297'
+ap=argparse.ArgumentParser();ap.add_argument('rom',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--fonts',default='3');ap.add_argument('--drums',default='',help='Native drum indices, comma separated');ap.add_argument('--drum-font',type=int,default=3);args=ap.parse_args();source=args.rom.read_bytes();assert hashlib.sha256(source).hexdigest()=='f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297'
 romio.DMA_OFFSET=0x1a8d0;r=romio.Rom(source);code=bytes(r.read(49));ab=bytes(r.read(3));at=bytes(r.read(5));samples={};instruments=[]
 def decode(blob,sp,sbank):
  bits,addr,lp,bp=struct.unpack_from('>4I',blob,sp);codec=bits>>28;size=bits&0xffffff;assert codec in [0,3];key=(sbank,addr,size)
@@ -43,7 +43,7 @@ for font in map(int,args.fonts.split(',')):
    if sp and a<=z:regions.append({'range':[max(0,a),min(127,z)],'sample':decode(blob,sp,bank),'tuning':tuning})
   instruments.append({'font':font,'program':program,'regions':regions,'envelope':env,'decay_index':decay})
 if args.drums:
- font=3;off,size,medium,cache,bankword,counts,sfx=struct.unpack_from('>IIbbHHH',code,0x132a40+font*16);blob=ab[off:off+size];bank=bankword>>8;table=struct.unpack_from('>I',blob,0)[0]
+ font=args.drum_font;off,size,medium,cache,bankword,counts,sfx=struct.unpack_from('>IIbbHHH',code,0x132a40+font*16);blob=ab[off:off+size];bank=bankword>>8;table=struct.unpack_from('>I',blob,0)[0]
  for program in map(int,args.drums.split(',')):
   assert 0<=program<(counts&255);ptr=struct.unpack_from('>I',blob,table+program*4)[0];assert ptr
   decay,pan,loaded,pad=struct.unpack_from('>4B',blob,ptr);sp,tuning,env=struct.unpack_from('>IfI',blob,ptr+4)
