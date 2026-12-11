@@ -14,7 +14,7 @@ One shared actor (ID 0x42, DMA 1572) serves eleven placements at ten destination
 | Inverted Stone Tower, bridge underside | 0x18 / 8 | 0,190,-2140 | Defying gravity is pissing me off. |
 | Beneath the Well, mummy section | 0x4B / 5 | -240,0,-2520 | Those mummies are pissing me off. |
 | Swamp Spider House, inner room | 0x27 / 2 | 270,180,-1380 | That giant spider that hides in this place is pissing me off |
-| Oceanside Spider House, library | 0x28 / 2 | -570,180,-895 | those spiders are still pissing me off |
+| Oceanside Spider House, library | 0x28 / 2 | -570,180,-895 | Those spiders are still pissing me off |
 | Secret Shrine, inner hub walkway | 0x60 / 1 | -45,0,720 | Those random things that look like pretzels and are hanging everywhere are pissing me off. |
 | Moon meadow | 0x67 / 0 | -550,-95,-450 | This surreal meadow inside the moon is pissing me off. |
 | Pirates' Fortress, courtyard ledge | 0x14 / 0 | 1810,-80,650 | Those pirates are turning me on. |

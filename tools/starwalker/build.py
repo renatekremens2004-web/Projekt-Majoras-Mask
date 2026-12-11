@@ -21,7 +21,7 @@ PLACES=[
  ('Stone-Tower-Inverted',0x18,8,(0,190,-2140),0,'Defying gravity is pissing me off.'),
  ('Beneath-the-Well',0x4b,5,(-240,0,-2520),0,'Those mummies are pissing me off.'),
  ('Swamp-Spider-House',0x27,2,(270,180,-1380),0,'That giant spider that hides in this place is pissing me off'),
- ('Oceanside-Spider-House',0x28,2,(-570,180,-895),0,'those spiders are still pissing me off'),
+ ('Oceanside-Spider-House',0x28,2,(-570,180,-895),0,'Those spiders are still pissing me off'),
  ('Secret-Shrine',0x60,1,(-45,0,720),0,'Those random things that look like pretzels and are hanging everywhere are pissing me off.'),
  ('Moon',0x67,0,(-550,-95,-450),0,'This surreal meadow inside the moon is pissing me off.'),
  ('Pirates-Fortress',0x14,0,(1810,-80,650),0,'Those pirates are turning me on.'),

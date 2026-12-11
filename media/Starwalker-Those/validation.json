@@ -1,0 +1,16 @@
+{
+  "previousCommit": "a5b35810dfdc9aebb647e8411be62d5b376a281c",
+  "previousROM_SHA256": "a8c444bd182a15f0ba8b83c1f752e1f0dc9cf13c404afe6239cc95671e353334",
+  "ROM_SHA256": "a804ed4ff5f5802653d77b4985e7793ca63beb9033a051950e1a23c2d257ba7b",
+  "sourcePAL11SHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "patchSHA256": "507d34fd7b4df48bfa71112449979053fef1ec81d6f29e39dc3b78d100c8deda",
+  "patchFullyAppliedAndByteCompared": true,
+  "exactlyOneROMByteChanged": true,
+  "changedPhysicalOffset": 66040583,
+  "bank": 41,
+  "messageId": "0x2FC7",
+  "before": "those spiders are still pissing me off",
+  "after": "Those spiders are still pissing me off",
+  "newTextFitsOriginalLine": true,
+  "headerChecksumUnchanged": true
+}
