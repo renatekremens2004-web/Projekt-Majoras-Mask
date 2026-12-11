@@ -1,0 +1,34 @@
+{
+  "README.md": {
+    "bytes": 3140,
+    "SHA256": "843dcaffc49b6629b69d030cce4bd85b1491f6fba1ec82e677477b2ab0314f1a"
+  },
+  "arrangements.json": {
+    "bytes": 47868,
+    "SHA256": "38fc7f6e5a3ad51dc95f1629c794f97d0ccac3430b255d9e3b87563e184c1ecd"
+  },
+  "Level-Completed-MM-V2.mp3": {
+    "bytes": 183041,
+    "SHA256": "cd429577ce03b087048605c1de4b51c7d8be8a4a22ba59a0875e71cefb41b957"
+  },
+  "Invincible-MM-V2.mp3": {
+    "bytes": 1282268,
+    "SHA256": "b11f1f671b57215c258296ef6c76ef568b10c0cbb957aba0e2a3076ab09b9913"
+  },
+  "SpongeBob-MM-Vier-Themen-V2.zip": {
+    "bytes": 9395154,
+    "SHA256": "fe2fa5cf3a59a0d06800c99afed989b6d364513f0c75aa4590845e040b962318"
+  },
+  "validation.json": {
+    "bytes": 516,
+    "SHA256": "b8c6fa2ec332cfbbc0c9d89e1f7a33987bd45051552f98119d81b8300b8a8af4"
+  },
+  "BMovie-Level-MM-V2.mp3": {
+    "bytes": 3547609,
+    "SHA256": "4784cc320de3ee67f78c2c8ba7bcc736f808b760b73cceaf8233e0f605e0d325"
+  },
+  "BMovie-Chase-MM-V2.mp3": {
+    "bytes": 1922793,
+    "SHA256": "a20b2d01d319666c539117828e74e8833ebecd1d447e99e14d5530b8987d9279"
+  }
+}

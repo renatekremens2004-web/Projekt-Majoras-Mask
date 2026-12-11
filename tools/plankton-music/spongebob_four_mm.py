@@ -1,6 +1,6 @@
 """Four original NDS scores, reorchestrated with the verified MM sample bank.
 
-SOURCE_DIR MM.sf2 PATCHES.json OUT
+SOURCE_DIR MM.sf2 PATCHES.json OUT [--rev2]
 External stereo auditions, not native-game captures. Original note attacks and
 pitch classes are retained, with documented MM bass/sub octave doublings and
 connected-phrase gates. No DS sample audio is read by this renderer.
@@ -11,10 +11,13 @@ import ctypes as C
 import hashlib,json,math,sys
 import mido,numpy as np
 from scipy.io import wavfile
-from scipy.signal import butter,sosfilt
+from scipy.signal import butter,sosfilt,lfilter
 
 RATE=44100
-SOURCE,FONT,PATCHFILE,OUT=map(Path,sys.argv[1:]);OUT.mkdir(parents=True,exist_ok=True)
+assert len(sys.argv)in(5,6),__doc__
+REVISION=2 if len(sys.argv)==6 and sys.argv[5]=='--rev2' else 1
+assert len(sys.argv)==5 or REVISION==2
+SOURCE,FONT,PATCHFILE,OUT=map(Path,sys.argv[1:5]);OUT.mkdir(parents=True,exist_ok=True)
 PATCHES=json.loads(PATCHFILE.read_text());EXTRACTION=json.loads((SOURCE/'extraction.json').read_text())
 
 def band(a,lo=None,hi=None):
@@ -71,6 +74,22 @@ CONFIG={
 'Level-Completed':{
  0:('3:8','sparkle',.16,.48,False),1:('3:5','lead',.255,.50,True),2:('3:11','answer',.21,.50,True),4:('3:14','patterns',.16,109/127,False),5:('3:15','patterns',.16,21/127,False)}
 }
+if REVISION==2:
+    # Match the role AND the sample's actual onset/sustain, rather than assigning
+    # the same slow-bowed MM string to every quick DS synth/brass line.
+    CONFIG['BMovie-Level']={
+      0:('29:0','lead',.19,.52,True),1:('19:1','patterns',.205,.39,False),
+      2:('3:5','lead',.24,.50,True),3:('8:13','harmony',.115,.35,True),
+      4:('8:0','patterns',.155,.62,False),5:('19:4','harmony',.12,.40,False),
+      6:('19:2','patterns',.15,.67,False),8:('19:4','answer',.18,.54,True),
+      11:('8:0','patterns',.16,.45,False),12:('29:0','echo',.05,.61,True)}
+    CONFIG['BMovie-Chase']={
+      1:('19:4','lead',.245,.50,True),2:('8:0','patterns',.195,.39,False),
+      3:('8:13','harmony',.14,.56,True),6:('19:1','answer',.195,.64,False)}
+    CONFIG['Invincible']={
+      0:('3:5','lead',.25,.50,True),1:('19:1','patterns',.20,.38,False),
+      3:('29:0','answer',.14,.64,True),4:('19:2','patterns',.18,.59,False),
+      5:('8:7','harmony',.17,.44,True)}
 BASS={'BMovie-Level':(7,0),'BMovie-Chase':(0,-12),'Invincible':(2,-12),'Level-Completed':(3,-12)}
 DRUMS={'BMovie-Level':{9:'toms',10:'hat'},'BMovie-Chase':{4:'kit',5:'toms',7:'hat'},'Invincible':{6:'kit'},'Level-Completed':{}}
 
@@ -109,11 +128,27 @@ for title in('BMovie-Level','Level-Completed','BMovie-Chase','Invincible'):
         synth=new_synth(settings);fid=sfload(synth,str(SFPATH).encode(),0);assert fid>=0
         assert select(synth,0,fid,0,PATCHES[patch])==0;cc(synth,0,10,64)
         audio=np.zeros(render_length,np.float32);cursor=0;peak_voices=0;notes=0;count_onsets=[]
+        base_bend=0;bend_range=2;mod_epoch=0;vibrato=None
+        if REVISION==2 and title=='BMovie-Level'and voice==0:
+            # This original DS voice explicitly uses pitch LFO (CC=0). Keep
+            # its held whistle expressive with MM-sample pitch modulation.
+            controls={}
+            for e in score.tracks[voice+1]:
+                if e.type=='text'and e.text.startswith('NITRO '):
+                    _,op,val=e.text.split();controls[op]=int(val)
+            if controls.get('CC')==0 and controls.get('CA',0)>0:
+                vibrato={'sourceDepth':controls['CA'],'sourceRange':controls.get('CD',1),'sourceSpeed':controls.get('CB',6),'approximatePeakCents':min(30.,controls['CA']*controls.get('CD',1)*.25),'approximateHz':max(.5,controls.get('CB',6)*.35)}
+
         def advance(stop):
             nonlocal cursor,peak_voices
             assert stop<=len(audio)
             while cursor<stop:
-                n=min(4096,stop-cursor);left=np.empty(n,np.float32);right=np.empty(n,np.float32)
+                n=min(256 if vibrato else 4096,stop-cursor)
+                if vibrato:
+                    phase=2*math.pi*vibrato['approximateHz']*(cursor-mod_epoch)/RATE
+                    value=base_bend+round(math.sin(phase)*vibrato['approximatePeakCents']/(100*max(bend_range,1))*8192)
+                    bend(synth,0,max(0,min(16383,value+8192)))
+                left=np.empty(n,np.float32);right=np.empty(n,np.float32)
                 assert write(synth,n,left.ctypes.data,0,1,right.ctypes.data,0,1)==0
                 audio[cursor:cursor+n]=(left+right)*.5;cursor+=n;peak_voices=max(peak_voices,voices(synth))
         for tick,e,ix in sorted(events,key=lambda x:(x[0],x[1].type=='note_on'and bool(getattr(x[1],'velocity',0)))):
@@ -123,10 +158,12 @@ for title in('BMovie-Level','Level-Completed','BMovie-Chase','Invincible'):
                 pitch=60 if key is not None else e.note+transpose;assert 0<=pitch<=127
                 if e.type=='note_on'and e.velocity:
                     velocity=round(127*(e.velocity/127)**(.94 if key is not None else .84));assert noteon(synth,0,pitch,velocity)==0
-                    covered.add((voice,ix));notes+=1;count_onsets.append((tick,e.note,pitch))
+                    covered.add((voice,ix));notes+=1;count_onsets.append((tick,e.note,pitch));mod_epoch=cursor
                 else:noteoff(synth,0,pitch)
-            elif e.type=='control_change'and e.control in(7,11,64,101,100,6,38):cc(synth,0,e.control,e.value)
-            elif e.type=='pitchwheel':bend(synth,0,e.pitch+8192)
+            elif e.type=='control_change'and e.control in(7,11,64,101,100,6,38):
+                cc(synth,0,e.control,e.value)
+                if e.control==6:bend_range=e.value
+            elif e.type=='pitchwheel':base_bend=e.pitch;bend(synth,0,e.pitch+8192)
         advance(len(audio));delete_synth(synth);delete_settings(settings)
         assert notes and peak_voices<512 and np.isfinite(audio).all()and abs(audio).max()>0
         if looping:
@@ -135,11 +172,11 @@ for title in('BMovie-Level','Level-Completed','BMovie-Chase','Invincible'):
         # Preserve the finite jingle's release, rather than wrapping it to its beginning.
         expected_notes=[(at,e.note,60 if key is not None else e.note+transpose)for at,e in original if e.type=='note_on'and e.velocity and(key is None or e.note==key)]
         assert count_onsets==expected_notes
-        audits.append({'sourceVoice':voice,'originalDSprograms':ex['voices'][voice]['programs'],'MMpatch':patch,'octaveOrTranspose':transpose,'drumSourceKey':key,'renderedOriginalNoteOnsets':notes,'sourceAttacksPreserved':True,'pitchedNoteClassesPreserved':key is None and transpose%12==0,'originalPercussionHitTimesPreserved':key is not None,'connectedGateExtensions':changes,'maxAuditionVoices':peak_voices})
+        audits.append({'sourceVoice':voice,'pitchVibratoApproximation':vibrato,'originalDSprograms':ex['voices'][voice]['programs'],'MMpatch':patch,'octaveOrTranspose':transpose,'drumSourceKey':key,'renderedOriginalNoteOnsets':notes,'sourceAttacksPreserved':True,'pitchedNoteClassesPreserved':key is None and transpose%12==0,'originalPercussionHitTimesPreserved':key is not None,'connectedGateExtensions':changes,'maxAuditionVoices':peak_voices})
         return audio
 
     last_gate=max(at for events,pairs in parts.values()for at,e in events if e.type=='note_off')
-    n=length if looping else min(render_length,round(last_gate*spt*RATE)+RATE)
+    n=length if looping else min(render_length,round(last_gate*spt*RATE)+round((1.3 if REVISION==2 else 1.)*RATE))
     buses={k:np.zeros((n,2),np.float32)for k in('lead','answer','patterns','harmony','echo','sparkle','bass','bassRiff','drums')}
     part_levels=[]
     def add(voice,patch,bus,target,pan=.5,connected=False,shift=0,key=None):
@@ -154,28 +191,40 @@ for title in('BMovie-Level','Level-Completed','BMovie-Chase','Invincible'):
         part_levels.append({'voice':voice,'patch':patch,'bus':bus,'activeRMS':target,'pan':pan,'audibleRMS':float(np.sqrt(np.mean(a*a)))})
         return a
 
-    for voice,(patch,bus,target,pan,connected)in CONFIG[title].items():add(voice,patch,bus,target,pan,connected)
+    for voice,(patch,bus,target,pan,connected)in CONFIG[title].items():add(voice,patch,bus,target,pan,connected,shift=-12 if REVISION==2 and title=='Invincible'and voice==3 else 0)
     if title=='BMovie-Level':
         # The source melody passes to the keyboard/arpeggio voice in its middle
         # section. Carry that existing line with the same MM string colour.
-        add(6,'3:11','lead',.195,.50,True)
-    if title=='Invincible':add(0,'3:5','answer',.07,.52,True)
+        add(6,'8:7'if REVISION==2 else'3:11','lead',.205 if REVISION==2 else .195,.50,True)
+        if REVISION==2:add(2,'8:0','lead',.06,.50)
+    if title=='Invincible':add(0,'8:7'if REVISION==2 else'3:5','answer',.08 if REVISION==2 else .07,.52,True)
+    if title=='BMovie-Chase'and REVISION==2:add(1,'3:6','lead',.08,.50,True)
     if title=='Level-Completed':add(0,'3:15','sparkle',.065,.54)
     root,subshift=BASS[title]
-    tuba=level(band(render(root,'3:7'),28,2400),.245)
-    guitar=render(root,'8:5');guitar+=.25*band(guitar,550,1800);guitar=level(band(guitar,35),.12)
-    bass=level(tuba+guitar,.295)+level(band(render(root,'19:0',subshift),28,105),.075)
-    bass-=.10*band(bass,280,550)
+    bass_shift=-12 if REVISION==2 and title!='Level-Completed'else 0
+    if REVISION==2 and title!='Level-Completed':
+        guitar=render(root,'8:5',bass_shift);guitar+=.28*band(guitar,550,1800)
+        bass=level(band(guitar,25),.305)+level(band(render(root,'19:0',-12),25,105),.075)
+        bass-=.10*band(bass,250,520)
+    else:
+        tuba=level(band(render(root,'3:7'),28,2400),.245)
+        guitar=render(root,'8:5');guitar+=.25*band(guitar,550,1800);guitar=level(band(guitar,35),.12)
+        bass=level(tuba+guitar,.295)+level(band(render(root,'19:0',subshift),28,105),.075)
+        bass-=.10*band(bass,280,550)
     if title=='BMovie-Level':
         # The dedicated low bass enters only at the final third. Its earlier
         # fast riff already supplies the harmonic roots: double that existing
         # line in the MM bass register, then let the written root voice take over.
-        riff_tuba=level(band(render(1,'3:7',-24),28,1800),.18)
-        riff_guitar=level(band(render(1,'8:5',-24),32,2200),.095)
-        riff_sub=level(band(render(1,'19:0',-24),28,105),.06)
-        bass+=riff_tuba+riff_guitar+riff_sub
+        if REVISION==2:
+            riff_guitar=render(1,'8:5',-24);riff_guitar+=.28*band(riff_guitar,550,1800)
+            bass+=level(band(riff_guitar,28),.25)+level(band(render(1,'19:0',-24),28,105),.065)
+        else:
+            riff_tuba=level(band(render(1,'3:7',-24),28,1800),.18)
+            riff_guitar=level(band(render(1,'8:5',-24),32,2200),.095)
+            riff_sub=level(band(render(1,'19:0',-24),28,105),.06)
+            bass+=riff_tuba+riff_guitar+riff_sub
     buses['bass'][:,0]=buses['bass'][:,1]=bass*math.sqrt(.5)
-    part_levels.append({'rootVoice':root,'sourceVoices':[root,1]if title=='BMovie-Level'else[root],'patches':['3:7','8:5','19:0'],'bus':'bass','activeRMS':float(active(bass)),'pan':.5,'audibleRMS':float(np.sqrt(np.mean(bass*bass)))})
+    part_levels.append({'rootVoice':root,'sourceVoices':[root,1]if title=='BMovie-Level'else[root],'patches':(['8:5','19:0']if REVISION==2 and title!='Level-Completed'else['3:7','8:5','19:0']),'bassOctaveShift':bass_shift,'bus':'bass','activeRMS':float(active(bass)),'pan':.5,'audibleRMS':float(np.sqrt(np.mean(bass*bass)))})
     for voice,kind in DRUMS[title].items():
         keys=sorted({e.note for tick,e in parts[voice][0]if e.type=='note_on'and e.velocity})
         mapping={'kit':{60:(10,.145),61:(20,.105)},'toms':{60:(6,.105),61:(8,.105),62:(9,.09)},'hat':{60:(23,.040),61:(16,.040)}}[kind]
@@ -202,6 +251,31 @@ for title in('BMovie-Level','Level-Completed','BMovie-Chase','Invincible'):
     mix*=curve.astype(np.float32)[:,None]
     normalization=min(.075/max(float(np.sqrt(np.mean(mix**2))),1e-10),.76/max(float(abs(mix).max()),1e-10))
     mix*=normalization
+    hall=None
+    if REVISION==2 and title=='Level-Completed':
+        # Reproduce the accepted V1 dry level exactly (V2 has a longer tail).
+        old_n=round(last_gate*spt*RATE)+RATE
+        dry_gain=min(.075/max(float(np.sqrt(np.mean((mix[:old_n]/normalization)**2))),1e-10),.76/max(float(abs(mix/normalization).max()),1e-10))
+        mix*=dry_gain/normalization
+        dry=mix.copy();wet=np.zeros_like(dry)
+        wavfile.write(OUT/'Level-Completed-MM-Dry.wav',RATE,np.rint(dry*32768).astype('<i2'))
+        # Short stereo Schroeder room: four feedback combs, then two allpasses.
+        for channel in range(2):
+            x=dry[:,channel]*.90+dry[:,1-channel]*.10;y=np.zeros(n,np.float64)
+            for delay in (.0297,.0371,.0411,.0437):
+                d=round(delay*(1.025 if channel else 1)*RATE);g=10**(-3*(d/RATE)/.62)
+                aa=np.zeros(d+1);aa[0]=1;aa[d]=-g;bb=np.zeros(d+1);bb[d]=1
+                y+=lfilter(bb,aa,x)/4
+            for delay in (.005,.0017):
+                d=round(delay*(1.04 if channel else 1)*RATE);aa=np.zeros(d+1);bb=np.zeros(d+1);aa[0]=1;aa[d]=-.55;bb[0]=-.55;bb[d]=1
+                y=lfilter(bb,aa,y)
+            wet[:,channel]=band(y,180,5200)
+        predelay=round(.016*RATE);wet=np.vstack([np.zeros((predelay,2),np.float32),wet[:-predelay]])
+        audible=round(last_gate*spt*RATE)
+        wet*=.12*np.sqrt(np.mean(dry[:audible]**2))/max(float(np.sqrt(np.mean(wet[:audible]**2))),1e-10)
+        hall={'algorithm':'short stereo feedback-comb/allpass room','predelayMilliseconds':16,'nominalRT60Seconds':.62,'wetToDryActiveRMS':.12,'highpassHz':180,'lowpassHz':5200,'approvedDryTimbresAndLevelPreserved':True,'dryGainVsV1':1.0}
+        mix=dry+wet
+    assert np.isfinite(mix).all()and abs(mix).max()<.98
     pcm=np.rint(mix*32768).astype('<i2');assert abs(pcm.astype(np.int32)).max()<32767
     wavfile.write(OUT/(title+'-MM-One-Loop.wav'if looping else title+'-MM.wav'),RATE,pcm)
     preview=np.tile(pcm,(2,1))if looping else pcm.copy()
@@ -216,7 +290,7 @@ for title in('BMovie-Level','Level-Completed','BMovie-Chase','Invincible'):
         z=min(n,at+bar);l=band((buses['lead']+buses['answer'])[at:z],1100,4200);b=band((buses['patterns']+buses['harmony']+buses['echo'])[at:z],1100,4200)
         e=float(np.mean(l*l));back=float(np.mean(b*b))
         presence_windows.append({'startSeconds':at/RATE,'leadPresenceVsBacking_dB':float(10*np.log10((e+1e-14)/(back+1e-14))) if e>1e-12 else None})
-    report={'presencePerBar':presence_windows,'sourceSequence':ex['sourceSequence'],'sourceMIDISHA256':hashlib.sha256((SOURCE/(title+'-Original.mid')).read_bytes()).hexdigest(),'originalSourceNotes':len(expected),'originalNoteOnsetsCovered':len(covered),'allOriginalNotesRepresented':True,'newComposedMelodiesOrRhythms':0,'MMsamplesOnly':True,'DSAudioUsed':False,'externalSoundFontAudition':True,'nativeGameRecording':False,'gameROMChanged':False,'tempoBPM':mido.tempo2bpm(tempo),'sourceScoreSeconds':seconds,'originalLoop':ex['loop_ticks'],'renderedCycleSeconds':len(pcm)/RATE,'previewSeconds':len(preview)/RATE,'previewLoops':2 if looping else 1,'finiteEndingHasReleaseTail':not looping,'finiteUnusedSequenceWaitTrimmed':not looping,'lastSourceNoteOffSeconds':last_gate*spt,'previewOnlyEndFadeSeconds':.18 if looping else 0,'peak':int(abs(pcm.astype(np.int32)).max()),'RMS':float(np.sqrt(np.mean(pcm.astype(float)**2))),'clippedSamples':0,'partMapping':audits,'partBalance':part_levels,'perSecondRMS':duration_windows,'nativeDSDrumsMappedByActualSampleType':{'DS5':'MM toms 6/8/9','DS10':'MM kick10/snare20','DS19':'MM hi-hat23/open16'},'modulationLimit':ex['modulation_limit']}
+    report={'revision':REVISION,'completionHall':hall,'presencePerBar':presence_windows,'sourceSequence':ex['sourceSequence'],'sourceMIDISHA256':hashlib.sha256((SOURCE/(title+'-Original.mid')).read_bytes()).hexdigest(),'originalSourceNotes':len(expected),'originalNoteOnsetsCovered':len(covered),'allOriginalNotesRepresented':True,'newComposedMelodiesOrRhythms':0,'MMsamplesOnly':True,'DSAudioUsed':False,'externalSoundFontAudition':True,'nativeGameRecording':False,'gameROMChanged':False,'tempoBPM':mido.tempo2bpm(tempo),'sourceScoreSeconds':seconds,'originalLoop':ex['loop_ticks'],'renderedCycleSeconds':len(pcm)/RATE,'previewSeconds':len(preview)/RATE,'previewLoops':2 if looping else 1,'finiteEndingHasReleaseTail':not looping,'finiteUnusedSequenceWaitTrimmed':not looping,'lastSourceNoteOffSeconds':last_gate*spt,'previewOnlyEndFadeSeconds':.18 if looping else 0,'peak':int(abs(pcm.astype(np.int32)).max()),'RMS':float(np.sqrt(np.mean(pcm.astype(float)**2))),'clippedSamples':0,'partMapping':audits,'partBalance':part_levels,'perSecondRMS':duration_windows,'nativeDSDrumsMappedByActualSampleType':{'DS5':'MM toms 6/8/9','DS10':'MM kick10/snare20','DS19':'MM hi-hat23/open16'},'modulationLimit':('BMovie level voice 0 pitch LFO is approximated as documented; other Nitro LFO controls remain metadata.'if REVISION==2 else ex['modulation_limit'])}
     (OUT/(title+'-arrangement.json')).write_text(json.dumps(report,indent=2));all_reports[title]=report
     print(title,'ready:',len(expected),'original notes;',round(len(preview)/RATE,3),'seconds;',int(abs(pcm.astype(np.int32)).max()),'peak',flush=True)
 (OUT/'arrangements.json').write_text(json.dumps(all_reports,indent=2))

@@ -1,0 +1,11 @@
+{
+  "approvedLevelCompletedDryTimbresAndLevelPreserved": true,
+  "dryComparisonMaximumDifference_16bitLSB": 3,
+  "dryComparisonNote": "Up to three quantization units from rerendering/float rescaling; no instrumental or musical changes to the accepted dry fanfare.",
+  "measuredHallWetToDryActiveRMS": 0.11999984468330499,
+  "tailRMS_3_3_to_3_7_seconds": 58.52222502601439,
+  "newComposedMelodiesOrRhythms": 0,
+  "allOriginalNotesRepresented": true,
+  "originalMIDIUnmodified": true,
+  "externalAuditionsOnly": true
+}
