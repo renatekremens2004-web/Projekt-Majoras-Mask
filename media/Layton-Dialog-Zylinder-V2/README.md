@@ -22,3 +22,5 @@ Für die Oma-Prüfung wurde ausschließlich in einer separaten Test-ROM eine ori
 Der Patch wurde erneut angewendet und ergibt bytegenau das Ziel. Gegenüber Ingo V4 ändern sich ausschließlich die acht in preservation.json genannten DMA-Dateien. Alle anderen logischen Dateien – darunter die bisherigen Verwandlungen, Uhri, Ingo, Musik und Räume – bleiben bytegleich. Die zusätzlich gesetzte Test-Skulltula ist nicht im Release-Patch enthalten.
 
 Reproduktion: `refine_quest.py BASE OUTPUT`, `blender -b -P render_icon.py -- HAT_SOURCE ICON_PNG`, `fit_revision.py OUTPUT/test.z64 ICON_PNG FINAL_ROM`. Die drei Programme liegen unter `tools/layton`. Native Test- und Fixture-Quellen liegen dort ebenfalls. Keine Original-ROM wird veröffentlicht.
+
+Korrektur zur damaligen Flag-Wahl: 99_20 war bereits von Joko/Klaas belegt. Ab Pikmin-Items ist Laytons Begrüßung auf 99_10 getrennt; die bisherigen Questbits werden erhalten. Die oben beschriebenen V2-Tests stammen noch von der damaligen Fassung.

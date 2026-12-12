@@ -1,0 +1,168 @@
+{
+  "sourceSHA256": "b054401ae8e8d3b115e698ac0cedd5688f986732f78116f0d20c4e4d9f5dd4e7",
+  "targetSHA256": "e73c226900f3af3bb4e29214ad6ceb95f55a1bc1591b187c751e0a06f8b1299d",
+  "actor": 69,
+  "actorSlot": 8,
+  "sharedOverlayBytes": 95984,
+  "perInstanceBytes": 1392,
+  "heightIncludingLeaf": 8,
+  "bonesPerPikmin": 8,
+  "walkFrames": 32,
+  "carryingFrames": 32,
+  "maxCargoPerRoom": 1,
+  "laytonGreetingFlag": "99_10 (separate from Joko 99_20)",
+  "models": [
+    {
+      "triangles": 200,
+      "textureTiles": 1,
+      "bytes": 17456,
+      "tileSpan": 31,
+      "sharedEdgeTexels": 1,
+      "degenerateTrianglesRemoved": 18,
+      "stitchedSourceEdges": 0,
+      "insertedBoundaryPoints": 0
+    },
+    {
+      "triangles": 192,
+      "textureTiles": 2,
+      "bytes": 19032,
+      "tileSpan": 31,
+      "sharedEdgeTexels": 1,
+      "degenerateTrianglesRemoved": 18,
+      "stitchedSourceEdges": 0,
+      "insertedBoundaryPoints": 0
+    },
+    {
+      "triangles": 196,
+      "textureTiles": 2,
+      "bytes": 19176,
+      "tileSpan": 31,
+      "sharedEdgeTexels": 1,
+      "degenerateTrianglesRemoved": 18,
+      "stitchedSourceEdges": 0,
+      "insertedBoundaryPoints": 0
+    }
+  ],
+  "placements": [
+    {
+      "room": 0,
+      "roomSlot": 1230,
+      "position": [
+        -4,
+        -1605,
+        -1743
+      ],
+      "color": 0
+    },
+    {
+      "room": 0,
+      "roomSlot": 1230,
+      "position": [
+        4,
+        -1605,
+        -1743
+      ],
+      "color": 1
+    },
+    {
+      "room": 0,
+      "roomSlot": 1230,
+      "position": [
+        0,
+        -1605,
+        -1736
+      ],
+      "color": 2
+    },
+    {
+      "room": 1,
+      "roomSlot": 1231,
+      "position": [
+        26,
+        -1185,
+        -393
+      ],
+      "color": 0
+    },
+    {
+      "room": 1,
+      "roomSlot": 1231,
+      "position": [
+        34,
+        -1185,
+        -393
+      ],
+      "color": 1
+    },
+    {
+      "room": 1,
+      "roomSlot": 1231,
+      "position": [
+        30,
+        -1185,
+        -386
+      ],
+      "color": 2
+    },
+    {
+      "room": 3,
+      "roomSlot": 1233,
+      "position": [
+        -1204,
+        -1185,
+        -783
+      ],
+      "color": 0
+    },
+    {
+      "room": 3,
+      "roomSlot": 1233,
+      "position": [
+        -1196,
+        -1185,
+        -783
+      ],
+      "color": 1
+    },
+    {
+      "room": 3,
+      "roomSlot": 1233,
+      "position": [
+        -1200,
+        -1185,
+        -776
+      ],
+      "color": 2
+    },
+    {
+      "room": 9,
+      "roomSlot": 1239,
+      "position": [
+        -1099,
+        0,
+        -258
+      ],
+      "color": 0
+    },
+    {
+      "room": 9,
+      "roomSlot": 1239,
+      "position": [
+        -1091,
+        0,
+        -258
+      ],
+      "color": 1
+    },
+    {
+      "room": 9,
+      "roomSlot": 1239,
+      "position": [
+        -1095,
+        0,
+        -251
+      ],
+      "color": 2
+    }
+  ]
+}

@@ -54,26 +54,31 @@ for idx,objects in enumerate(groups):
  bpy.ops.object.mode_set(mode='OBJECT')
  for obj in objects:
   mod=obj.modifiers.new('PikminSkeleton','ARMATURE');mod.object=rig;obj.parent=rig;obj.location=(0,0,0)
- rig.animation_data_create();action=bpy.data.actions.new(colors[idx]+'Walk');rig.animation_data.action=action
+ rig.animation_data_create();action=bpy.data.actions.new(colors[idx]+'Walk');rig.animation_data.action=action;action.use_fake_user=True
  poses=[]
- for frame in range(32):
-  wave=math.sin(frame*math.tau/32)
-  for j,name in enumerate(names):
-   pb=rig.pose.bones[name];pb.rotation_mode='XYZ';pb.rotation_euler=(0,0,0);pb.location=(0,0,0)
-   if j in(4,5):pb.rotation_euler.x=(1 if j==4 else -1)*.52*wave
-   if j in(2,3):pb.rotation_euler.x=(-1 if j==2 else 1)*.38*wave
-   if j==1:pb.rotation_euler.y=.045*wave
-   if j==6:pb.rotation_euler.y=.09*wave
-   if j==7:pb.rotation_euler.x=.16*wave
-   if j==0:pb.location.z=.006*abs(wave)
-   pb.keyframe_insert('rotation_euler',frame=frame+1);pb.keyframe_insert('location',frame=frame+1)
-  bpy.context.scene.frame_set(frame+1);bpy.context.view_layer.update();mat=[]
-  for name in names:
-   pb=rig.pose.bones[name];m=pb.matrix@pb.bone.matrix_local.inverted();# Blender XYZ -> native X,Z,-Y
-   from mathutils import Matrix
-   c=Matrix(((1,0,0,0),(0,0,1,0),(0,-1,0,0),(0,0,0,1)));m=c@m@c.inverted();m.translation*=scale
-   mat.append([[float(x)for x in row]for row in m])
-  poses.append(mat)
+ for mode in range(2):
+  if mode:
+   action=bpy.data.actions.new(colors[idx]+'CarryWalk');action.use_fake_user=True;rig.animation_data.action=action
+  for frame in range(32):
+   wave=math.sin(frame*math.tau/32)
+   for j,name in enumerate(names):
+    pb=rig.pose.bones[name];pb.rotation_mode='XYZ';pb.rotation_euler=(0,0,0);pb.location=(0,0,0)
+    if j in(4,5):pb.rotation_euler.x=(1 if j==4 else -1)*.52*wave
+    if j in(2,3):pb.rotation_euler.x=(-1.35+.06*wave)if mode else(-1 if j==2 else 1)*.38*wave
+    if j==1:pb.rotation_euler.y=.045*wave
+    if j==6:pb.rotation_euler.y=.09*wave
+    if j==7:pb.rotation_euler.x=.16*wave
+    if j==0:pb.location.z=.006*abs(wave)
+    pb.keyframe_insert('rotation_euler',frame=frame+1);pb.keyframe_insert('location',frame=frame+1)
+   bpy.context.scene.frame_set(frame+1);bpy.context.view_layer.update();mat=[]
+   for name in names:
+    pb=rig.pose.bones[name];m=pb.matrix@pb.bone.matrix_local.inverted();# Blender XYZ -> native X,Z,-Y
+    from mathutils import Matrix
+    c=Matrix(((1,0,0,0),(0,0,1,0),(0,-1,0,0),(0,0,0,1)));m=c@m@c.inverted();m.translation*=scale
+    mat.append([[float(x)for x in row]for row in m])
+   poses.append(mat)
+ track=rig.animation_data.nla_tracks.new();track.name=colors[idx]+'CarryWalk';track.strips.new(colors[idx]+'CarryWalk',1,action);track.mute=True
+ rig.animation_data.action=bpy.data.actions[colors[idx]+'Walk']
  export.append({'color':colors[idx],'parts':parts,'poses':poses,'bones':names,'parents':parents,'heightWorld':8})
  bpy.ops.object.select_all(action='DESELECT')
 (out/'rigged.json').write_text(json.dumps(export));bpy.context.scene.frame_start=1;bpy.context.scene.frame_end=32;bpy.context.scene.frame_set(1)

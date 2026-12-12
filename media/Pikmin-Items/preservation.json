@@ -1,0 +1,17 @@
+{
+  "changedLogicalDMAEntries": [
+    0,
+    2,
+    8,
+    49,
+    1229,
+    1584
+  ],
+  "allOtherFilesByteIdentical": true,
+  "laytonChangesLimitedToTwoFlagInstructions": true,
+  "originalPlayerQuestsMusicAndDialoguePreserved": true,
+  "patchReappliedByteExactly": true,
+  "targetSHA256": "e73c226900f3af3bb4e29214ad6ceb95f55a1bc1591b187c751e0a06f8b1299d",
+  "sourceSHA256": "7005f4c362ee71fcfc91cac47d5431ac7799c3ae74228c6e459787296d5b342d",
+  "testFixturesNotIncluded": true
+}

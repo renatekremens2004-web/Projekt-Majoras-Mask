@@ -6,13 +6,11 @@
     8
   ],
   "animations": [
+    "RedCarryWalk",
     "RedWalk",
+    "BlueCarryWalk",
     "BlueWalk",
+    "YellowCarryWalk",
     "YellowWalk"
-  ],
-  "animatedChannelCounts": [
-    24,
-    24,
-    24
   ]
 }

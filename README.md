@@ -1,5 +1,7 @@
 # Projekt-Majoras-Merz
 
+Aktuell: [Pikmin tragen Rubine und Herzen](media/Pikmin-Items/README.md) – kumulativer Patch und Spielaufnahme.
+
 Neu: [Kleine animierte Pikmin im Dämmerwald-Tempel](media/Pikmin-Daemmerwald/README.md) – Patch, Spielaufnahme und bearbeitbare Rigs.
 
 Neuester Dialogstand: [Laytons Präsidenten-Zylinder – kumulativer Patch](media/Layton-Praesident/README.md).

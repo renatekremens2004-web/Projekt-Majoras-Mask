@@ -228,7 +228,7 @@ if(variant==0&&seenRepeat&&frame>at+700)break;
   run_frame();
  }
  FILE*photo=fopen("Layton-Spiel.png.ppm","wb");fprintf(photo,"P6\n960 720\n255\n");fwrite(pixels,1,sizeof pixels,photo);fclose(photo);
-FILE*proof=fopen("proof.json","w");fprintf(proof,"{\"intro\":%u,\"repeat\":%u,\"gift\":%u,\"thanks\":%u,\"owned\":%u,\"introFlag\":%u,\"minFree\":%u,\"failedFrames\":%u}",seenIntro,seenRepeat,seenGift,seenThanks,r8(save+0x98)==0x36,!!(r8(save+0xf5b)&0x20),min_free,failed_frames);fclose(proof);
+FILE*proof=fopen("proof.json","w");fprintf(proof,"{\"intro\":%u,\"repeat\":%u,\"gift\":%u,\"thanks\":%u,\"owned\":%u,\"introFlag\":%u,\"minFree\":%u,\"failedFrames\":%u}",seenIntro,seenRepeat,seenGift,seenThanks,r8(save+0x98)==0x36,!!(r8(save+0xf5b)&0x10),min_free,failed_frames);fclose(proof);
 FILE *dump=fopen("ram.bin","wb");fwrite(ram,1,8388608,dump);fclose(dump);
  if(video)pclose(video);if(audio)fclose(audio);
  fprintf(stderr,"RESULT stage=%u min_free=%u failed=%u\n",stage,min_free,failed_frames);

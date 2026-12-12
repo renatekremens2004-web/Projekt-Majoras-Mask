@@ -43,11 +43,11 @@ void update(u8*a,u8*p,Models*i){
   int falling=swampAmbush(a,p,i);if(!falling&&!combatMove(a,p))swampMove(a,p,i,AT(int,a,TICK));
   combatRegister(a,p,!falling);
  }else{
-  int n=AT(u8,SAVE,0x98)==0x36?2:FN(int(*)(int),0x8012f5dc)(0x27)>=30?1:(AT(u8,SAVE,0xf5b)&0x20)?3:0;
+  int n=AT(u8,SAVE,0x98)==0x36?2:FN(int(*)(int),0x8012f5dc)(0x27)>=30?1:(AT(u8,SAVE,0xf5b)&0x10)?3:0;
   if(AT(int,a,TALK)){
    n=AT(int,a,WHICH);
    if(n==1&&AT(int,a,0x148)>=10)AT(u32,a,0x120)=0;
-   if(FN(int(*)(void*,void*,void*,void*,void*),0x8010bd58)(a,p,(u8*)i+i->scripts[n],0,a+0x148)){if(n==1)AT(u32,a,0x120)=0;if(n==0)AT(u8,SAVE,0xf5b)|=0x20;AT(int,a,TALK)=AT(int,a,0x148)=0;}
+   if(FN(int(*)(void*,void*,void*,void*,void*),0x8010bd58)(a,p,(u8*)i+i->scripts[n],0,a+0x148)){if(n==1)AT(u32,a,0x120)=0;if(n==0)AT(u8,SAVE,0xf5b)|=0x10;AT(int,a,TALK)=AT(int,a,0x148)=0;}
   }else if(AT(int,a,WHICH)==1&&AT(u8,SAVE,0x98)!=0x36){
    // Item acceptance precedes the inventory write during the native ceremony.
   }else if(FN(int(*)(void*,void*),0x800b8254)(a,p)){

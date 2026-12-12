@@ -62,4 +62,4 @@ for j in range(2):
 for j,name in enumerate(('init','destroy','update','draw')):
  origin=j*40;delta=(160+symbol[name]-origin-24)//4;pack_into('>10I',data,origin,0x27bdffe0,0xafbf001c,0x04110001,0,0x27e60000|((info-origin-16)&65535),0x04110000|(delta&65535),0,0x8fbf001c,0x03e00008,0x27bd0020)
 pack_into('>4I',data,profile+16,*(base+j*40 for j in range(4)));data.extend(bytes(-len(data)%16));ft=pack('>9I',ts,len(data)-ts,0,0,4,*[0x82000000|(profile-ts+j)for j in(16,20,24,28)]);ft+=bytes(-(len(ft)+4)%16);data.extend(ft+pack('>I',len(ft)+4));vr=place(b,slot,data);pack_into('>8I',b.code,ent,*vr,base,base+len(data),0,base+profile,0,0)
-write_core_and_bank(b,content);romio.repair_checksum(b.r.data);(out/'test.z64').write_bytes(b.r.data);(out/'build.json').write_text(json.dumps({'messages':ids,'actorSlot':slot,'introFlag':'WEEKEVENTREG_99_20','source':str(src)},indent=2))
+write_core_and_bank(b,content);romio.repair_checksum(b.r.data);(out/'test.z64').write_bytes(b.r.data);(out/'build.json').write_text(json.dumps({'messages':ids,'actorSlot':slot,'introFlag':'WEEKEVENTREG_99_10','source':str(src)},indent=2))
