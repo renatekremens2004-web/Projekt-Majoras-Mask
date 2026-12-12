@@ -1,0 +1,158 @@
+[
+  {
+    "room": 0,
+    "roomSlot": 1230,
+    "position": [
+      -4,
+      -1605,
+      -1743
+    ],
+    "color": 0,
+    "minimumStaticWallClearance": 198.1902456535695,
+    "floorGridSamples": 49,
+    "floorConnectedGridVerified": true
+  },
+  {
+    "room": 0,
+    "roomSlot": 1230,
+    "position": [
+      4,
+      -1605,
+      -1743
+    ],
+    "color": 1,
+    "minimumStaticWallClearance": 198.1902456535695,
+    "floorGridSamples": 49,
+    "floorConnectedGridVerified": true
+  },
+  {
+    "room": 0,
+    "roomSlot": 1230,
+    "position": [
+      0,
+      -1605,
+      -1736
+    ],
+    "color": 2,
+    "minimumStaticWallClearance": 196.06892531000983,
+    "floorGridSamples": 49,
+    "floorConnectedGridVerified": true
+  },
+  {
+    "room": 1,
+    "roomSlot": 1231,
+    "position": [
+      26,
+      -1185,
+      -393
+    ],
+    "color": 0,
+    "minimumStaticWallClearance": 56.08029957123981,
+    "floorGridSamples": 49,
+    "floorConnectedGridVerified": true
+  },
+  {
+    "room": 1,
+    "roomSlot": 1231,
+    "position": [
+      34,
+      -1185,
+      -393
+    ],
+    "color": 1,
+    "minimumStaticWallClearance": 48.75448697299562,
+    "floorGridSamples": 49,
+    "floorConnectedGridVerified": true
+  },
+  {
+    "room": 1,
+    "roomSlot": 1231,
+    "position": [
+      30,
+      -1185,
+      -386
+    ],
+    "color": 2,
+    "minimumStaticWallClearance": 50.0,
+    "floorGridSamples": 49,
+    "floorConnectedGridVerified": true
+  },
+  {
+    "room": 3,
+    "roomSlot": 1233,
+    "position": [
+      -1204,
+      -1185,
+      -783
+    ],
+    "color": 0,
+    "minimumStaticWallClearance": 14.0,
+    "floorGridSamples": 49,
+    "floorConnectedGridVerified": true
+  },
+  {
+    "room": 3,
+    "roomSlot": 1233,
+    "position": [
+      -1196,
+      -1185,
+      -783
+    ],
+    "color": 1,
+    "minimumStaticWallClearance": 22.0,
+    "floorGridSamples": 49,
+    "floorConnectedGridVerified": true
+  },
+  {
+    "room": 3,
+    "roomSlot": 1233,
+    "position": [
+      -1200,
+      -1185,
+      -776
+    ],
+    "color": 2,
+    "minimumStaticWallClearance": 18.0,
+    "floorGridSamples": 49,
+    "floorConnectedGridVerified": true
+  },
+  {
+    "room": 9,
+    "roomSlot": 1239,
+    "position": [
+      -1099,
+      0,
+      -258
+    ],
+    "color": 0,
+    "minimumStaticWallClearance": 14.0,
+    "floorGridSamples": 49,
+    "floorConnectedGridVerified": true
+  },
+  {
+    "room": 9,
+    "roomSlot": 1239,
+    "position": [
+      -1091,
+      0,
+      -258
+    ],
+    "color": 1,
+    "minimumStaticWallClearance": 22.0,
+    "floorGridSamples": 49,
+    "floorConnectedGridVerified": true
+  },
+  {
+    "room": 9,
+    "roomSlot": 1239,
+    "position": [
+      -1095,
+      0,
+      -251
+    ],
+    "color": 2,
+    "minimumStaticWallClearance": 18.0,
+    "floorGridSamples": 49,
+    "floorConnectedGridVerified": true
+  }
+]

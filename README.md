@@ -1,5 +1,7 @@
 # Projekt-Majoras-Merz
 
+Neu: [Kleine animierte Pikmin im Dämmerwald-Tempel](media/Pikmin-Daemmerwald/README.md) – Patch, Spielaufnahme und bearbeitbare Rigs.
+
 Neuester Dialogstand: [Laytons Präsidenten-Zylinder – kumulativer Patch](media/Layton-Praesident/README.md).
 
 Aktuell: [Layton-Dialoge, Zylinder und Oma-Treffertest](media/Layton-Dialog-Zylinder-V2/README.md) – mit kumulativem Patch, Spielaufnahmen und Bildern.

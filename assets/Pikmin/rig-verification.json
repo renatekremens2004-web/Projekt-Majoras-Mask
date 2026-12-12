@@ -1,0 +1,18 @@
+{
+  "skins": 3,
+  "bonesPerSkin": [
+    8,
+    8,
+    8
+  ],
+  "animations": [
+    "RedWalk",
+    "BlueWalk",
+    "YellowWalk"
+  ],
+  "animatedChannelCounts": [
+    24,
+    24,
+    24
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "changedLogicalDMAEntries": [
+    0,
+    2,
+    8,
+    49,
+    1229,
+    1230,
+    1231,
+    1233,
+    1239
+  ],
+  "reusedPreviouslyDisabledDMA": 8,
+  "allOtherFilesByteIdentical": true,
+  "previousQuestsMasksMusicAndPresidentDialoguePreserved": true,
+  "patchReappliedByteExactly": true,
+  "targetSHA256": "7005f4c362ee71fcfc91cac47d5431ac7799c3ae74228c6e459787296d5b342d",
+  "sourceSHA256": "b054401ae8e8d3b115e698ac0cedd5688f986732f78116f0d20c4e4d9f5dd4e7",
+  "nativeTestSpawnFixturesNotIncluded": true
+}

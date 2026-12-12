@@ -1,0 +1,42 @@
+[
+  {
+    "room": 0,
+    "threePikminSeen": 1,
+    "movedColorMask": 7,
+    "animatedColorMask": 7,
+    "maxDistance": 13.589,
+    "minFree": 972880,
+    "failedFrames": 0,
+    "objectOverflowFrames": 0
+  },
+  {
+    "room": 1,
+    "threePikminSeen": 1,
+    "movedColorMask": 7,
+    "animatedColorMask": 7,
+    "maxDistance": 11.656,
+    "minFree": 961072,
+    "failedFrames": 0,
+    "objectOverflowFrames": 0
+  },
+  {
+    "room": 3,
+    "threePikminSeen": 1,
+    "movedColorMask": 7,
+    "animatedColorMask": 7,
+    "maxDistance": 11.744,
+    "minFree": 1001168,
+    "failedFrames": 0,
+    "objectOverflowFrames": 0
+  },
+  {
+    "room": 9,
+    "threePikminSeen": 1,
+    "movedColorMask": 7,
+    "animatedColorMask": 7,
+    "maxDistance": 10.786,
+    "minFree": 1080592,
+    "failedFrames": 0,
+    "objectOverflowFrames": 0
+  }
+]
