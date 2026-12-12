@@ -1,0 +1,19 @@
+{
+  "sourceSHA256": "dadae512a1e5fcba382c03f8ebb6593bd8c98e41e4680fb497a347f72194708f",
+  "targetSHA256": "bf767f92f05cedfbb9058153bcf8f2a6d4c584dc0f8dacd4035727b98a6f1585",
+  "changedDMAEntries": [
+    0,
+    2,
+    27,
+    41,
+    46,
+    49,
+    678,
+    1584
+  ],
+  "allOtherDMAFilesByteIdentical": true,
+  "legacyPlayerAndOldLadyMaskByteIdentical": true,
+  "earlierChangesIncludingMrIncredibleAndUhriPreserved": true,
+  "fixtureNotIncludedInRelease": true,
+  "patchReappliedByteExactly": true
+}

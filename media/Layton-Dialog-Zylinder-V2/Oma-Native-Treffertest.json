@@ -1,0 +1,16 @@
+{
+  "worn": 1,
+  "actualDamageFrame": 822,
+  "horizontalKnockback": 76.0,
+  "failedFrames": 0,
+  "minFree": 923376,
+  "postHitMask": 18,
+  "postHitHealth": 248,
+  "inputMovementAfterLanding": 40.19,
+  "actualNativeSkulltulaCollision": true,
+  "noInjectedDamageOrKnockback": true,
+  "testFixtureSeparateFromRelease": true,
+  "healthBefore": 256,
+  "healthAfter": 248,
+  "closeCameraCanEnterLargeCostumeAfterWalkingBack": true
+}

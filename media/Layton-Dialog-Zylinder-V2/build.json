@@ -1,0 +1,11 @@
+{
+  "messages": {
+    "intro": 12150,
+    "repeat": 12151,
+    "reward": 12152,
+    "thanks": 12153
+  },
+  "actorSlot": 1584,
+  "introFlag": "WEEKEVENTREG_99_20",
+  "source": "/tmp/flamingo-running/finale-v4/final.z64"
+}

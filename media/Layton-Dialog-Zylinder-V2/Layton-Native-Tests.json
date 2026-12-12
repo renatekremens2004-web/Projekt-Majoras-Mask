@@ -1,0 +1,32 @@
+[
+  {
+    "intro": 1,
+    "repeat": 1,
+    "gift": 0,
+    "thanks": 0,
+    "owned": 0,
+    "introFlag": 1,
+    "minFree": 980592,
+    "failedFrames": 0
+  },
+  {
+    "intro": 0,
+    "repeat": 0,
+    "gift": 1,
+    "thanks": 0,
+    "owned": 1,
+    "introFlag": 0,
+    "minFree": 980592,
+    "failedFrames": 0
+  },
+  {
+    "intro": 0,
+    "repeat": 0,
+    "gift": 0,
+    "thanks": 1,
+    "owned": 1,
+    "introFlag": 0,
+    "minFree": 980592,
+    "failedFrames": 0
+  }
+]
