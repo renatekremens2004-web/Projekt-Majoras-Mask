@@ -64,21 +64,40 @@ def build(source,out):
             pose_arrays.append(np.array(mats))
     (out/'mesh.bin').write_bytes(mesh);(out/'poses.bin').write_bytes(poses)
     # A portrait rendered from the supplied model and texture, not a new model.
-    from PIL import Image,ImageDraw
-    tex=Image.open(source/'lambert2.png').convert('RGB');im=Image.new('RGB',(256,256),(33,29,53));dr=ImageDraw.Draw(im)
-    m=pose_arrays[40];triangles=[]
+    from PIL import Image
+    tex=np.asarray(Image.open(source/'lambert2.png').convert('RGB'))
+    pixels=np.empty((256,256,3),dtype=np.uint8);pixels[:]=(33,29,53)
+    depth=np.full((256,256),-np.inf);m=pose_arrays[32];triangles=[];head=[]
     for mat,pts in faces:
         qs=[];uvs=[]
         for pos,n,uv,w in pts:
             q=m[int(np.argmax(w))]@np.r_[pos*scale,1];q=q[:3]/scale
-            qs.append((q[0]*.91+q[2]*.42,q[1],q[2]*.91-q[0]*.42));uvs.append(uv)
-        uv=np.mean(uvs,axis=0);color=tex.getpixel((round(min(1,max(0,uv[0]))*63),round((1-min(1,max(0,uv[1])))*63)))
-        triangles.append((sum(q[2]for q in qs)/3,qs,color))
-    for depth,qs,color in sorted(triangles):dr.polygon([(128+q[0]*27,283-q[1]*27)for q in qs],fill=color)
+            view=(q[0]*.62+q[2]*.78,q[1],q[2]*.62-q[0]*.78)
+            qs.append(view);uvs.append(uv)
+            if int(np.argmax(w))==11:head.append(view)
+        triangles.append((np.array(qs),np.array(uvs)))
+    # Frame the actual head and bill, with the upper neck entering from below.
+    # Rasterize the original UVs: averaging each triangle erased the tiny eye.
+    h=np.array(head);size=max(np.ptp(h[:,0]),np.ptp(h[:,1]))*1.22
+    left=(h[:,0].min()+h[:,0].max()-size)/2;top=h[:,1].max()+size*.07
+    for qs,uv in triangles:
+        xy=np.column_stack(((qs[:,0]-left)*256/size,(top-qs[:,1])*256/size))
+        lo=np.maximum(np.floor(xy.min(0)).astype(int),0);hi=np.minimum(np.ceil(xy.max(0)).astype(int),255)
+        if np.any(lo>hi):continue
+        y,x=np.mgrid[lo[1]:hi[1]+1,lo[0]:hi[0]+1];x=x+.5;y=y+.5
+        a,b,c=xy;den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1])
+        if abs(den)<1e-8:continue
+        w0=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/den
+        w1=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/den
+        bary=np.stack((w0,w1,1-w0-w1),-1);z=bary@qs[:,2]
+        old=depth[lo[1]:hi[1]+1,lo[0]:hi[0]+1];visible=(bary.min(-1)>=0)&(z>old)
+        st=np.clip(bary@uv,0,1);tx=np.rint(st[:,:,0]*(tex.shape[1]-1)).astype(int);ty=np.rint((1-st[:,:,1])*(tex.shape[0]-1)).astype(int)
+        pixels[lo[1]:hi[1]+1,lo[0]:hi[0]+1][visible]=tex[ty,tx][visible];old[visible]=z[visible]
+    im=Image.fromarray(pixels)
     im.save(out/'Ingo-Portraet.png');im=im.resize((32,32),Image.Resampling.LANCZOS)
     portrait=pack('>1024H',*[((r>>3)<<11)|((g>>3)<<6)|((b>>3)<<1)|1 for r,g,b in im.getdata()])
     (out/'portrait.rgba16').write_bytes(portrait)
-    stats.update(originalTriangles=118,bones=18,walkFrames=32,talkFrames=32,chargeFrames=32,firingFrames=32,recoveryFrames=32,poseBytes=len(poses),heightWorld=80,display=display)
+    stats.update(originalTriangles=118,bones=18,walkFrames=32,talkFrames=32,chargeFrames=32,firingFrames=32,recoveryFrames=32,poseBytes=len(poses),heightWorld=80,display=display,portrait='head-and-bill crop, original model UVs, 32x32 RGBA16')
     (out/'model.json').write_text(json.dumps(stats,indent=2));return mesh,display,poses,portrait,stats
 
 if __name__=='__main__':build(*map(Path,sys.argv[1:]))

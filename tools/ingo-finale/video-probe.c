@@ -177,7 +177,7 @@ int main(int argc,char **argv){
 
 
  unsigned stage=0,at=0,save=0x1e6ef0,seen=0,npc=0,lastphase=0,phaseAt=0,ingo=0,notified=0,resumed=0;
- unsigned ended=0,modeSince=0,lastMode=0;
+ unsigned ended=0,modeSince=0,lastMode=0,piecesDrawn=0,deathRestarts=0;
  unsigned stateOff=strtoul(argv[5],0,0),wrapperOff=strtoul(argv[6],0,0);
  for(frame=0;frame<total;frame++){
   unsigned p=frame>120?play():0;buttons=0;stick_x=stick_y=right_x=right_y=0;
@@ -202,6 +202,7 @@ int main(int argc,char **argv){
    if(found&&found==30&&(frame-phaseAt)==140){w8(npc+0xb7,0);w8(npc+0x148,1);fprintf(stderr,"FIXTURE native death request type=%u\n",found);}
    unsigned ov=r32(0x800a5fe0+0x109b20+0x12f*32+16);unsigned st=n64_pointer(ov)?ov+stateOff:0;
    unsigned step=st?r32(st+4):0;
+   if(st){piecesDrawn=r32(st+3560);deathRestarts=r32(st+3564);}
    if(step&&!ingo){ingo=frame;capture=1;video=record==2?popen("ffmpeg -v error -y -f rawvideo -pixel_format rgb24 -video_size 960x720 -framerate 50 -i pipe:0 -an -c:v libx264 -preset fast -crf 20 -threads 2 -pix_fmt yuv420p native.mp4","w"):fopen("/dev/null","wb");if(record==2)audio=fopen("audio.raw","wb");}
    unsigned mode=r8(p+0x1682e);if(mode!=lastMode){lastMode=mode;modeSince=frame;}if((mode==65||mode==66)&&frame-modeSince>110)buttons=1;if(step==4&&r32(st+8)<45)buttons=0;
    if(st&&step==4&&(r8(save+0xf5b)&0x80))notified=1;
@@ -211,13 +212,14 @@ int main(int argc,char **argv){
    if(step==2&&r32(st+8)==80){unsigned cam=r32(p+0x800+4*r16(p+0x810));fprintf(stderr,"DRAW ptr=%x wanted=%x owner=%x actor=%x camID=%u cam=%x eye=%.1f,%.1f,%.1f at=%.1f,%.1f,%.1f\n",r32(npc+0x13c),ov+wrapperOff+120,r32(st),npc,r16(p+0x810),cam,rf(cam+0x5c),rf(cam+0x60),rf(cam+0x64),rf(cam+0x50),rf(cam+0x54),rf(cam+0x58));FILE*f=fopen("scene.ram","wb");fwrite(ram,1,8388608,f);fclose(f);}
    run_frame();
    if(capture&&((step==1&&r32(st+8)==80)||(step==2&&r32(st+8)==80)||(step==4&&r32(st+8)==24)||(step==5&&resumed==100))){char name[60];sprintf(name,"stage-%u.ppm",step);FILE*f=fopen(name,"wb");fprintf(f,"P6\n960 720\n255\n");fwrite(pixels,1,sizeof pixels,f);fclose(f);}
+   if(capture&&step==4&&(r32(st+8)==44||r32(st+8)==66)){char name[60];sprintf(name,"pieces-%u.ppm",r32(st+8));FILE*f=fopen(name,"wb");fprintf(f,"P6\n960 720\n255\n");fwrite(pixels,1,sizeof pixels,f);fclose(f);}
    if(resumed>5000)break;
    continue;
   }
   run_frame();
  }
  if(video){if(record==2)pclose(video);else fclose(video);}if(audio)fclose(audio);
- FILE*f=fopen("proof.json","w");fprintf(f,"{\"nativePreparedBossFixture\":true,\"seen\":%u,\"ingoFrame\":%u,\"notified\":%u,\"resumed\":%u,\"minFree\":%u,\"failedFrames\":%u,\"objectOverflowFrames\":%u}",seen,ingo,notified,resumed,min_free,failed_frames,objectOverflowFrames);fclose(f);
+ FILE*f=fopen("proof.json","w");fprintf(f,"{\"nativePreparedBossFixture\":true,\"seen\":%u,\"ingoFrame\":%u,\"notified\":%u,\"resumed\":%u,\"minFree\":%u,\"failedFrames\":%u,\"objectOverflowFrames\":%u,\"piecesDrawn\":%u,\"deathRestarts\":%u}",seen,ingo,notified,resumed,min_free,failed_frames,objectOverflowFrames,piecesDrawn,deathRestarts);fclose(f);
  fprintf(stderr,"ENDING PROOF %u\n",ended);fprintf(stderr,"RESULT seen=%u ingo=%u notified=%u resumed=%u failed=%u\n",seen,ingo,notified,resumed,failed_frames);
- retro_unload_game();retro_deinit();free(data);return seen&&ingo&&notified&&resumed&&ended&&!failed_frames&&!objectOverflowFrames?0:10;
+ retro_unload_game();retro_deinit();free(data);return seen&&ingo&&notified&&resumed&&ended&&piecesDrawn&&deathRestarts==1&&!failed_frames&&!objectOverflowFrames?0:10;
 }

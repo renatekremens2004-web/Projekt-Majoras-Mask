@@ -4,12 +4,14 @@ typedef struct {u32 a,b;} Gfx;
 typedef struct {
  u32 self,state,originalInit,originalDestroy,originalUpdate,originalDraw;
  u32 mesh,display,poses,script,musicOffset,musicBytes,fontList,notification,portal,leaf;
+ u32 originalTransform,fragmentTable;
 } Finale;
 typedef struct {
  u32 owner,stage,tick,script,sequence[4];u16 font; s16 setting,bg;u16 flags;
  float fov; s16 ambient[3];u16 pad;u32 camera;
- u32 matrices[3][18][16];Gfx scroll[3][2];
+ u32 matrices[3][18][16];Gfx scroll[3][2];u32 piecesDrawn,deathRestarts;
 } State;
+typedef char StateFitsReservedSpace[sizeof(State)<=3568?1:-1];
 #define SEQT ((u8*)(0x800a5fe0+0x132ef0+97*16))
 #define FONTT ((u8*)(0x800a5fe0+0x132cd0))
 INLINE u8* base(Finale*i){return (u8*)i-i->self;}
@@ -34,7 +36,7 @@ INLINE void restore(u8*a,u8*p,Finale*i,State*s){
 }
 void init(u8*a,u8*p,Finale*i){
  FN(void(*)(void*,void*),base(i)+i->originalInit)(a,p);
- if(AT(s16,a,0x1c)==30){State*s=state(i);s->owner=(u32)a;s->stage=s->tick=s->script=s->camera=0;}
+ if(AT(s16,a,0x1c)==30){State*s=state(i);s->owner=(u32)a;s->stage=s->tick=s->script=s->camera=s->piecesDrawn=s->deathRestarts=0;}
 }
 void destroy(u8*a,u8*p,Finale*i){State*s=state(i);if(s->owner==(u32)a)restore(a,p,i,s);FN(void(*)(void*,void*),base(i)+i->originalDestroy)(a,p);}
 INLINE void camera(u8*a,u8*p,Finale*i,State*s){
@@ -116,7 +118,7 @@ void update(u8*a,u8*p,Finale*i){
   if(s->tick<60&&s->tick%4==0){lightning(p,0,65,-480+s->tick%20*16,90,0x4000);lightning(p,20,90,-170,70,s->tick*1600);}
   int pulse=s->tick<8?s->tick*10:s->tick<18?80-s->tick*2:s->tick<60?20+s->tick%3*3:s->tick<80?(80-s->tick):0;
   AT(u8,p,0x170e9)=pulse>0;AT(u8,p,0x170ea)=255;AT(u8,p,0x170eb)=165;AT(u8,p,0x170ec)=226;AT(u8,p,0x170ed)=pulse;
-  if(s->tick>=110&&AT(u8,p,0x1682e)==0){restore(a,p,i,s);s->stage=5;s->tick=0;}
+  if(s->tick>=110&&AT(u8,p,0x1682e)==0){s->deathRestarts++;restore(a,p,i,s);s->stage=5;s->tick=0;}
  }
 }
 INLINE void rig(State*s,Finale*i,u8*p,int mode,int frame){
@@ -127,8 +129,37 @@ INLINE void rig(State*s,Finale*i,u8*p,int mode,int frame){
   AT(u16,dst[j],n*2)=(u32)v>>16;AT(u16,dst[j],32+n*2)=v;
  }
 }
+// Only the temporary drawing matrices are scattered. Joint animation, action
+// function and death-cutscene state remain intact for the ridiculous repeat.
+void pieces(u8*p,int limb,u8*a,Finale*i){
+ FN(void(*)(void*,int,void*),base(i)+i->originalTransform)(p,limb,a);
+ State*s=state(i);if(s->owner!=(u32)a||s->stage!=4||s->tick<14)return;
+ const u32 visible=(1u<<2)|(1u<<4)|(1u<<6)|(1u<<7)|(1u<<9)|(1u<<11)|(1u<<12)|(1u<<14)|(1u<<16)|(1u<<18)|(1u<<19)|(1u<<21)|(1u<<23)|(1u<<24)|(1u<<26)|(1u<<27);
+ if(!(visible&(1u<<limb)))return;
+ int t=s->tick-14;float*m=FN(float*(*)(void),0x801812c4)();
+ m[12]+=flt(((limb*7)%11-5)*t)/flt(2);
+ m[13]+=flt((5+limb%6)*t)-flt(t*t)/flt(9);if(m[13]<flt(5))m[13]=flt(5);
+ m[14]+=flt(((limb*11)%13-6)*t)/flt(2);
+ FN(void(*)(int,int),0x80181508)(t*(limb%2?1700:-1300),1);
+ FN(void(*)(int,int),0x80181d88)(t*(limb%3?1100:-1500),1);
+ float shrink=t<65?flt(1):t<80?flt(80-t)/flt(15):flt(0);scale(shrink,shrink,shrink);
+ if(t<80)s->piecesDrawn++;
+}
 void draw(u8*a,u8*p,Finale*i){
- FN(void(*)(void*,void*),base(i)+i->originalDraw)(a,p);State*s=state(i);
+ State*s=state(i);int burst=s->owner==(u32)a&&s->stage==4&&s->tick>=14;
+ float whip=AT(float,a,0x77c);u8 shadow=AT(u8,a,0xab48);
+ u32 saved[16];u32*parts=(u32*)(base(i)+i->fragmentTable);u8*object=(u8*)(AT(u32,(u8*)0x801efa00,24)|0x80000000u);
+ if(burst){
+  AT(float,a,0x77c)=flt(0);AT(u8,a,0xab48)=1;
+  for(int j=0;j<16;j++){saved[j]=AT(u32,object,parts[j*2]);AT(u32,object,parts[j*2])=0x0b000000|parts[j*2+1];}
+  Gfx**opa=(Gfx**)(AT(u8*,p,0)+0x2b0);emit(opa,0xdb06002c,((u32)base(i)+i->mesh)&0x1fffffff);
+ }
+ FN(void(*)(void*,void*),base(i)+i->originalDraw)(a,p);
+ if(burst){
+  AT(float,a,0x77c)=whip;AT(u8,a,0xab48)=shadow;
+  for(int j=0;j<16;j++)AT(u32,object,parts[j*2])=saved[j];
+  Gfx**opa=(Gfx**)(AT(u8*,p,0)+0x2b0);emit(opa,0xdb06002c,AT(u32,(u8*)0x801efa00,44));
+ }
  if(s->owner!=(u32)a||s->stage==0||s->stage==5)return;
  u8*gfx=AT(u8*,p,0);Gfx**head=(Gfx**)(gfx+0x2b0);int tick=AT(u32,p,0x18840);
  FN(void(*)(void*),0x8012c73c)(gfx);

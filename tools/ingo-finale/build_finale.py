@@ -87,6 +87,26 @@ def main():
             if a>>24==0xdf:break
         return append(mesh,calls,16)
     portal_at=door_dl(0x20bb8,True);leaf_at=door_dl(0x20bb8)
+    # Native flex meshes weld some boundary vertices through segment-D matrix
+    # loads. Rigid fragment copies remove those loads, so a detached arm cannot
+    # drag a triangle all the way back to its neighbour.
+    boss=b.r.read(866);fragment_rows=[];fragment_cache={}
+    assert unpack_from('>I',boss,0x3704c+8)[0]==0x0602c350
+    def rigid_dl(start):
+        if start in fragment_cache:return fragment_cache[start]
+        commands=bytearray();at=start
+        while True:
+            a,z=unpack_from('>2I',boss,at);at+=8
+            if a>>24==0xda:a,z=0,0
+            elif a>>24==0xde and z>>24==6:z=0x0b000000|rigid_dl(z&0xffffff)
+            commands+=pack('>2I',a,z)
+            if a>>24==0xdf:break
+        where=append(mesh,commands,16);fragment_cache[start]=where;return where
+    for limb in range(27):
+        word=0x37040+limb*12+8;dl=unpack_from('>I',boss,word)[0]
+        if dl:fragment_rows.append((word,rigid_dl(dl&0xffffff)))
+    assert len(fragment_rows)==16
+    fragment_table=append(mesh,b''.join(pack('>2I',*row)for row in fragment_rows),16)
     note=notebook.install(b,description,notification,portrait)
     mus=music.install(b,wav,out/'stream')
     obj=out/'finale.o'
@@ -98,19 +118,29 @@ def main():
     # PAL links globals after the original relocation footer, as for Player.
     # Preserve the full original VRAM extent before adding any executable bytes.
     original_ram_size=unpack_from('>I',b.code,0x109b20+0x12f*32+12)[0]-0x809d96b0
-    data=bytearray(old[:footer]);data.extend(bytes(original_ram_size-len(data)));wrappers=append(data,bytes(160),16)
-    helper=append(data,text,16);info=append(data,bytes(64),16)
+    data=bytearray(old[:footer]);data.extend(bytes(original_ram_size-len(data)));wrappers=append(data,bytes(200),16)
+    helper=append(data,text,16);info=append(data,bytes(80),16)
     script=append(data,pack('>BH',14,speech)+bytes([12,18,16]),4)
     mesh_at=append(data,mesh,16);poses_at=append(data,poses,16)
     data.extend(bytes(-len(data)%16));state=append(data,bytes(3568),16);bss=0
     pack_into('>16I',data,info,info,state,0,0,0,0,mesh_at,display,poses_at,script,mus['sequenceOffset'],mus['sequenceBytes'],mus['privateFontList'],notification,portal_at,leaf_at)
+    pack_into('>I',data,info+64,0x809e0458-0x809d96b0)
+    pack_into('>I',data,info+68,mesh_at+fragment_table)
     # Original PAL callbacks, stored as overlay-relative offsets.
     original=[0x809da25c,0x809daad0,0x809deee4,0x809e0ef8];vram=0x809d96b0
     for j,address in enumerate(original):pack_into('>I',data,info+8+j*4,address-vram)
-    for j,name in enumerate(('init','destroy','update','draw')):
+    for j,name in enumerate(('init','destroy','update','draw','pieces')):
         origin=wrappers+j*40;delta=info-origin-16;target=helper+symbols[name]
         assert -32768<=delta<32768
-        pack_into('>10I',data,origin,0x27bdffe0,0xafbf001c,0x04110001,0,0x27e60000|(delta&65535),0x04110000|((target-origin-24)//4&65535),0,0x8fbf001c,0x03e00008,0x27bd0020)
+        pack_into('>10I',data,origin,0x27bdffe0,0xafbf001c,0x04110001,0,(0x27e70000 if j==4 else 0x27e60000)|(delta&65535),0x04110000|((target-origin-24)//4&65535),0,0x8fbf001c,0x03e00008,0x27bd0020)
+    # Replace only Wrath_Draw's transform callback. Its existing HI16/LO16
+    # relocation pair relocates the new wrapper exactly like the native one.
+    high,low=0x809e0fa8-vram,0x809e0fac-vram
+    assert unpack_from('>I',data,high)[0]==0x3c0d809e
+    assert unpack_from('>I',data,low)[0]==0x25ad0458
+    transform=vram+wrappers+160
+    pack_into('>I',data,high,0x3c0d0000|((transform+0x8000)>>16))
+    pack_into('>I',data,low,0x25ad0000|(transform&65535))
     profile=0x809ec750-vram
     assert unpack_from('>4I',data,profile+16)==tuple(original)
     pack_into('>4I',data,profile+16,*(vram+wrappers+j*40 for j in range(4)))
@@ -129,7 +159,10 @@ def main():
             'notebook':note,'music':mus,'model':stats,'overlayBytesBefore':len(old),'overlayBytesAfter':len(data),
             'stateOffset':state,'infoOffset':info,'wrapperOffset':wrappers,'BSS':bss,
             'nativeOriginalBSSAddressesPreserved':True,'nativeEndingResumed':True,
-            'allEarlierRumoursPreserved':True,'speech':SPEECH}
+            'allEarlierRumoursPreserved':True,'speech':SPEECH,
+            'fragmentMeshes':16,'fragmentationUsesOriginalBossGeometry':True,
+            'fragmentationChangesOnlyTemporaryDrawMatrices':True,
+            'nativeDeathStateAndAnimationRetained':True}
     (out/'build.json').write_text(json.dumps(report,indent=2,ensure_ascii=False));print(json.dumps(report,indent=2,ensure_ascii=False))
 
 if __name__=='__main__':main()

@@ -1,0 +1,19 @@
+{
+  "nativePreparedBossFixture": true,
+  "seen": 1,
+  "ingoFrame": 747,
+  "notified": 1,
+  "resumed": 1323,
+  "minFree": 796032,
+  "failedFrames": 0,
+  "objectOverflowFrames": 0,
+  "piecesDrawn": 1280,
+  "deathRestarts": 1,
+  "nativeEndingScene": "0x2D",
+  "nativeAudioFrames": 3734112,
+  "nativeAudioSeconds": 84.67374149659864,
+  "audioIsNativeEmulatorCapture": true,
+  "externalMusicOverdub": false,
+  "wholeBossVisibleAgainInNativeDeathAnimation": true,
+  "notebookFacePortraitVisuallyChecked": true
+}
