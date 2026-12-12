@@ -1,5 +1,7 @@
 # Projekt-Majoras-Merz
 
+Neuester Dialogstand: [Laytons Präsidenten-Zylinder – kumulativer Patch](media/Layton-Praesident/README.md).
+
 Aktuell: [Layton-Dialoge, Zylinder und Oma-Treffertest](media/Layton-Dialog-Zylinder-V2/README.md) – mit kumulativem Patch, Spielaufnahmen und Bildern.
 
 Unsere Projektbasis ist die europäische N64-Version, Revision 1.

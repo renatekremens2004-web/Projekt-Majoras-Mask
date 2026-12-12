@@ -1,0 +1,12 @@
+{
+  "changedDMA": [
+    0,
+    2,
+    41,
+    46
+  ],
+  "patchReappliedByteExactly": true,
+  "rewardMessageContainsNewSentence": true,
+  "allOtherFilesByteIdenticalToLaytonV2": true,
+  "targetSHA256": "b054401ae8e8d3b115e698ac0cedd5688f986732f78116f0d20c4e4d9f5dd4e7"
+}
