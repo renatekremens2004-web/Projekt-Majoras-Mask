@@ -1,0 +1,11 @@
+{
+  "reference": "V5 from approximately 00:28",
+  "nativeScoreEntranceSeconds": 27.846,
+  "restoreAtSection1Tick": 1536,
+  "earlyBassChannel3": "Ikana font30 program1, volume112",
+  "earlyLeadChannel10": "Ikana font30 program3, volume103, priority9",
+  "earlyArpeggiosChannel12": "Ikana font30 program5, volume72",
+  "originalNotesOnsetsLengthsAndTempoRetained": true,
+  "channels1_11_14Untouched": true,
+  "lateChannelSettingsRestoredExactly": true
+}

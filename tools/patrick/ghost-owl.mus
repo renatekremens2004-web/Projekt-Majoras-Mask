@@ -103,43 +103,43 @@ tsec0_chn3:
     shortoff
     startlayer 0, tsec0_chn3_ly0
     startlayer 1, tsec0_chn3_ly1
-    cvol 127
+    cvol 112
     notepriority 10
     cpan 96
-    reverb 46
-    bank 1
-    instr 8
+    reverb 20
+    bank 0
+    instr 1
     delay 156
-    cvol 127
+    cvol 112
     cdelay 3
-    cvol 124
-    cdelay 3
-    cvol 118
-    cdelay 3
-    cvol 114
-    cdelay 3
-    cvol 108
+    cvol 109
     cdelay 3
     cvol 104
     cdelay 3
-    cvol 99
+    cvol 101
     cdelay 3
-    cvol 94
+    cvol 95
     cdelay 3
-    cvol 89
+    cvol 92
     cdelay 3
-    cvol 84
+    cvol 87
+    cdelay 3
+    cvol 83
+    cdelay 3
+    cvol 78
+    cdelay 3
+    cvol 74
     cdelay 9
     end
 ; Section total ticks: 192
 
 tsec0_chn10:
-    cvol 95
+    cvol 103
     notepriority 3
     cpan 0
-    reverb 24
-    bank 1
-    instr 12
+    reverb 44
+    bank 0
+    instr 3
     delay 192
     end
 ; Section total ticks: 192
@@ -160,12 +160,12 @@ tsec0_chn12:
     startlayer 0, tsec0_chn12_ly0
     startlayer 1, tsec0_chn12_ly1
     startlayer 2, tsec0_chn12_ly2
-    cvol 38
+    cvol 72
     notepriority 6
     cpan 108
-    reverb 58
+    reverb 48
     bank 0
-    instr 0
+    instr 5
     delay 192
     end
 ; Section total ticks: 192
@@ -244,18 +244,39 @@ tsec1_chn1:
 
 tsec1_chn3:
     shortoff
+    reverb 20
+    bank 0
+    instr 1
+    cvol 112
+    notepriority 10
     startlayer 0, tsec1_chn3_ly0
     startlayer 1, tsec1_chn3_ly1
+    delay 1536
+    reverb 46
+    bank 1
+    instr 8
     cvol 127
-    delay 3063
+    notepriority 10
+    delay 1527
     end
 ; Section total ticks: 3063
 
 tsec1_chn10:
     shortoff
+    reverb 44
+    bank 0
+    instr 3
+    cvol 103
+    notepriority 9
     startlayer 0, tsec1_chn10_ly0
     startlayer 1, tsec1_chn10_ly1
-    delay 3063
+    delay 1536
+    reverb 24
+    bank 1
+    instr 12
+    cvol 95
+    notepriority 3
+    delay 1527
     end
 ; Section total ticks: 3063
 
@@ -269,9 +290,20 @@ tsec1_chn11:
 
 tsec1_chn12:
     shortoff
+    reverb 48
+    bank 0
+    instr 5
+    cvol 72
+    notepriority 6
     startlayer 0, tsec1_chn12_ly0
     startlayer 1, tsec1_chn12_ly1
-    delay 3072
+    delay 1536
+    reverb 58
+    bank 0
+    instr 0
+    cvol 38
+    notepriority 6
+    delay 1536
     end
 ; Section total ticks: 3072
 
