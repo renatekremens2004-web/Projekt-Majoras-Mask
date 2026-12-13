@@ -36,6 +36,13 @@ def messages(b):
   if lines:pages.append(b'\x11'.join(lines))
   return b'\x10'.join(pages)
  add={tid:(0,raw[0x2937][1][:11]+wrap(text)+b'\x19\xbf')for tid,text in zip(ids,TEXTS)}
+ # Deliberate clause boundaries; never leave an isolated "Ja." page or
+ # split a question at the final wrapped word.
+ ghostPages=json.loads(Path(__file__).with_name('ghost-dialogue-pages.json').read_text())
+ assert ' '.join(ghostPages)==TEXTS[9]
+ encoded=[wrap(page) for page in ghostPages]
+ assert all(b'\x10' not in page and page.count(b'\x11')<4 for page in encoded)
+ add[ids[9]]=(0,raw[0x2937][1][:11]+b'\x10'.join(encoded)+b'\x19\xbf')
  for tid,text in json.loads(Path(__file__).with_name('swamp_dialogue.json').read_text()).items():
   tid=int(tid,16);add[tid]=(raw[tid][0],raw[tid][1][:11]+wrap(text)+bytes([0xe0 if tid==0xbfe else 0x19,0xbf]))
  add[ids[10]]=(0,raw[0x2937][1][:11]+wrap(TEXTS[10])+b'\x11\x11\x02\xc2Ja\x11Nein\xbf')
@@ -80,6 +87,8 @@ def main():
   vr=u('>2I',b.code,0x11d420+obj*8);slot=next(j for j,e in enumerate(b.r.entries)if e[:2]==vr);fixed,report=repair(b.r.read(slot),sk);place(b,slot,fixed,grow=False);lighting[hex(obj)]=report
  # Preserve the three new owl encounters and post-song dialogue across Song of Time.
  persistence=u('>H',b.code,0x121bb0+98*2)[0];pack_into('>H',b.code,0x121bb0+98*2,persistence|0x0ff0)
+ assert b.code[0x132cd0+0x20a:0x132cd0+0x20d]==bytes(3)
+ b.code[0x132cd0+0x20a:0x132cd0+0x20d]=bytes([2,16,30])
  ids,bank=messages(b);rig=assets/'rig';m=json.loads((rig/'rigged.json').read_text());groups=defaultdict(list)
  for part in sorted(m['parts'],key=lambda p:p['texture']=='Face01.png'):
   tris=part['triangles']
@@ -112,7 +121,7 @@ def main():
  # Private ghost model preserves every other native owl instance.
  from ghost_assets import model
  ghost=model(b);gm=append(data,ghost,16);gs=append(data,(Path(__file__).parent/'ghost-owl.aseq').read_bytes(),16)
- pack_into('>6I',data,info+160,ids[9],gm-info,0,len((Path(__file__).parent/'ghost-owl.aseq').read_bytes()),u('>H',b.code,0x132cd0+0x11*2)[0],ids[10])
+ pack_into('>6I',data,info+160,ids[9],gm-info,0,len((Path(__file__).parent/'ghost-owl.aseq').read_bytes()),0x20a,ids[10])
  pack_into('>I',data,info+184,ids[11])
  mat=append(data,raw,16);pack_into('>4I',data,info,mat-info,display,pose,6);pack_into('>9I',data,info+16,*[s-info for s in scripts[:9]]);pack_into('>9I',data,info+52,*ids[:9]);pack_into('>I',data,info+88,bananaDL);pack_into('>I',data,info+104,(160-info)&0xffffffff)
  collider=bytearray(b.r.read(281)[0xe70:0xe9c]);pack_into('>3h',collider,32,28,75,0);data[info+108:info+152]=collider

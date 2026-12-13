@@ -1,0 +1,8 @@
+{
+  "cleanSHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "baseSHA256": "9d769afe7223c2bec51cb1055ab7de5e8fc4fd0eabb6a85a051f22ad664ec6a2",
+  "targetSHA256": "fb215d1a44f762460da3c3d95bcaba020e3d14da530f30d3bf55ab13435f9249",
+  "patchSHA256": "6c95b579fbabae97581faf2c186965077faf8874955654b58ad5e51e55540d0c",
+  "bytes": 60055180,
+  "cleanROMRoundTripExact": true
+}

@@ -48,3 +48,12 @@ Die unabhängigen Eulenauftritte setzen jetzt das native Audio-Cutscene-Flag, ha
 Die Aufzeichnung verwendet einen isolierten Start neben dem Sitz; während der Szene gibt es keinen Schnitt. Es wurden weder Musik unterlegt noch Pegel nachträglich angehoben. Nur Aufnahmetakt und feste Audiolatenz wurden abgeglichen. Der ausgelieferte BPS enthält diese Test-Startänderung nicht. Erhaltung der bisherigen Änderungen und exakter BPS-Rücklauf gegen die saubere PAL-Rev1-ROM sind geprüft. Details: [Tonprüfung](Pruefung/V3/Tonpruefung.json).
 
 Reproduktion: `qa_fixtures.py production.z64 fixture.z64 canyon`, dann `owl_probe.c` mit `fixture.z64 0 13 2000 -650 200 2785 3850 4` und `QA_WALK_AFTER=1`. Für die stumme Kontrolle dieselben Argumente mit 1800 Frames und `QA_MUTE_OWL=1`; `owl_audio_audit.py` vergleicht beide PCM-Dateien und prüft die Musikkanäle und wiederhergestellten Tabellen.
+
+
+## Eulenmelodie und Dialogseiten, Version 4
+
+Die bisherige reine Ikana-Besetzung verdeckte die Identität des Eulenthemas. V4 verwendet wieder die vollständige originale Sequenz 0x45: alle Noten, Notenlängen, Stimmen und Tempowechsel bleiben unverändert, einschließlich des Grundtempos 80 statt der früher verlangsamten Fassung. Die originalen Eulenprogramme 1, 3 und 10 aus Font 16 spielen die Melodie und prägenden Akzente. Die Begleitung verwendet die Ikana-Programme 1, 0 und 3 aus Font 30, deutlich unterhalb der Melodie. Hall auf den Führungsstimmen ist reduziert. Eine dreibytegroße Fontliste nutzt nachweislich freie Bytes vor dem Sequenzheader; Instrumentenbanken und Samples werden nicht dupliziert.
+
+Die sechs Dialogseiten werden in `tools/patrick/ghost-dialogue-pages.json` ausdrücklich festgelegt. Sie erhalten sämtliche Wörter des bisherigen Dialogs, verbinden das isolierte „Ja.“ mit dem folgenden Satz und trennen längere Sätze an Teilsatzgrenzen. Der Build prüft Wortlaut, maximal vier Zeilen pro Seite und verhindert zusätzliche automatische Seitenumbrüche innerhalb dieser Seiten.
+
+`Geistereule-V4-720p.mp4` zeigt die durchgehende native Szene mit echtem Spielton. `Geistereule-V4-Spielton.mp3` ist ein Ausschnitt dieses nativen Tons einschließlich Spieleffekten, ohne nachträgliche Pegelanhebung. Die frühere Aufzeichnung bleibt als Zwischenstand erhalten. Der Canyon-Test startet isoliert neben der Eule; die Szene selbst enthält keine Sprünge oder nachträglich eingesetzte Musik. Musikkanäle, PCM gegen stumme Kontrolle, Speicher und Wiederherstellung werden unter `Pruefung/V4` protokolliert.

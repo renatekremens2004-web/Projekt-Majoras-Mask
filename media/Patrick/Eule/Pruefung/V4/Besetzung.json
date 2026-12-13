@@ -1,0 +1,23 @@
+{
+  "originalSequence": 69,
+  "notesAndTiming": "Complete original sequence, all layers, exact original notes, rests and tempo changes.",
+  "tempo": 80,
+  "fontListOffset": 522,
+  "fonts": [
+    16,
+    30
+  ],
+  "melodyAndOriginalAccents": {
+    "1": 1,
+    "3": 3,
+    "10": 10
+  },
+  "IkanaAccompaniment": {
+    "11": 1,
+    "12": 0,
+    "14": 3
+  },
+  "sequenceVolume": 88,
+  "extraAudioSamples": 0,
+  "deliveredAudio": "Native core PCM, no gain filter or replacement soundtrack."
+}

@@ -1,6 +1,6 @@
 # Projekt-Majoras-Merz
 
-Aktueller kumulativer Stand: [Direkte Downloads, neue Aufnahmen und bisherige Änderungen](media/Aktuelle-Downloads.md). Enthält die Geistereule mit korrigiertem Spielton, Ikana-Instrumenten und erhöhtem Sitz sowie Patrick-Musik V6.
+Aktueller kumulativer Stand: [Direkte Downloads, neue Aufnahmen und bisherige Änderungen](media/Aktuelle-Downloads.md). Enthält die Geistereule mit originaler Eulenmelodie, Ikana-Begleitung und festen Dialogseiten sowie Patrick-Musik V6.
 
 Früherer Zwischenstand: [Pikmin tragen Rubine und Herzen](media/Pikmin-Items/README.md) – kumulativer Patch und Spielaufnahme.
 

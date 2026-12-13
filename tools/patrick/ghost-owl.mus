@@ -1,4 +1,4 @@
-; Nintendo 64 Music Macro Language (Audioseq) (.mus) sequence: ghost-owl
+; Nintendo 64 Music Macro Language (Audioseq) (.mus) sequence: seq-45
 ; Converted by SEQ64 V2.4.0 [https://github.com/sauraen/seq64]
 
 ; Sequence Header
@@ -14,10 +14,10 @@ tsec0:
     startchan 11, tsec0_chn11
     startchan 12, tsec0_chn12
     startchan 14, tsec0_chn14
-    svol 96
-    tempo 67
+    svol 88
+    tempo 80
     delay 144
-    tempo 59
+    tempo 70
     delay 48
 tsec1:
     startchan 1, tsec1_chn1
@@ -26,26 +26,30 @@ tsec1:
     startchan 11, tsec1_chn11
     startchan 12, tsec1_chn12
     startchan 14, tsec1_chn14
-    loop 2
-    tempo 67
+    tempo 80
     delay 672
-    tempo 58
+    tempo 69
     delay 48
-    tempo 50
+    tempo 60
     delay 48
-    loopend
-    tempo 67
+    tempo 80
+    delay 672
+    tempo 69
+    delay 48
+    tempo 60
+    delay 48
+    tempo 80
     delay 1392
-    tempo 58
+    tempo 69
+    delay 48
+    tempo 60
     delay 48
     tempo 50
     delay 48
-    tempo 42
-    delay 42
     jump tsec1
     disablechan 0x5C0A
     end
-; Section total ticks: 2490
+; Section total ticks: 3264
 
 ; Channel Headers
 
@@ -55,18 +59,42 @@ tsec0_chn1:
     shortoff
     startlayer 0, tsec0_chn1_ly0
     startlayer 1, tsec0_chn1_ly1
-    reverb 56
+    startlayer 2, tsec0_chn1_ly2
+    startlayer 3, tsec0_chn1_ly3
     cvol 127
     notepriority 9
     cpan 48
+    reverb 24
+    bank 1
+    instr 1
     vibdepth 0
-    instr 6
+    cvol 127
     delay 24
     vibdepth 3
     delay 24
     vibdepth 0
     delay 72
-    call tsec0_chn1_call14
+    vibdepth 3
+    delay 36
+    cvol 127
+    cdelay 3
+    cvol 124
+    cdelay 3
+    cvol 118
+    cdelay 3
+    cvol 114
+    cdelay 3
+    cvol 108
+    cdelay 3
+    cvol 104
+    cdelay 3
+    cvol 99
+    cdelay 3
+    cvol 94
+    cdelay 3
+    cvol 89
+    cdelay 3
+    cvol 84
     cdelay 9
     end
 ; Section total ticks: 192
@@ -74,34 +102,54 @@ tsec0_chn1:
 tsec0_chn3:
     shortoff
     startlayer 0, tsec0_chn3_ly0
-    reverb 38
+    startlayer 1, tsec0_chn3_ly1
     cvol 127
     notepriority 10
     cpan 96
-    instr 5
-    delay 159
-    call tsec0_chn3_call8
+    reverb 24
+    bank 1
+    instr 3
+    delay 156
+    cvol 127
+    cdelay 3
+    cvol 124
+    cdelay 3
+    cvol 118
+    cdelay 3
+    cvol 114
+    cdelay 3
+    cvol 108
+    cdelay 3
+    cvol 104
+    cdelay 3
+    cvol 99
+    cdelay 3
+    cvol 94
+    cdelay 3
+    cvol 89
+    cdelay 3
+    cvol 84
     cdelay 9
     end
 ; Section total ticks: 192
 
 tsec0_chn10:
-    shortoff
-    reverb 60
-    cvol 110
+    cvol 95
     notepriority 3
     cpan 0
-    instr 7
+    reverb 42
+    bank 1
+    instr 10
     delay 192
     end
 ; Section total ticks: 192
 
 tsec0_chn11:
-    shortoff
-    reverb 26
-    cvol 91
+    cvol 71
     notepriority 4
     cpan 127
+    reverb 42
+    bank 0
     instr 1
     delay 192
     end
@@ -112,21 +160,22 @@ tsec0_chn12:
     startlayer 0, tsec0_chn12_ly0
     startlayer 1, tsec0_chn12_ly1
     startlayer 2, tsec0_chn12_ly2
-    reverb 66
-    cvol 100
+    cvol 62
     notepriority 6
     cpan 108
+    reverb 42
+    bank 0
     instr 0
     delay 192
     end
 ; Section total ticks: 192
 
 tsec0_chn14:
-    shortoff
-    reverb 50
-    cvol 106
+    cvol 66
     notepriority 2
     cpan 16
+    reverb 42
+    bank 0
     instr 3
     delay 192
     end
@@ -135,564 +184,44 @@ tsec0_chn14:
 ; tsec1
 
 tsec1_chn1:
+    shortoff
     startlayer 0, tsec1_chn1_ly0
     startlayer 1, tsec1_chn1_ly1
     pitchbend 0
     vibdepth 0
     delay 1536
-    loop 2
-    cvol 127
-    delay 312
-    call tsec0_chn1_call14
-    cdelay 9
-    vibdepth 0
-    loopend
-    cvol 127
-    delay 312
-    vibdepth 3
-    delay 42
-    call tsec0_chn3_call8
-    cdelay 6
-    vibdepth 0
-    cvol 127
-    delay 312
-    call tsec0_chn1_call14
-    cdelay 3
-    end
-; Section total ticks: 2682
-
-tsec1_chn3:
-    startlayer 0, tsec1_chn3_ly0
-    startlayer 1, tsec1_chn3_ly1
-    cvol 127
-    delay 3066
-    end
-; Section total ticks: 3066
-
-tsec1_chn10:
-    startlayer 0, tsec1_chn10_ly0
-    startlayer 1, tsec1_chn10_ly1
-    delay 3066
-    end
-; Section total ticks: 3066
-
-tsec1_chn11:
-    startlayer 0, tsec1_chn11_ly0
-    startlayer 1, tsec1_chn11_ly1
-    delay 3066
-    end
-; Section total ticks: 3066
-
-tsec1_chn12:
-    startlayer 0, tsec1_chn12_ly0
-    startlayer 1, tsec1_chn12_ly1
-    delay 3066
-    end
-; Section total ticks: 3066
-
-tsec1_chn14:
-    startlayer 0, tsec1_chn14_ly0
-    startlayer 1, tsec1_chn14_ly1
-    startlayer 2, tsec1_chn14_ly2
-    startlayer 3, tsec1_chn14_ly3
-    delay 3066
-    end
-; Section total ticks: 3066
-
-; Note Layers
-
-; tsec0
-
-tsec0_chn1_ly0:
-    ltp 0
-    notedv 33, 48, 73
-    notedvg 32, 24, 98, 74
-    notevg 32, 96, 21
-    notedvg 33, 96, 100, 26
-    end
-; Section total ticks: 192
-
-tsec0_chn1_ly1:
-    ltp 0
-    notedv 40, 48, 73
-    notedvg 38, 24, 98, 74
-    notevg 38, 96, 21
-    notedvg 40, 96, 100, 26
-    end
-; Section total ticks: 192
-
-tsec0_chn3_ly0:
-    ltp 0
-    notedv 26, 48, 53
-    notedvg 23, 24, 78, 74
-    notevg 23, 76, 21
-    notedvg 26, 96, 80, 26
-    end
-; Section total ticks: 192
-
-tsec0_chn12_ly0:
-    ltp 0
-    ldelay 144
-    notedv 57, 48, 105
-    end
-; Section total ticks: 192
-
-tsec0_chn12_ly1:
-    ltp 0
-    ldelay 144
-    notedv 50, 48, 107
-    end
-; Section total ticks: 192
-
-tsec0_chn12_ly2:
-    ltp 0
-    ldelay 144
-    notedv 33, 48, 107
-    end
-; Section total ticks: 192
-
-; tsec1
-
-tsec1_chn1_ly0:
-    ltp 0
-    ldelay 1536
-    notedvg 49, 24, 97, 192
-    notedvg 45, 12, 96, 106
-    notedvg 47, 36, 83, 163
-    notedvg 45, 12, 100, 42
-    notedvg 47, 36, 91, 170
-    notedvg 54, 12, 85, 21
-    notevg 52, 84, 0
-    notedvg 50, 48, 88, 213
-    notevg 50, 94, 224
-    notevg 47, 78, 229
-    notedvg 47, 216, 91, 156
-    notedvg 52, 12, 90, 64
-    notevg 50, 74, 21
-    notedvg 49, 24, 85, 170
-    notevg 47, 89, 160
-    notevg 47, 93, 64
-    notedvg 49, 12, 76, 85
-    notevg 47, 74, 21
-    notedvg 45, 48, 98, 224
-    notedvg 45, 96, 100, 21
-    notedvg 49, 36, 93, 177
-    notevg 47, 89, 142
-    notedvg 45, 12, 100, 21
-    notedvg 47, 84, 91, 216
-    notedvg 49, 48, 91, 213
-    notedvg 47, 24, 89, 106
-    notevg 47, 87, 202
-    notevg 45, 94, 192
-    notedvg 47, 216, 91, 156
-    notedvg 52, 12, 94, 64
-    notevg 50, 67, 42
-    notedvg 49, 24, 78, 170
-    notedvg 47, 120, 89, 243
-    notedvg 37, 90, 104, 14
-    end
-; Section total ticks: 3066
-
-tsec1_chn1_ly1:
-    ltp 0
-    ldelay 1584
-    notedvg 49, 48, 97, 224
-    notedvg 49, 72, 91, 238
-    notedvg 49, 48, 87, 213
-    notedvg 47, 12, 89, 64
-    notedvg 49, 36, 81, 163
-    notedvg 45, 24, 96, 192
-    notedvg 44, 96, 92, 32
-    notedvg 44, 24, 94, 128
-    notedvg 40, 12, 88, 128
-    notevg 42, 83, 85
-    notedvg 44, 24, 94, 128
-    notedvg 40, 12, 92, 85
-    notevg 42, 87, 64
-    notedvg 44, 168, 73, 236
-    notedvg 44, 24, 88, 192
-    notedvg 42, 120, 100, 68
-    notedvg 45, 24, 98, 138
-    notedvg 49, 48, 95, 208
-    notedvg 49, 24, 93, 181
-    notedvg 54, 12, 99, 21
-    notevg 52, 84, 0
-    notedvg 50, 48, 86, 218
-    notedvg 50, 36, 104, 199
-    notedvg 49, 60, 91, 200
-    notedvg 44, 96, 92, 32
-    notedvg 44, 24, 94, 128
-    notedvg 40, 12, 88, 128
-    notevg 42, 83, 85
-    notedvg 44, 24, 94, 128
-    notedvg 40, 12, 92, 85
-    notevg 42, 87, 64
-    notedvg 44, 96, 73, 221
-    notedvg 45, 24, 95, 64
-    notedvg 44, 12, 81, 85
-    notevg 42, 83, 42
-    notedvg 40, 36, 98, 42
-    notedvg 42, 12, 96, 128
-    notedvg 42, 90, 104, 14
-    end
-; Section total ticks: 3066
-
-tsec1_chn3_ly0:
-    ltp 0
-    notedvg 26, 36, 73, 14
-    notedv 26, 12, 85
-    notedvg 26, 36, 81, 7
-    notedvg 26, 12, 83, 21
-    notevg 26, 94, 0
-    notevg 28, 88, 0
-    notevg 30, 89, 85
-    notedvg 32, 36, 71, 163
-    notedvg 26, 48, 82, 192
-    notedvg 38, 24, 106, 117
-    notedvg 37, 12, 97, 21
-    notedvg 35, 36, 95, 177
-    notedvg 30, 216, 85, 228
-    notedvg 30, 12, 85, 85
-    notedvg 32, 36, 87, 142
-    notedvg 26, 108, 80, 241
-    notedv 28, 12, 80
-    notedv 28, 36, 76
-    notedv 26, 12, 70
-    notedvg 26, 48, 78, 32
-    notedvg 26, 36, 73, 14
-    notedv 26, 12, 85
-    notedvg 26, 36, 81, 7
-    notedvg 26, 12, 83, 21
-    notevg 26, 94, 0
-    notedvg 28, 36, 88, 170
-    notedvg 33, 48, 92, 208
-    notedvg 33, 24, 94, 160
-    notevg 38, 106, 117
-    notedvg 37, 12, 97, 21
-    notevg 35, 95, 21
-    notevg 33, 92, 64
-    notedvg 32, 228, 88, 241
-    notedvg 30, 12, 85, 85
-    notedvg 32, 60, 87, 187
-    notedvg 32, 24, 98, 181
-    notevg 35, 103, 106
-    notedvg 33, 12, 106, 85
-    notevg 32, 88, 21
-    notedvg 30, 1650, 81, 254
-    end
-; Section total ticks: 3066
-
-tsec1_chn3_ly1:
-    ltp 0
-    ldelay 144
-    notedvg 33, 48, 92, 208
-    notedvg 33, 72, 94, 224
-    notedvg 33, 12, 92, 64
-    notedvg 32, 36, 88, 163
-    notedvg 28, 12, 86, 85
-    notevg 26, 82, 0
-    notedvg 26, 24, 74, 138
-    notevg 21, 74, 32
-    notedvg 26, 36, 74, 7
-    notedvg 26, 12, 64, 21
-    notedvg 26, 36, 72, 35
-    notedv 26, 12, 68
-    notevg 26, 92, 213
-    notedvg 28, 36, 80, 177
-    notedvg 33, 48, 100, 224
-    notedvg 32, 24, 98, 181
-    notevg 35, 103, 106
-    notedvg 33, 12, 106, 85
-    notevg 32, 88, 21
-    notedvg 30, 240, 81, 247
-    notedvg 30, 12, 89, 85
-    notedvg 32, 36, 71, 163
-    notedvg 26, 120, 82, 230
-    notedvg 30, 24, 85, 10
-    notedvg 28, 12, 86, 85
-    notevg 26, 82, 0
-    notedvg 26, 24, 74, 138
-    notevg 21, 74, 32
-    notedvg 26, 36, 74, 7
-    notedvg 26, 12, 64, 21
-    notedvg 26, 36, 72, 35
-    notedv 26, 12, 68
-    notevg 26, 92, 213
-    notedvg 28, 36, 80, 177
-    notedvg 33, 24, 100, 192
-    notedvg 26, 108, 80, 241
-    notedv 28, 12, 80
-    notedv 28, 36, 76
-    notedv 26, 12, 70
-    notedvg 26, 1578, 78, 249
-    end
-; Section total ticks: 3066
-
-tsec1_chn10_ly0:
-    ltp 0
-    ldelay 768
-    notedvg 42, 72, 47, 7
-    notedvg 44, 24, 55, 10
-    notedv 45, 48, 59
-    notevg 50, 57, 16
-    notedvg 54, 72, 63, 81
-    notedvg 50, 24, 54, 10
-    notedvg 50, 48, 56, 5
-    notevg 45, 59, 5
-    notedvg 42, 72, 47, 7
-    notedvg 44, 24, 55, 10
-    notedv 45, 48, 59
-    notedvg 50, 96, 57, 136
-    notevg 50, 51, 0
-    notedvg 50, 1578, 39, 247
-    end
-; Section total ticks: 3066
-
-tsec1_chn10_ly1:
-    ltp 0
-    ldelay 1008
-    notedvg 52, 336, 54, 238
-    notedvg 52, 1722, 53, 247
-    end
-; Section total ticks: 3066
-
-tsec1_chn11_ly0:
-    ltp -12
-    ldelay 1536
-    notedvg 18, 72, 97, 10
-    notevg 25, 87, 163
-    notedvg 25, 48, 89, 5
-    notedvg 20, 96, 96, 42
-    notedvg 32, 168, 92, 178
-    notedvg 32, 72, 74, 167
-    notedvg 32, 48, 86, 53
-    notedvg 18, 72, 99, 3
-    notevg 25, 87, 160
-    notedvg 25, 48, 76, 5
-    notedv 18, 72, 95
-    notevg 25, 81, 163
-    notedvg 25, 48, 83, 10
-    notedvg 20, 96, 92, 61
-    notedvg 32, 168, 80, 184
-    notedv 32, 24, 71
-    notedvg 37, 48, 89, 10
-    notedvg 32, 96, 71, 136
-    notedvg 25, 138, 81, 165
-    end
-; Section total ticks: 3066
-
-tsec1_chn11_ly1:
-    ltp -12
-    ldelay 1632
-    notedvg 30, 168, 91, 182
-    notedvg 26, 72, 92, 163
-    notedv 26, 48, 92
-    notedvg 25, 96, 87, 50
-    notedvg 37, 192, 89, 194
-    notevg 30, 91, 186
-    notedvg 30, 168, 85, 182
-    notedvg 26, 72, 90, 163
-    notedvg 26, 48, 88, 10
-    notedvg 25, 192, 87, 152
-    notedvg 20, 96, 92, 122
-    notedv 18, 90, 89
-    end
-; Section total ticks: 3066
-
-tsec1_chn12_ly0:
-    ltp 0
-    notedvg 26, 24, 100, 160
-    notedvg 38, 72, 88, 167
-    notedvg 26, 24, 98, 181
-    notedvg 38, 72, 88, 167
-    notedvg 30, 24, 114, 202
-    notevg 42, 114, 21
-    notedvg 49, 48, 112, 85
-    notedvg 28, 24, 88, 181
-    notedvg 40, 72, 92, 177
-    notedvg 26, 96, 88, 232
-    notevg 26, 88, 240
-    notedvg 32, 120, 104, 217
-    notedvg 33, 72, 98, 177
-    notedvg 26, 48, 98, 218
-    notedvg 45, 72, 100, 85
-    notevg 38, 88, 167
-    notedvg 30, 96, 114, 242
-    notevg 28, 88, 237
-    notevg 26, 88, 232
-    notevg 26, 88, 240
-    notedvg 32, 120, 104, 217
-    notedvg 33, 1602, 98, 252
-    end
-; Section total ticks: 3066
-
-tsec1_chn12_ly1:
-    ltp 0
-    ldelay 48
-    notedvg 45, 96, 100, 128
-    notedvg 45, 192, 104, 204
-    notedvg 45, 72, 100, 192
-    notedvg 38, 24, 84, 10
-    notedvg 45, 72, 92, 99
-    notedvg 38, 24, 94, 10
-    notedvg 45, 72, 96, 145
-    notedvg 44, 24, 112, 53
-    notedvg 45, 96, 110, 154
-    notedvg 38, 72, 82, 71
-    notevg 38, 88, 167
-    notedvg 26, 48, 98, 218
-    notedvg 45, 72, 104, 110
-    notedvg 42, 24, 114, 21
-    notedvg 49, 72, 112, 142
-    notedvg 40, 24, 92, 21
-    notedvg 45, 72, 100, 192
-    notedvg 38, 24, 84, 10
-    notedvg 45, 72, 92, 99
-    notedvg 38, 24, 94, 10
-    notedvg 45, 72, 96, 145
-    notedvg 44, 24, 112, 53
-    notedvg 45, 96, 110, 154
-    notedvg 38, 1578, 82, 247
-    end
-; Section total ticks: 3066
-
-tsec1_chn14_ly0:
-    ltp 0
-    ldelay 1560
-    notedvg 37, 24, 91, 213
-    notevg 42, 87, 224
-    notevg 42, 91, 213
-    notevg 49, 95, 224
-    notevg 45, 98, 202
-    notevg 37, 89, 234
-    notedvg 37, 48, 91, 234
-    notedvg 35, 24, 85, 202
-    notevg 44, 74, 202
-    notevg 44, 84, 213
-    notedvg 50, 120, 82, 245
-    notedvg 32, 24, 73, 202
-    notevg 40, 94, 202
-    notevg 40, 76, 202
-    notevg 49, 91, 192
-    notevg 44, 88, 202
-    notevg 40, 94, 202
-    notedvg 32, 48, 73, 229
-    notedvg 33, 24, 78, 213
-    notevg 42, 78, 224
-    notevg 42, 85, 202
-    notedvg 49, 120, 95, 243
-    notedvg 45, 48, 82, 112
-    notedvg 45, 36, 74, 156
-    notedvg 49, 48, 68, 138
-    notedvg 49, 24, 85, 32
-    notedvg 42, 36, 70, 156
-    notedvg 47, 48, 82, 112
-    notedvg 47, 36, 74, 156
-    notedvg 50, 48, 68, 154
-    notedvg 50, 24, 71, 32
-    notedvg 44, 36, 73, 199
-    notedvg 44, 24, 92, 74
-    notedvg 52, 48, 90, 133
-    notevg 52, 98, 85
-    notedvg 52, 84, 90, 188
-    notedvg 49, 48, 78, 42
-    notedvg 49, 36, 78, 56
-    notedvg 54, 24, 98, 202
-    notedvg 49, 42, 87, 237
-    end
-; Section total ticks: 3066
-
-tsec1_chn14_ly1:
-    ltp 0
-    ldelay 1560
-    notedvg 33, 24, 90, 213
-    notevg 37, 89, 234
-    notevg 45, 98, 202
-    notevg 45, 102, 213
-    notevg 42, 91, 213
-    notevg 42, 87, 224
-    notedvg 33, 48, 90, 234
-    notedvg 38, 24, 90, 192
-    notevg 38, 74, 202
-    notevg 47, 85, 234
-    notedvg 47, 120, 87, 247
-    loop 2
-    notedvg 37, 24, 89, 192
-    loopend
-    loop 2
-    notedvg 44, 24, 88, 202
-    loopend
-    notevg 40, 76, 202
-    notevg 37, 91, 192
-    notedvg 37, 48, 89, 224
-    notedvg 37, 24, 89, 192
-    notevg 37, 89, 202
-    notevg 45, 80, 202
-    notedvg 45, 108, 98, 244
-    notedvg 42, 24, 70, 106
-    notevg 49, 72, 117
-    notevg 49, 83, 10
-    notedvg 42, 36, 74, 7
-    notedv 45, 12, 74
-    notedvg 42, 36, 54, 14
-    notevg 45, 80, 149
-    notevg 44, 70, 156
-    notedvg 56, 48, 87, 53
-    notevg 56, 100, 90
-    notedvg 56, 84, 88, 170
-    notedvg 49, 24, 63, 106
-    notedvg 49, 48, 85, 170
-    notevg 49, 89, 144
-    notedvg 49, 60, 70, 162
-    notedvg 45, 96, 98, 210
-    notedvg 45, 24, 91, 213
-    notevg 45, 89, 234
-    notedvg 45, 18, 91, 199
-    end
-; Section total ticks: 3018
-
-tsec1_chn14_ly2:
-    ltp 0
-    ldelay 2352
-    notedvg 54, 48, 87, 53
-    notevg 54, 91, 10
-    notedvg 54, 84, 76, 152
-    notedvg 50, 24, 72, 117
-    notevg 50, 83, 10
-    notedvg 44, 36, 74, 7
-    notedvg 47, 12, 65, 21
-    notedvg 44, 36, 73, 14
-    notevg 47, 62, 156
-    notedvg 40, 60, 70, 46
-    notedv 44, 12, 56
-    notedvg 40, 48, 84, 53
-    notevg 40, 98, 32
-    notedvg 40, 24, 92, 181
-    notedvg 42, 48, 89, 128
-    notedvg 40, 36, 89, 85
-    notedvg 42, 90, 100, 5
-    end
-; Section total ticks: 3066
-
-tsec1_chn14_ly3:
-    ltp 0
-    ldelay 2808
-    notedvg 44, 48, 92, 186
-    notedvg 44, 96, 88, 224
-    notedvg 44, 114, 98, 217
-    end
-; Section total ticks: 3066
-
-; Channel Headers
-
-tsec0_chn1_call14:
+    call tsec1_chn1_call6
+    call tsec1_chn1_call7
+    call tsec1_chn1_call6
+    call tsec1_chn1_call7
+    call tsec1_chn1_call6
     vibdepth 3
     delay 39
-    call tsec0_chn3_call8
-    end
-; Section total ticks: 63
-
-tsec0_chn3_call8:
+    cvol 127
+    cdelay 3
+    cvol 124
+    cdelay 3
+    cvol 118
+    cdelay 3
+    cvol 114
+    cdelay 3
+    cvol 108
+    cdelay 3
+    cvol 104
+    cdelay 3
+    cvol 99
+    cdelay 3
+    cvol 94
+    cdelay 3
+    cvol 89
+    cdelay 3
+    cvol 84
+    cdelay 6
+    call tsec1_chn1_call6
+    vibdepth 3
+    delay 36
+    cvol 127
+    cdelay 3
     cvol 124
     cdelay 3
     cvol 118
@@ -711,5 +240,579 @@ tsec0_chn3_call8:
     cdelay 3
     cvol 84
     end
-; Section total ticks: 24
+; Section total ticks: 3063
+
+tsec1_chn3:
+    shortoff
+    startlayer 0, tsec1_chn3_ly0
+    startlayer 1, tsec1_chn3_ly1
+    cvol 127
+    delay 3063
+    end
+; Section total ticks: 3063
+
+tsec1_chn10:
+    shortoff
+    startlayer 0, tsec1_chn10_ly0
+    startlayer 1, tsec1_chn10_ly1
+    delay 3063
+    end
+; Section total ticks: 3063
+
+tsec1_chn11:
+    shortoff
+    startlayer 0, tsec1_chn11_ly0
+    startlayer 1, tsec1_chn11_ly1
+    delay 3072
+    end
+; Section total ticks: 3072
+
+tsec1_chn12:
+    shortoff
+    startlayer 0, tsec1_chn12_ly0
+    startlayer 1, tsec1_chn12_ly1
+    delay 3072
+    end
+; Section total ticks: 3072
+
+tsec1_chn14:
+    shortoff
+    startlayer 0, tsec1_chn14_ly0
+    startlayer 1, tsec1_chn14_ly1
+    startlayer 2, tsec1_chn14_ly2
+    startlayer 3, tsec1_chn14_ly3
+    delay 3072
+    end
+; Section total ticks: 3072
+
+; Note Layers
+
+; tsec0
+
+tsec0_chn1_ly0:
+    notedvg 34, 72, 73, 86
+    notedvg 32, 24, 96, 22
+    notedv 34, 86, 100
+    end
+; Section total ticks: 182
+
+tsec0_chn1_ly1:
+    notedvg 41, 72, 73, 86
+    notedvg 39, 24, 96, 22
+    notedv 41, 86, 100
+    end
+; Section total ticks: 182
+
+tsec0_chn1_ly2:
+    ldelay 48
+    notedv 32, 17, 98
+    end
+; Section total ticks: 65
+
+tsec0_chn1_ly3:
+    ldelay 48
+    notedv 39, 17, 98
+    end
+; Section total ticks: 65
+
+tsec0_chn3_ly0:
+    notedvg 26, 72, 53, 86
+    notedvg 24, 24, 76, 22
+    notedv 26, 86, 80
+    end
+; Section total ticks: 182
+
+tsec0_chn3_ly1:
+    ldelay 48
+    notedv 24, 17, 78
+    end
+; Section total ticks: 65
+
+tsec0_chn12_ly0:
+    ldelay 144
+    notedv 58, 48, 105
+    end
+; Section total ticks: 192
+
+tsec0_chn12_ly1:
+    ldelay 144
+    notedv 50, 48, 107
+    end
+; Section total ticks: 192
+
+tsec0_chn12_ly2:
+    ldelay 144
+    notedv 34, 48, 107
+    end
+; Section total ticks: 192
+
+; tsec1
+
+tsec1_chn1_ly0:
+    ldelay 1536
+    notedvg 49, 24, 97, 192
+    notedvg 46, 12, 96, 107
+    notedvg 47, 36, 83, 164
+    notedvg 46, 12, 100, 43
+    notedvg 47, 36, 91, 171
+    notedvg 54, 12, 85, 22
+    notedvg 53, 36, 84, 171
+    notedvg 49, 24, 87, 171
+    notevg 51, 94, 192
+    notedvg 47, 12, 89, 64
+    notedvg 49, 36, 81, 164
+    notedvg 46, 24, 96, 192
+    notedvg 47, 96, 91, 32
+    notedvg 44, 24, 94, 128
+    notedvg 41, 12, 88, 128
+    notevg 42, 83, 86
+    notedvg 44, 24, 94, 128
+    notedvg 41, 12, 92, 86
+    notevg 42, 87, 64
+    notedvg 44, 24, 73, 118
+    notedvg 53, 12, 90, 64
+    notevg 51, 74, 22
+    notedvg 49, 24, 85, 171
+    notevg 47, 89, 160
+    notevg 47, 93, 64
+    notedvg 49, 12, 76, 86
+    notevg 47, 74, 22
+    notedvg 46, 24, 98, 192
+    notevg 44, 88, 192
+    notedvg 46, 96, 100, 22
+    notedvg 49, 24, 93, 139
+    notedvg 46, 12, 98, 22
+    notedvg 47, 36, 89, 143
+    notedvg 46, 12, 100, 22
+    notedvg 47, 36, 91, 164
+    notedvg 54, 12, 99, 22
+    notevg 53, 84, 0
+    notedvg 51, 24, 86, 182
+    notevg 49, 91, 171
+    notevg 51, 104, 171
+    notevg 47, 89, 107
+    notevg 47, 87, 203
+    notevg 46, 94, 192
+    notedvg 47, 96, 91, 32
+    notedvg 44, 24, 94, 128
+    notedvg 41, 12, 88, 128
+    notevg 42, 83, 86
+    notedvg 44, 24, 94, 128
+    notedvg 41, 12, 92, 86
+    notevg 42, 87, 64
+    notedvg 44, 24, 73, 118
+    notedvg 53, 12, 94, 64
+    notevg 51, 67, 43
+    notedvg 49, 24, 78, 171
+    notevg 47, 89, 192
+    notevg 46, 95, 64
+    notedvg 44, 12, 81, 86
+    notevg 42, 83, 43
+    notedvg 41, 36, 98, 43
+    notedvg 42, 12, 96, 128
+    notedv 42, 85, 104
+    ldelay 2
+    end
+; Section total ticks: 3063
+
+tsec1_chn1_ly1:
+    ldelay 1584
+    notedvg 49, 48, 97, 224
+    notevg 49, 91, 230
+    notedvg 51, 96, 88, 235
+    notedvg 47, 48, 78, 230
+    notedvg 44, 384, 92, 200
+    notedvg 42, 144, 100, 100
+    notedvg 49, 48, 95, 208
+    notedvg 49, 132, 93, 243
+    notedvg 49, 60, 91, 201
+    notedvg 44, 384, 92, 200
+    notedv 37, 85, 104
+    end
+; Section total ticks: 3061
+
+tsec1_chn3_ly0:
+    call tsec1_chn3_ly0_call0
+    call tsec1_chn3_ly0_call1
+    call tsec1_chn3_ly0_call2
+    notedvg 32, 24, 98, 182
+    notevg 35, 103, 107
+    notedvg 34, 12, 106, 86
+    notevg 32, 88, 22
+    notevg 30, 81, 86
+    notevg 29, 80, 0
+    notedv 29, 36, 76
+    notedv 27, 12, 70
+    notedvg 27, 48, 78, 32
+    call tsec1_chn3_ly0_call0
+    call tsec1_chn3_ly0_call1
+    call tsec1_chn3_ly0_call2
+    notedvg 32, 24, 98, 182
+    notevg 35, 103, 107
+    notedvg 34, 12, 106, 86
+    notevg 32, 88, 22
+    notevg 30, 81, 86
+    notevg 29, 80, 0
+    notedv 29, 36, 76
+    notedv 27, 12, 70
+    notedv 27, 42, 78
+    ldelay 6
+    end
+; Section total ticks: 1536
+
+tsec1_chn3_ly1:
+    ldelay 48
+    notedvg 27, 60, 81, 107
+    notedvg 29, 36, 88, 171
+    notedvg 34, 144, 92, 240
+    notedvg 30, 192, 85, 226
+    notedvg 27, 48, 92, 187
+    notedvg 34, 288, 100, 251
+    notedvg 27, 60, 81, 107
+    notedvg 29, 36, 88, 171
+    notedvg 34, 144, 92, 240
+    notedvg 30, 192, 85, 226
+    notedvg 27, 48, 92, 187
+    notedv 34, 6, 100
+    ldelay 18
+    end
+; Section total ticks: 1320
+
+tsec1_chn10_ly0:
+    ldelay 768
+    call tsec1_chn10_ly0_call1
+    notedvg 54, 72, 63, 82
+    notedvg 51, 24, 54, 11
+    notedvg 50, 48, 56, 6
+    notevg 46, 59, 6
+    call tsec1_chn10_ly0_call1
+    notedvg 53, 144, 53, 159
+    notedv 51, 54, 39
+    end
+; Section total ticks: 1542
+
+tsec1_chn10_ly1:
+    ldelay 912
+    notedvg 51, 96, 57, 136
+    notedvg 53, 288, 54, 236
+    notedvg 51, 96, 57, 136
+    notevg 50, 51, 0
+    end
+; Section total ticks: 1488
+
+tsec1_chn11_ly0:
+    ldelay 1536
+    notedvg 18, 72, 97, 11
+    notevg 25, 87, 164
+    notedvg 25, 48, 89, 6
+    notedvg 20, 96, 96, 43
+    notevg 32, 92, 120
+    notevg 25, 87, 51
+    notedvg 37, 48, 89, 11
+    notevg 32, 86, 54
+    notedvg 18, 72, 99, 4
+    notevg 25, 87, 160
+    notedvg 25, 48, 76, 6
+    notedvg 18, 96, 95, 64
+    notevg 30, 85, 128
+    notevg 20, 92, 62
+    notedvg 32, 48, 80, 6
+    notevg 27, 88, 11
+    notedvg 25, 96, 87, 48
+    notedvg 37, 48, 89, 11
+    notevg 32, 71, 16
+    notedvg 20, 96, 92, 123
+    notedv 18, 90, 89
+    ldelay 6
+    end
+; Section total ticks: 3072
+
+tsec1_chn11_ly1:
+    ldelay 1632
+    notedvg 30, 168, 91, 183
+    notedvg 27, 72, 92, 164
+    notedvg 27, 120, 92, 154
+    notedvg 32, 216, 74, 227
+    notedvg 30, 168, 91, 177
+    notedvg 25, 72, 81, 164
+    notedvg 25, 120, 83, 158
+    notedvg 27, 192, 90, 222
+    notedvg 32, 168, 71, 220
+    notedv 25, 49, 81
+    ldelay 15
+    end
+; Section total ticks: 2992
+
+tsec1_chn12_ly0:
+    notedvg 27, 24, 100, 160
+    notedvg 39, 72, 88, 168
+    notedvg 27, 24, 98, 182
+    notedvg 39, 72, 88, 168
+    call tsec1_chn12_ly0_call4
+    call tsec1_chn12_ly0_call5
+    notedvg 32, 24, 104, 64
+    notevg 44, 112, 54
+    notedvg 46, 72, 110, 121
+    notedvg 34, 24, 98, 22
+    notedvg 39, 72, 82, 72
+    notevg 39, 88, 168
+    notedvg 27, 24, 98, 182
+    notedvg 39, 72, 88, 168
+    call tsec1_chn12_ly0_call4
+    call tsec1_chn12_ly0_call5
+    notedvg 32, 24, 104, 64
+    notevg 44, 112, 54
+    notedvg 46, 72, 110, 121
+    notedvg 34, 24, 98, 22
+    notedv 39, 52, 82
+    ldelay 2
+    end
+; Section total ticks: 1542
+
+tsec1_chn12_ly1:
+    ldelay 48
+    notedvg 46, 96, 100, 128
+    notedvg 46, 624, 104, 240
+    notedvg 27, 48, 98, 219
+    notedvg 46, 96, 100, 128
+    notedv 46, 41, 104
+    ldelay 4
+    end
+; Section total ticks: 957
+
+tsec1_chn14_ly0:
+    ldelay 1560
+    notedvg 37, 24, 91, 214
+    notevg 42, 87, 224
+    notevg 42, 91, 214
+    notevg 46, 102, 214
+    notevg 42, 91, 214
+    notevg 42, 87, 224
+    notedvg 37, 48, 91, 235
+    notedvg 35, 24, 85, 203
+    notevg 39, 74, 203
+    notevg 44, 84, 214
+    notedvg 51, 120, 82, 246
+    notedvg 37, 24, 89, 192
+    notevg 37, 91, 192
+    notevg 41, 76, 203
+    notevg 44, 88, 203
+    notevg 41, 76, 203
+    notevg 37, 91, 192
+    notedvg 37, 48, 89, 224
+    notedvg 37, 24, 89, 192
+    notevg 37, 89, 203
+    notevg 42, 85, 203
+    notedvg 46, 108, 98, 245
+    notedvg 42, 24, 70, 107
+    notevg 49, 72, 118
+    notevg 49, 83, 11
+    notedvg 42, 36, 74, 8
+    notedvg 46, 24, 74, 128
+    notedvg 54, 36, 76, 15
+    notedvg 42, 24, 70, 107
+    notevg 44, 70, 107
+    notevg 51, 72, 118
+    notevg 51, 83, 11
+    notedvg 44, 36, 74, 8
+    notedvg 47, 12, 65, 22
+    notedvg 44, 36, 73, 15
+    notevg 47, 62, 157
+    notedvg 41, 60, 70, 47
+    notedvg 44, 24, 56, 128
+    notedvg 53, 36, 98, 29
+    notedvg 41, 48, 98, 32
+    notedvg 41, 24, 92, 182
+    notedvg 42, 48, 89, 128
+    notedvg 41, 36, 89, 86
+    notedv 42, 88, 100
+    ldelay 2
+    end
+; Section total ticks: 3066
+
+tsec1_chn14_ly1:
+    ldelay 1560
+    notedvg 34, 24, 90, 214
+    notevg 37, 89, 235
+    notevg 46, 98, 203
+    notevg 49, 95, 224
+    notevg 46, 98, 203
+    notevg 37, 89, 235
+    notedvg 34, 48, 90, 235
+    notedvg 39, 24, 90, 192
+    notevg 44, 74, 203
+    notevg 47, 85, 235
+    notedvg 47, 120, 87, 248
+    notedvg 32, 24, 73, 203
+    notevg 41, 94, 203
+    notevg 44, 88, 203
+    notevg 49, 91, 192
+    notevg 44, 88, 203
+    notevg 41, 94, 203
+    notedvg 32, 48, 73, 230
+    notedvg 34, 24, 78, 214
+    notevg 42, 78, 224
+    notevg 46, 80, 203
+    notedvg 49, 120, 95, 244
+    notedvg 46, 48, 82, 112
+    notedvg 46, 24, 74, 107
+    notedvg 54, 60, 91, 60
+    notevg 49, 85, 167
+    notedvg 47, 48, 82, 112
+    notedvg 47, 24, 74, 107
+    notedvg 56, 48, 100, 91
+    notedvg 56, 36, 88, 57
+    notevg 44, 73, 200
+    notedvg 44, 24, 92, 75
+    notedvg 53, 36, 90, 93
+    notedvg 41, 60, 84, 94
+    notedvg 53, 24, 90, 22
+    notedvg 44, 48, 88, 192
+    notevg 46, 98, 166
+    notevg 44, 98, 166
+    notedvg 46, 24, 91, 214
+    notevg 46, 89, 235
+    notedv 46, 4, 91
+    ldelay 2
+    end
+; Section total ticks: 3054
+
+tsec1_chn14_ly2:
+    ldelay 2352
+    notedvg 54, 60, 87, 94
+    notedvg 49, 24, 68, 22
+    notedvg 42, 36, 54, 15
+    notedvg 46, 72, 80, 203
+    notedvg 56, 60, 87, 94
+    notedvg 51, 48, 68, 155
+    notedvg 51, 72, 71, 182
+    notedvg 49, 24, 63, 107
+    notedvg 49, 48, 85, 171
+    notevg 49, 89, 144
+    notedvg 49, 72, 70, 178
+    notedvg 49, 48, 78, 43
+    notedvg 49, 36, 78, 57
+    notedvg 54, 24, 98, 203
+    notedv 49, 3, 87
+    ldelay 9
+    end
+; Section total ticks: 3036
+
+tsec1_chn14_ly3:
+    ldelay 2808
+    notedv 44, 13, 92
+    ldelay 9
+    end
+; Section total ticks: 2830
+
+; Channel Headers
+
+tsec1_chn1_call6:
+    vibdepth 0
+    cvol 75
+    delay 312
+    end
+; Section total ticks: 312
+
+tsec1_chn1_call7:
+    vibdepth 3
+    delay 36
+    cvol 75
+    cdelay 3
+    cvol 73
+    cdelay 3
+    cvol 70
+    cdelay 3
+    cvol 67
+    cdelay 3
+    cvol 64
+    cdelay 3
+    cvol 61
+    cdelay 3
+    cvol 58
+    cdelay 3
+    cvol 56
+    cdelay 3
+    cvol 53
+    cdelay 3
+    cvol 50
+    cdelay 9
+    end
+; Section total ticks: 72
+
+; Note Layers
+
+tsec1_chn3_ly0_call0:
+    notedvg 27, 36, 73, 15
+    notedvg 26, 48, 85, 192
+    notedvg 26, 12, 83, 22
+    notedvg 27, 24, 94, 128
+    notedvg 30, 12, 89, 86
+    notedvg 32, 36, 71, 164
+    notedvg 27, 24, 82, 128
+    end
+; Section total ticks: 192
+
+; Calls
+
+tsec1_chn3_ly0_call1:
+    notedvg 34, 24, 94, 160
+    notevg 39, 106, 118
+    notedvg 37, 12, 97, 22
+    notevg 35, 95, 22
+    notevg 34, 92, 64
+    notedvg 32, 36, 88, 164
+    notedvg 29, 12, 86, 86
+    notevg 27, 82, 0
+    notedvg 26, 24, 74, 139
+    notevg 22, 74, 32
+    end
+; Section total ticks: 192
+
+; Note Layers
+
+tsec1_chn3_ly0_call2:
+    notedvg 27, 36, 74, 8
+    notedvg 26, 12, 64, 22
+    notedvg 27, 36, 72, 36
+    notedvg 26, 24, 68, 107
+    notedvg 29, 12, 80, 22
+    notevg 30, 85, 86
+    notedvg 32, 36, 87, 143
+    notedvg 27, 24, 80, 192
+    end
+; Section total ticks: 192
+
+; Calls
+
+tsec1_chn10_ly0_call1:
+    notedvg 42, 72, 47, 8
+    notedvg 44, 24, 55, 11
+    notedvg 46, 96, 59, 128
+    end
+; Section total ticks: 192
+
+; Note Layers
+
+tsec1_chn12_ly0_call4:
+    notedvg 30, 24, 114, 203
+    notevg 42, 114, 22
+    notedvg 49, 48, 112, 86
+    notedvg 29, 24, 88, 182
+    notevg 41, 92, 22
+    notedvg 46, 48, 100, 160
+    end
+; Section total ticks: 192
+
+; Calls
+
+tsec1_chn12_ly0_call5:
+    notedvg 27, 24, 88, 160
+    notevg 39, 84, 11
+    notedvg 46, 48, 92, 22
+    notedvg 27, 24, 88, 192
+    notevg 39, 94, 11
+    notedvg 46, 48, 96, 91
+    end
+; Section total ticks: 192
 
