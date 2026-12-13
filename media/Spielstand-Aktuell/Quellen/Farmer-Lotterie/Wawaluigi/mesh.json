@@ -1,0 +1,30 @@
+{
+  "display": 60384,
+  "triangles": 1329,
+  "textureTiles": 15,
+  "bytes": 60512,
+  "tileSpan": 31,
+  "sharedEdgeTexels": 1,
+  "degenerateTrianglesRemoved": 0,
+  "stitchedSourceEdges": 0,
+  "insertedBoundaryPoints": 0,
+  "sourceTriangles": 775,
+  "heightWorld": 92,
+  "sourceBounds": [
+    [
+      -76.25024303575843,
+      79.6526059934042
+    ],
+    [
+      -1.5610485733898196,
+      241.83939619252584
+    ],
+    [
+      -17.847507891911196,
+      79.04203289703423
+    ]
+  ],
+  "bones": 17,
+  "frames": 30,
+  "poseOffset": 60512
+}

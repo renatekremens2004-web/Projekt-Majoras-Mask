@@ -8,6 +8,12 @@ Am zweiten Abend übernimmt Wawario den Barkeeper. Milch kostet dann 10, Chateau
 
 Die gelieferte Mario-Kappe ist am animierten Kopf des bisherigen Barkeepers befestigt. Ihr unterer Rand sitzt oberhalb der Stirn; sie wird mit dem Kopf bewegt. Der Hund im Sumpf-Spinnenhaus sagt beim Hochheben mit dem Wahrheits-Zylinder: „Wuff Wuff! Ich muss den Pinken fangen Wuff!“ Die bisherige Masken- und Aufhebe-Bedingung bleibt erhalten.
 
+## Farm und Lotterie
+
+Die Farmer sind Waluigi und Wario. Warios Modell stammt aus der bereitgestellten Mario-Party-PAL-Kopie: 202 Originaldreiecke, Originaltexturen und 13 eigene Gelenke. Die deutschen Notizbuchtexte und das 32×32-Porträt nennen und zeigen das neue Paar. Wawaluigi steht separat in der Lotterie und sagt: „Wawaluigi, wa-woah-wa-woah waahhh!“ Der ursprüngliche Verkäufer und die Lotteriefunktion bleiben bestehen.
+
+Bei Cremias Verfolgung sitzen die vorhandenen Visitors auf den nativen Pferden. Das originale Banditen-Flag unterscheidet diese Reiter von den normalen Farmern und Renngegnern. Pferde, Wege, Angriffe, Milchkrüge und Questlogik bleiben nativ. Nur die Gorman-Ausrufe dieser Angreifer werden mit Tonhöhenfaktor 0,60 abgespielt; bei den Farmern werden diese Ausrufe unterdrückt. Die gemeinsam von anderen Figuren benutzten Audiodaten werden nicht verändert.
+
 ## Pikmin
 
 | Tempel | Helfer |
@@ -23,9 +29,14 @@ Das separat gelieferte Pastell-Pikmin ist 26,25 Einheiten hoch. Es steht zunäch
 
 ## Prüfung
 
+Die aktuelle Farm-/Lotterie-Erweiterung erhält 1.575 DMA-Einträge bytegleich zum vorherigen kumulativen Stand. Im vorhandenen deutschen Textbestand ändern sich genau drei Farmer-/Notizbuchtexte; zwei Lotterie-Meldungen kommen hinzu. Der restliche Core bleibt abgesehen von den vorgesehenen Tabellen- und Textbank-Verweisen bytegleich. Die beiden bisherigen Helfer-Overlays im gemeinsamen Container bleiben vollständig erhalten.
+
+Wawaluigis vollständiger Satz, die beiden Farmer und die native Kutschenverfolgung wurden im Emulator aufgenommen. Die Stimmenfilter bestehen zusätzlich 32 Stimmenprüfungen und zehn Rollenprüfungen mit dem tatsächlich kompilierten MIPS-Code; normale SFX-Aufrufe bleiben unverändert. Vier Rufe wurden zusätzlich in der nativen Audio-Warteschlange mit Faktor 0,60 und ohne abweichende Tonhöhe beobachtet. In der Kutschenprobe blieben mindestens 1.024.992 Byte Arena-Speicher frei, ohne Allokationsfehler. Die Testaufnahmen benutzen isolierte Startstände und ersetzen keinen vollständigen Quest- oder Drei-Tage-Durchlauf.
+
+
 - Ausgeführter MIPS-Code: Wawario-Rabatt für Tag, Uhrzeit/Schedule und Sprache; unveränderte Bytecode-Opcodes und ausgerichtete Speicherzugriffe.
 - Native Käufe: 250 → 240 Rubine für Milch, 250 → 150 für Chateau, jeweils das richtige Flaschen-Item.
-- Native Tempelaufnahmen: alle fünf Tempelvarianten mit drei bewegten, animierten Helfern. Magie und Rubine wurden tatsächlich eingesammelt. Die automatischen Laufwege erreichten den getragenen Gegenstand in Schädelbucht und im umgedrehten Felsenturm nicht; dort ist Bewegung und Tragen geprüft.
+- Native Tempelaufnahmen: alle fünf Tempelvarianten mit drei bewegten, animierten Helfern. Magie und Rubine wurden tatsächlich eingesammelt. Die Schädelbucht-Gruppe aus der Wasserrad-Nische wurde auf eine trockene Plattform in Raum 9 versetzt. Dort sind Bewegung, Animation und natives Einsammeln erneut geprüft; die Tempelgeometrie bleibt erhalten. Im umgedrehten Felsenturm ist weiterhin nur Bewegung und Tragen geprüft.
 - Pilz-Pikmin: echter Berührungsschaden und anschließender Abschuss mit dem Bogen, Herz-Drop.
 - Pastell-Pikmin: beide Dialoge im Emulator; erster Dialog schaltet die zweite Begegnung frei. Zusätzliche MIPS-Prüfung aller vier Kombinationen aus Standort und Begegnungszustand, bestehende Flags bleiben erhalten.
 - Der gemeinsame DMA-Container wurde mit den bisherigen Helfern erneut im Emulator geladen: alle drei Farben animieren sich und ein getragener Rubin wurde eingesammelt.
@@ -35,6 +46,20 @@ Das separat gelieferte Pastell-Pikmin ist 26,25 Einheiten hoch. Es steht zunäch
 
 ## Quellen und Werkzeuge
 
-Die bereitgestellten Modellquellen liegen unter `Quellen/`. Die Skripte sind unter `tools/wawario`, `tools/mario-cap`, `tools/pikmin` und `tools/pastel-pikmin` abgelegt. Die Idle-Pose des DynOS-Modells benutzt die SM64-Animation `anim_C5.inc.c` aus `n64decomp/sm64` (`assets/anims/anim_C5.inc.c`).
+Die bereitgestellten Modellquellen liegen unter `Quellen/`. Die Skripte sind unter `tools/wawario`, `tools/mario-cap`, `tools/pikmin`, `tools/pastel-pikmin` und `tools/farmers-lottery` abgelegt. Die Idle-Pose des DynOS-Modells benutzt die SM64-Animation `anim_C5.inc.c` aus `n64decomp/sm64` (`assets/anims/anim_C5.inc.c`).
 
-Reihenfolge der hier geänderten Module: bisheriger `Pikmin-Items`-Build → Wawario-Modell und Overlay → Mario-Kappe → Hundetext → erweiterte Pikmin-Bänke → Pastell-Pikmin. Die Blender-Rigs werden vor dem jeweiligen ROM-Build exportiert. Benötigt werden Blender 4.3, Python mit Pillow/NumPy, die vorhandenen Projektwerkzeuge und der MIPS-Compiler aus Zig. `test_discount.py` und `test_progress.py` führen den tatsächlich kompilierten MIPS-Code mit Unicorn aus. Die nativen Testtreiber verwenden Mupen64Plus Next; ihre Startpositionen dienen der isolierten Prüfung und verändern die Produktions-Spawnpunkte von Link nicht.
+Reihenfolge der hier geänderten Module: bisheriger `Pikmin-Items`-Build → Wawario-Modell und Overlay → Mario-Kappe → Hundetext → erweiterte Pikmin-Bänke → Pastell-Pikmin → Lotterie-NPC → Farmer-/Reiter-Overlay → Schädelbucht-Platzierung → Farmertexte → Notizbuchporträt. Die Blender-Rigs werden vor dem jeweiligen ROM-Build exportiert. Benötigt werden Blender 4.3, Python mit Pillow/NumPy, die vorhandenen Projektwerkzeuge und der MIPS-Compiler aus Zig. `test_discount.py` und `test_progress.py` führen den tatsächlich kompilierten MIPS-Code mit Unicorn aus. Die nativen Testtreiber verwenden Mupen64Plus Next; ihre Startpositionen dienen der isolierten Prüfung und verändern die Produktions-Spawnpunkte von Link nicht.
+
+
+Für die letzte Erweiterung:
+
+```sh
+python tools/farmers-lottery/lottery.py vorher.z64 media/Spielstand-Aktuell/Quellen/Farmer-Lotterie/Wawaluigi build/lotterie
+python tools/farmers-lottery/farmers.py build/lotterie/final.z64 media/Spielstand-Aktuell/Quellen/Farmer-Lotterie/Wario build/farmer
+python tools/farmers-lottery/relocate_bay.py build/farmer/final.z64 build/plattform
+python tools/farmers-lottery/names.py build/plattform/final.z64 build/namen
+python tools/farmers-lottery/portrait.py build/namen/final.z64 media/Spielstand-Aktuell/Quellen/Farmer-Lotterie/Waluigi-Wario-Notizbuch.png build/final
+python tools/farmers-lottery/test_voices.py build/farmer
+```
+
+`vorher.z64` ist der vorherige kumulative Zielstand mit SHA256 `1cc29bd2af09663781daecae40e429b08b9af6000e6ffafe74d3134318864232`. Die vorübersetzten Modellbänke und die entsprechenden Konverter sind mit abgelegt. Wie bei den bestehenden Projektwerkzeugen müssen Python-Abhängigkeiten und der Zig-MIPS-Compiler verfügbar sein; lokale Compilerpfade stehen im Buildskript.

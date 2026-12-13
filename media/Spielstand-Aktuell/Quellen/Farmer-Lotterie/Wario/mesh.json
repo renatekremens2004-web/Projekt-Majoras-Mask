@@ -1,0 +1,18 @@
+{
+  "triangles": 382,
+  "textureTiles": 9,
+  "bytes": 33344,
+  "tileSpan": 31,
+  "sharedEdgeTexels": 1,
+  "degenerateTrianglesRemoved": 10,
+  "stitchedSourceEdges": 37,
+  "insertedBoundaryPoints": 54,
+  "display": 33264,
+  "poseOffset": 33344,
+  "bones": 13,
+  "frames": 30,
+  "heightWorld": 70,
+  "sourceForm": "4/159",
+  "sourceGame": "Mario Party PAL",
+  "originalTriangles": 202
+}

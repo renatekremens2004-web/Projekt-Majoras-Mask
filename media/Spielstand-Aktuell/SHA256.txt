@@ -1,2 +1,3 @@
-f8c632af26310c840da953182d0e7b94be0594f9bc1a8ebee598714503a25a1e  Projekt-Aktuell-PAL11.bps
-1cc29bd2af09663781daecae40e429b08b9af6000e6ffafe74d3134318864232  Ziel-ROM (nicht enthalten)
+6b26d7d5ffda5f32cedba9c0e4f1303dd058aeeeaf84b25d44147f43804fb6a4  Projekt-Aktuell-PAL11.bps
+5ea716b92bbeae358c393338656f5b94bf9b0fd9f18bcbd5e5ffc3221374ead0  Ziel-ROM (nicht enthalten)
+5b4f1485b80b886ca8f8dd41776140a19aef9657c9290d427e4f40f203b33fce  Spielstand-Uebersicht-720p.mp4

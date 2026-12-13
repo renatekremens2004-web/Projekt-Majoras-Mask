@@ -1,0 +1,199 @@
+{
+  "nativeMipsCases": [
+    {
+      "bandit": false,
+      "random": false,
+      "id": 26708,
+      "audible": false
+    },
+    {
+      "bandit": false,
+      "random": false,
+      "id": 26709,
+      "audible": false
+    },
+    {
+      "bandit": false,
+      "random": false,
+      "id": 26710,
+      "audible": false
+    },
+    {
+      "bandit": false,
+      "random": false,
+      "id": 26711,
+      "audible": false
+    },
+    {
+      "bandit": false,
+      "random": false,
+      "id": 26748,
+      "audible": false
+    },
+    {
+      "bandit": false,
+      "random": false,
+      "id": 26749,
+      "audible": false
+    },
+    {
+      "bandit": false,
+      "random": false,
+      "id": 26750,
+      "audible": false
+    },
+    {
+      "bandit": false,
+      "random": false,
+      "id": 6144,
+      "audible": true
+    },
+    {
+      "bandit": false,
+      "random": true,
+      "id": 26708,
+      "audible": false
+    },
+    {
+      "bandit": false,
+      "random": true,
+      "id": 26709,
+      "audible": false
+    },
+    {
+      "bandit": false,
+      "random": true,
+      "id": 26710,
+      "audible": false
+    },
+    {
+      "bandit": false,
+      "random": true,
+      "id": 26711,
+      "audible": false
+    },
+    {
+      "bandit": false,
+      "random": true,
+      "id": 26748,
+      "audible": false
+    },
+    {
+      "bandit": false,
+      "random": true,
+      "id": 26749,
+      "audible": false
+    },
+    {
+      "bandit": false,
+      "random": true,
+      "id": 26750,
+      "audible": false
+    },
+    {
+      "bandit": false,
+      "random": true,
+      "id": 6144,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": false,
+      "id": 26708,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": false,
+      "id": 26709,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": false,
+      "id": 26710,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": false,
+      "id": 26711,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": false,
+      "id": 26748,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": false,
+      "id": 26749,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": false,
+      "id": 26750,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": false,
+      "id": 6144,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": true,
+      "id": 26708,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": true,
+      "id": 26709,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": true,
+      "id": 26710,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": true,
+      "id": 26711,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": true,
+      "id": 26748,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": true,
+      "id": 26749,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": true,
+      "id": 26750,
+      "audible": true
+    },
+    {
+      "bandit": true,
+      "random": true,
+      "id": 6144,
+      "audible": true
+    }
+  ],
+  "count": 32,
+  "banditPitch": 0.6,
+  "nonVoiceCallsPreserved": true
+}

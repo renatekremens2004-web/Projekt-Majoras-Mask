@@ -1,0 +1,11 @@
+{
+  "archiveSlot": 30,
+  "portraitIndex": 16,
+  "nativeSize": [
+    32,
+    32
+  ],
+  "otherArchiveFilesPreserved": 24,
+  "sourceSHA256": "bbd06e55036bdb530c066a3e8b1e9a491ba2072710cdf210f4adf24be09ed809",
+  "targetSHA256": "5ea716b92bbeae358c393338656f5b94bf9b0fd9f18bcbd5e5ffc3221374ead0"
+}

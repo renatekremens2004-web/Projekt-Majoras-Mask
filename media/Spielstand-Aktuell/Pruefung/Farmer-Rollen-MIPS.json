@@ -1,0 +1,66 @@
+{
+  "count": 10,
+  "nativeUpdateIntercepted": true,
+  "compiledWrapperCases": [
+    {
+      "params": 1,
+      "bandit": false,
+      "focusY": 0.0,
+      "turnsToPlayer": false
+    },
+    {
+      "params": 2,
+      "bandit": false,
+      "focusY": 125.0,
+      "turnsToPlayer": false
+    },
+    {
+      "params": 3,
+      "bandit": false,
+      "focusY": 0.0,
+      "turnsToPlayer": false
+    },
+    {
+      "params": 4,
+      "bandit": false,
+      "focusY": 82.0,
+      "turnsToPlayer": true
+    },
+    {
+      "params": 65028,
+      "bandit": false,
+      "focusY": 82.0,
+      "turnsToPlayer": true
+    },
+    {
+      "params": 1,
+      "bandit": true,
+      "focusY": 115.0,
+      "turnsToPlayer": false
+    },
+    {
+      "params": 2,
+      "bandit": true,
+      "focusY": 115.0,
+      "turnsToPlayer": false
+    },
+    {
+      "params": 3,
+      "bandit": true,
+      "focusY": 115.0,
+      "turnsToPlayer": false
+    },
+    {
+      "params": 4,
+      "bandit": true,
+      "focusY": 115.0,
+      "turnsToPlayer": false
+    },
+    {
+      "params": 65028,
+      "bandit": true,
+      "focusY": 115.0,
+      "turnsToPlayer": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "scene": 73,
+  "sceneSlot": 1390,
+  "newRoom": 9,
+  "position": [
+    2745,
+    -675,
+    -1200
+  ],
+  "changes": [
+    {
+      "room": 8,
+      "slot": 1399,
+      "removed": 3,
+      "added": 0
+    },
+    {
+      "room": 9,
+      "slot": 1400,
+      "removed": 0,
+      "added": 3
+    }
+  ],
+  "sceneGeometryRetained": true,
+  "sourceSHA256": "fdb528b7c90e4fad8de70010f549b183acdb7be0db3f47294062b7782d061886",
+  "targetSHA256": "68fa5b280c1a969a4ebbf4e539f2d9030a78f5ddab0733d98883b3df585f39f0"
+}

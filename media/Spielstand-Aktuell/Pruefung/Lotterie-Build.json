@@ -1,0 +1,59 @@
+{
+  "display": 60384,
+  "triangles": 1329,
+  "textureTiles": 15,
+  "bytes": 60512,
+  "tileSpan": 31,
+  "sharedEdgeTexels": 1,
+  "degenerateTrianglesRemoved": 0,
+  "stitchedSourceEdges": 0,
+  "insertedBoundaryPoints": 0,
+  "sourceTriangles": 775,
+  "heightWorld": 92,
+  "sourceBounds": [
+    [
+      -76.25024303575843,
+      79.6526059934042
+    ],
+    [
+      -1.5610485733898196,
+      241.83939619252584
+    ],
+    [
+      -17.847507891911196,
+      79.04203289703423
+    ]
+  ],
+  "bones": 17,
+  "frames": 30,
+  "poseOffset": 60512,
+  "instanceBytes": 2656,
+  "overlayBytes": 86880,
+  "profile": 1696,
+  "info": 1728,
+  "dialogue": [
+    "Wawaluigi, wa-woah-wa-woah waahhh!",
+    "Wawaluigi, wa-woah-wa-woah waahhh!"
+  ],
+  "textIds": [
+    12171,
+    12172
+  ],
+  "placements": [
+    {
+      "scene": 57,
+      "sceneSlot": 1355,
+      "room": 0,
+      "roomSlot": 1356,
+      "position": [
+        50,
+        0,
+        230
+      ],
+      "yaw": -16384,
+      "dialogueId": 12171
+    }
+  ],
+  "sourceSHA256": "1cc29bd2af09663781daecae40e429b08b9af6000e6ffafe74d3134318864232",
+  "targetSHA256": "992ba14eedc7bc4fcae307bd8a71cff73667bfb91df78ea6fabcf7e77a71aa16"
+}

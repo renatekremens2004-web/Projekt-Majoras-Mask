@@ -1,0 +1,4 @@
+Wario: aus der bereitgestellten Mario-Party-PAL-Kopie, MainFS FORM 4/159, 202 Originaldreiecke, Originaltexturen und 13 eigene Gelenke. Die ROM selbst ist nicht enthalten.
+Wawaluigi: bereitgestellte DynOS-Datei, eigene Gelenke; Idle anim_C5 aus den vorhandenen Projektquellen.
+Visitors: unverändert aus dem bisherigen kumulativen Invasoren-Overlay übernommen.
+Waluigi: bisheriges Modell in object_in bleibt erhalten.

@@ -1,0 +1,6 @@
+{
+  "bytes": 58114431,
+  "targetSHA256": "5ea716b92bbeae358c393338656f5b94bf9b0fd9f18bcbd5e5ffc3221374ead0",
+  "patchSHA256": "6b26d7d5ffda5f32cedba9c0e4f1303dd058aeeeaf84b25d44147f43804fb6a4",
+  "cleanROMRoundTripExact": true
+}

@@ -1,0 +1,31 @@
+{
+  "unchangedDmaFiles": 1575,
+  "changedDmaFiles": [
+    0,
+    2,
+    8,
+    30,
+    41,
+    46,
+    49,
+    127,
+    1355,
+    1356,
+    1390,
+    1399,
+    1400
+  ],
+  "changedExistingGermanMessages": [
+    8516,
+    8557,
+    8666
+  ],
+  "addedGermanMessages": [
+    12171,
+    12172
+  ],
+  "earlierHelperOverlaysPreserved": true,
+  "remainingCoreBytesPreserved": true,
+  "unchangedRomLength": true,
+  "targetSHA256": "5ea716b92bbeae358c393338656f5b94bf9b0fd9f18bcbd5e5ffc3221374ead0"
+}

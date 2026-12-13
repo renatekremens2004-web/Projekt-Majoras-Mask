@@ -1,0 +1,87 @@
+{
+  "slot": 127,
+  "vram": 2156865392,
+  "profile": 14736,
+  "info": 19472,
+  "wrappers": 17408,
+  "helper": 17568,
+  "symbols": {
+    "": 0,
+    "farmers.c": 0,
+    "voice": 0,
+    "randomVoice": 144,
+    "update": 288,
+    "draw": 652
+  },
+  "voices": [
+    {
+      "offset": 288,
+      "original": 2148240460,
+      "kind": 2
+    },
+    {
+      "offset": 348,
+      "original": 2148240460,
+      "kind": 2
+    },
+    {
+      "offset": 712,
+      "original": 2148240460,
+      "kind": 2
+    },
+    {
+      "offset": 1852,
+      "original": 2149189436,
+      "kind": 3
+    },
+    {
+      "offset": 1960,
+      "original": 2148240460,
+      "kind": 2
+    },
+    {
+      "offset": 2556,
+      "original": 2148240460,
+      "kind": 2
+    },
+    {
+      "offset": 2572,
+      "original": 2148240460,
+      "kind": 2
+    },
+    {
+      "offset": 11440,
+      "original": 2148240460,
+      "kind": 2
+    },
+    {
+      "offset": 11456,
+      "original": 2148240460,
+      "kind": 2
+    }
+  ],
+  "instance": 2944,
+  "overlayBytes": 152000,
+  "wario": {
+    "triangles": 382,
+    "textureTiles": 9,
+    "bytes": 33344,
+    "tileSpan": 31,
+    "sharedEdgeTexels": 1,
+    "degenerateTrianglesRemoved": 10,
+    "stitchedSourceEdges": 37,
+    "insertedBoundaryPoints": 54,
+    "display": 33264,
+    "poseOffset": 33344,
+    "bones": 13,
+    "frames": 30,
+    "heightWorld": 70,
+    "sourceForm": "4/159",
+    "sourceGame": "Mario Party PAL",
+    "originalTriangles": 202
+  },
+  "banditFlag": 32,
+  "pitch": 0.6,
+  "sourceSHA256": "992ba14eedc7bc4fcae307bd8a71cff73667bfb91df78ea6fabcf7e77a71aa16",
+  "targetSHA256": "fdb528b7c90e4fad8de70010f549b183acdb7be0db3f47294062b7782d061886"
+}
