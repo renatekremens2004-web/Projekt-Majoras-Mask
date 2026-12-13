@@ -1,0 +1,187 @@
+mupen64plus: Using full mem base
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK 
+mupen64plus: MD5: 082DE576117495B54CA830E9F2DDA385
+mupen64plus: CRC: F0301C20 E98E6A4E
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 134217728 bytes (or 128 Mb or 1024 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+BOOT f=0 p=0 scene=ff room=255 stage=0
+BOOT f=500 p=3de360 scene=49 room=7 stage=1
+BOOT f=1000 p=3de360 scene=49 room=7 stage=1
+INPUT sticks=21418,5023 buttons=1 flags=20000000,100000,0 yaw=20
+STATE f=1252 room=7 pos=-1830.0,-570.0,-1890.0 msg=0 mode=0 camera=1 flags=0/0 pat=80443c80 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff fanfare=0
+INPUT sticks=5124,-21394 buttons=0 flags=20000000,100000,0 yaw=23223
+STATE f=1352 room=7 pos=-1830.0,-570.0,-1890.0 msg=0 mode=0 camera=1 flags=0/0 pat=80443c80 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff fanfare=0
+INPUT sticks=542,-21993 buttons=0 flags=20000000,0,0 yaw=32765
+STATE f=1452 room=7 pos=-1830.0,-570.0,-1890.0 msg=0 mode=0 camera=1 flags=0/0 pat=80443c80 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff fanfare=0
+BOOT f=1500 p=3de360 scene=49 room=7 stage=2
+VIDEO 1500 960 720 genuine hardware frame
+INPUT sticks=73,-21999 buttons=1 flags=0,20,0 yaw=-32735
+STATE f=1552 room=7 pos=-1830.0,-570.0,-1903.4 msg=0 mode=0 camera=0 flags=0/0 pat=80443c80 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff fanfare=0
+INPUT sticks=106,-21999 buttons=0 flags=0,100020,0 yaw=-32734
+STATE f=1652 room=7 pos=-1830.3,-570.0,-1979.6 msg=0 mode=0 camera=0 flags=0/0 pat=80443c80 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff fanfare=0
+INPUT sticks=177,-21999 buttons=0 flags=0,20,0 yaw=-32735
+STATE f=1752 room=7 pos=-1830.5,-570.0,-2053.6 msg=0 mode=0 camera=0 flags=0/0 pat=80443c80 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff fanfare=0
+VIDEO 1800 960 720 genuine hardware frame
+INPUT sticks=227,-21998 buttons=1 flags=0,100020,0 yaw=32564
+STATE f=1852 room=7 pos=-1830.3,-570.0,-2129.8 msg=0 mode=0 camera=0 flags=0/0 pat=80443c80 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff fanfare=0
+INPUT sticks=-1008,-32744 buttons=0 flags=20000c00,100000,0 yaw=-32768
+STATE f=1952 room=7 pos=-1830.1,-570.5,-2156.6 msg=0 mode=0 camera=1 flags=0/1 pat=80443c80 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff fanfare=2b
+BOOT f=2000 p=3de360 scene=49 room=7 stage=2
+INPUT sticks=-15350,-28941 buttons=0 flags=20000c00,100000,0 yaw=-32768
+STATE f=2052 room=7 pos=-1829.9,-570.1,-2153.1 msg=0 mode=0 camera=1 flags=0/1 pat=80443c80 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff fanfare=2b
+VIDEO 2100 960 720 genuine hardware frame
+INPUT sticks=-27414,-17935 buttons=0 flags=20000c00,100000,0 yaw=-32768
+STATE f=2152 room=7 pos=-1830.6,-567.4,-2157.4 msg=0 mode=0 camera=1 flags=0/1 pat=80443c80 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff fanfare=2b
+INPUT sticks=-32616,-3065 buttons=0 flags=20000c00,100000,0 yaw=-32768
+STATE f=2252 room=7 pos=-1830.1,-570.1,-2161.2 msg=0 mode=0 camera=1 flags=0/1 pat=80443c80 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff fanfare=2b
+INPUT sticks=-31272,9760 buttons=0 flags=20000c00,100000,0 yaw=-32768
+STATE f=2352 room=7 pos=-1827.5,-569.7,-2158.1 msg=0 mode=0 camera=0 flags=0/1 pat=80443c80 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff fanfare=2b
+VIDEO 2400 960 720 genuine hardware frame
+INPUT sticks=-31366,9453 buttons=1 flags=20000c00,100000,0 yaw=-32768
+STATE f=2452 room=7 pos=-1831.3,-568.3,-2153.5 msg=2c mode=6 camera=0 flags=0/1 pat=80443c80 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff fanfare=22
+BOOT f=2500 p=3de360 scene=49 room=7 stage=2
+INPUT sticks=-31366,9453 buttons=1 flags=20000c00,100000,0 yaw=-32768
+STATE f=2552 room=7 pos=-1831.3,-568.3,-2153.5 msg=2c mode=42 camera=0 flags=0/1 pat=80443c80 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff fanfare=22
+INPUT sticks=0,0 buttons=1 flags=20010040,100020,0 yaw=-11177
+STATE f=2652 room=7 pos=-1918.2,-570.0,-2105.5 msg=2f92 mode=6 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff fanfare=22
+VIDEO 2700 960 720 genuine hardware frame
+INPUT sticks=0,0 buttons=1 flags=20010040,100020,0 yaw=-11177
+STATE f=2752 room=7 pos=-1918.2,-570.0,-2105.5 msg=2f92 mode=41 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff fanfare=22
+INPUT sticks=0,0 buttons=1 flags=20010040,100020,0 yaw=-11177
+STATE f=2852 room=7 pos=-1918.2,-570.0,-2105.5 msg=2f92 mode=6 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff fanfare=22
+INPUT sticks=0,0 buttons=1 flags=20010040,100020,0 yaw=-11177
+STATE f=2952 room=7 pos=-1918.2,-570.0,-2105.5 msg=2f92 mode=41 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff fanfare=22
+BOOT f=3000 p=3de360 scene=49 room=7 stage=2
+VIDEO 3000 960 720 genuine hardware frame
+INPUT sticks=0,0 buttons=1 flags=20010040,100020,0 yaw=-11177
+STATE f=3052 room=7 pos=-1918.2,-570.0,-2105.5 msg=2f92 mode=6 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff fanfare=22
+INPUT sticks=0,0 buttons=1 flags=20010040,100020,0 yaw=-11177
+STATE f=3152 room=7 pos=-1918.2,-570.0,-2105.5 msg=2f92 mode=41 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff fanfare=22
+INPUT sticks=0,0 buttons=1 flags=20010040,100020,0 yaw=-11177
+STATE f=3252 room=7 pos=-1918.2,-570.0,-2105.5 msg=2f92 mode=6 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff fanfare=22
+VIDEO 3300 960 720 genuine hardware frame
+INPUT sticks=0,0 buttons=1 flags=20010040,100020,0 yaw=-11177
+STATE f=3352 room=7 pos=-1918.2,-570.0,-2105.5 msg=2f92 mode=41 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff fanfare=22
+INPUT sticks=0,0 buttons=1 flags=20010040,100020,0 yaw=-11177
+STATE f=3452 room=7 pos=-1918.2,-570.0,-2105.5 msg=2f92 mode=42 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff fanfare=22
+BOOT f=3500 p=3de360 scene=49 room=7 stage=2
+INPUT sticks=0,0 buttons=1 flags=20000c00,100000,0 yaw=12622
+STATE f=3552 room=7 pos=-1918.2,-570.0,-2105.5 msg=26 mode=2 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=3 fanfare=22
+VIDEO 3600 960 720 genuine hardware frame
+INPUT sticks=0,0 buttons=1 flags=20000c00,100000,0 yaw=12622
+STATE f=3652 room=7 pos=-1918.2,-570.0,-2105.5 msg=26 mode=6 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=3 fanfare=22
+INPUT sticks=0,0 buttons=1 flags=20000c00,100000,0 yaw=12622
+STATE f=3752 room=7 pos=-1918.2,-570.0,-2105.5 msg=26 mode=41 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=3 fanfare=22
+INPUT sticks=0,0 buttons=1 flags=20000c00,100000,0 yaw=12622
+STATE f=3852 room=7 pos=-1918.2,-570.0,-2105.5 msg=26 mode=6 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=3 fanfare=22
+VIDEO 3900 960 720 genuine hardware frame
+INPUT sticks=0,0 buttons=1 flags=20000c00,100000,0 yaw=12622
+STATE f=3952 room=7 pos=-1918.2,-570.0,-2105.5 msg=26 mode=42 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=3 fanfare=22
+BOOT f=4000 p=3de360 scene=49 room=7 stage=2
+INPUT sticks=0,0 buttons=1 flags=20000c00,100000,0 yaw=12622
+STATE f=4052 room=7 pos=-1918.2,-570.0,-2105.5 msg=2f93 mode=6 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=3 fanfare=22
+INPUT sticks=0,0 buttons=1 flags=20000c00,100000,0 yaw=12622
+STATE f=4152 room=7 pos=-1918.2,-570.0,-2105.5 msg=2f93 mode=42 camera=0 flags=0/1 pat=80443c80 state=1
+AUDIO seq=63 font99=208 inventoryIce=3 fanfare=22
+VIDEO 4200 960 720 genuine hardware frame
+INPUT sticks=0,0 buttons=0 flags=0,100000,0 yaw=12622
+STATE f=4252 room=7 pos=-1918.2,-570.0,-2105.5 msg=0 mode=0 camera=0 flags=0/3 pat=80443c80 state=2
+AUDIO seq=63 font99=208 inventoryIce=3 fanfare=22
+INPUT sticks=0,0 buttons=0 flags=0,100000,0 yaw=12622
+STATE f=4352 room=7 pos=-1918.2,-570.0,-2105.5 msg=0 mode=0 camera=0 flags=0/3 pat=80443c80 state=2
+AUDIO seq=63 font99=208 inventoryIce=3 fanfare=22
+INPUT sticks=0,0 buttons=0 flags=0,100000,0 yaw=12622
+STATE f=4452 room=7 pos=-1918.2,-570.0,-2105.5 msg=0 mode=0 camera=0 flags=0/3 pat=80443c80 state=2
+AUDIO seq=63 font99=208 inventoryIce=3 fanfare=22
+BOOT f=4500 p=3de360 scene=49 room=7 stage=2
+VIDEO 4500 960 720 genuine hardware frame
+INPUT sticks=0,0 buttons=0 flags=0,0,0 yaw=12622
+STATE f=4552 room=7 pos=-1918.2,-570.0,-2105.5 msg=0 mode=0 camera=0 flags=4/3 pat=80443c80 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=3 fanfare=22
+INPUT sticks=0,0 buttons=0 flags=0,0,0 yaw=12622
+STATE f=4652 room=7 pos=-1918.2,-570.0,-2105.5 msg=0 mode=0 camera=0 flags=4/3 pat=80443c80 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=3 fanfare=22
+INPUT sticks=0,0 buttons=0 flags=0,0,0 yaw=12622
+STATE f=4752 room=7 pos=-1918.2,-570.0,-2105.5 msg=0 mode=0 camera=0 flags=4/3 pat=80443c80 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=3 fanfare=22
+VIDEO 4800 960 720 genuine hardware frame
+INPUT sticks=0,0 buttons=0 flags=0,0,0 yaw=12622
+STATE f=4852 room=7 pos=-1918.2,-570.0,-2105.5 msg=0 mode=0 camera=0 flags=4/3 pat=80443c80 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=3 fanfare=22
+INPUT sticks=0,0 buttons=0 flags=0,0,0 yaw=12622
+STATE f=4952 room=7 pos=-1918.2,-570.0,-2105.5 msg=0 mode=0 camera=0 flags=4/3 pat=80443c80 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=3 fanfare=22
+BOOT f=5000 p=3de360 scene=49 room=7 stage=2
+INPUT sticks=0,0 buttons=0 flags=0,0,0 yaw=12622
+STATE f=5052 room=7 pos=-1918.2,-570.0,-2105.5 msg=0 mode=0 camera=0 flags=4/3 pat=80443c80 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=3 fanfare=22
+VIDEO 5100 960 720 genuine hardware frame
+INPUT sticks=0,0 buttons=0 flags=0,0,0 yaw=12622
+STATE f=5152 room=7 pos=-1918.2,-570.0,-2105.5 msg=0 mode=0 camera=0 flags=4/3 pat=80443c80 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=3 fanfare=22
+INPUT sticks=0,0 buttons=0 flags=0,0,0 yaw=12622
+STATE f=5252 room=7 pos=-1918.2,-570.0,-2105.5 msg=0 mode=0 camera=0 flags=4/3 pat=80443c80 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=3 fanfare=22
+INPUT sticks=0,0 buttons=0 flags=0,0,0 yaw=12622
+STATE f=5352 room=7 pos=-1918.2,-570.0,-2105.5 msg=0 mode=0 camera=0 flags=4/3 pat=80443c80 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=3 fanfare=22
+VIDEO 5400 960 720 genuine hardware frame
+INPUT sticks=0,0 buttons=0 flags=0,0,0 yaw=12622
+STATE f=5452 room=7 pos=-1918.2,-570.0,-2105.5 msg=0 mode=0 camera=0 flags=4/3 pat=80443c80 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=3 fanfare=22
+BOOT f=5500 p=3de360 scene=49 room=7 stage=2
+INPUT sticks=0,0 buttons=0 flags=0,0,0 yaw=12622
+STATE f=5552 room=7 pos=-1918.2,-570.0,-2105.5 msg=0 mode=0 camera=0 flags=4/3 pat=80443c80 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=3 fanfare=22
+MEMORY samples=44 minFree=593760 minLargest=593760 arenaFailures=0 objectOverflowFrames=0 maxObjectsBytes=1308960 objectCapacity=1638400
+mupen64plus: Stopping emulation.
+mupen64plus: R4300 emulator finished.
+mupen64plus: Rom closed.
+plugin_start_gfx

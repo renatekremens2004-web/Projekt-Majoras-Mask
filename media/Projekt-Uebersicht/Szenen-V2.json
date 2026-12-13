@@ -1,0 +1,168 @@
+{
+  "file": "Sechs-Szenen-Neuaufnahme-V2-720p.mp4",
+  "seconds": 393.021333,
+  "bytes": 83229701,
+  "sha256": "fd5b51b1c21c6358ea6eb94e55d27a61fc02596e8211549bee8dc06dd82cb65f",
+  "format": "960x720, 4:3, H264 Constrained Baseline, yuv420p, 30fps, AAC-LC stereo 48kHz, faststart",
+  "completeDecodePassed": true,
+  "allFootageNewlyRecordedForThisRevision": true,
+  "archiveFootageUsed": false,
+  "editorAddedTitles": false,
+  "editorAddedPauses": false,
+  "allEightCoastFlags": [
+    11,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    26
+  ],
+  "swampGiantIncluded": true,
+  "camera": "Normal engine camera, ordinary C/Z controller commands, and actual production cutscene cameras. No external camera/view memory edits.",
+  "startpoints": "Prepared scene/room positions and inventory/progress; Gekko resumes a same-session state recorded for this revision before the interruption. The well segment is a continuous take through the real entrance, fall and fight.",
+  "audio": "Only native core PCM with clock/latency alignment and 10ms anti-click edge fades. No added score, EQ or loudness normalization.",
+  "chapters": [
+    {
+      "title": "Tiefenkammer: Brunnen, Kampf und Ablauf",
+      "startSeconds": 0,
+      "endSeconds": 103,
+      "clips": [
+        {
+          "rawTake": "island-play",
+          "startSeconds": 0,
+          "durationSeconds": 103,
+          "newSpiderFlag": null,
+          "videoSHA256": "c8aa8c8fd6acb465b789d9e443d18e569ca81ba3f038ab71ac948dbc6b1a971a"
+        }
+      ]
+    },
+    {
+      "title": "Alle neuen Riesenspinnen",
+      "startSeconds": 103,
+      "endSeconds": 208,
+      "clips": [
+        {
+          "rawTake": "swamp-entry",
+          "startSeconds": 3,
+          "durationSeconds": 32,
+          "newSpiderFlag": "swamp",
+          "videoSHA256": "ca3780699842efb2a1f724adab0d53428aeee053c635cd6bdebf08d62fbfdfac"
+        },
+        {
+          "rawTake": "spider-11",
+          "startSeconds": 0,
+          "durationSeconds": 10,
+          "newSpiderFlag": 11,
+          "videoSHA256": "f7253da09262383946d8795f7f13ad962c9498b55ca4d95ee64b76c058b4ef7e"
+        },
+        {
+          "rawTake": "early-17",
+          "startSeconds": 4,
+          "durationSeconds": 7,
+          "newSpiderFlag": 17,
+          "videoSHA256": "6ddd2e967b4de357062cdfa545867a8f1282c5a41e1625a2942c8889e28fa185"
+        },
+        {
+          "rawTake": "spider-final-20",
+          "startSeconds": 1,
+          "durationSeconds": 8,
+          "newSpiderFlag": 20,
+          "videoSHA256": "5a9e53f2af419b5d6fc1867953c6f73934cf001f7bc75d9ff4e57122d314de52"
+        },
+        {
+          "rawTake": "walk-18",
+          "startSeconds": 0,
+          "durationSeconds": 8,
+          "newSpiderFlag": 18,
+          "videoSHA256": "b118f2f66295fd54321372bd65c097850e661c1bbfd374fb7b9a5d38990b753b"
+        },
+        {
+          "rawTake": "spider-15",
+          "startSeconds": 1.2,
+          "durationSeconds": 10,
+          "newSpiderFlag": 15,
+          "videoSHA256": "637bd83e9e3850c510e87052378bcb73a308a754e3aec37ee5557447601b8adf"
+        },
+        {
+          "rawTake": "early-16",
+          "startSeconds": 6,
+          "durationSeconds": 10,
+          "newSpiderFlag": 16,
+          "videoSHA256": "f4efe88ae4134dd5eb754affa84eb9e17104c593d1ebd0052b65fb7da3d397c0"
+        },
+        {
+          "rawTake": "walk-19",
+          "startSeconds": 0,
+          "durationSeconds": 12,
+          "newSpiderFlag": 19,
+          "videoSHA256": "8406b6940380a84447b45e3400672fd5768a9c2bc37155341eb94449908c8da8"
+        },
+        {
+          "rawTake": "walk-26",
+          "startSeconds": 0,
+          "durationSeconds": 8,
+          "newSpiderFlag": 26,
+          "videoSHA256": "ac2aa6d813a78fa37c37718f60915faf6ee12aaafb4ce13ec70aeae884c36cc5"
+        }
+      ]
+    },
+    {
+      "title": "Eule und Gekko",
+      "startSeconds": 208,
+      "endSeconds": 246,
+      "clips": [
+        {
+          "rawTake": "frog-complete",
+          "startSeconds": 0,
+          "durationSeconds": 38,
+          "newSpiderFlag": null,
+          "videoSHA256": "9a3c8f2c90ac792b70dfe5433aae46ee085793a0d896026cc7b8dcb672de66a3"
+        }
+      ]
+    },
+    {
+      "title": "Krabbenburger und Eispfeile",
+      "startSeconds": 246,
+      "endSeconds": 314,
+      "clips": [
+        {
+          "rawTake": "burger",
+          "startSeconds": 0,
+          "durationSeconds": 68,
+          "newSpiderFlag": null,
+          "videoSHA256": "83427fd0fc59158e6ec7d7ca1780c18e1467e8bd5e7154a27cfa4001d73af994"
+        }
+      ]
+    },
+    {
+      "title": "Bernd das Brot",
+      "startSeconds": 314,
+      "endSeconds": 326,
+      "clips": [
+        {
+          "rawTake": "bernd-ground",
+          "startSeconds": 0,
+          "durationSeconds": 12,
+          "newSpiderFlag": null,
+          "videoSHA256": "c173e8657fa9df0e1faeada22f0bc6b1e1c651f6aa0835a8c8808ce49fe56bed"
+        }
+      ]
+    },
+    {
+      "title": "Raab und Jabus drei Kammern",
+      "startSeconds": 326,
+      "endSeconds": 393,
+      "clips": [
+        {
+          "rawTake": "raab",
+          "startSeconds": 0,
+          "durationSeconds": 67,
+          "newSpiderFlag": null,
+          "videoSHA256": "b911c67901e1255379f6f2da91801ce049f2426994e08a997ae81d6bba3a00d8"
+        }
+      ]
+    }
+  ]
+}

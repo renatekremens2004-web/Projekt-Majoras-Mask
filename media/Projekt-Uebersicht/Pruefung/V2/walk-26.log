@@ -1,0 +1,63 @@
+mupen64plus: Using full mem base
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK 
+mupen64plus: MD5: 9C153A656AEE000664BD6FC7665F03AA
+mupen64plus: CRC: F238DF00 EB70DB5B
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 134217728 bytes (or 128 Mb or 1024 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+BOOT f=0 p=0 scene=ff room=255 stage=0
+BOOT f=500 p=3de360 scene=28 room=5 stage=1
+BOOT f=1000 p=3de360 scene=28 room=5 stage=1
+INPUT sticks=0,0 buttons=0 flags=4008000,302000,80000000 yaw=-19755
+STATE f=1252 room=5 pos=-646.3,-120.0,-1799.6 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+INPUT sticks=0,0 buttons=0 flags=4008000,302060,80000000 yaw=-31171
+STATE f=1352 room=5 pos=-661.4,-120.0,-1802.9 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+INPUT sticks=0,0 buttons=0 flags=8000,302008,80000000 yaw=-924
+STATE f=1452 room=5 pos=-655.7,-120.0,-1766.1 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+BOOT f=1500 p=3de360 scene=28 room=5 stage=2
+VIDEO 1500 960 720 genuine hardware frame
+INPUT sticks=0,0 buttons=0 flags=4008000,302020,80000000 yaw=732
+STATE f=1552 room=5 pos=-648.3,-120.0,-1811.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+INPUT sticks=0,0 buttons=0 flags=8000,302000,80000000 yaw=21317
+STATE f=1652 room=5 pos=-642.4,-120.0,-1773.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+INPUT sticks=0,0 buttons=0 flags=4008000,302020,80000000 yaw=-32463
+STATE f=1752 room=5 pos=-649.8,-120.0,-1801.1 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+VIDEO 1800 960 720 genuine hardware frame
+INPUT sticks=0,0 buttons=0 flags=4008000,302060,80000002 yaw=-31171
+STATE f=1852 room=5 pos=-652.0,-120.0,-1731.7 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+INPUT sticks=0,0 buttons=0 flags=4008000,302020,80000000 yaw=-31171
+STATE f=1952 room=5 pos=-662.9,-120.0,-1802.8 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+BOOT f=2000 p=3de360 scene=28 room=5 stage=2
+INPUT sticks=0,0 buttons=0 flags=4008000,302060,80000002 yaw=1427
+STATE f=2052 room=5 pos=-660.6,-106.5,-1781.7 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+MEMORY samples=9 minFree=1019616 minLargest=1019616 arenaFailures=0 objectOverflowFrames=0 maxObjectsBytes=1084704 objectCapacity=1413120
+mupen64plus: Stopping emulation.
+mupen64plus: R4300 emulator finished.
+mupen64plus: Rom closed.
+plugin_start_gfx

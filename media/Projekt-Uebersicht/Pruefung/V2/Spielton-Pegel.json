@@ -1,0 +1,58 @@
+[
+  {
+    "scene": "Brunneneinstieg",
+    "seconds": [
+      1,
+      3
+    ],
+    "rmsDbFS": -18.89
+  },
+  {
+    "scene": "Krakenkampf",
+    "seconds": [
+      45,
+      48
+    ],
+    "rmsDbFS": -13.5
+  },
+  {
+    "scene": "Sumpfspinne",
+    "seconds": [
+      120,
+      123
+    ],
+    "rmsDbFS": -19.37
+  },
+  {
+    "scene": "Eule wird geschlagen",
+    "seconds": [
+      233,
+      235
+    ],
+    "rmsDbFS": -11.99
+  },
+  {
+    "scene": "Eispfeile",
+    "seconds": [
+      300,
+      302
+    ],
+    "rmsDbFS": -16.18
+  },
+  {
+    "scene": "Bernd",
+    "seconds": [
+      318,
+      320
+    ],
+    "rmsDbFS": -18.8
+  },
+  {
+    "scene": "Bullworm bei Raab",
+    "seconds": [
+      339,
+      343
+    ],
+    "rmsDbFS": -15.42
+  }
+]

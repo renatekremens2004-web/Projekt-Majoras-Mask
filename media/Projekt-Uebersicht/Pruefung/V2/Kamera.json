@@ -1,0 +1,13 @@
+{
+  "externalCameraWritesInCapture": false,
+  "ordinaryPlayerCameraAndNativeCutsceneCamera": true,
+  "normalControllerMovementAndAttacks": true,
+  "wellEntranceFallAndFightSingleContinuousTake": true,
+  "editorTitleCards": false,
+  "editorAddedPauses": false,
+  "spiderEncounters": "All eight coast replacements plus swamp replacement; direct cuts between encounters",
+  "nativeAreaTitleBannersAndTransitionFades": "Unmodified game behavior",
+  "jabuCameraChanges": "Actual production controller, not a capture-only override",
+  "preparedStarts": true,
+  "frogStateFromThisRevision": true
+}

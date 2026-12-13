@@ -1,0 +1,114 @@
+[
+  {
+    "name": "island-play",
+    "seconds": 152.52,
+    "sourceVideoSHA256": "c8aa8c8fd6acb465b789d9e443d18e569ca81ba3f038ab71ac948dbc6b1a971a",
+    "sourceAudioSHA256": "d31877cadbf46f3fc2f7e6c5e6bdbb36734215720b51488731a3588f3bd62778",
+    "file": "/tmp/overview-v2/mux/island-play.mkv",
+    "newlyRecordedForThisRevision": true
+  },
+  {
+    "name": "spider-11",
+    "seconds": 21.96,
+    "sourceVideoSHA256": "f7253da09262383946d8795f7f13ad962c9498b55ca4d95ee64b76c058b4ef7e",
+    "sourceAudioSHA256": "41d94a2d9eaf28448caa3619fef3b326fa95f81b55883ea4d8b7d0b61eb49b3b",
+    "file": "/tmp/overview-v2/mux/spider-11.mkv",
+    "newlyRecordedForThisRevision": true
+  },
+  {
+    "name": "early-17",
+    "seconds": 24.6,
+    "sourceVideoSHA256": "6ddd2e967b4de357062cdfa545867a8f1282c5a41e1625a2942c8889e28fa185",
+    "sourceAudioSHA256": "c6f0713d7eac09126b7c5ee505cc8b446c5d1d1bcc4f6e50a238fd229b62bca4",
+    "file": "/tmp/overview-v2/mux/early-17.mkv",
+    "newlyRecordedForThisRevision": true
+  },
+  {
+    "name": "spider-final-20",
+    "seconds": 20.94,
+    "sourceVideoSHA256": "5a9e53f2af419b5d6fc1867953c6f73934cf001f7bc75d9ff4e57122d314de52",
+    "sourceAudioSHA256": "13a31fadec2a751fdbf03c978289f26e5412c64c1a8d1dc8b327d04af70f5a27",
+    "file": "/tmp/overview-v2/mux/spider-final-20.mkv",
+    "newlyRecordedForThisRevision": true
+  },
+  {
+    "name": "spider-15",
+    "seconds": 21.96,
+    "sourceVideoSHA256": "637bd83e9e3850c510e87052378bcb73a308a754e3aec37ee5557447601b8adf",
+    "sourceAudioSHA256": "d181a66b1f8029e2dc3ab13553b3dbb5e88a178e26df499aad36ce1c73cf085f",
+    "file": "/tmp/overview-v2/mux/spider-15.mkv",
+    "newlyRecordedForThisRevision": true
+  },
+  {
+    "name": "early-16",
+    "seconds": 24.66,
+    "sourceVideoSHA256": "f4efe88ae4134dd5eb754affa84eb9e17104c593d1ebd0052b65fb7da3d397c0",
+    "sourceAudioSHA256": "a2c293941feb9f0962e6a66426ff350faea106c3c9386e33ed29b08aaf17460d",
+    "file": "/tmp/overview-v2/mux/early-16.mkv",
+    "newlyRecordedForThisRevision": true
+  },
+  {
+    "name": "swamp-entry",
+    "seconds": 47.02,
+    "sourceVideoSHA256": "ca3780699842efb2a1f724adab0d53428aeee053c635cd6bdebf08d62fbfdfac",
+    "sourceAudioSHA256": "3536095b1dca45583fe51f8db32c5eff67cecb3888c5711d73c60515dabb2136",
+    "file": "/tmp/overview-v2/mux/swamp-entry.mkv",
+    "newlyRecordedForThisRevision": true
+  },
+  {
+    "name": "frog-complete",
+    "seconds": 96.0,
+    "sourceVideoSHA256": "9a3c8f2c90ac792b70dfe5433aae46ee085793a0d896026cc7b8dcb672de66a3",
+    "sourceAudioSHA256": "6ed837ac6bb1b95c5af115a79ffc1e89df4d2be8456510404a63a40de727eecc",
+    "file": "/tmp/overview-v2/mux/frog-complete.mkv",
+    "newlyRecordedForThisRevision": true
+  },
+  {
+    "name": "burger",
+    "seconds": 86.94,
+    "sourceVideoSHA256": "83427fd0fc59158e6ec7d7ca1780c18e1467e8bd5e7154a27cfa4001d73af994",
+    "sourceAudioSHA256": "1b7d28c3c9c1f620237b880d4f7cd33412859ddb92eb0c3669101aef8927427a",
+    "file": "/tmp/overview-v2/mux/burger.mkv",
+    "newlyRecordedForThisRevision": true
+  },
+  {
+    "name": "raab",
+    "seconds": 69.16,
+    "sourceVideoSHA256": "b911c67901e1255379f6f2da91801ce049f2426994e08a997ae81d6bba3a00d8",
+    "sourceAudioSHA256": "1ee91531ebafea21d2e58124e1ae4560beed0143e93b6698182c49e6ff935779",
+    "file": "/tmp/overview-v2/mux/raab.mkv",
+    "newlyRecordedForThisRevision": true
+  },
+  {
+    "name": "walk-19",
+    "seconds": 16.92,
+    "sourceVideoSHA256": "8406b6940380a84447b45e3400672fd5768a9c2bc37155341eb94449908c8da8",
+    "sourceAudioSHA256": "46a912cd2bd3e5824f4a1d213e7d375069ae4e3127471ad4200e4c3a01e3e866",
+    "file": "/tmp/overview-v2/mux/walk-19.mkv",
+    "newlyRecordedForThisRevision": true
+  },
+  {
+    "name": "walk-26",
+    "seconds": 16.92,
+    "sourceVideoSHA256": "ac2aa6d813a78fa37c37718f60915faf6ee12aaafb4ce13ec70aeae884c36cc5",
+    "sourceAudioSHA256": "8d64b5a89fd46835645b2620271e875f9fbca7e95f47c600e3981ef619929b4c",
+    "file": "/tmp/overview-v2/mux/walk-26.mkv",
+    "newlyRecordedForThisRevision": true
+  },
+  {
+    "name": "walk-18",
+    "seconds": 14.94,
+    "sourceVideoSHA256": "b118f2f66295fd54321372bd65c097850e661c1bbfd374fb7b9a5d38990b753b",
+    "sourceAudioSHA256": "937a8832544a6e1d8941a0898dd013c2b5e42bf9ac8e5d785e300162f2129f07",
+    "file": "/tmp/overview-v2/mux/walk-18.mkv",
+    "newlyRecordedForThisRevision": true
+  },
+  {
+    "name": "bernd-ground",
+    "seconds": 18.96,
+    "sourceVideoSHA256": "c173e8657fa9df0e1faeada22f0bc6b1e1c651f6aa0835a8c8808ce49fe56bed",
+    "sourceAudioSHA256": "86cd39036990ce48aa641822b64cff7e0f1bb8c1f281e952ff17fdbcff1935e4",
+    "file": "/tmp/overview-v2/mux/bernd-ground.mkv",
+    "newlyRecordedForThisRevision": true
+  }
+]

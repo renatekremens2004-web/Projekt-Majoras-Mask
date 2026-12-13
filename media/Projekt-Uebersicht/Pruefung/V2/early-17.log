@@ -1,0 +1,96 @@
+mupen64plus: Using full mem base
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK 
+mupen64plus: MD5: A548F14C5D121C186EE5DE4336BED45D
+mupen64plus: CRC: F238DF00 EB70DB5B
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 134217728 bytes (or 128 Mb or 1024 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+BOOT f=0 p=0 scene=ff room=255 stage=0
+SPIDER flag=17 f=469 xyz=-60.0,180.0,-1140.0 dist=104.4 target=0 hp=2 phase=0 tokens=0
+INPUT sticks=0,0 buttons=0 flags=20000000,0,0 yaw=3000
+STATE f=469 room=1 pos=-90.0,180.0,-1240.0 msg=13f mode=45 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=0 font99=1c7 inventoryIce=ff fanfare=0
+BOOT f=500 p=3de360 scene=28 room=1 stage=2
+SPIDER flag=17 f=519 xyz=-60.0,359.0,-1140.0 dist=104.4 target=0 hp=2 phase=0 tokens=0
+SPIDER flag=17 f=569 xyz=-60.0,343.0,-1140.0 dist=104.4 target=8042d320 hp=2 phase=0 tokens=0
+INPUT sticks=0,0 buttons=1000 flags=8000,102000,80000000 yaw=3000
+STATE f=569 room=1 pos=-90.0,180.0,-1240.0 msg=13f mode=47 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+VIDEO 600 960 720 genuine hardware frame
+SPIDER flag=17 f=619 xyz=-60.0,326.0,-1140.0 dist=104.4 target=8042d320 hp=2 phase=0 tokens=0
+SPIDER flag=17 f=669 xyz=-60.0,309.0,-1140.0 dist=104.4 target=8042d320 hp=2 phase=0 tokens=0
+INPUT sticks=0,0 buttons=1000 flags=8000,102000,80000000 yaw=3038
+STATE f=669 room=1 pos=-90.0,180.0,-1240.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+SPIDER flag=17 f=719 xyz=-60.0,292.0,-1140.0 dist=104.4 target=8042d320 hp=2 phase=0 tokens=0
+SPIDER flag=17 f=769 xyz=-60.0,261.9,-1140.0 dist=104.4 target=8042d320 hp=2 phase=0 tokens=0
+INPUT sticks=0,0 buttons=1000 flags=8000,102000,80000000 yaw=3038
+STATE f=769 room=1 pos=-90.0,180.0,-1240.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+SPIDER flag=17 f=819 xyz=-60.0,180.0,-1140.0 dist=104.4 target=8042d320 hp=2 phase=0 tokens=0
+SPIDER flag=17 f=869 xyz=-78.1,180.0,-1200.3 dist=41.4 target=8042d320 hp=2 phase=3 tokens=0
+INPUT sticks=0,0 buttons=1000 flags=4008000,102000,80000000 yaw=3038
+STATE f=869 room=1 pos=-90.0,180.0,-1240.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+VIDEO 900 960 720 genuine hardware frame
+SPIDER flag=17 f=919 xyz=-78.1,180.0,-1200.3 dist=45.0 target=8042d320 hp=2 phase=3 tokens=0
+SPIDER flag=17 f=969 xyz=-78.1,180.0,-1200.3 dist=45.0 target=8042d320 hp=2 phase=1 tokens=0
+INPUT sticks=0,0 buttons=1000 flags=8000,102000,80000000 yaw=4639
+STATE f=969 room=1 pos=-97.5,180.0,-1241.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+BOOT f=1000 p=3de360 scene=28 room=1 stage=2
+SPIDER flag=17 f=1019 xyz=-78.1,180.0,-1200.3 dist=50.9 target=8042d320 hp=2 phase=3 tokens=0
+SPIDER flag=17 f=1069 xyz=-78.1,180.0,-1200.3 dist=50.9 target=8042d320 hp=2 phase=1 tokens=0
+INPUT sticks=0,0 buttons=1000 flags=8000,102000,80000000 yaw=6718
+STATE f=1069 room=1 pos=-108.6,180.0,-1241.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+SPIDER flag=17 f=1119 xyz=-83.5,180.0,-1207.5 dist=53.6 target=8042d320 hp=2 phase=3 tokens=0
+SPIDER flag=17 f=1169 xyz=-83.5,180.0,-1207.5 dist=53.6 target=8042d320 hp=2 phase=1 tokens=0
+INPUT sticks=0,0 buttons=1000 flags=8000,102000,80000000 yaw=9360
+STATE f=1169 room=1 pos=-125.4,180.0,-1241.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+VIDEO 1200 960 720 genuine hardware frame
+SPIDER flag=17 f=1219 xyz=-90.5,180.0,-1213.2 dist=66.8 target=8042d320 hp=2 phase=3 tokens=0
+SPIDER flag=17 f=1269 xyz=-90.5,180.0,-1213.2 dist=66.8 target=8042d320 hp=2 phase=1 tokens=0
+INPUT sticks=0,0 buttons=1000 flags=8000,102000,80000000 yaw=11904
+STATE f=1269 room=1 pos=-151.2,180.0,-1241.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+SPIDER flag=17 f=1319 xyz=-115.1,180.0,-1224.4 dist=68.2 target=8042d320 hp=2 phase=3 tokens=0
+SPIDER flag=17 f=1369 xyz=-115.1,180.0,-1224.4 dist=68.2 target=8042d320 hp=2 phase=3 tokens=0
+INPUT sticks=0,0 buttons=1000 flags=8008,102000,80000040 yaw=13829
+STATE f=1369 room=1 pos=-181.3,180.0,-1241.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=0
+SPIDER flag=17 f=1419 xyz=-115.1,180.0,-1224.4 dist=68.2 target=0 hp=0 phase=3 tokens=1
+INPUT sticks=0,0 buttons=1 flags=8,100000,0 yaw=13829
+STATE f=1469 room=1 pos=-181.3,180.0,-1241.0 msg=52 mode=9 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=39
+BOOT f=1500 p=3de360 scene=28 room=1 stage=2
+VIDEO 1500 960 720 genuine hardware frame
+INPUT sticks=0,0 buttons=1 flags=8,0,0 yaw=13829
+STATE f=1569 room=1 pos=-181.3,180.0,-1241.0 msg=52 mode=42 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=39
+INPUT sticks=0,0 buttons=0 flags=8,100000,0 yaw=13829
+STATE f=1669 room=1 pos=-181.3,180.0,-1241.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=3b font99=1c7 inventoryIce=ff fanfare=39
+MEMORY samples=13 minFree=1015600 minLargest=1008848 arenaFailures=0 objectOverflowFrames=0 maxObjectsBytes=1108176 objectCapacity=1413120
+mupen64plus: Stopping emulation.
+mupen64plus: R4300 emulator finished.
+mupen64plus: Rom closed.
+plugin_start_gfx
