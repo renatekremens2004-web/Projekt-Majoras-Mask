@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/3b3339ed44789310f89a655fdd5a6cdff8bfae6c/media/Patrick/Patrick-MM-V4.mp3",
+    "http": 200,
+    "bytes": 1524758,
+    "sha256": "a694b4dbaffeed1206faf0bd010b13002229d7228f7d7eb28af69e98803828b5",
+    "matchesPublishedFile": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/3b3339ed44789310f89a655fdd5a6cdff8bfae6c/media/Patrick/Habeck-Strand-und-Gekko-720p.mp4",
+    "http": 200,
+    "bytes": 27206230,
+    "sha256": "3ea7c2f8a00ae2ac69693ec3666d6c7e3802b4cffe1d88e2ef280a2633935705",
+    "matchesPublishedFile": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/3b3339ed44789310f89a655fdd5a6cdff8bfae6c/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps",
+    "http": 200,
+    "bytes": 59928176,
+    "sha256": "0af8304d63bd7f4d7beda7efa6986af954a9b74e9b65f412bb341fea2d2aaba8",
+    "matchesPublishedFile": true
+  }
+]
