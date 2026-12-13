@@ -1,0 +1,9 @@
+{
+  "file": "Geistereule-Tonkorrektur-720p.mp4",
+  "seconds": 38.0,
+  "bytes": 4555180,
+  "format": "H264 Constrained Baseline, yuv420p, 720p, 30 fps, AAC-LC, faststart",
+  "audio": "Unmodified native PCM; capture-clock and latency alignment only. No replacement music, normalization or gain filter.",
+  "scene": "Isolated canyon start; continuous dialogue, choice, flight and return to player control.",
+  "fullDecodePassed": true
+}

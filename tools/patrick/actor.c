@@ -8,13 +8,15 @@ typedef struct{
  u32 camera;u16 setting,bg,flags,mode;u16 hud,padHud;float fov,at[3],eye[3],next[3];
  u32 sequence[4],musicChanged,savedBgm,savedEnabled;u16 fontMap,pad;
  float origin[3];u32 owl,enemy,oldUpdate,oldFlags,started;u32 backup[112];float shotAt[3],shotEye[3];
- u32 poseMode,poseFrame,poseBlend,poseReady;s16 poseFrom[72],poseLast[72];u32 crySequence[4],cryChanged;u16 cryFont,padCry;u32 frogStage,frogHits,frogAnim,frogImpact,frogTick;
+ u32 poseMode,poseFrame,poseBlend,poseReady;s16 poseFrom[72],poseLast[72];u32 crySequence[4],cryChanged;u16 cryFont,padCry;u32 frogStage,frogHits,frogAnim,frogImpact,frogTick,audioLock,oldAudioCutscene;
 }State;
 _Static_assert(sizeof(State)<=0x700-0x1b0,"actor workspace must not overlap matrices");
 _Static_assert(sizeof(Data)==188,"native asset layout");
 #define S(a) ((State*)((a)+0x1b0))
 #define SEQT ((u8*)(0x800a5fe0+0x132ef0+99*16))
 #define FONT ((u8*)(0x800a5fe0+0x132cd0+99*2))
+#define GHOSTSEQT (SEQT-(99-0x45)*16)
+#define GHOSTFONT (FONT-(99-0x45)*2)
 INLINE float clamp01(float x){return x<flt(0)?flt(0):x>flt(1)?flt(1):x;}
 INLINE float smooth(float x){x=clamp01(x);return x*x*(flt(3)-flt(2)*x);}
 INLINE float lerp(float a,float b,float t){return a+(b-a)*t;}
@@ -28,14 +30,28 @@ INLINE void musicstart(Data*i,State*s){
  cacheclear(99);for(int j=0;j<4;j++)s->sequence[j]=AT(u32,SEQT,j*4);s->fontMap=AT(u16,FONT,0);AT(u16,FONT,0)=i->fontList;
  AT(u32,SEQT,0)=i->music;AT(u32,SEQT,4)=i->size;AT(u32,SEQT,8)=0x02020000;AT(u32,SEQT,12)=0;s->musicChanged=1;seq(0x100100ff);seq(99);
 }
+INLINE void owlaudiolock(State*s){
+ if(!s->audioLock){s->oldAudioCutscene=AT(u8,(u8*)0x801cefe0,0);s->audioLock=1;}
+ FN(void(*)(int),0x801a4e1c)(1);
+ FN(void(*)(int,int,int,int),0x801a9a90)(0,1,0,0);
+ FN(void(*)(int,int,int,int),0x801a9a90)(3,1,0,0);
+ if(AT(u8,(u8*)0x801fcd30,0)&0x80)seq(0x130000ff);
+}
+INLINE void owlaudiounlock(State*s){if(!s->audioLock)return;
+ FN(void(*)(int),0x801a4e1c)(s->oldAudioCutscene);
+ FN(void(*)(int,int,int,int),0x801a9a90)(0,1,127,5);
+ FN(void(*)(int,int,int,int),0x801a9a90)(3,1,127,5);s->audioLock=0;
+}
 INLINE void ghostmusic(Data*i,State*s){
  if(s->musicChanged)return;s->savedBgm=AT(u8,(u8*)0x801fc910,4);s->savedEnabled=0;
- cacheclear(100);for(int j=0;j<4;j++)s->crySequence[j]=AT(u32,SEQT+16,j*4);s->cryFont=AT(u16,FONT+2,0);
- AT(u16,FONT+2,0)=i->ghostFont;AT(u32,SEQT+16,0)=i->ghostSeq;AT(u32,SEQT+16,4)=i->ghostSize;AT(u32,SEQT+16,8)=0x02020000;AT(u32,SEQT+16,12)=0;
- s->musicChanged=3;FN(void(*)(int),0x801a3f5c)(100);
+ // Use the native owl fanfare slot and its persistent sequence cache. A
+ // temporary third sequence evicts the canyon score beside enemy music.
+ cacheclear(0x45);for(int j=0;j<4;j++)s->crySequence[j]=AT(u32,GHOSTSEQT,j*4);s->cryFont=AT(u16,GHOSTFONT,0);
+ AT(u16,GHOSTFONT,0)=i->ghostFont;AT(u32,GHOSTSEQT,0)=i->ghostSeq;AT(u32,GHOSTSEQT,4)=i->ghostSize;AT(u32,GHOSTSEQT,8)=0x02010000;AT(u32,GHOSTSEQT,12)=0;
+ owlaudiolock(s);s->musicChanged=3;FN(void(*)(int),0x801a3f5c)(0x45);
 }
-INLINE void owlMusic(State*s){if(s->musicChanged)return;s->savedBgm=AT(u8,(u8*)0x801fc910,4);s->savedEnabled=AT(u8,(u8*)0x801fc910,0)&0x80;s->musicChanged=2;FN(void(*)(int),0x801a3f5c)(0x45);}
-INLINE void musicend(State*s){if(!s->musicChanged)return;if(s->musicChanged==3){seq(0x110000ff);for(int j=0;j<4;j++)AT(u32,SEQT+16,j*4)=s->crySequence[j];AT(u16,FONT+2,0)=s->cryFont;s->savedEnabled=0;}else if(s->musicChanged==2){seq(0x110000ff);s->savedEnabled=0;}else{seq(0x100100ff);FN(void(*)(int),0x8018c354)(99);cacheclear(99);for(int j=0;j<4;j++)AT(u32,SEQT,j*4)=s->sequence[j];AT(u16,FONT,0)=s->fontMap;s->savedEnabled=s->savedBgm!=255?6:0;}s->musicChanged=0;}
+INLINE void owlMusic(State*s){if(s->musicChanged)return;owlaudiolock(s);s->savedBgm=AT(u8,(u8*)0x801fc910,4);s->savedEnabled=AT(u8,(u8*)0x801fc910,0)&0x80;s->musicChanged=2;FN(void(*)(int),0x801a3f5c)(0x45);}
+INLINE void musicend(State*s){if(!s->musicChanged)return;if(s->musicChanged==3){seq(0x110000ff);for(int j=0;j<4;j++)AT(u32,GHOSTSEQT,j*4)=s->crySequence[j];AT(u16,GHOSTFONT,0)=s->cryFont;s->savedEnabled=0;}else if(s->musicChanged==2){seq(0x110000ff);s->savedEnabled=0;}else{seq(0x100100ff);FN(void(*)(int),0x8018c354)(99);cacheclear(99);for(int j=0;j<4;j++)AT(u32,SEQT,j*4)=s->sequence[j];AT(u16,FONT,0)=s->fontMap;s->savedEnabled=s->savedBgm!=255?6:0;}s->musicChanged=0;owlaudiounlock(s);}
 INLINE void cryend(State*s){if(!s->cryChanged)return;seq(0x110000ff);FN(void(*)(int),0x8018c354)(100);cacheclear(100);for(int j=0;j<4;j++)AT(u32,SEQT+16,j*4)=s->crySequence[j];AT(u16,FONT+2,0)=s->cryFont;s->cryChanged=0;}
 INLINE void crystart(Data*i,State*s){if(s->cryChanged)return;cacheclear(100);for(int j=0;j<4;j++)s->crySequence[j]=AT(u32,SEQT+16,j*4);s->cryFont=AT(u16,FONT+2,0);AT(u16,FONT+2,0)=i->fontList;AT(u32,SEQT+16,0)=i->cry;AT(u32,SEQT+16,4)=i->crySize;AT(u32,SEQT+16,8)=0x02020000;AT(u32,SEQT+16,12)=0;s->cryChanged=1;seq(0x01008064);}
 INLINE void musicrestore(State*s){if(s->savedEnabled&&!--s->savedEnabled){seq(0x4000007f);seq(s->savedBgm|0x8000);}}
@@ -78,6 +94,7 @@ INLINE void owlupdate(u8*a,u8*p,Data*i,State*s,int role){
  if(role==9&&s->phase==0&&(!(AT(u32,SAVE,0xbc)&0x8000)||(AT(u8,SAVE,0xf5a)&32)))return;
  if(s->phase==0&&role==8&&(AT(u8,SAVE,0xf5a)&16)){s->phase=9;return;}
  if(s->phase==0&&role!=8&&role!=9&&(AT(u8,SAVE,0xf5a)&(role==5?4:8))){s->phase=9;return;}
+ if(s->audioLock)owlaudiolock(s);
  u8*player=AT(u8*,p,0x1ccc);
  if(role==6&&!s->enemy){for(int cat=0;cat<12;cat++)for(u8*q=AT(u8*,p,0x1cb4+cat*12);q;q=AT(u8*,q,0x12c))if(AT(u16,q,0)==0x65){s->enemy=(u32)q;break;}}
  if(role==6&&s->phase==0){u8*e=(u8*)s->enemy;if(!e||AT(void*,e,0x130)||AT(u16,p,0x810)||AT(u32,p,0x1681c)||s->tick<100||AT(u8,e,0x2b0)!=0||AT(float,e,0x5c)<flt(5)/flt(100))return;

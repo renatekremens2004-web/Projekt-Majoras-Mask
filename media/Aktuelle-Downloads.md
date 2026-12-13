@@ -3,7 +3,7 @@
 Der aktuelle BPS enthält die bisherigen Projektänderungen kumulativ. Die Aufnahmen zeigen jeweils den in ihrer Beschreibung genannten Zwischenstand; ältere Videos enthalten entsprechend die damalige Musik und Inszenierung.
 
 - [Aktueller kumulativer PAL11-Patch](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps)
-- [Geistereule auf erhöhtem Sitz mit Ikana-Besetzung, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Eule/Geistereule-Ikana-Statue-720p.mp4)
+- [Geistereule mit korrigiertem Spielton, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Eule/Geistereule-Tonkorrektur-720p.mp4)
 - [Patrick-Musik V6, MP3](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Patrick-MM-V6.mp3)
 - [Patrick-Musik V5 zum Vergleich, MP3](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Patrick-MM-V5.mp3)
 - [Maskenhändler: komplette Klavierzugabe und Lernen, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Song-of-Healing-Zugabe/Maskenverkaeufer-Komplett-720p.mp4)

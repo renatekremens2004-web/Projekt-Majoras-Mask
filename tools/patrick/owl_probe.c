@@ -137,6 +137,8 @@ static void sample_memory(unsigned p) {
  if(n64_pointer(start)&&n64_pointer(end)&&end>start&&end-start>max_room)max_room=end-start;
 }
 static void run_frame(void) {
+ if(getenv("QA_MUTE_OWL")) {unsigned sp=0x801fca70;if((r8(sp)&0x80)&&r8(sp+4)==0x45){wf(sp+0x2c,0);w8(sp,r8(sp)|4);}}
+
  unsigned sound_index=r8(0x801d3da0);
  retro_run();
  unsigned end=r8(0x801d3da0);
@@ -157,7 +159,7 @@ static void crash(int sig){void* calls[32];int n=backtrace(calls,32);backtrace_s
 
 int main(int argc,char**argv){
  if(argc<4)return 64;unsigned room=atoi(argv[2]),scene=strtoul(argv[3],0,16),entrance=argc>4?strtoul(argv[4],0,16):0x8c00;
- retro_set_environment(env);retro_set_video_refresh(vid);retro_set_audio_sample(samp);retro_set_audio_sample_batch(sound);retro_set_input_poll(poll);retro_set_input_state(input);retro_init();start_graphics();FILE*f=fopen(argv[1],"rb");fseek(f,0,SEEK_END);size_t n=ftell(f);rewind(f);void*data=malloc(n);fread(data,1,n,f);fclose(f);struct retro_game_info game={.path=argv[1],.data=data,.size=n};if(!retro_load_game(&game))return 2;if(hardware.context_reset)hardware.context_reset();retro_set_controller_port_device(0,RETRO_DEVICE_JOYPAD);retro_run();ram=retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);
+ retro_set_environment(env);retro_set_video_refresh(vid);retro_set_audio_sample(samp);retro_set_audio_sample_batch(sound);retro_set_input_poll(poll);retro_set_input_state(input);retro_init();start_graphics();FILE*f=fopen(argv[1],"rb");fseek(f,0,SEEK_END);size_t n=ftell(f);rewind(f);void*data=malloc(n);fread(data,1,n,f);fclose(f);struct retro_game_info game={.path=argv[1],.data=data,.size=n};if(!retro_load_game(&game))return 2;if(hardware.context_reset)hardware.context_reset();retro_set_controller_port_device(0,RETRO_DEVICE_JOYPAD);retro_run();ram=retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);struct retro_system_av_info av;retro_get_system_av_info(&av);fprintf(stderr,"CAPTURE fps=%.9f sampleRate=%.9f\n",av.timing.fps,av.timing.sample_rate);
  unsigned noAt=0,noDone=0,afterNo=0,questSet=0;
  unsigned stage=0,at=0,save=0x1e6ef0,pat=0,hit=0,repeated=0,stageFrame=0;
  for(frame=0;frame<(argc>8?atoi(argv[8]):3400);frame++){
@@ -194,11 +196,15 @@ int main(int argc,char**argv){
    if(getenv("QA_POST_SONG")&&!questSet&&dt>1800&&r16(p+0x16810)==0){w32(save+0xbc,r32(save+0xbc)|0x8000);questSet=1;fprintf(stderr,"QA acquired Song of Soaring at dt=%u\n",dt);}
 
    if(argc>10&&atoi(argv[10])&&!repeated&&room==8&&pat&&r32(pat+0x1b0)==9&&dt>1350){fprintf(stderr,"QA transition to second Patrick encounter\n");w16(p+0x1887a,0x8c10);w8(p+0x1887f,2);w8(p+0x18875,20);stage=1;stageFrame=frame;room=0;repeated=1;pat=0;}
-   if(dt%100==0){fprintf(stderr,"STATE f=%u room=%u pos=%.1f,%.1f,%.1f msg=%x mode=%x camera=%u flags=%x/%x pat=%x state=%u gameFrames=%u\n",frame,r8(p+0x186e0),rf(pl+0x24),rf(pl+0x28),rf(pl+0x2c),r16(p+0x16810),r8(p+0x1682e),r16(p+0x810),r8(save+0xf59),r8(save+0xf5a),pat,pat?r32(pat+0x1b0):0,r32(p+0x18840));fprintf(stderr,"AUDIO seq=%x font99=%x inventoryIce=%x fanfare=%x\n",r8(0x801fc914),r16(0x800a5fe0+0x132cd0+198),r8(save+0x73),r8(0x801fca74));sample_memory(p);fprintf(stderr,"CHOICE idx=%u endType=%u mode=%u\n",r8(p+0x1692d),r8(p+0x1692c),r8(p+0x1682e));
+   if(dt%100==0){fprintf(stderr,"STATE f=%u room=%u pos=%.1f,%.1f,%.1f msg=%x mode=%x camera=%u flags=%x/%x pat=%x state=%u gameFrames=%u\n",frame,r8(p+0x186e0),rf(pl+0x24),rf(pl+0x28),rf(pl+0x2c),r16(p+0x16810),r8(p+0x1682e),r16(p+0x810),r8(save+0xf59),r8(save+0xf5a),pat,pat?r32(pat+0x1b0):0,r32(p+0x18840));fprintf(stderr,"AUDIO seq=%x font99=%x inventoryIce=%x fanfare=%x\n",r8(0x801fc914),r16(0x800a5fe0+0x132cd0+198),r8(save+0x73),r8(0x801fca74));sample_memory(p);
+    for(int si=0;si<5;si++){unsigned sp=0x801fc910+si*0x160;fprintf(stderr,"PLAYER %u flags=%x id=%x font=%u fade=%.5f volume=%.5f scale=%.5f applied=%.5f\n",si,r8(sp),r8(sp+4),r8(sp+5),rf(sp+0x1c),rf(sp+0x24),rf(sp+0x2c),rf(sp+0x30));
+     if(si==1)for(int ci=0;ci<16;ci++){unsigned c=r32(sp+0x38+ci*4);if(n64_pointer(c))fprintf(stderr,"CH %u flags=%x font=%u inst=%u volume=%.5f applied=%.5f ptr=%x L0=%x\n",ci,r8(c),r8(c+7),r16(c+0x26),rf(c+0x30),rf(c+0x38),r32(c+0x4c),r32(c+0x54));}}
+    if(dt==1000){FILE*f=fopen("during.bin","wb");fwrite(ram,1,0x800000,f);fclose(f);}
+fprintf(stderr,"CHOICE idx=%u endType=%u mode=%u\n",r8(p+0x1692d),r8(p+0x1692c),r8(p+0x1682e));
     for(int cat=0;cat<12;cat++)for(unsigned q=r32(p+0x1cb4+cat*12);n64_pointer(q);q=r32(q+0x12c))if(r16(q)==0x52&&r16(q+0x1c)>=5&&r16(q+0x1c)<10){unsigned st=q+0x1b0,o=r32(st+136);fprintf(stderr,"OWL f=%u role=%u phase=%u timer=%u bird=%x xyz=%.1f,%.1f,%.1f yaw=%d pitch=%d roll=%d oldBgm=%x delay=%u hud=%u wait=%u fanfareActive=%x\n",frame,r16(q+0x1c),r32(st),r32(st+24),o,o?rf(o+0x24):0,o?rf(o+0x28):0,o?rf(o+0x2c):0,o?(int16_t)r16(o+0xbe):0,o?(int16_t)r16(o+0xbc):0,o?(int16_t)r16(o+0xc0):0,r32(st+112),r32(st+116),r16(save+0x3f22),r32(st+20),r8(0x801fca70)&128);}
    }
   }
   run_frame();
  }
- fprintf(stderr,"MEMORY samples=%u minFree=%u minLargest=%u arenaFailures=%u objectOverflowFrames=%u maxObjectsBytes=%u objectCapacity=%u\n",samples,min_free,min_largest,failed_frames,objectOverflowFrames,objectMaxUsed,objectCapacity);if(video)pclose(video);if(audio)fclose(audio);FILE*dump=fopen("ram.bin","wb");fwrite(ram,1,0x800000,dump);fclose(dump);retro_unload_game();retro_deinit();return capture&&samples>=3?0:70;
+ fprintf(stderr,"CAPTURE videoFrames=%zu audioFrames=%zu\n",video_frames,audio_frames);fprintf(stderr,"MEMORY samples=%u minFree=%u minLargest=%u arenaFailures=%u objectOverflowFrames=%u maxObjectsBytes=%u objectCapacity=%u\n",samples,min_free,min_largest,failed_frames,objectOverflowFrames,objectMaxUsed,objectCapacity);if(video)pclose(video);if(audio)fclose(audio);FILE*dump=fopen("ram.bin","wb");fwrite(ram,1,0x800000,dump);fclose(dump);retro_unload_game();retro_deinit();return capture&&samples>=3?0:70;
 }

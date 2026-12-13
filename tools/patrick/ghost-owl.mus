@@ -14,7 +14,7 @@ tsec0:
     startchan 11, tsec0_chn11
     startchan 12, tsec0_chn12
     startchan 14, tsec0_chn14
-    svol 70
+    svol 96
     tempo 67
     delay 144
     tempo 59
@@ -55,8 +55,8 @@ tsec0_chn1:
     shortoff
     startlayer 0, tsec0_chn1_ly0
     startlayer 1, tsec0_chn1_ly1
-    reverb 64
-    cvol 112
+    reverb 56
+    cvol 127
     notepriority 9
     cpan 48
     vibdepth 0
@@ -74,8 +74,8 @@ tsec0_chn1:
 tsec0_chn3:
     shortoff
     startlayer 0, tsec0_chn3_ly0
-    reverb 42
-    cvol 100
+    reverb 38
+    cvol 127
     notepriority 10
     cpan 96
     instr 5
@@ -87,8 +87,8 @@ tsec0_chn3:
 
 tsec0_chn10:
     shortoff
-    reverb 70
-    cvol 72
+    reverb 60
+    cvol 110
     notepriority 3
     cpan 0
     instr 7
@@ -98,8 +98,8 @@ tsec0_chn10:
 
 tsec0_chn11:
     shortoff
-    reverb 32
-    cvol 66
+    reverb 26
+    cvol 91
     notepriority 4
     cpan 127
     instr 1
@@ -112,8 +112,8 @@ tsec0_chn12:
     startlayer 0, tsec0_chn12_ly0
     startlayer 1, tsec0_chn12_ly1
     startlayer 2, tsec0_chn12_ly2
-    reverb 75
-    cvol 72
+    reverb 66
+    cvol 100
     notepriority 6
     cpan 108
     instr 0
@@ -123,8 +123,8 @@ tsec0_chn12:
 
 tsec0_chn14:
     shortoff
-    reverb 58
-    cvol 83
+    reverb 50
+    cvol 106
     notepriority 2
     cpan 16
     instr 3
@@ -141,20 +141,20 @@ tsec1_chn1:
     vibdepth 0
     delay 1536
     loop 2
-    cvol 112
+    cvol 127
     delay 312
     call tsec0_chn1_call14
     cdelay 9
     vibdepth 0
     loopend
-    cvol 112
+    cvol 127
     delay 312
     vibdepth 3
     delay 42
     call tsec0_chn3_call8
     cdelay 6
     vibdepth 0
-    cvol 112
+    cvol 127
     delay 312
     call tsec0_chn1_call14
     cdelay 3
@@ -164,7 +164,7 @@ tsec1_chn1:
 tsec1_chn3:
     startlayer 0, tsec1_chn3_ly0
     startlayer 1, tsec1_chn3_ly1
-    cvol 100
+    cvol 127
     delay 3066
     end
 ; Section total ticks: 3066
@@ -693,23 +693,23 @@ tsec0_chn1_call14:
 ; Section total ticks: 63
 
 tsec0_chn3_call8:
-    cvol 98
+    cvol 124
     cdelay 3
-    cvol 93
+    cvol 118
     cdelay 3
-    cvol 90
+    cvol 114
     cdelay 3
-    cvol 85
+    cvol 108
     cdelay 3
-    cvol 82
+    cvol 104
     cdelay 3
-    cvol 78
+    cvol 99
     cdelay 3
-    cvol 74
+    cvol 94
     cdelay 3
-    cvol 70
+    cvol 89
     cdelay 3
-    cvol 66
+    cvol 84
     end
 ; Section total ticks: 24
 
