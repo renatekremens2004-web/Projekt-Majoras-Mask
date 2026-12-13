@@ -1,0 +1,111 @@
+{
+  "sourceSequence": "SEQ_Space_action_minigame_theme",
+  "originalNotes": 450,
+  "originalVoices": 8,
+  "originalTimingAndPitchesPreserved": true,
+  "additionalSubFollowsOriginalBassOnly": true,
+  "newComposedMelodies": 0,
+  "MMOriginalSamplesOnly": true,
+  "DSAudioImported": false,
+  "secondsPerLoop": 31.735552,
+  "peak": 0.800000011920929,
+  "RMS": 0.14979709684848785,
+  "parts": {
+    "0": {
+      "MMsources": [
+        [
+          "32:136",
+          1
+        ]
+      ],
+      "activeRMS": 0.095,
+      "originalAttacks": 16
+    },
+    "1": {
+      "MMsources": [
+        [
+          "3:11",
+          0.8
+        ],
+        [
+          "19:1",
+          0.2
+        ]
+      ],
+      "activeRMS": 0.23,
+      "originalAttacks": 84
+    },
+    "2": {
+      "MMsources": [
+        [
+          "8:5",
+          0.82
+        ],
+        [
+          "3:7",
+          0.18
+        ]
+      ],
+      "activeRMS": 0.22999999999999998,
+      "originalAttacks": 104
+    },
+    "3": {
+      "MMsources": [
+        [
+          "3:13",
+          1.0
+        ]
+      ],
+      "activeRMS": 0.14,
+      "originalAttacks": 16
+    },
+    "4": {
+      "MMsources": [
+        [
+          "3:5",
+          1.0
+        ]
+      ],
+      "activeRMS": 0.17,
+      "originalAttacks": 16
+    },
+    "5": {
+      "MMsources": [
+        [
+          "8:7",
+          1.0
+        ]
+      ],
+      "activeRMS": 0.16,
+      "originalAttacks": 6
+    },
+    "6": {
+      "MMsources": [
+        [
+          "32:138",
+          0.7
+        ],
+        [
+          "32:151",
+          0.38
+        ]
+      ],
+      "activeRMS": 0.13000000000000003,
+      "originalAttacks": 160
+    },
+    "7": {
+      "MMsources": [
+        [
+          "19:6",
+          0.72
+        ],
+        [
+          "3:8",
+          0.28
+        ]
+      ],
+      "activeRMS": 0.19,
+      "originalAttacks": 48
+    }
+  }
+}
