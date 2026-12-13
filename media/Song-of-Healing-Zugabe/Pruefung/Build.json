@@ -6,17 +6,17 @@
   "wrappers": 9024,
   "helper": 9248,
   "info": 9184,
-  "state": 77696,
+  "state": 78832,
   "stateBytes": 33024,
   "scoreEvents": 1368,
   "scoreBytes": 10944,
   "uiBytes": 30112,
-  "uiOffset": 39120,
+  "uiOffset": 40256,
   "scoreWorkPerBuffer": 16384,
   "sequenceId": 99,
   "sequenceDMA": 418,
-  "sequencePhysical": 87068656,
-  "sequenceOverlayOffset": 69232,
+  "sequencePhysical": 87069792,
+  "sequenceOverlayOffset": 70368,
   "sequenceBytes": 8464,
   "durationMs": 64286,
   "font": 19,
@@ -27,15 +27,15 @@
     "encore_init": 0,
     "encore_destroy": 296,
     "encore_update": 884,
-    "encore_draw": 4060
+    "encore_draw": 5192
   },
-  "overlayBytes": 111680,
+  "overlayBytes": 112816,
   "originalCallbacks": [
     2158716812,
     2158717368,
     2158717432,
     2158718136
   ],
-  "sourceSHA256": "bfb39f90df0ee7890cfc94f0dc4b937900dac00928b8e6b275fe3ade741f3912",
-  "targetSHA256": "1cc6beb6fd292706eae00645a5883ec3c287ec4d88fd0b9f503686c826669881"
+  "sourceSHA256": "88f95be32375020468c51a42038506c7c846958ca6eed9824c2489224b440c38",
+  "targetSHA256": "887b79b83e0ec1c5972edcb2de5dacf318485da072ccbfc0237d6e63d182f3be"
 }

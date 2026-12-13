@@ -7,7 +7,7 @@
 typedef struct {u32 a,b;} EncoreGfx;
 typedef struct {
     u32 self,state,originalInit,originalDestroy,originalUpdate,originalDraw;
-    u32 drawWrapper,events,eventCount,musicOffset,musicBytes,durationMs,animInfo,ui;
+    u32 drawWrapper,events,eventCount,musicOffset,musicBytes,durationMs,animInfo,ui,tatlText,sellerText;
 } EncoreInfo;
 typedef struct {
     u32 owner,phase,triggerCounter,musicCounter,elapsedMs;
@@ -110,12 +110,10 @@ INLINE void encore_finish(u8*a,u8*p,EncoreInfo*i,EncoreHeader*s){
     encore_sequence_restore(s);encore_camera_restore(p,s);
     AT(u32,SAVE,8)=s->savedIndex;AT(u32,p,0x1681c)=s->msgLength;
     AT(float,a,0x1ac)=flt(1);
-    /* Let Message_Draw perform the normal song award, sound and success path. */
-    u8*staff=FN(u8*(*)(void),0x8019de28)();
-    AT(u8,staff,0)=1;AT(u8,staff,1)=7;AT(u8,staff,2)=6;
-    AT(u16,p,0x16934)=7;AT(u16,p,0x16936)=1;
-    AT(u8,p,0x1682e)=0x1c;
-    s->nativeResume=1;s->doneAt=s->elapsedMs;s->phase=4;
+    /* The difficult score is offered first; no song is awarded here. */
+    s->tailCounter=encore_counter();s->phase=3;
+    AT(u32,SAVE,8)=0;AT(u32,p,0x1681c)=0;AT(u8,p,0x1682e)=0;
+
 }
 void encore_init(u8*a,u8*p,EncoreInfo*i){
     FN(void(*)(void*,void*),encore_base(i)+i->originalInit)(a,p);
@@ -137,6 +135,44 @@ void encore_destroy(u8*a,u8*p,EncoreInfo*i){
 }
 void encore_update(u8*a,u8*p,EncoreInfo*i){
     EncoreState*state=encore_state(i);EncoreHeader*s=&state->h;
+    if(s->owner==(u32)a&&(s->phase==3||s->phase>=5)){
+        AT(u32,SAVE,8)=0;
+        u32 wait=encore_ms(s->tailCounter);
+        if(s->phase==3){
+            AT(u32,p,0x1681c)=0;AT(u8,p,0x1682e)=0;
+            if(wait>700&&((AT(u16,p,0x20)&15)||wait>1400)){
+                FN(void(*)(void*,int,void*),0x80151df4)(p,0x1b89,0);
+                FN(void(*)(void*,int),0x800b8c4c)(a,0x4827);
+                s->phase=5;s->tailCounter=encore_counter();
+            }
+        }else if(s->phase==5&&wait<=1500){
+            /* Hold the native failure display after its textbox has decoded. */
+            if(AT(u8,p,0x1682e)>=6){
+                AT(u8,p,0x1682e)=0x1e;AT(u8,p,0x1692f)=2;
+            }
+        }else if(s->phase==5&&wait>1500){
+            FN(void(*)(void*,int,void*),0x80151df4)(p,i->tatlText,0);
+            s->phase=6;
+        }else if(s->phase==6||s->phase==7){
+            int state=FN(int(*)(void*),0x801529dc)(p+0x4908);
+            if(state==5&&(AT(u16,p,0x20)&0x8000)){
+                if(s->phase==6){
+                    FN(void(*)(void*,int,void*),0x80151df4)(p,i->sellerText,a);
+                    s->camera=(u32)AT(u8*,p,0x800+4*AT(u16,p,0x810));
+                    encore_camera(p,s,660);
+                    FN(void(*)(void*,void*,int),0x800bd9e0)(a+0x190,encore_base(i)+i->animInfo,8);
+                    AT(u8,a,0x1ec)=8;s->phase=7;
+                }else{
+                    encore_camera_restore(p,s);AT(u32,SAVE,8)=s->savedIndex;
+                    FN(void(*)(void*,int),0x80152978)(p,0x19);
+                    s->nativeResume=1;s->phase=4;
+                }
+            }
+        }
+        if(s->phase==7)FN(int(*)(void*),0x80137070)(a+0x190);
+        AT(u32,a,0x13c)=(u32)(encore_base(i)+i->drawWrapper);
+        return;
+    }
     if(s->owner!=(u32)a||s->phase==0||s->phase==4){
         FN(void(*)(void*,void*),encore_base(i)+i->originalUpdate)(a,p);
         if(s->owner==(u32)a&&s->phase==0&&AT(u16,p,0xa4)==0x63&&
@@ -168,7 +204,7 @@ void encore_update(u8*a,u8*p,EncoreInfo*i){
         if(!s->seqStarted&&encore_ms(s->musicCounter)>5000){s->scoreErrors++;encore_finish(a,p,i,s);return;}
     }
     encore_camera(p,s,total);
-    AT(float,a,0x1ac)=s->phase==2?flt(26+(int)(s->elapsedMs/16000))/flt(10):flt(1);
+    AT(float,a,0x1ac)=s->phase==2?flt(1)+flt(7)*flt(s->elapsedMs)/flt(i->durationMs):flt(1);
     FN(int(*)(void*),0x80137070)(a+0x190);
     /* The native update normally rewrites the CHOOSE actor's draw callback. */
     AT(u32,a,0x13c)=(u32)(encore_base(i)+i->drawWrapper);
@@ -180,9 +216,9 @@ void encore_draw(u8*a,u8*p,EncoreInfo*i){
     if(active&&s->phase==2){AT(u32,b,0x1d58)=AT(u32,b,0x1d60);AT(u32,b,0x1d64)=AT(u32,b,0x1d68);}
     FN(void(*)(void*,void*),b+i->originalDraw)(a,p);
     AT(u32,b,0x1d58)=eyes;AT(u32,b,0x1d64)=mouth;
-    if(active&&s->phase==2){
+    if((active&&s->phase==2)||(s->owner==(u32)a&&s->phase==3)){
         s->buffer^=1;unsigned n=healing_score_draw(p,(HealingScoreEvent*)(b+i->events),i->eventCount,
-                                               s->elapsedMs,state->work[s->buffer],2048,b+i->ui,&s->lastHeads);
+                                               s->phase==3?0xffffffffu:s->elapsedMs,state->work[s->buffer],2048,b+i->ui,&s->lastHeads);
         if(s->lastHeads>s->maxHeads)s->maxHeads=s->lastHeads;
         s->drawFrames++;if(n>s->maxCommands)s->maxCommands=n;if(!n)s->scoreErrors++;
     }

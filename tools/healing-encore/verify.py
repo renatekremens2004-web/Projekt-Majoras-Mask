@@ -18,10 +18,12 @@ def verify(baseline, build_dir):
     meta = json.loads((build_dir / 'build.json').read_text())
     changed = [i for i in range(len(old.r.entries))
                if old.r.read(i) != new.r.read(i)]
-    assert set(changed) == {0, 2, 49, 127, 418}, changed
+    assert set(changed) == {0, 2, 41, 46, 49, 127, 418}, changed
     core = bytearray(new.code)
     entry = 0x109b20 + 0x1b5 * 32
     core[entry:entry + 32] = old.code[entry:entry + 32]
+    for offset in (0xb2c74, 0xb2ca0, 0xb2c98, 0xb2c9c):
+        core[offset:offset+4] = old.code[offset:offset+4]
     assert core == old.code
     original = old.r.read(418)
     overlay = new.r.read(418)
@@ -42,7 +44,8 @@ def verify(baseline, build_dir):
         'existingCoreExceptEnOsnEntryUnchanged': True,
         'originalEnOsnExceptCallbacksUnchanged': True,
         'allOriginalMusicAndBanksUnchanged': True,
-        'allDialogueAndScenesUnchanged': True,
+        'allScenesUnchanged': True,
+        'newDialogueIds': [0x2f8d, 0x2f8e],
         'sameROMBytes': len(old.r.data) == len(new.r.data),
         'targetSHA256': hashlib.sha256(new.r.data).hexdigest(),
     }

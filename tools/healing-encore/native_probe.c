@@ -15,6 +15,7 @@ static unsigned settledAt, routePoint;
 static void save_state(const char *name){size_t n=retro_serialize_size();void *b=malloc(n);if(retro_serialize(b,n)){FILE*f=fopen(name,"wb");fwrite(b,1,n,f);fclose(f);}free(b);}
 static int stick_x, stick_y, right_x, right_y;
 static FILE *video, *audio;
+static unsigned retryPrompt;
 static int capture;
 static size_t video_frames, audio_frames;
 static const struct retro_core_option_v2_definition* defaults;
@@ -191,7 +192,7 @@ int main(int argc,char **argv){
    unsigned text=r16(p+0x16810),mode=r8(p+0x1682e),oca=r16(p+0x16936),action=r16(p+0x16938),anim=r8(npc+0x1ec),cue=r8(npc+0x1ed),cam=r16(p+0x810),quest=r32(save+0xbc),staff=r32(p+0x1680c),sb=255,ss=255,sp=255;
    if(n64_pointer(staff)){sb=r8(staff);ss=r8(staff+1);sp=r8(staff+2);}unsigned camera=r32(p+0x800+cam*4);
    if(stateOffset){unsigned entry=r32(npc+0x140),base=n64_pointer(entry)?r32(entry+0x10):0,state=n64_pointer(base)?base+stateOffset:0;
-    if(n64_pointer(state)&&state+33024<=0x80800000u){unsigned phase=r32(state+4),elapsed=r32(state+0x10),active=r32(state+0x34),draws=r32(state+0x38),commands=r32(state+0x3c),errors=r32(state+0x80),stripped=r32(state+0x84),started=r32(state+0x88),resume=r32(state+0x4c),delay=r16(0x801fc920);if(shortenDelay&&!shortenedAt&&phase==2&&started&&elapsed>=2000){w16(0x801fc920,1);shortenedAt=frame;fprintf(stderr,"CONTINUATION FIXTURE: shortened remaining sequence delay at host%u; no recording allowed\n",frame);}if(phase<32)phaseMask|=1u<<phase;if(phase==1&&!phaseOneAt)phaseOneAt=frame;if(phase==2&&!phaseTwoAt)phaseTwoAt=frame;if(variant==3&&phase==2&&!stressAt)stressAt=frame;if(phase==4&&!phaseFourAt)phaseFourAt=frame;
+    if(n64_pointer(state)&&state+33024<=0x80800000u){unsigned phase=r32(state+4),elapsed=r32(state+0x10),active=r32(state+0x34),draws=r32(state+0x38),commands=r32(state+0x3c),errors=r32(state+0x80),stripped=r32(state+0x84),started=r32(state+0x88),resume=r32(state+0x4c),delay=r16(0x801fc920);if(shortenDelay&&!shortenedAt&&phase==2&&started&&elapsed>=2000){w16(0x801fc920,1);shortenedAt=frame;fprintf(stderr,"CONTINUATION FIXTURE: shortened remaining sequence delay at host%u; no recording allowed\n",frame);}if(phase<32)phaseMask|=1u<<phase;if(phase==1&&!phaseOneAt)phaseOneAt=frame;if(phase==2&&!phaseTwoAt)phaseTwoAt=frame;if(variant==3&&phase==2&&!stressAt)stressAt=frame;if(phase==4&&!phaseFourAt)phaseFourAt=frame;if(phase==4&&mode==0x1c&&!retryPrompt)retryPrompt=frame;
      if(r32(state+0x9c)>maxHeads)maxHeads=r32(state+0x9c);if(elapsed>maxElapsed)maxElapsed=elapsed;if(draws>maxDraw)maxDraw=draws;if(commands>maxCommands)maxCommands=commands;if(active>maxActive)maxActive=active;if(errors>maxScoreErrors)maxScoreErrors=errors;if(stripped>maxStripped)maxStripped=stripped;if(started)seqEverStarted=1;if(resume)resumeSeen=1;if((r8(0x801fc914)==99)&&delay>maxNativeDelay)maxNativeDelay=delay;
      if(frame%15==0||phase!=lastPhase){fprintf(enc,"%u,%u,%u,%u,%x,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%d,%d,%u,%u,%u\n",frame,r32(p+0x18840),phase,elapsed,r32(state),active,draws,commands,errors,stripped,started,resume,r8(0x801fc910)&0x80,r8(0x801fc914),delay,r32(0x801fc9f0),(int16_t)r16(0x801faff2),(int16_t)r16(0x801faffe),r8(0x801fc8db),r32(state+0x98),r32(state+0x9c));fflush(enc);}
      if(phase!=lastPhase||((phase==1||phase==2)&&frame%100==0))fprintf(stderr,"ENCORE h=%u phase=%u elapsed=%u draw=%u active=%u cmd=%u err=%u start=%u resume=%u seq=%u/%u delay=%u heads=%u/%u\n",frame,phase,elapsed,draws,active,commands,errors,started,resume,r8(0x801fc910)&0x80,r8(0x801fc914),delay,r32(state+0x98),r32(state+0x9c));
@@ -210,7 +211,7 @@ int main(int argc,char **argv){
     lastText=text;lastMode=mode;lastAction=action;lastCue=cue;lastCam=cam;lastOca=oca;
    }
    if(!returnAt&&frame>at+90&&frame%75<6&&((action!=9&&action!=0x19)||mode==6||mode==7||mode==0x41||mode==0x42))buttons=1;
-   if(variant==2&&prompt){unsigned dt=frame-prompt;if(dt>=120&&dt<120+6*35){unsigned note=(dt-120)/35,phase=(dt-120)%35;if(phase<10){if(note%3==0)right_x=-32767;else if(note%3==1)right_x=32767;else right_y=32767;cInputs++;}}}
+   if(variant==2&&retryPrompt){unsigned dt=frame-retryPrompt;if(dt>=120&&dt<120+6*35){unsigned note=(dt-120)/35,phase=(dt-120)%35;if(phase<10){if(note%3==0)right_x=-32767;else if(note%3==1)right_x=32767;else right_y=32767;cInputs++;}}}
    if(variant==3&&stressAt&&frame<stressAt+250){buttons=3;right_x=-32767;right_y=32767;cInputs++;}
    sample_memory(p);run_frame();if(right_x||right_y)fprintf(stderr,"CINPUT h=%u right=%d,%d native=%04x pressed=%04x\n",frame,right_x,right_y,r16(p+0x14),r16(p+0x20));if(record&&(frame%200==0||(demo&&frame==demo+120)||(prompt&&frame==prompt+90)))photograph(frame);
    if(variant==0&&prompt&&frame>prompt+200)break;if(variant==3&&stressAt&&frame>=stressAt+249)break;if(returnAt&&frame>returnAt+90)break;continue;

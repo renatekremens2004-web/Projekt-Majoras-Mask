@@ -1,0 +1,17 @@
+{
+  "variant": 1,
+  "demoFrame": 1138,
+  "promptFrame": 1812,
+  "songLearnedFrame": 0,
+  "humanFrame": 0,
+  "dekuMaskFrame": 0,
+  "CInputFrames": 0,
+  "minFree": 1157728,
+  "failedFrames": 0,
+  "videoFrames": 0,
+  "audioFrames": 0,
+  "codeROMSHA256": "887b79b83e0ec1c5972edcb2de5dacf318485da072ccbfc0237d6e63d182f3be",
+  "negativeTest": true,
+  "recorded": false,
+  "musicWaitShortened": true
+}

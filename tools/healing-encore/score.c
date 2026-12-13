@@ -154,7 +154,7 @@ HEALING_SCORE_INLINE unsigned int healing_score_draw(
     if(!play||!work||!events||!ui||capacity<256)return 0;
     HScoreCursor h;h.begin=h.head=(HScoreGfx*)work;h.end=h.begin+capacity;
     h.prim=h.env=h.texture=0xffffffffu;h.combine=h.type=-1;h.overflow=0;
-    int now=(int)elapsed_ms,left=now-HEALING_SCORE_PAST_MS,right=left+HEALING_SCORE_WINDOW_MS;
+    int now=elapsed_ms==0xffffffffu?-1:(int)elapsed_ms,left=now-HEALING_SCORE_PAST_MS,right=left+HEALING_SCORE_WINDOW_MS;
     unsigned int first=0,last;
     while(first<count&&(int)events[first].start_ms+(int)events[first].duration_ms<left)first++;
     last=first;while(last<count&&(int)events[last].start_ms<=right)last++;

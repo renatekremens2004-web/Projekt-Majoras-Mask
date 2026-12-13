@@ -2,16 +2,17 @@
   "changedDMA": [
     0,
     2,
+    41,
+    46,
     49,
-    127,
     418
   ],
-  "unchangedDMAEntries": 1583,
-  "dmaTableNotExpanded": true,
-  "existingCoreExceptEnOsnEntryUnchanged": true,
-  "originalEnOsnExceptCallbacksUnchanged": true,
+  "allPreviousMessagesUnchanged": true,
+  "newMessages": [
+    12173,
+    12174
+  ],
   "allOriginalMusicAndBanksUnchanged": true,
-  "allDialogueAndScenesUnchanged": true,
-  "sameROMBytes": true,
-  "targetSHA256": "1cc6beb6fd292706eae00645a5883ec3c287ec4d88fd0b9f503686c826669881"
+  "previousActorPrefixUnchanged": true,
+  "targetSHA256": "887b79b83e0ec1c5972edcb2de5dacf318485da072ccbfc0237d6e63d182f3be"
 }

@@ -18,7 +18,7 @@ old=b.r.read(slot);foot=len(old)-u('>I',old,len(old)-4)[0];ts,ds,rs,bs,nr=u('>5I
 assert original==(0x80ab678c,0x80ab69b8,0x80ab69f8,0x80ab6cb8),tuple(hex(x)for x in original)
 raw=bytearray(old[:foot]);assert v[3]-v[2]>=len(raw);raw.extend(bytes(v[3]-v[2]-len(raw)))
 wrappers=append(raw,bytes(160),16);info=append(raw,bytes(64),16);helper=append(raw,text,16);events=append(raw,score,16);uiAt=append(raw,ui.read_bytes(),16);seqAt=append(raw,payload,16);state=append(raw,bytes(33024),16)
-pack_into('>14I',raw,info,info,state,*[n-v[2]for n in original],wrappers+120,events,len(score)//8,physical,len(payload),round(manifest['durationSeconds']*1000),0x1a90,uiAt)
+pack_into('>16I',raw,info,info,state,*[n-v[2]for n in original],wrappers+120,events,len(score)//8,physical,len(payload),round(manifest['durationSeconds']*1000),0x1a90,uiAt,0x2f8d,0x2f8e)
 for j,name in enumerate(('encore_init','encore_destroy','encore_update','encore_draw')):
  origin=wrappers+j*40;delta=info-origin-16;assert -32768<=delta<32768;target=helper+symbols[name]
  pack_into('>10I',raw,origin,0x27bdffe0,0xafbf001c,0x04110001,0,0x27e60000|delta,0x04110000|((target-origin-24)//4&65535),0,0x8fbf001c,0x03e00008,0x27bd0020)

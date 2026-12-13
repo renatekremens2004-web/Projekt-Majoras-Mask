@@ -4,9 +4,11 @@
 
 ## Klavierzugabe und Reiterpose
 
-Die Song-of-Healing-Lehrszene enthält jetzt eine gut einminütige Klavierzugabe: Nach dem Schwenk zu Link geht die Kamera zum Verkäufer zurück. Zwei Notensysteme zeigen die tatsächlichen Klavierereignisse mit originalen A-/C-Grafiken, Halbtonhinweisen, Hilfslinien und gleichzeitig gespielten Akkorden. Anschließend läuft die originale Liedvergabe und Rückverwandlung weiter. Die Kutschen-Visitors haben gebeugte Knie und sitzen auf den Tieren.
+Die Song-of-Healing-Lehrszene enthält eine gut einminütige Klavierzugabe mit stufenlos schnellerer Animation und zwei exakten Notensystemen. Danach erscheinen der schwere Anfang für Link, das originale rote Fehlerkreuz, Tajas Kommentar und die Antwort des Händlers. Erst danach muss der Spieler die einfache Originalfassung selbst nachspielen, um das Lied regulär zu lernen. Die Kutschen-Visitors sitzen mit gebeugten Knien auf den Tieren.
 
 Die neue vollständige Spielaufnahme, Quellen und Prüfungen liegen unter [Song-of-Healing-Zugabe](../Song-of-Healing-Zugabe/). Die ältere Übersicht darunter zeigt den Stand vor dieser Zugabe.
+
+Der gelieferte Krabbenburger liegt als unplatzierte Quellreserve im Patch. Er hat keinen DMA-Eintrag und verursacht keine zusätzliche RAM-Ladung. Quellen und Offset stehen unter [Reserve/Krabbenburger](../Reserve/Krabbenburger/).
 
 ## Milchbar und Sumpf-Spinnenhaus
 

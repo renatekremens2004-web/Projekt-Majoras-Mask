@@ -20,12 +20,12 @@
       }
     ],
     "format": {
-      "duration": "98.000000",
-      "size": "15003620"
+      "duration": "113.200000",
+      "size": "16425321"
     },
     "file": "Maskenverkaeufer-Klavier-720p.mp4",
     "fullDecodePassed": true,
-    "sha256": "3efa6b7ef1db37ffcde1749bc5a4cb62752c7949ab278b9fd3dd3527a50d8de1",
+    "sha256": "c449e39d3a2a459ca15c944aeb2bf29020ddd6606e63188a18a4d7351752ff59",
     "faststart": true
   },
   {
@@ -49,31 +49,12 @@
       }
     ],
     "format": {
-      "duration": "308.533333",
-      "size": "42113571"
+      "duration": "323.533333",
+      "size": "43456641"
     },
     "file": "Maskenverkaeufer-Komplett-720p.mp4",
     "fullDecodePassed": true,
-    "sha256": "e9358b61faaeb4ec0c2155c4eede22efc24d0756caf23b41ea3e1f1844b4a055",
+    "sha256": "0403975e736a105f7fcd0b4687d45edbbbc92fe5b467521d7d00dd0a1b7c629a",
     "faststart": true
-  },
-  {
-    "programs": [],
-    "stream_groups": [],
-    "streams": [
-      {
-        "codec_name": "mp3",
-        "sample_rate": "44100",
-        "channels": 2,
-        "r_frame_rate": "0/0"
-      }
-    ],
-    "format": {
-      "duration": "65.306122",
-      "size": "1568016"
-    },
-    "file": "Song-of-Healing-Klavier-Nativ.mp3",
-    "fullDecodePassed": true,
-    "sha256": "fc51abe8a0afc5ad1b4c36754f5c362a6c9c3bbe65578181bfd805643970ef96"
   }
 ]

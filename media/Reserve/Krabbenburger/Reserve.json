@@ -1,0 +1,13 @@
+{
+  "name": "Krabby Patty",
+  "format": "original source ZIP reserve, not instantiated",
+  "offset": 134206960,
+  "storedBytes": 10760,
+  "archiveBytes": 10689,
+  "archiveSHA256": "8385ddc4f637a76f076fcc107adb46db952af23d0ca20bdb1d738e626bdcbad5",
+  "allDMAFilesUnchanged": true,
+  "newDMAEntries": 0,
+  "RAMLoaded": false,
+  "codeROMSHA256": "887b79b83e0ec1c5972edcb2de5dacf318485da072ccbfc0237d6e63d182f3be",
+  "packagedROMSHA256": "4feb798d81f56f07526fa80dfb043d632392725af20e0fbea26974eae2af1960"
+}
