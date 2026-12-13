@@ -1,0 +1,194 @@
+{
+  "lighting": {
+    "0x14d": {
+      "verticesWithRebuiltNormals": 1159,
+      "unlitTriangles": 1108,
+      "geometryCommands": 2,
+      "modifiedBytes": 3452,
+      "geometryUVTextureAlphaAndSkeletonUnchanged": true,
+      "nativeRoomLightingEnabled": true
+    },
+    "0x154": {
+      "verticesWithRebuiltNormals": 670,
+      "unlitTriangles": 491,
+      "geometryCommands": 7,
+      "modifiedBytes": 2011,
+      "geometryUVTextureAlphaAndSkeletonUnchanged": true,
+      "nativeRoomLightingEnabled": true
+    }
+  },
+  "animationFrames": 64,
+  "animationBlendTicks": 6,
+  "base": "4feb798d81f56f07526fa80dfb043d632392725af20e0fbea26974eae2af1960",
+  "target": "e2ec0f5c04c3bd0f35db9d54eaec20461ae22b08d22fa01ebdb54be572319613",
+  "actor": 82,
+  "instanceBytes": 2816,
+  "overlayBytes": 216016,
+  "containerBytes": 1658528,
+  "profile": 27968,
+  "info": 28000,
+  "placements": [
+    [
+      73,
+      8,
+      [
+        550,
+        165,
+        1280
+      ],
+      0
+    ],
+    [
+      73,
+      0,
+      [
+        -80,
+        225,
+        640
+      ],
+      1
+    ],
+    [
+      73,
+      0,
+      [
+        -80,
+        225,
+        585
+      ],
+      7
+    ],
+    [
+      73,
+      7,
+      [
+        -2020,
+        -570,
+        -2050
+      ],
+      2
+    ],
+    [
+      73,
+      5,
+      [
+        1080,
+        -690,
+        -2280
+      ],
+      6
+    ],
+    [
+      95,
+      0,
+      [
+        135,
+        2640,
+        220
+      ],
+      3
+    ],
+    [
+      56,
+      0,
+      [
+        0,
+        0,
+        0
+      ],
+      4
+    ],
+    [
+      55,
+      0,
+      [
+        -49,
+        244,
+        3804
+      ],
+      5
+    ],
+    [
+      19,
+      0,
+      [
+        -1250,
+        625,
+        1100
+      ],
+      8
+    ],
+    [
+      69,
+      1,
+      [
+        -362,
+        376,
+        2836
+      ],
+      9
+    ]
+  ],
+  "music": {
+    "sequenceOffset": 88770640,
+    "sequenceBytes": 73,
+    "privateFontList": 520,
+    "seconds": 31.7355,
+    "programs": [
+      5,
+      6,
+      7
+    ],
+    "voices": 2,
+    "crySequenceOffset": 88770720,
+    "crySequenceBytes": 41,
+    "crySeconds": 4.1161875,
+    "cryIsOneShot": true
+  },
+  "textIds": [
+    12175,
+    12176,
+    12177,
+    12178,
+    12179,
+    12180,
+    12181,
+    12182,
+    12183,
+    12184,
+    12185,
+    12186
+  ],
+  "mesh": {
+    "triangles": 1093,
+    "textureTiles": 9,
+    "bytes": 48192,
+    "tileSpan": 31,
+    "sharedEdgeTexels": 1,
+    "degenerateTrianglesRemoved": 0,
+    "stitchedSourceEdges": 9,
+    "insertedBoundaryPoints": 11
+  },
+  "banana": {
+    "triangles": 396,
+    "textureTiles": 4,
+    "bytes": 24520,
+    "tileSpan": 31,
+    "sharedEdgeTexels": 1,
+    "degenerateTrianglesRemoved": 0,
+    "stitchedSourceEdges": 0,
+    "insertedBoundaryPoints": 0
+  },
+  "burger": {
+    "triangles": 96,
+    "textureTiles": 1,
+    "bytes": 3808,
+    "tileSpan": 31,
+    "sharedEdgeTexels": 1,
+    "degenerateTrianglesRemoved": 0,
+    "stitchedSourceEdges": 0,
+    "insertedBoundaryPoints": 0
+  },
+  "getItemId": 44,
+  "originalArchiveRetained": true
+}

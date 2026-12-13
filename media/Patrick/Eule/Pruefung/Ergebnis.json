@@ -1,0 +1,17 @@
+{
+  "targetSHA256": "e2ec0f5c04c3bd0f35db9d54eaec20461ae22b08d22fa01ebdb54be572319613",
+  "nativeFinalCanyon": "Canyon-Final-Nachlauf.log",
+  "gameFramesAt3452": 1001,
+  "gameFramesAt3752": 1101,
+  "playerMovedAfterFlight": true,
+  "bgmPlayerEnabledAfter": true,
+  "fanfarePlayerDisabledAfter": true,
+  "canyonMinFreeBytes": 638672,
+  "coastMinFreeBytes": 384880,
+  "frogMinFreeBytes": 577104,
+  "swampMinFreeBytes": 712944,
+  "noArenaFailuresOrObjectOverflows": true,
+  "noChoiceReplaysWithoutCompletionBit": true,
+  "postSoaringTextOnlyAfterQuestBit": true,
+  "fullSongOfTimeAndSRAMReloadNotRun": true
+}

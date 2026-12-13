@@ -36,6 +36,9 @@ def messages(b):
   if lines:pages.append(b'\x11'.join(lines))
   return b'\x10'.join(pages)
  add={tid:(0,raw[0x2937][1][:11]+wrap(text)+b'\x19\xbf')for tid,text in zip(ids,TEXTS)}
+ for tid,text in json.loads(Path(__file__).with_name('swamp_dialogue.json').read_text()).items():
+  tid=int(tid,16);add[tid]=(raw[tid][0],raw[tid][1][:11]+wrap(text)+bytes([0xe0 if tid==0xbfe else 0x19,0xbf]))
+ add[ids[10]]=(0,raw[0x2937][1][:11]+wrap(TEXTS[10])+b'\x11\x11\x02\xc2Ja\x11Nein\xbf')
  add[0x2c]=(0,raw[0x26][1][:2]+b'\xfe'+raw[0x26][1][3:11]+wrap('Du hast den Krabbenburger erhalten. Moment mal.')+b'\xbf')
  content=bytearray();index=bytearray();ordered=[]
  for tid,val in raw.items():
@@ -72,6 +75,8 @@ def main():
  lighting={}
  for obj,sk in[(0x14d,0x12c34),(0x154,0xba24)]:
   vr=u('>2I',b.code,0x11d420+obj*8);slot=next(j for j,e in enumerate(b.r.entries)if e[:2]==vr);fixed,report=repair(b.r.read(slot),sk);place(b,slot,fixed,grow=False);lighting[hex(obj)]=report
+ # Preserve the three new owl encounters and post-song dialogue across Song of Time.
+ persistence=u('>H',b.code,0x121bb0+98*2)[0];pack_into('>H',b.code,0x121bb0+98*2,persistence|0x0ff0)
  ids,bank=messages(b);rig=assets/'rig';m=json.loads((rig/'rigged.json').read_text());groups=defaultdict(list)
  for part in sorted(m['parts'],key=lambda p:p['texture']=='Face01.png'):
   tris=part['triangles']
@@ -94,18 +99,23 @@ def main():
      for row in range(3):poses+=pack('>h',round(matrix[row][col]*(16384 if col<3 else 16)))
  pose=append(raw,poses,16);banana,bananaDL,bstats=static(assets/'props','Banana');ba=append(raw,b'',16);raw+=relocate_blob(banana,ba);bananaDL+=ba
  obj=out/'actor.o';subprocess.run(['/tmp/brundle-zig/ziglang/zig','-cc1','-triple','mips-unknown-unknown','-target-cpu','mips2','-target-abi','o32','-mfloat-abi','hard','-target-feature','-soft-float','-target-feature','+noabicalls','-mrelocation-model','static','-emit-obj','-O2','-ffreestanding','-fno-jump-tables','-o',str(obj),'-x','c',str(Path(__file__).with_name('actor.c'))],check=True)
- code,symbol=object_text(obj);ts=(200+len(code)+15)&~15;data=bytearray(ts);data[200:200+len(code)]=code;profile=append(data,bytes(32),16);info=append(data,bytes(164),16)
+ code,symbol=object_text(obj);ts=(240+len(code)+15)&~15;data=bytearray(ts);data[240:240+len(code)]=code;profile=append(data,bytes(32),16);info=append(data,bytes(192),16)
  scripts=[]
  for j,tid in enumerate(ids):
   s=pack('>BH',14,ids[3]if j==4 else tid)+bytes([12,18])
   if j==3:s+=pack('>BHHBH',6,0x26,0,0x2f,0)+bytes([0x2e,18])+pack('>BH',14,ids[4])+bytes([12,18])
   if j==4:s+=pack('>BH',14,ids[4])+bytes([12,18])
   s+=bytes([16]);scripts.append(append(data,s,4))
- mat=append(data,raw,16);pack_into('>4I',data,info,mat-info,display,pose,6);pack_into('>9I',data,info+16,*[s-info for s in scripts]);pack_into('>9I',data,info+52,*ids);pack_into('>I',data,info+88,bananaDL);pack_into('>I',data,info+104,(160-info)&0xffffffff)
+ # Private ghost model preserves every other native owl instance.
+ from ghost_assets import model
+ ghost=model(b);gm=append(data,ghost,16);gs=append(data,(Path(__file__).parent/'ghost-owl.aseq').read_bytes(),16)
+ pack_into('>6I',data,info+160,ids[9],gm-info,0,len((Path(__file__).parent/'ghost-owl.aseq').read_bytes()),u('>H',b.code,0x132cd0+0x45*2)[0],ids[10])
+ pack_into('>I',data,info+184,ids[11])
+ mat=append(data,raw,16);pack_into('>4I',data,info,mat-info,display,pose,6);pack_into('>9I',data,info+16,*[s-info for s in scripts[:9]]);pack_into('>9I',data,info+52,*ids[:9]);pack_into('>I',data,info+88,bananaDL);pack_into('>I',data,info+104,(160-info)&0xffffffff)
  collider=bytearray(b.r.read(281)[0xe70:0xe9c]);pack_into('>3h',collider,32,28,75,0);data[info+108:info+152]=collider
  base=0x80da0000;actor=0x52;entry=0x109b20+actor*32;assert b.code[entry:entry+32]==bytes(32)
- for j,name in enumerate(('init','destroy','update','draw','freeze')):
-  origin=j*40;delta=info-origin-16;assert -32768<=delta<32768;target=200+symbol[name];pack_into('>10I',data,origin,0x27bdffe0,0xafbf001c,0x04110001,0,0x27e60000|(delta&65535),0x04110000|((target-origin-24)//4&65535),0,0x8fbf001c,0x03e00008,0x27bd0020)
+ for j,name in enumerate(('init','destroy','update','draw','freeze','ghostdraw')):
+  origin=j*40;delta=info-origin-16;assert -32768<=delta<32768;target=240+symbol[name];pack_into('>10I',data,origin,0x27bdffe0,0xafbf001c,0x04110001,0,0x27e60000|(delta&65535),0x04110000|((target-origin-24)//4&65535),0,0x8fbf001c,0x03e00008,0x27bd0020)
  pack_into('>HBBIHHI4I',data,profile,actor,4,0,0x100019,1,0,0xb00,*(base+j*40 for j in range(4)));data.extend(bytes(-len(data)%16));ft=pack('>9I',ts,len(data)-ts,0,0,4,*[0x82000000|(profile-ts+j)for j in(16,20,24,28)]);ft+=bytes(-(len(ft)+4)%16);data+=ft+pack('>I',len(ft)+4)
  # Promoting the reserved model to a native get-item object leaves the original
  # archive and every other get-item untouched.
@@ -121,7 +131,7 @@ def main():
  pack_into('>4I',getobj,hole,0xde000000,0x06000000|bdl+(16 if bdl>=hole else 0),0xdf000000,0)
  assert len(getobj)<=0x2000,('native get-item buffer',len(getobj))
 
- old=bytes(b.r.read(8));oldvr=b.r.entries[8][:2];container=bytearray(old);ao=append(container,data,16);oo=append(container,getobj,16);mus,fixmusic=music.prepare(b,assets/'music/Loop.wav',out/'stream',assets/'sfx/Patrick.wav');mo=append(container,mus,16);vr=place(b,8,container,compress=False);physical=b.r.entries[8][2];musicinfo=fixmusic(physical+mo);container[mo:mo+len(mus)]=mus;pack_into('>3I',container,ao+info+92,musicinfo['sequenceOffset'],musicinfo['sequenceBytes'],musicinfo['privateFontList']);pack_into('>2I',container,ao+info+152,musicinfo['crySequenceOffset'],musicinfo['crySequenceBytes']);place(b,8,container,grow=False,compress=False)
+ old=bytes(b.r.read(8));oldvr=b.r.entries[8][:2];container=bytearray(old);ao=append(container,data,16);oo=append(container,getobj,16);mus,fixmusic=music.prepare(b,assets/'music/Loop.wav',out/'stream',assets/'sfx/Patrick.wav');mo=append(container,mus,16);vr=place(b,8,container,compress=False);physical=b.r.entries[8][2];musicinfo=fixmusic(physical+mo);pack_into('>I',container,ao+info+168,physical+ao+gs);container[mo:mo+len(mus)]=mus;pack_into('>3I',container,ao+info+92,musicinfo['sequenceOffset'],musicinfo['sequenceBytes'],musicinfo['privateFontList']);pack_into('>2I',container,ao+info+152,musicinfo['crySequenceOffset'],musicinfo['crySequenceBytes']);place(b,8,container,grow=False,compress=False)
  delta=vr[0]-oldvr[0]
  for j in range(0x2b2):
   at=0x109b20+j*32;x,y=u('>2I',b.code,at)
@@ -134,7 +144,7 @@ def main():
  player=bytearray(b.r.read(56));table=190884;assert player[table+37*6:table+37*6+6]==bytes.fromhex('03a049260121');idx=table+43*6;gid=abs(u('>b',player,idx+2)[0]);pack_into('>BBbBH',player,idx,0x31,0xa0,gid,0x2c,0x1e);place(b,56,player,grow=False)
  placements=[]
  # Original coast umbrella apex (-49,250,3804); the talons sit on its sloping canopy.
- specs=[(0x49,8,(550,165,1280),0),(0x49,0,(-80,225,640),1),(0x49,7,(-2020,-570,-2050),2),(0x5f,0,(135,2640,220),3),(0x38,0,(0,0,0),4),(0x37,0,(-49,244,3804),5),(0x49,5,(1080,-690,-2280),6),(0x49,0,(-80,225,585),7)]
+ specs=[(0x49,8,(550,165,1280),0),(0x49,0,(-80,225,640),1),(0x49,7,(-2020,-570,-2050),2),(0x5f,0,(135,2640,220),3),(0x38,0,(0,0,0),4),(0x37,0,(-49,244,3804),5),(0x49,5,(1080,-690,-2280),6),(0x49,0,(-80,225,585),7),(0x13,0,(-1250,625,1100),8),(0x45,1,(-362,376,2836),9)]
  for sid in dict.fromkeys(q[0]for q in specs):
   v=u('>2I',b.code,0x11e980+sid*16);ss=next(i for i,e in enumerate(b.r.entries)if e[:2]==v);s=bytearray(b.r.read(ss));_,_,rp=get_command(s,0,4)
   for room in dict.fromkeys(q[1]for q in specs if q[0]==sid):
@@ -156,7 +166,7 @@ def main():
        assert found==1
       lists[p]=append(r,entries+extra,4)
      r[at+1]=n+len(selected)-(1 if sid==0x49 and room==0 else 0);pack_into('>I',r,at+4,0x03000000|lists[p])
-    if op==0xb and any(role in(5,6)for _,_,_,role in selected):
+    if op==0xb and any(role in(5,6,9)for _,_,_,role in selected):
      vals=list(u('>'+str(n)+'H',r,p))
      if 0xfd not in vals:
       if p not in olist:olist[p]=append(r,pack('>'+str(n+1)+'H',*vals,0xfd),4)

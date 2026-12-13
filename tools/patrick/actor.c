@@ -2,7 +2,7 @@
 #include "../doctor/runtime.h"
 #undef Info
 typedef struct{u32 a,b;}Gfx;
-typedef struct{u32 mesh,display,poses,bones,scripts[9],texts[9],banana,music,size,fontList,freeze;u8 collider[44];u32 cry,crySize;}Data;
+typedef struct{u32 mesh,display,poses,bones,scripts[9],texts[9],banana,music,size,fontList,freeze;u8 collider[44];u32 cry,crySize,ghostText,ghostMesh,ghostSeq,ghostSize,ghostFont,choiceText,postText;}Data;
 typedef struct{
  u32 phase,tick,anim,frame,script,waiting,timer,buffer,collider;
  u32 camera;u16 setting,bg,flags,mode;u16 hud,padHud;float fov,at[3],eye[3],next[3];
@@ -11,7 +11,7 @@ typedef struct{
  u32 poseMode,poseFrame,poseBlend,poseReady;s16 poseFrom[72],poseLast[72];u32 crySequence[4],cryChanged;u16 cryFont,padCry;u32 frogStage,frogHits,frogAnim,frogImpact,frogTick;
 }State;
 _Static_assert(sizeof(State)<=0x700-0x1b0,"actor workspace must not overlap matrices");
-_Static_assert(sizeof(Data)==160,"native asset layout");
+_Static_assert(sizeof(Data)==188,"native asset layout");
 #define S(a) ((State*)((a)+0x1b0))
 #define SEQT ((u8*)(0x800a5fe0+0x132ef0+99*16))
 #define FONT ((u8*)(0x800a5fe0+0x132cd0+99*2))
@@ -28,8 +28,14 @@ INLINE void musicstart(Data*i,State*s){
  cacheclear(99);for(int j=0;j<4;j++)s->sequence[j]=AT(u32,SEQT,j*4);s->fontMap=AT(u16,FONT,0);AT(u16,FONT,0)=i->fontList;
  AT(u32,SEQT,0)=i->music;AT(u32,SEQT,4)=i->size;AT(u32,SEQT,8)=0x02020000;AT(u32,SEQT,12)=0;s->musicChanged=1;seq(0x100100ff);seq(99);
 }
+INLINE void ghostmusic(Data*i,State*s){
+ if(s->musicChanged)return;s->savedBgm=AT(u8,(u8*)0x801fc910,4);s->savedEnabled=0;
+ cacheclear(100);for(int j=0;j<4;j++)s->crySequence[j]=AT(u32,SEQT+16,j*4);s->cryFont=AT(u16,FONT+2,0);
+ AT(u16,FONT+2,0)=i->ghostFont;AT(u32,SEQT+16,0)=i->ghostSeq;AT(u32,SEQT+16,4)=i->ghostSize;AT(u32,SEQT+16,8)=0x02020000;AT(u32,SEQT+16,12)=0;
+ s->musicChanged=3;FN(void(*)(int),0x801a3f5c)(100);
+}
 INLINE void owlMusic(State*s){if(s->musicChanged)return;s->savedBgm=AT(u8,(u8*)0x801fc910,4);s->savedEnabled=AT(u8,(u8*)0x801fc910,0)&0x80;s->musicChanged=2;FN(void(*)(int),0x801a3f5c)(0x45);}
-INLINE void musicend(State*s){if(!s->musicChanged)return;if(s->musicChanged==2){seq(0x110000ff);s->savedEnabled=0;}else{seq(0x100100ff);FN(void(*)(int),0x8018c354)(99);cacheclear(99);for(int j=0;j<4;j++)AT(u32,SEQT,j*4)=s->sequence[j];AT(u16,FONT,0)=s->fontMap;s->savedEnabled=s->savedBgm!=255?6:0;}s->musicChanged=0;}
+INLINE void musicend(State*s){if(!s->musicChanged)return;if(s->musicChanged==3){seq(0x110000ff);for(int j=0;j<4;j++)AT(u32,SEQT+16,j*4)=s->crySequence[j];AT(u16,FONT+2,0)=s->cryFont;s->savedEnabled=0;}else if(s->musicChanged==2){seq(0x110000ff);s->savedEnabled=0;}else{seq(0x100100ff);FN(void(*)(int),0x8018c354)(99);cacheclear(99);for(int j=0;j<4;j++)AT(u32,SEQT,j*4)=s->sequence[j];AT(u16,FONT,0)=s->fontMap;s->savedEnabled=s->savedBgm!=255?6:0;}s->musicChanged=0;}
 INLINE void cryend(State*s){if(!s->cryChanged)return;seq(0x110000ff);FN(void(*)(int),0x8018c354)(100);cacheclear(100);for(int j=0;j<4;j++)AT(u32,SEQT+16,j*4)=s->crySequence[j];AT(u16,FONT+2,0)=s->cryFont;s->cryChanged=0;}
 INLINE void crystart(Data*i,State*s){if(s->cryChanged)return;cacheclear(100);for(int j=0;j<4;j++)s->crySequence[j]=AT(u32,SEQT+16,j*4);s->cryFont=AT(u16,FONT+2,0);AT(u16,FONT+2,0)=i->fontList;AT(u32,SEQT+16,0)=i->cry;AT(u32,SEQT+16,4)=i->crySize;AT(u32,SEQT+16,8)=0x02020000;AT(u32,SEQT+16,12)=0;s->cryChanged=1;seq(0x01008064);}
 INLINE void musicrestore(State*s){if(s->savedEnabled&&!--s->savedEnabled){seq(0x4000007f);seq(s->savedBgm|0x8000);}}
@@ -67,35 +73,44 @@ INLINE void gekkoattack(u8*p,u8*e,State*s){
  animationOnce(p,e,0x144,s->frogAnim==0?0x0600347c:s->frogAnim==1?0x060070c4:0x06003f28);AT(float,e,0x160)=flt(135)/flt(100);
 }
 INLINE void enemyrestore(State*s){if(!s->enemy||!s->oldUpdate)return;u8*e=(u8*)s->enemy;for(int j=0;j<103;j++)AT(u32,e,0x144+j*4)=s->backup[j];for(int j=0;j<3;j++){AT(u32,e,0x24+j*4)=s->backup[104+j];AT(u32,e,0x58+j*4)=s->backup[107+j];}AT(u32,e,0x394)=s->backup[110];for(int j=0;j<162;j++)AT(u32,e,0x398+j*4)=AT(u32,(u8*)s-0x1b0,0x700+j*4);u8*r=gekkoram(e);if(r){AT(s16,e,0x2bc)++;FN(void(*)(void*),r+0x105c)(e);FN(void(*)(void*),r+0x4c4)(e);}AT(u32,e,4)=s->oldFlags;AT(u32,e,0x138)=s->oldUpdate;s->oldUpdate=0;}
-INLINE void owlend(u8*a,u8*p,State*s,int role){if(s->owl){FN(void(*)(void*),0x800b670c)((void*)s->owl);s->owl=0;}enemyrestore(s);musicend(s);cameraend(s);FN(int(*)(void*,void*,int),0x800b6fd8)(p,a,6);AT(u8,SAVE,0xf5a)|=role==5?4:8;s->phase=9;hud(50);}
+INLINE void owlend(u8*a,u8*p,State*s,int role){if(s->owl){FN(void(*)(void*),0x800b670c)((void*)s->owl);s->owl=0;}enemyrestore(s);musicend(s);cameraend(s);FN(int(*)(void*,void*,int),0x800b6fd8)(p,a,6);AT(u8,SAVE,0xf5a)|=role==9?32:role==8?16:role==5?4:8;s->phase=9;hud(50);}
 INLINE void owlupdate(u8*a,u8*p,Data*i,State*s,int role){
- if(AT(u8,SAVE,0xf5a)&(role==5?12:8)){s->phase=9;return;}
+ if(role==9&&s->phase==0&&(!(AT(u32,SAVE,0xbc)&0x8000)||(AT(u8,SAVE,0xf5a)&32)))return;
+ if(s->phase==0&&role==8&&(AT(u8,SAVE,0xf5a)&16)){s->phase=9;return;}
+ if(s->phase==0&&role!=8&&role!=9&&(AT(u8,SAVE,0xf5a)&(role==5?4:8))){s->phase=9;return;}
  u8*player=AT(u8*,p,0x1ccc);
  if(role==6&&!s->enemy){for(int cat=0;cat<12;cat++)for(u8*q=AT(u8*,p,0x1cb4+cat*12);q;q=AT(u8*,q,0x12c))if(AT(u16,q,0)==0x65){s->enemy=(u32)q;break;}}
  if(role==6&&s->phase==0){u8*e=(u8*)s->enemy;if(!e||AT(void*,e,0x130)||AT(u16,p,0x810)||AT(u32,p,0x1681c)||s->tick<100||AT(u8,e,0x2b0)!=0||AT(float,e,0x5c)<flt(5)/flt(100))return;
   u8*entry=AT(u8*,e,0x140);u8*ram=entry?AT(u8*,entry,16):0;if(!ram)return;u32 profile=AT(u32,entry,20)-AT(u32,entry,8);if(AT(u32,e,0x13c)==AT(u32,ram,profile+28))return;
  }
- if(!s->owl){s->owl=(u32)FN(void*(*)(void*,void*,int,float,float,float,int,int,int,int),0x800ba9e4)(p+0x1ca0,p,0xaf,s->origin[0],s->origin[1],s->origin[2],0,0,0,(s16)0xf27f);if(!s->owl)return;}
- u8*o=(u8*)s->owl;if(AT(void*,o,0x130))return;AT(u32,o,0x138)=(u32)((u8*)i+i->freeze);AT(u32,o,4)|=1u<<20;
+ if(role==8&&!s->owl){u8*c=p+0x17d88;if(AT(u8,c,8)>=34)return;u8*slot=c+12+34*68;AT(s16,slot,0)=0xfd;AT(u32,slot,4)=(u32)((u8*)i+i->ghostMesh);s->buffer=AT(u8,c,8);AT(u8,c,8)=35;}
+ if(!s->owl){s->owl=(u32)FN(void*(*)(void*,void*,int,float,float,float,int,int,int,int),0x800ba9e4)(p+0x1ca0,p,0xaf,s->origin[0],s->origin[1],s->origin[2],0,0,0,(s16)0xf27f);if(role==8)AT(u8,p+0x17d88,8)=s->buffer;if(!s->owl)return;}
+ u8*o=(u8*)s->owl;if(AT(void*,o,0x130))return;AT(u32,o,0x138)=(u32)((u8*)i+i->freeze);AT(u32,o,4)|=1u<<20;if(role==8){AT(u32,o,0x13c)=(u32)((u8*)i+i->freeze+40);AT(u32,o,0xc8)=0;}
  if(!s->started){s->started=1;AT(float,o,0x58)=AT(float,o,0x5c)=AT(float,o,0x60)=flt(role==6?17:25)/flt(1000);AT(void*,o,0x3d4)=o+0x2d0;animation(p,o,0x2d0,0x0600cdb0);}
  // Stable upright head and body. Never carry the native upside-down head flags
  // into this independent scene, and never alternate the body's roll sign.
  for(int off=0x3d8;off<=0x3de;off+=2)AT(s16,o,off)=0;AT(u16,o,0x3e8)=0;AT(s16,o,0x3e0)=s->tick%90<3?1:0;
- if(s->phase<2)turn(o,role==5?AT(s16,o,0x92):-0x1c00,768);
- if(s->phase==0){float dx=AT(float,player,0x24)-s->origin[0],dz=AT(float,player,0x2c)-s->origin[2];if(role==5&&dx*dx+dz*dz>flt(450*450))return;if(AT(u32,p,0x1681c)||AT(u16,p,0x810))return;
+ if(s->phase<2)turn(o,(role==5||role==8||role==9)?AT(s16,o,0x92):-0x1c00,768);
+ if(s->phase==0){float dx=AT(float,player,0x24)-s->origin[0],dz=AT(float,player,0x2c)-s->origin[2];if((role==5||role==8||role==9)&&dx*dx+dz*dz>flt(200*200))return;if(AT(u32,p,0x1681c)||AT(u16,p,0x810))return;
   if(role==6){u8*e=(u8*)s->enemy;s->oldUpdate=AT(u32,e,0x138);s->oldFlags=AT(u32,e,4);for(int j=0;j<103;j++)s->backup[j]=AT(u32,e,0x144+j*4);for(int j=0;j<3;j++){s->backup[104+j]=AT(u32,e,0x24+j*4);s->backup[107+j]=AT(u32,e,0x58+j*4);}s->backup[110]=AT(u32,e,0x394);for(int j=0;j<162;j++)AT(u32,a,0x700+j*4)=AT(u32,e,0x398+j*4);AT(u32,e,0x138)=(u32)((u8*)i+i->freeze);AT(u32,e,4)|=1u<<20;owlMusic(s);}
-  if(role==5)owlMusic(s);
-  camerastart(a,p,s);FN(int(*)(void*,void*,int),0x800b6fd8)(p,a,7);FN(void(*)(void*,int,void*),0x80151df4)(p,i->texts[role==5?7:8],o);s->phase=1;s->timer=0;
+  if(role==5||role==9)owlMusic(s);if(role==8){ghostmusic(i,s);}
+  // Halt canyon enemies so Gibdo collision displacement cannot build up during the long talk.
+  camerastart(a,p,s);FN(int(*)(void*,void*,int),role==8?0x800b701c:0x800b6fd0)(p,a,7);FN(void(*)(void*,int,void*),0x80151df4)(p,role==9?i->postText:role==8?i->ghostText:i->texts[role==5?7:8],o);s->phase=1;s->timer=0;
  }
  camera(a,s);
  if(s->phase==1){s->timer++;float h=AT(float,o,0x40);if(s->timer<2||absf(h-AT(float,o,0x28))>flt(300))h=AT(float,o,0x28)+flt(50);
-  float x=AT(float,o,0x24),z=AT(float,o,0x2c);s->shotAt[0]=x;s->shotAt[1]=h;s->shotAt[2]=z;s->shotEye[0]=x+flt(role==5?180:-180);s->shotEye[1]=h+flt(45);s->shotEye[2]=z+flt(220);shot(s,x,h,z,s->shotEye[0],s->shotEye[1],s->shotEye[2]);
-  if(FN(int(*)(void*),0x801529dc)(p+0x4908)==5&&(AT(u16,p,0x20)&0x8000)){FN(void(*)(void*),0x80147cc4)(p);s->phase=2;s->timer=0;
-   if(role==5){AT(void*,o,0x3d4)=o+0x190;animationOnce(p,o,0x190,0x0600cb94);}else{u8*e=(u8*)s->enemy;animation(p,e,0x144,0x0600f990);s->frogStage=0;s->frogTick=s->frogHits=0;AT(s16,e,0x2bc)=0;}
+  float x=AT(float,o,0x24),z=AT(float,o,0x2c);s->shotAt[0]=x;s->shotAt[1]=h;s->shotAt[2]=z;s->shotEye[0]=x+flt(role==5?180:-180);s->shotEye[1]=h+flt(45);s->shotEye[2]=z+flt(role==8?-220:220);shot(s,x,h,z,s->shotEye[0],s->shotEye[1],s->shotEye[2]);
+  int msg=FN(int(*)(void*),0x801529dc)(p+0x4908);int advance=AT(u16,p,0x20)&0x8000;
+  if(!s->waiting&&msg==5&&advance){FN(void(*)(void*,int),0x80151e7c)(p,i->choiceText);s->waiting=1;return;}
+  if(s->waiting&&msg==4&&advance){
+   if(AT(u8,p,0x1692d)!=0){FN(void(*)(void*,int),0x80151e7c)(p,role==9?i->postText:role==8?i->ghostText:i->texts[role==5?7:8]);s->waiting=0;return;}
+   AT(u8,SAVE,0xf5a)|=role==9?32:role==8?16:role==5?4:8;
+   FN(void(*)(void*),0x80147cc4)(p);s->phase=2;s->waiting=0;s->timer=0;
+   if(role==5||role==8||role==9){AT(void*,o,0x3d4)=o+0x190;animationOnce(p,o,0x190,0x0600cb94);}else{u8*e=(u8*)s->enemy;animation(p,e,0x144,0x0600f990);s->frogStage=0;s->frogTick=s->frogHits=0;AT(s16,e,0x2bc)=0;}
   }
  }
  if(s->phase!=2)return;u32 t=++s->timer;
- if(role==5){
+ if(role==5||role==8||role==9){
   // Turn before accelerating, then travel in the same direction as the beak.
   turn(o,(s16)0x8000,1024);if(t==18)animationOnce(p,o,0x190,0x06001168);if(t==53)animation(p,o,0x190,0x06001adc);
   float flight=flt(t>20?t-20:0),ramp=smooth(flight/flt(24));AT(float,o,0x28)=s->origin[1]+flight*flt(5)*ramp;AT(float,o,0x2c)=s->origin[2]-flight*flt(9)*ramp;
@@ -156,12 +171,20 @@ INLINE void owlupdate(u8*a,u8*p,Data*i,State*s,int role){
 
 }
 
+void ghostdraw(u8*o,u8*p,Data*i){
+ u8*g=AT(u8*,p,0),*table=AT(u8*,o,0x140),*ram=AT(u8*,table,16);if(!ram)return;
+ u32 profile=AT(u32,table,20)-AT(u32,table,8),draw=AT(u32,ram,profile+28);u32 oldSeg=AT(u32,(u8*)0x801efa00,24),oldHead=AT(u32,g,0x2b0);
+ AT(u32,(u8*)0x801efa00,24)=(u32)((u8*)i+i->ghostMesh)&0x1fffffff;AT(u32,g,0x2b0)=AT(u32,g,0x2c0);
+ Gfx*h=(Gfx*)AT(u32,g,0x2b0);h->a=0xdb060018;h->b=AT(u32,(u8*)0x801efa00,24);AT(u32,g,0x2b0)+=8;
+ FN(void(*)(void*,void*),draw)(o,p);AT(u32,g,0x2c0)=AT(u32,g,0x2b0);AT(u32,g,0x2b0)=oldHead;AT(u32,(u8*)0x801efa00,24)=oldSeg;
+}
 void init(u8*a,u8*p,Data*i){State*s=S(a);u32*q=(u32*)s;for(int j=0;j<sizeof(*s)/4;j++)q[j]=0;int role=AT(u16,a,0x1c);AT(u32,a,4)=0x100019;AT(float,a,0x58)=AT(float,a,0x5c)=AT(float,a,0x60)=flt(1)/flt(16);
  if(role>=5||role==2||role==4)AT(u32,a,4)&=~1u;
+ if(role==9&&(AT(u32,SAVE,0xbc)&0x8000)){s->phase=9;return;}
  if(done(role)){FN(void(*)(void*),0x800b670c)(a);return;}for(int j=0;j<3;j++)s->origin[j]=AT(float,a,0x24+j*4);
  if(role<4){FN(void(*)(void*,float,void*,float),0x800b3b14)(a+0xbc,flt(0),(void*)0x800b3f30,flt(20));FN(int(*)(void*,void*,void*,void*),0x800e1134)(p,a+0x150,a,i->collider);s->collider=1;}
 }
-void destroy(u8*a,u8*p,Data*i){State*s=S(a);cryend(s);musicend(s);cameraend(s);if(s->phase>=1&&s->phase<9)FN(int(*)(void*,void*,int),0x800b6fd8)(p,a,6);if(s->collider)FN(void(*)(void*,void*),0x800e0fac)(p,a+0x150);if(s->owl)FN(void(*)(void*),0x800b670c)((void*)s->owl);enemyrestore(s);}
+void destroy(u8*a,u8*p,Data*i){State*s=S(a);cryend(s);musicend(s);cameraend(s);if(s->phase>=1&&s->phase<9)FN(int(*)(void*,void*,int),0x800b6fd8)(p,a,6);if(s->collider)FN(void(*)(void*,void*),0x800e0fac)(p,a+0x150);if(s->owl)FN(void(*)(void*),0x800b670c)((void*)s->owl);if(AT(u16,a,0x1c)==8){u8*slot=p+0x17d88+12+34*68;if(AT(u32,slot,4)==(u32)((u8*)i+i->ghostMesh)){AT(s16,slot,0)=-1;AT(u32,slot,4)=0;}}enemyrestore(s);}
 void freeze(u8*a,u8*p,Data*i){/* Native owl/boss wrapper; animation uses that actor's object dependency. */if(AT(u16,a,0)==0xaf){void*sk=AT(void*,a,0x3d4);if(sk)FN(int(*)(void*),0x80137070)(sk);}else if(AT(u16,a,0)==0x65)AT(u8,a,0x2b2)=FN(int(*)(void*),0x80137070)(a+0x144);}
 void update(u8*a,u8*p,Data*i){State*s=S(a);s->tick++;int role=AT(u16,a,0x1c);u8*player=AT(u8*,p,0x1ccc);if(!player)return;
  if(role==7)return;

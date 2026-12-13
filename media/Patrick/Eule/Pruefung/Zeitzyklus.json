@@ -1,0 +1,9 @@
+{
+  "persistentMaskBefore": "0x0",
+  "persistentMaskAfter": "0xff0",
+  "nativeResetRule": "Each flag survives if its corresponding two-bit field is nonzero.",
+  "all256FlagCombinationsChecked": true,
+  "owlBitsPreserved": "0x3c",
+  "patrickLowBitsStillReset": true,
+  "originalOtherMaskEntriesByteIdentical": true
+}

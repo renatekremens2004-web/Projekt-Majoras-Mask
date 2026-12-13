@@ -1,0 +1,172 @@
+mupen64plus: Using full mem base
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK 
+mupen64plus: MD5: 0F741429DE94B2F6520D333C226B49B1
+mupen64plus: CRC: F79F2A80 BDD133E8
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 134217728 bytes (or 128 Mb or 1024 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+BOOT f=0 p=0 scene=ff room=255 stage=0
+BOOT f=500 p=3de360 scene=37 room=0 stage=1
+BOOT f=1000 p=3de360 scene=37 room=0 stage=1
+STATE f=1132 room=0 pos=-50.0,80.0,3960.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=0
+CHOICE idx=0 endType=0 mode=0
+OWL f=1132 role=5 phase=0 timer=0 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-10227 pitch=0 roll=0 oldBgm=0 delay=0 hud=50 wait=0 choiceId=0
+VIDEO 1200 960 720 genuine hardware frame
+STATE f=1232 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=6 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=6
+OWL f=1232 role=5 phase=1 timer=34 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+STATE f=1332 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=41 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=65
+OWL f=1332 role=5 phase=1 timer=67 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+STATE f=1432 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=41 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=65
+OWL f=1432 role=5 phase=1 timer=101 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+BOOT f=1500 p=3de360 scene=37 room=0 stage=2
+VIDEO 1500 960 720 genuine hardware frame
+STATE f=1532 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=6 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=6
+OWL f=1532 role=5 phase=1 timer=134 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+STATE f=1632 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=41 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=65
+OWL f=1632 role=5 phase=1 timer=168 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+STATE f=1732 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=6 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=6
+OWL f=1732 role=5 phase=1 timer=201 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+VIDEO 1800 960 720 genuine hardware frame
+STATE f=1832 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=41 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=65
+OWL f=1832 role=5 phase=1 timer=234 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+STATE f=1932 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=6 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=6
+OWL f=1932 role=5 phase=1 timer=268 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+BOOT f=2000 p=3de360 scene=37 room=0 stage=2
+STATE f=2032 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=41 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=65
+OWL f=2032 role=5 phase=1 timer=301 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+VIDEO 2100 960 720 genuine hardware frame
+STATE f=2132 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=6 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=6
+OWL f=2132 role=5 phase=1 timer=335 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+STATE f=2232 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=41 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=65
+OWL f=2232 role=5 phase=1 timer=368 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+STATE f=2332 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=6 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=6
+OWL f=2332 role=5 phase=1 timer=401 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+VIDEO 2400 960 720 genuine hardware frame
+STATE f=2432 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=41 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=65
+OWL f=2432 role=5 phase=1 timer=435 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+BOOT f=2500 p=3de360 scene=37 room=0 stage=2
+STATE f=2532 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=41 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=65
+OWL f=2532 role=5 phase=1 timer=468 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+STATE f=2632 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=6 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=6
+OWL f=2632 role=5 phase=1 timer=502 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+VIDEO 2700 960 720 genuine hardware frame
+STATE f=2732 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=41 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=65
+OWL f=2732 role=5 phase=1 timer=535 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+STATE f=2832 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=6 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=6
+OWL f=2832 role=5 phase=1 timer=568 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+STATE f=2932 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=41 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=65
+OWL f=2932 role=5 phase=1 timer=602 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+BOOT f=3000 p=3de360 scene=37 room=0 stage=2
+VIDEO 3000 960 720 genuine hardware frame
+STATE f=3032 room=0 pos=-50.0,80.0,3960.0 msg=2f96 mode=42 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=64 mode=66
+OWL f=3032 role=5 phase=1 timer=635 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+STATE f=3132 room=0 pos=-50.0,80.0,3960.0 msg=2f99 mode=42 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=16 mode=66
+OWL f=3132 role=5 phase=1 timer=669 bird=80497140 xyz=-49.0,244.0,3804.0 yaw=-61 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=1 choiceId=80
+STATE f=3232 room=0 pos=-50.0,80.0,3960.0 msg=0 mode=0 camera=0 flags=0/4 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=0
+OWL f=3232 role=5 phase=2 timer=33 bird=80497140 xyz=-49.0,280.6,3738.2 yaw=-32768 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+VIDEO 3300 960 720 genuine hardware frame
+STATE f=3332 room=0 pos=-50.0,80.0,3960.0 msg=0 mode=0 camera=0 flags=0/4 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=0
+OWL f=3332 role=5 phase=2 timer=67 bird=80497140 xyz=-49.0,479.0,3381.0 yaw=-32768 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+STATE f=3432 room=0 pos=-50.0,80.0,3960.0 msg=0 mode=0 camera=0 flags=0/4 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=0
+OWL f=3432 role=5 phase=2 timer=100 bird=80497140 xyz=-49.0,644.0,3084.0 yaw=-32768 pitch=0 roll=0 oldBgm=10 delay=128 hud=52 wait=0 choiceId=80
+BOOT f=3500 p=3de360 scene=37 room=0 stage=2
+STATE f=3532 room=0 pos=-50.0,80.0,3960.0 msg=0 mode=0 camera=0 flags=0/4 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=0
+OWL f=3532 role=5 phase=9 timer=101 bird=0 xyz=0.0,0.0,0.0 yaw=0 pitch=0 roll=0 oldBgm=10 delay=0 hud=50 wait=0 choiceId=0
+VIDEO 3600 960 720 genuine hardware frame
+STATE f=3632 room=0 pos=-50.0,80.0,3960.0 msg=0 mode=0 camera=0 flags=0/4 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=0
+OWL f=3632 role=5 phase=9 timer=101 bird=0 xyz=0.0,0.0,0.0 yaw=0 pitch=0 roll=0 oldBgm=10 delay=0 hud=50 wait=0 choiceId=0
+STATE f=3732 room=0 pos=-50.0,80.0,3960.0 msg=0 mode=0 camera=0 flags=0/4 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=0
+OWL f=3732 role=5 phase=9 timer=101 bird=0 xyz=0.0,0.0,0.0 yaw=0 pitch=0 roll=0 oldBgm=10 delay=0 hud=50 wait=0 choiceId=0
+STATE f=3832 room=0 pos=-50.0,80.0,3960.0 msg=0 mode=0 camera=0 flags=0/4 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=0
+OWL f=3832 role=5 phase=9 timer=101 bird=0 xyz=0.0,0.0,0.0 yaw=0 pitch=0 roll=0 oldBgm=10 delay=0 hud=50 wait=0 choiceId=0
+VIDEO 3900 960 720 genuine hardware frame
+STATE f=3932 room=0 pos=-50.0,80.0,3960.0 msg=0 mode=0 camera=0 flags=0/4 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=0
+OWL f=3932 role=5 phase=9 timer=101 bird=0 xyz=0.0,0.0,0.0 yaw=0 pitch=0 roll=0 oldBgm=10 delay=0 hud=50 wait=0 choiceId=0
+BOOT f=4000 p=3de360 scene=37 room=0 stage=2
+STATE f=4032 room=0 pos=-50.0,80.0,3960.0 msg=0 mode=0 camera=0 flags=0/4 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=0
+OWL f=4032 role=5 phase=9 timer=101 bird=0 xyz=0.0,0.0,0.0 yaw=0 pitch=0 roll=0 oldBgm=10 delay=0 hud=50 wait=0 choiceId=0
+STATE f=4132 room=0 pos=-50.0,80.0,3960.0 msg=0 mode=0 camera=0 flags=0/4 pat=0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff fanfare=45
+CHOICE idx=0 endType=0 mode=0
+OWL f=4132 role=5 phase=9 timer=101 bird=0 xyz=0.0,0.0,0.0 yaw=0 pitch=0 roll=0 oldBgm=10 delay=0 hud=50 wait=0 choiceId=0
+MEMORY samples=31 minFree=384880 minLargest=382352 arenaFailures=0 objectOverflowFrames=0 maxObjectsBytes=1371520 objectCapacity=1413120
+mupen64plus: Stopping emulation.
+mupen64plus: R4300 emulator finished.
+mupen64plus: Rom closed.
+plugin_start_gfx
