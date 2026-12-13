@@ -21,7 +21,7 @@ for line in log.splitlines():
  elif line.startswith('OWL ') and row is not None:row['phase']=int(re.search(r'phase=(\d+)',line)[1])
 active=[r for r in rows if r.get('phase') in(1,2)];after=[r for r in rows if r.get('phase')==9]
 assert active and after
-assert 'CH 1 flags=8a font=16' in log and 'CH 3 flags=8a font=16' in log
+assert 'CH 1 flags=8a font=30' in log and 'CH 3 flags=8a font=3' in log
 assert 'CH 11 flags=8a font=30' in log and 'CH 12 flags=8a font=30' in log
 for r in active:
  p=r['players'];assert p[1]['enabled'] and p[1]['id']==0x45 and p[1]['gain']>.6
@@ -45,5 +45,5 @@ a=x[rate*13:rate*26];c=y[rate*13:rate*26];assert a.shape==c.shape
 rms=lambda v:float(20*np.log10(np.sqrt(np.mean(v*v))+1e-12))
 assert rms(a)-rms(c)>8
 whole=x[rate*12:rate*43];assert np.count_nonzero(np.abs(whole)>=.999)==0
-report={'targetSHA256':hashlib.sha256(rom.read_bytes()).hexdigest(),'nativeOwlSamples':len(active),'mainAndBattleSilentDuringTalkAndFlight':True,'nativeIkanaFont':30,'originalMelodyFont':16,'nativeOwlSlot':69,'sequenceCache':'persistent','owlStopsAndCanyonResumes':True,'originalOwlSequenceAndFontRowsRestored':True,'audioCutsceneFlagRestored':True,'control':'Same native input and ROM, QA_MUTE_OWL=1 in test harness only','identicalPCMBeforeOwl':True,'comparisonSeconds':[13,26],'nativeMixRMSdBFS':rms(a),'mutedOwlControlRMSdBFS':rms(c),'owlContributionRMSdBFS':rms(a-c),'mixDifferenceDb':rms(a)-rms(c),'peakWindowSeconds':[12,43],'talkAndFlightPeakdBFS':float(20*np.log10(np.max(np.abs(whole)))),'talkAndFlightClippedSamples':0,'noArenaFailureOrObjectOverflow':True,'postProductionMusicOrGainAdded':False}
+report={'targetSHA256':hashlib.sha256(rom.read_bytes()).hexdigest(),'nativeOwlSamples':len(active),'mainAndBattleSilentDuringTalkAndFlight':True,'nativeIkanaFont':30,'melodyFont':3,'nativeOwlSlot':69,'sequenceCache':'persistent','owlStopsAndCanyonResumes':True,'originalOwlSequenceAndFontRowsRestored':True,'audioCutsceneFlagRestored':True,'control':'Same native input and ROM, QA_MUTE_OWL=1 in test harness only','identicalPCMBeforeOwl':True,'comparisonSeconds':[13,26],'nativeMixRMSdBFS':rms(a),'mutedOwlControlRMSdBFS':rms(c),'owlContributionRMSdBFS':rms(a-c),'mixDifferenceDb':rms(a)-rms(c),'peakWindowSeconds':[12,43],'talkAndFlightPeakdBFS':float(20*np.log10(np.max(np.abs(whole)))),'talkAndFlightClippedSamples':0,'noArenaFailureOrObjectOverflow':True,'postProductionMusicOrGainAdded':False}
 out.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

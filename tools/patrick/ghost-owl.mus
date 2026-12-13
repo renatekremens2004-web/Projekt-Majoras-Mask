@@ -14,7 +14,7 @@ tsec0:
     startchan 11, tsec0_chn11
     startchan 12, tsec0_chn12
     startchan 14, tsec0_chn14
-    svol 88
+    svol 115
     tempo 80
     delay 144
     tempo 70
@@ -61,14 +61,14 @@ tsec0_chn1:
     startlayer 1, tsec0_chn1_ly1
     startlayer 2, tsec0_chn1_ly2
     startlayer 3, tsec0_chn1_ly3
-    cvol 127
+    cvol 103
     notepriority 9
     cpan 48
-    reverb 24
-    bank 1
-    instr 1
+    reverb 44
+    bank 0
+    instr 3
     vibdepth 0
-    cvol 127
+    cvol 103
     delay 24
     vibdepth 3
     delay 24
@@ -76,25 +76,25 @@ tsec0_chn1:
     delay 72
     vibdepth 3
     delay 36
-    cvol 127
+    cvol 103
     cdelay 3
-    cvol 124
+    cvol 101
     cdelay 3
-    cvol 118
+    cvol 96
     cdelay 3
-    cvol 114
+    cvol 92
     cdelay 3
-    cvol 108
-    cdelay 3
-    cvol 104
-    cdelay 3
-    cvol 99
-    cdelay 3
-    cvol 94
-    cdelay 3
-    cvol 89
+    cvol 88
     cdelay 3
     cvol 84
+    cdelay 3
+    cvol 80
+    cdelay 3
+    cvol 76
+    cdelay 3
+    cvol 72
+    cdelay 3
+    cvol 68
     cdelay 9
     end
 ; Section total ticks: 192
@@ -106,9 +106,9 @@ tsec0_chn3:
     cvol 127
     notepriority 10
     cpan 96
-    reverb 24
+    reverb 46
     bank 1
-    instr 3
+    instr 8
     delay 156
     cvol 127
     cdelay 3
@@ -137,18 +137,18 @@ tsec0_chn10:
     cvol 95
     notepriority 3
     cpan 0
-    reverb 42
+    reverb 24
     bank 1
-    instr 10
+    instr 12
     delay 192
     end
 ; Section total ticks: 192
 
 tsec0_chn11:
-    cvol 71
+    cvol 88
     notepriority 4
     cpan 127
-    reverb 42
+    reverb 20
     bank 0
     instr 1
     delay 192
@@ -160,10 +160,10 @@ tsec0_chn12:
     startlayer 0, tsec0_chn12_ly0
     startlayer 1, tsec0_chn12_ly1
     startlayer 2, tsec0_chn12_ly2
-    cvol 62
+    cvol 38
     notepriority 6
     cpan 108
-    reverb 42
+    reverb 58
     bank 0
     instr 0
     delay 192
@@ -171,12 +171,12 @@ tsec0_chn12:
 ; Section total ticks: 192
 
 tsec0_chn14:
-    cvol 66
+    cvol 63
     notepriority 2
     cpan 16
-    reverb 42
+    reverb 48
     bank 0
-    instr 3
+    instr 5
     delay 192
     end
 ; Section total ticks: 192
@@ -197,48 +197,48 @@ tsec1_chn1:
     call tsec1_chn1_call6
     vibdepth 3
     delay 39
-    cvol 127
+    cvol 103
     cdelay 3
-    cvol 124
+    cvol 101
     cdelay 3
-    cvol 118
+    cvol 96
     cdelay 3
-    cvol 114
+    cvol 92
     cdelay 3
-    cvol 108
-    cdelay 3
-    cvol 104
-    cdelay 3
-    cvol 99
-    cdelay 3
-    cvol 94
-    cdelay 3
-    cvol 89
+    cvol 88
     cdelay 3
     cvol 84
+    cdelay 3
+    cvol 80
+    cdelay 3
+    cvol 76
+    cdelay 3
+    cvol 72
+    cdelay 3
+    cvol 68
     cdelay 6
     call tsec1_chn1_call6
     vibdepth 3
     delay 36
-    cvol 127
+    cvol 103
     cdelay 3
-    cvol 124
+    cvol 101
     cdelay 3
-    cvol 118
+    cvol 96
     cdelay 3
-    cvol 114
+    cvol 92
     cdelay 3
-    cvol 108
-    cdelay 3
-    cvol 104
-    cdelay 3
-    cvol 99
-    cdelay 3
-    cvol 94
-    cdelay 3
-    cvol 89
+    cvol 88
     cdelay 3
     cvol 84
+    cdelay 3
+    cvol 80
+    cdelay 3
+    cvol 76
+    cdelay 3
+    cvol 72
+    cdelay 3
+    cvol 68
     end
 ; Section total ticks: 3063
 
@@ -709,7 +709,7 @@ tsec1_chn14_ly3:
 
 tsec1_chn1_call6:
     vibdepth 0
-    cvol 75
+    cvol 72
     delay 312
     end
 ; Section total ticks: 312
@@ -717,25 +717,25 @@ tsec1_chn1_call6:
 tsec1_chn1_call7:
     vibdepth 3
     delay 36
-    cvol 75
-    cdelay 3
-    cvol 73
+    cvol 72
     cdelay 3
     cvol 70
     cdelay 3
     cvol 67
     cdelay 3
-    cvol 64
+    cvol 65
     cdelay 3
     cvol 61
     cdelay 3
-    cvol 58
+    cvol 59
     cdelay 3
     cvol 56
     cdelay 3
     cvol 53
     cdelay 3
     cvol 50
+    cdelay 3
+    cvol 48
     cdelay 9
     end
 ; Section total ticks: 72

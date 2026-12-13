@@ -95,7 +95,7 @@ def main():
  # Preserve the three new owl encounters and post-song dialogue across Song of Time.
  persistence=u('>H',b.code,0x121bb0+98*2)[0];pack_into('>H',b.code,0x121bb0+98*2,persistence|0x0ff0)
  assert b.code[0x132cd0+0x20a:0x132cd0+0x20d]==bytes(3)
- b.code[0x132cd0+0x20a:0x132cd0+0x20d]=bytes([2,16,30])
+ b.code[0x132cd0+0x20a:0x132cd0+0x20d]=bytes([2,3,30])
  ids,bank=messages(b);rig=assets/'rig';m=json.loads((rig/'rigged.json').read_text());groups=defaultdict(list)
  for part in sorted(m['parts'],key=lambda p:p['texture']=='Face01.png'):
   tris=part['triangles']

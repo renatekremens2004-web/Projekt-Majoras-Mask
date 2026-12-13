@@ -1,0 +1,56 @@
+[
+  {
+    "font": 3,
+    "program": 8,
+    "sampleAtMiddleC": 8,
+    "first100msRMSdBFS": -12.22,
+    "nativeEnvelopeOffset": 3712,
+    "nativeReleaseIndex": 117,
+    "strongest10msWindowAtMs": 0
+  },
+  {
+    "font": 3,
+    "program": 12,
+    "sampleAtMiddleC": 12,
+    "first100msRMSdBFS": -6.54,
+    "nativeEnvelopeOffset": 3760,
+    "nativeReleaseIndex": 225,
+    "strongest10msWindowAtMs": 80
+  },
+  {
+    "font": 30,
+    "program": 3,
+    "sampleAtMiddleC": 5,
+    "first100msRMSdBFS": -15.6,
+    "nativeEnvelopeOffset": 1680,
+    "nativeReleaseIndex": 117,
+    "strongest10msWindowAtMs": 970
+  },
+  {
+    "font": 30,
+    "program": 1,
+    "sampleAtMiddleC": 2,
+    "first100msRMSdBFS": -7.69,
+    "nativeEnvelopeOffset": 1648,
+    "nativeReleaseIndex": 186,
+    "strongest10msWindowAtMs": 20
+  },
+  {
+    "font": 30,
+    "program": 0,
+    "sampleAtMiddleC": 0,
+    "first100msRMSdBFS": -19.04,
+    "nativeEnvelopeOffset": 1632,
+    "nativeReleaseIndex": 113,
+    "strongest10msWindowAtMs": 580
+  },
+  {
+    "font": 30,
+    "program": 5,
+    "sampleAtMiddleC": 8,
+    "first100msRMSdBFS": -21.64,
+    "nativeEnvelopeOffset": 1712,
+    "nativeReleaseIndex": 186,
+    "strongest10msWindowAtMs": 930
+  }
+]

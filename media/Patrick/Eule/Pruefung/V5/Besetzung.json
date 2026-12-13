@@ -1,0 +1,54 @@
+{
+  "fonts": [
+    3,
+    30
+  ],
+  "channels": {
+    "1": [
+      0,
+      3
+    ],
+    "3": [
+      1,
+      8
+    ],
+    "10": [
+      1,
+      12
+    ],
+    "11": [
+      0,
+      1
+    ],
+    "12": [
+      0,
+      0
+    ],
+    "14": [
+      0,
+      5
+    ]
+  },
+  "volumes": {
+    "1": 103,
+    "3": 127,
+    "10": 95,
+    "11": 112,
+    "12": 38,
+    "14": 72
+  },
+  "reverb": {
+    "1": 44,
+    "3": 46,
+    "10": 24,
+    "11": 20,
+    "12": 58,
+    "14": 48
+  },
+  "sequenceVolume": 115,
+  "tempoAndNotes": "Exact original score, including all original tempo changes.",
+  "originalOwlFontUsed": false,
+  "melody": "Native bank 3 program 8, strong struck attack with inharmonic upper partials.",
+  "sustainedCounterpart": "Native Ikana bank 30 program 3.",
+  "choir": "Channel 12 reduced to 38/127; only background texture."
+}

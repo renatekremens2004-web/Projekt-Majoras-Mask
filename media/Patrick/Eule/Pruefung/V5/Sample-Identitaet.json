@@ -1,0 +1,86 @@
+[
+  {
+    "channel": 1,
+    "originalSample": [
+      1,
+      4351168,
+      4770
+    ],
+    "newSample": [
+      1,
+      4688928,
+      31194
+    ],
+    "differentSample": true
+  },
+  {
+    "channel": 3,
+    "originalSample": [
+      1,
+      4449632,
+      5374
+    ],
+    "newSample": [
+      1,
+      4014816,
+      21384
+    ],
+    "differentSample": true
+  },
+  {
+    "channel": 10,
+    "originalSample": [
+      1,
+      4317472,
+      18090
+    ],
+    "newSample": [
+      1,
+      4455008,
+      12988
+    ],
+    "differentSample": true
+  },
+  {
+    "channel": 11,
+    "originalSample": [
+      1,
+      4317472,
+      18090
+    ],
+    "newSample": [
+      1,
+      4196832,
+      38836
+    ],
+    "differentSample": true
+  },
+  {
+    "channel": 12,
+    "originalSample": [
+      1,
+      4455008,
+      12988
+    ],
+    "newSample": [
+      1,
+      4606320,
+      25120
+    ],
+    "differentSample": true
+  },
+  {
+    "channel": 14,
+    "originalSample": [
+      1,
+      3999280,
+      15526
+    ],
+    "newSample": [
+      1,
+      4753840,
+      23202
+    ],
+    "differentSample": true
+  }
+]
