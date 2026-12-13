@@ -40,7 +40,14 @@ def messages(b):
  # split a question at the final wrapped word.
  ghostPages=json.loads(Path(__file__).with_name('ghost-dialogue-pages.json').read_text())
  assert ' '.join(ghostPages)==TEXTS[9]
- encoded=[wrap(page) for page in ghostPages]
+ def flow(page):
+  rows=[b'']
+  for word in encode(page).split():
+   cand=rows[-1]+(b' ' if rows[-1] else b'')+word
+   if sum(width[c-32] for c in cand)<=218:rows[-1]=cand
+   else:rows.append(word)
+  return b'\x11'.join(rows)
+ encoded=[flow(page) for page in ghostPages]
  assert all(b'\x10' not in page and page.count(b'\x11')<4 for page in encoded)
  add[ids[9]]=(0,raw[0x2937][1][:11]+b'\x10'.join(encoded)+b'\x19\xbf')
  for tid,text in json.loads(Path(__file__).with_name('swamp_dialogue.json').read_text()).items():
