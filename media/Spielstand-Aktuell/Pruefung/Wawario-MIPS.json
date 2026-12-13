@@ -1,0 +1,56 @@
+{
+  "nativeMipsCases": [
+    {
+      "day": 2,
+      "scene": 21,
+      "schedule": 2,
+      "language": 2,
+      "discount": true
+    },
+    {
+      "day": 1,
+      "scene": 21,
+      "schedule": 2,
+      "language": 2,
+      "discount": false
+    },
+    {
+      "day": 3,
+      "scene": 21,
+      "schedule": 2,
+      "language": 2,
+      "discount": false
+    },
+    {
+      "day": 2,
+      "scene": 21,
+      "schedule": 1,
+      "language": 2,
+      "discount": false
+    },
+    {
+      "day": 2,
+      "scene": 39,
+      "schedule": 2,
+      "language": 2,
+      "discount": false
+    },
+    {
+      "day": 2,
+      "scene": 21,
+      "schedule": 2,
+      "language": 0,
+      "discount": false
+    },
+    {
+      "day": 2,
+      "scene": 21,
+      "schedule": 2,
+      "language": 2,
+      "discount": true
+    }
+  ],
+  "alignmentFaults": 0,
+  "scriptOpcodesPreserved": true,
+  "nativeUpdatePreserved": true
+}

@@ -1,0 +1,26 @@
+{
+  "nativeMipsGateCases": [
+    {
+      "encounter": 0,
+      "alreadyMet": false,
+      "spawned": true
+    },
+    {
+      "encounter": 1,
+      "alreadyMet": false,
+      "spawned": false
+    },
+    {
+      "encounter": 0,
+      "alreadyMet": true,
+      "spawned": false
+    },
+    {
+      "encounter": 1,
+      "alreadyMet": true,
+      "spawned": true
+    }
+  ],
+  "completedWellDialogueUnlocksTower": true,
+  "existingFlagsPreserved": true
+}

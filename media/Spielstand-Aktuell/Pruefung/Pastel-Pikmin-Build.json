@@ -1,0 +1,55 @@
+{
+  "triangles": 1601,
+  "textureTiles": 5,
+  "bytes": 142256,
+  "tileSpan": 31,
+  "sharedEdgeTexels": 1,
+  "degenerateTrianglesRemoved": 13,
+  "stitchedSourceEdges": 0,
+  "insertedBoundaryPoints": 0,
+  "heightWorld": 26.25,
+  "bones": 8,
+  "instanceBytes": 1504,
+  "overlayBytes": 162672,
+  "profile": 1792,
+  "info": 1824,
+  "progressFlag": "WEEKEVENTREG_99_40",
+  "dialogue": [
+    "Heyy, äh, weißt du zufällig wo hier der nächste Dungeon ist? Ich bin mir da selbst nicht so sicher.",
+    "Fick mich hart, Alter. Ich kletter doch hier jetzt nicht den ganzen weiten Weg zum Dungeon hoch. Was erwarten die denn bitte von mir? Ich bin doch nicht blöd, ey!"
+  ],
+  "textIds": [
+    12156,
+    12157
+  ],
+  "placements": [
+    {
+      "scene": 75,
+      "sceneSlot": 1409,
+      "room": 0,
+      "roomSlot": 1410,
+      "position": [
+        120,
+        0,
+        120
+      ],
+      "yaw": 0,
+      "dialogueId": 12156
+    },
+    {
+      "scene": 88,
+      "sceneSlot": 1463,
+      "room": 0,
+      "roomSlot": 1464,
+      "position": [
+        -60,
+        -3000,
+        2740
+      ],
+      "yaw": 16384,
+      "dialogueId": 12157
+    }
+  ],
+  "sourceSHA256": "23181ab4022163d582c1674c81bcb9f8f7ebf5ed2575b2f578f812976d21bbb0",
+  "targetSHA256": "804ee505ae3cf8e9cfae32cc0ba48b9c53f1fa07f8c92d975a51f27b6b2e46fa"
+}

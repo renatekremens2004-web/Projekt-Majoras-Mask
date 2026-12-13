@@ -1,0 +1,7 @@
+{
+  "baseSHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "targetSHA256": "1cc29bd2af09663781daecae40e429b08b9af6000e6ffafe74d3134318864232",
+  "bpsSHA256": "f8c632af26310c840da953182d0e7b94be0594f9bc1a8ebee598714503a25a1e",
+  "bytes": 57817090,
+  "exactRoundTrip": true
+}

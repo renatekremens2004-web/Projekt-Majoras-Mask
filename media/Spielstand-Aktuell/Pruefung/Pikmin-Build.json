@@ -1,0 +1,536 @@
+{
+  "sourceSHA256": "5fa04c4b41677b7a454ae5097dd33933c8ebdcf75ca85dbf41b7aec515d934fc",
+  "targetSHA256": "23181ab4022163d582c1674c81bcb9f8f7ebf5ed2575b2f578f812976d21bbb0",
+  "banks": [
+    {
+      "order": [
+        "Red",
+        "Purple",
+        "White",
+        "Mushroom"
+      ],
+      "rawBytes": 118272,
+      "rom": 46706752,
+      "storedBytes": 28944
+    },
+    {
+      "order": [
+        "Rock",
+        "Ice",
+        "Red"
+      ],
+      "rawBytes": 82464,
+      "rom": 26327072,
+      "storedBytes": 20224
+    },
+    {
+      "order": [
+        "Blue",
+        "Yellow",
+        "Red"
+      ],
+      "rawBytes": 92608,
+      "rom": 42704896,
+      "storedBytes": 22640
+    },
+    {
+      "order": [
+        "Pink",
+        "Glow",
+        "Red"
+      ],
+      "rawBytes": 92480,
+      "rom": 46481232,
+      "storedBytes": 22352
+    }
+  ],
+  "overlayFileBytes": 5552,
+  "sharedResidentBuffer": 118272,
+  "maxOverlayResident": 123824,
+  "perInstance": 1488,
+  "profile": 5376,
+  "info": 5408,
+  "symbols": {
+    "": 0,
+    "expanded_actor.c": 0,
+    "init": 0,
+    "destroy": 952,
+    "update": 1152,
+    "draw": 4428
+  },
+  "models": {
+    "Red": {
+      "triangles": 208,
+      "textureTiles": 1,
+      "bytes": 17456,
+      "tileSpan": 31,
+      "sharedEdgeTexels": 1,
+      "degenerateTrianglesRemoved": 18,
+      "stitchedSourceEdges": 0,
+      "insertedBoundaryPoints": 0
+    },
+    "Blue": {
+      "triangles": 200,
+      "textureTiles": 2,
+      "bytes": 19032,
+      "tileSpan": 31,
+      "sharedEdgeTexels": 1,
+      "degenerateTrianglesRemoved": 18,
+      "stitchedSourceEdges": 0,
+      "insertedBoundaryPoints": 0
+    },
+    "Yellow": {
+      "triangles": 204,
+      "textureTiles": 2,
+      "bytes": 19176,
+      "tileSpan": 31,
+      "sharedEdgeTexels": 1,
+      "degenerateTrianglesRemoved": 18,
+      "stitchedSourceEdges": 0,
+      "insertedBoundaryPoints": 0
+    },
+    "Ice": {
+      "triangles": 202,
+      "textureTiles": 1,
+      "bytes": 17104,
+      "tileSpan": 31,
+      "sharedEdgeTexels": 1,
+      "degenerateTrianglesRemoved": 16,
+      "stitchedSourceEdges": 0,
+      "insertedBoundaryPoints": 0
+    },
+    "Glow": {
+      "triangles": 220,
+      "textureTiles": 1,
+      "bytes": 18976,
+      "tileSpan": 31,
+      "sharedEdgeTexels": 1,
+      "degenerateTrianglesRemoved": 16,
+      "stitchedSourceEdges": 0,
+      "insertedBoundaryPoints": 0
+    },
+    "Rock": {
+      "triangles": 128,
+      "textureTiles": 1,
+      "bytes": 10976,
+      "tileSpan": 31,
+      "sharedEdgeTexels": 1,
+      "degenerateTrianglesRemoved": 16,
+      "stitchedSourceEdges": 0,
+      "insertedBoundaryPoints": 0
+    },
+    "Pink": {
+      "triangles": 210,
+      "textureTiles": 2,
+      "bytes": 19112,
+      "tileSpan": 31,
+      "sharedEdgeTexels": 1,
+      "degenerateTrianglesRemoved": 16,
+      "stitchedSourceEdges": 0,
+      "insertedBoundaryPoints": 0
+    },
+    "Mushroom": {
+      "triangles": 210,
+      "textureTiles": 1,
+      "bytes": 17808,
+      "tileSpan": 31,
+      "sharedEdgeTexels": 1,
+      "degenerateTrianglesRemoved": 0,
+      "stitchedSourceEdges": 0,
+      "insertedBoundaryPoints": 0
+    },
+    "White": {
+      "triangles": 202,
+      "textureTiles": 1,
+      "bytes": 16800,
+      "tileSpan": 31,
+      "sharedEdgeTexels": 1,
+      "degenerateTrianglesRemoved": 16,
+      "stitchedSourceEdges": 0,
+      "insertedBoundaryPoints": 0
+    },
+    "Purple": {
+      "triangles": 206,
+      "textureTiles": 1,
+      "bytes": 16976,
+      "tileSpan": 31,
+      "sharedEdgeTexels": 1,
+      "degenerateTrianglesRemoved": 20,
+      "stitchedSourceEdges": 0,
+      "insertedBoundaryPoints": 0
+    }
+  },
+  "placements": [
+    {
+      "scene": 27,
+      "sceneSlot": 1229,
+      "room": 0,
+      "slot": 1230,
+      "position": [
+        0,
+        -1605,
+        -1740
+      ],
+      "enemy": false,
+      "models": [
+        "Red",
+        "Purple",
+        "White"
+      ]
+    },
+    {
+      "scene": 27,
+      "sceneSlot": 1229,
+      "room": 1,
+      "slot": 1231,
+      "position": [
+        30,
+        -1185,
+        -390
+      ],
+      "enemy": false,
+      "models": [
+        "Red",
+        "Purple",
+        "White"
+      ]
+    },
+    {
+      "scene": 27,
+      "sceneSlot": 1229,
+      "room": 3,
+      "slot": 1233,
+      "position": [
+        -1200,
+        -1185,
+        -780
+      ],
+      "enemy": false,
+      "models": [
+        "Red",
+        "Purple",
+        "White"
+      ]
+    },
+    {
+      "scene": 27,
+      "sceneSlot": 1229,
+      "room": 9,
+      "slot": 1239,
+      "position": [
+        -1095,
+        0,
+        -255
+      ],
+      "enemy": false,
+      "models": [
+        "Red",
+        "Purple",
+        "White"
+      ]
+    },
+    {
+      "scene": 27,
+      "sceneSlot": 1229,
+      "room": 5,
+      "slot": 1235,
+      "position": [
+        1305,
+        -1185,
+        585
+      ],
+      "enemy": true,
+      "models": [
+        "Mushroom"
+      ]
+    },
+    {
+      "scene": 27,
+      "sceneSlot": 1229,
+      "room": 7,
+      "slot": 1237,
+      "position": [
+        1488,
+        -1185,
+        847
+      ],
+      "enemy": true,
+      "models": [
+        "Mushroom"
+      ]
+    },
+    {
+      "scene": 33,
+      "sceneSlot": 1262,
+      "room": 0,
+      "slot": 1263,
+      "position": [
+        -60,
+        0,
+        1550
+      ],
+      "enemy": false,
+      "models": [
+        "Rock",
+        "Ice",
+        "Red"
+      ]
+    },
+    {
+      "scene": 33,
+      "sceneSlot": 1262,
+      "room": 2,
+      "slot": 1265,
+      "position": [
+        825,
+        0,
+        -45
+      ],
+      "enemy": false,
+      "models": [
+        "Rock",
+        "Ice",
+        "Red"
+      ]
+    },
+    {
+      "scene": 33,
+      "sceneSlot": 1262,
+      "room": 5,
+      "slot": 1268,
+      "position": [
+        120,
+        0,
+        -990
+      ],
+      "enemy": false,
+      "models": [
+        "Rock",
+        "Ice",
+        "Red"
+      ]
+    },
+    {
+      "scene": 33,
+      "sceneSlot": 1262,
+      "room": 7,
+      "slot": 1270,
+      "position": [
+        -1290,
+        730,
+        585
+      ],
+      "enemy": false,
+      "models": [
+        "Rock",
+        "Ice",
+        "Red"
+      ]
+    },
+    {
+      "scene": 73,
+      "sceneSlot": 1390,
+      "room": 0,
+      "slot": 1391,
+      "position": [
+        570,
+        105,
+        -30
+      ],
+      "enemy": false,
+      "models": [
+        "Blue",
+        "Yellow",
+        "Red"
+      ]
+    },
+    {
+      "scene": 73,
+      "sceneSlot": 1390,
+      "room": 2,
+      "slot": 1393,
+      "position": [
+        1515,
+        -360,
+        2265
+      ],
+      "enemy": false,
+      "models": [
+        "Blue",
+        "Yellow",
+        "Red"
+      ]
+    },
+    {
+      "scene": 73,
+      "sceneSlot": 1390,
+      "room": 8,
+      "slot": 1399,
+      "position": [
+        -645,
+        105,
+        2190
+      ],
+      "enemy": false,
+      "models": [
+        "Blue",
+        "Yellow",
+        "Red"
+      ]
+    },
+    {
+      "scene": 73,
+      "sceneSlot": 1390,
+      "room": 12,
+      "slot": 1403,
+      "position": [
+        -330,
+        360,
+        -1590
+      ],
+      "enemy": false,
+      "models": [
+        "Blue",
+        "Yellow",
+        "Red"
+      ]
+    },
+    {
+      "scene": 22,
+      "sceneSlot": 1196,
+      "room": 1,
+      "slot": 1198,
+      "position": [
+        435,
+        0,
+        -1725
+      ],
+      "enemy": false,
+      "models": [
+        "Pink",
+        "Glow",
+        "Red"
+      ]
+    },
+    {
+      "scene": 22,
+      "sceneSlot": 1196,
+      "room": 2,
+      "slot": 1199,
+      "position": [
+        -1350,
+        0,
+        -870
+      ],
+      "enemy": false,
+      "models": [
+        "Pink",
+        "Glow",
+        "Red"
+      ]
+    },
+    {
+      "scene": 22,
+      "sceneSlot": 1196,
+      "room": 7,
+      "slot": 1204,
+      "position": [
+        1200,
+        -20,
+        -1770
+      ],
+      "enemy": false,
+      "models": [
+        "Pink",
+        "Glow",
+        "Red"
+      ]
+    },
+    {
+      "scene": 22,
+      "sceneSlot": 1196,
+      "room": 9,
+      "slot": 1206,
+      "position": [
+        915,
+        -20,
+        -4065
+      ],
+      "enemy": false,
+      "models": [
+        "Pink",
+        "Glow",
+        "Red"
+      ]
+    },
+    {
+      "scene": 24,
+      "sceneSlot": 1211,
+      "room": 0,
+      "slot": 1212,
+      "position": [
+        -30,
+        -210,
+        885
+      ],
+      "enemy": false,
+      "models": [
+        "Pink",
+        "Glow",
+        "Red"
+      ]
+    },
+    {
+      "scene": 24,
+      "sceneSlot": 1211,
+      "room": 1,
+      "slot": 1213,
+      "position": [
+        -30,
+        60,
+        -1650
+      ],
+      "enemy": false,
+      "models": [
+        "Pink",
+        "Glow",
+        "Red"
+      ]
+    },
+    {
+      "scene": 24,
+      "sceneSlot": 1211,
+      "room": 8,
+      "slot": 1220,
+      "position": [
+        0,
+        -60,
+        -2550
+      ],
+      "enemy": false,
+      "models": [
+        "Pink",
+        "Glow",
+        "Red"
+      ]
+    },
+    {
+      "scene": 24,
+      "sceneSlot": 1211,
+      "room": 11,
+      "slot": 1223,
+      "position": [
+        2760,
+        -300,
+        -1620
+      ],
+      "enemy": false,
+      "models": [
+        "Pink",
+        "Glow",
+        "Red"
+      ]
+    }
+  ],
+  "count": 62
+}

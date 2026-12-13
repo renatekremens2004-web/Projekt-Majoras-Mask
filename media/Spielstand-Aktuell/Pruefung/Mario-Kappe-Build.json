@@ -1,0 +1,20 @@
+{
+  "triangles": 80,
+  "textureTiles": 1,
+  "bytes": 3728,
+  "tileSpan": 31,
+  "sharedEdgeTexels": 1,
+  "degenerateTrianglesRemoved": 0,
+  "stitchedSourceEdges": 0,
+  "insertedBoundaryPoints": 0,
+  "sourceSHA256": "0a9bf1a600885b3a4cbdb57d8e76f33bcbf6757431b999785cb22d924d55d77f",
+  "targetSHA256": "20524571ab52549a80396894d66ecd9fd255bf5c996c1a08bab38c2bb3e2e3bc",
+  "object": 19,
+  "dma": 1061,
+  "headLimb": 32424,
+  "headWrapper": 38224,
+  "originalHeadDisplay": 20856,
+  "capDisplay": 38208,
+  "addedBytes": 3752,
+  "headAnimationRetained": true
+}
