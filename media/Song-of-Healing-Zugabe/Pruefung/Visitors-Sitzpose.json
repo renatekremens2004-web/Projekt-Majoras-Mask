@@ -1,0 +1,38 @@
+{
+  "sourceSHA256": "5ea716b92bbeae358c393338656f5b94bf9b0fd9f18bcbd5e5ffc3221374ead0",
+  "targetSHA256": "bfb39f90df0ee7890cfc94f0dc4b937900dac00928b8e6b275fe3ade741f3912",
+  "slot": 127,
+  "poseOffsetInOverlay": 125408,
+  "poseBytes": 20480,
+  "frameCount": 20,
+  "bones": 16,
+  "nativeMeshTexturesAndRuntimePreserved": true,
+  "nativeHorseAndQuestDataPreserved": true,
+  "saddleOffsetSourceZ": 15.5,
+  "legPose": "spread thighs and bent knees, shins outside the barrel",
+  "armPose": "elbows bent toward reins",
+  "changedDmaEntries": [
+    0,
+    2,
+    127
+  ],
+  "allOtherDmaEntriesPreserved": true,
+  "corePreserved": true,
+  "native": {
+    "encounter": 1,
+    "textFrames": 1582,
+    "progressFlag": 1,
+    "minFree": 1024992,
+    "failedFrames": 0
+  },
+  "nativeVoices": {
+    "voiceEvents": 4,
+    "wrongPitchEvents": 0,
+    "expectedPitch": 0.6
+  },
+  "sideInspection": "paused native side view, camera only in fixture; player first-person draw and cart hidden in inspection",
+  "playerViewMP4": "/tmp/visitor-riders/Visitors-Sitzpose-720p.mp4",
+  "playerViewVideoSHA256": "402d03bfbe40d5bc31e6391295937345600080443a90fd4e24f8966b0a27a854",
+  "playerViewPhoto": "/tmp/visitor-riders/Visitors-Sitzpose-Spielkamera.png",
+  "sideInspectionPhoto": "/tmp/visitor-riders/Visitors-Sitzpose-Seite.png"
+}

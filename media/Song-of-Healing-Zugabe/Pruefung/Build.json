@@ -1,0 +1,41 @@
+{
+  "actor": 437,
+  "slot": 418,
+  "vram": 2158712160,
+  "profile": 6768,
+  "wrappers": 9024,
+  "helper": 9248,
+  "info": 9184,
+  "state": 77696,
+  "stateBytes": 33024,
+  "scoreEvents": 1368,
+  "scoreBytes": 10944,
+  "uiBytes": 30112,
+  "uiOffset": 39120,
+  "scoreWorkPerBuffer": 16384,
+  "sequenceId": 99,
+  "sequenceDMA": 418,
+  "sequencePhysical": 87068656,
+  "sequenceOverlayOffset": 69232,
+  "sequenceBytes": 8464,
+  "durationMs": 64286,
+  "font": 19,
+  "program": 6,
+  "symbols": {
+    "": 0,
+    "runtime.c": 0,
+    "encore_init": 0,
+    "encore_destroy": 296,
+    "encore_update": 884,
+    "encore_draw": 4060
+  },
+  "overlayBytes": 111680,
+  "originalCallbacks": [
+    2158716812,
+    2158717368,
+    2158717432,
+    2158718136
+  ],
+  "sourceSHA256": "bfb39f90df0ee7890cfc94f0dc4b937900dac00928b8e6b275fe3ade741f3912",
+  "targetSHA256": "1cc6beb6fd292706eae00645a5883ec3c287ec4d88fd0b9f503686c826669881"
+}

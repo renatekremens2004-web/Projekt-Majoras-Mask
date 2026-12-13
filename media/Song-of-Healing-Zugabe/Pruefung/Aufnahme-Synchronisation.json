@@ -1,0 +1,92 @@
+{
+  "clockSource": "actual native sequence player delay in encore.csv, not phase2",
+  "nativePlayerFirstTickVideoSecondsFit": 27.155452366627014,
+  "nativePlayerVideoSecondsPerScoreSecond": 0.9984219087249274,
+  "nativePlayerVideoFitResidualMaxMs": 5.5562429696252025,
+  "pcmFirstAttackSecondsFit": 27.326984126984126,
+  "pcmSecondsPerScoreSecond": 1.00075,
+  "localPcmOffsetsAroundGlobalFit": [
+    {
+      "scoreCenterSeconds": 3.0,
+      "additionalOffsetSeconds": -0.012471655328798185,
+      "onsetCorrelation": 0.8010236687878369
+    },
+    {
+      "scoreCenterSeconds": 7.0,
+      "additionalOffsetSeconds": -0.004988662131519274,
+      "onsetCorrelation": 0.874604361089879
+    },
+    {
+      "scoreCenterSeconds": 11.0,
+      "additionalOffsetSeconds": -0.002494331065759637,
+      "onsetCorrelation": 0.8552229951637785
+    },
+    {
+      "scoreCenterSeconds": 15.0,
+      "additionalOffsetSeconds": 0.002494331065759637,
+      "onsetCorrelation": 0.8097762279668037
+    },
+    {
+      "scoreCenterSeconds": 19.0,
+      "additionalOffsetSeconds": 0.0,
+      "onsetCorrelation": 0.8361722717788472
+    },
+    {
+      "scoreCenterSeconds": 23.0,
+      "additionalOffsetSeconds": -0.002494331065759637,
+      "onsetCorrelation": 0.8548915266298249
+    },
+    {
+      "scoreCenterSeconds": 27.0,
+      "additionalOffsetSeconds": 0.0,
+      "onsetCorrelation": 0.9070782530325543
+    },
+    {
+      "scoreCenterSeconds": 31.0,
+      "additionalOffsetSeconds": -0.002494331065759637,
+      "onsetCorrelation": 0.9092362255144029
+    },
+    {
+      "scoreCenterSeconds": 35.0,
+      "additionalOffsetSeconds": 0.0,
+      "onsetCorrelation": 0.9126097897450566
+    },
+    {
+      "scoreCenterSeconds": 39.0,
+      "additionalOffsetSeconds": -0.002494331065759637,
+      "onsetCorrelation": 0.9147454727796196
+    },
+    {
+      "scoreCenterSeconds": 43.0,
+      "additionalOffsetSeconds": -0.002494331065759637,
+      "onsetCorrelation": 0.8954984427680629
+    },
+    {
+      "scoreCenterSeconds": 47.0,
+      "additionalOffsetSeconds": -0.002494331065759637,
+      "onsetCorrelation": 0.9133639161405696
+    },
+    {
+      "scoreCenterSeconds": 51.0,
+      "additionalOffsetSeconds": -0.002494331065759637,
+      "onsetCorrelation": 0.8909801888402976
+    },
+    {
+      "scoreCenterSeconds": 55.0,
+      "additionalOffsetSeconds": 0.0,
+      "onsetCorrelation": 0.8794991015121038
+    },
+    {
+      "scoreCenterSeconds": 59.0,
+      "additionalOffsetSeconds": -0.002494331065759637,
+      "onsetCorrelation": 0.9026051358001131
+    }
+  ],
+  "maxLocalAdditionalOffsetMs": 12.471655328798185,
+  "rawPcmMinusNativeClockAtStartMs": 171.53176035711226,
+  "rawPcmMinusNativeClockAtEndMs": 321.19477023232434,
+  "pcmSecondsPerVideoSecond": 1.0023317710225788,
+  "effectivePcmSampleRateForVideo": 44202.831102095726,
+  "constantResidualAfterRateCorrectionMs": 107.95972606275583,
+  "interpretation": "Offset is mostly an output/capture A/V timing offset plus a small nearly linear sample-count vs video-clock drift; pitches and musical event timing agree. This alone does not establish real-hardware latency or justify changing runtime note timing. Leave score driven by actual native player delay."
+}

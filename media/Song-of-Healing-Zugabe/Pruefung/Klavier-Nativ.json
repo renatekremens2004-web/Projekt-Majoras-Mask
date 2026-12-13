@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "expectedAttacks": 1368,
+  "nativeParsedAttacks": 1368,
+  "nativeAllocatedAttacks": 1368,
+  "nativePitchDurationAndStartTickMultisetExact": true,
+  "allocatedPitchDurationAndStartTickMultisetExact": true,
+  "everyParsedNOTEHasAllocatedVoice": true,
+  "uniqueParsedInstructionAddresses": true,
+  "uniqueAllocatedInstructionAddresses": true,
+  "decodedVsNativePitchMismatchRows": 0,
+  "parentMismatchAllocatedRows": 0,
+  "synthesisEnabledAllocatedRows": 1368,
+  "missingOrUnobservedAttacks": [],
+  "extraParsedAttacks": [],
+  "missingAllocatedAttacks": [],
+  "sourceNotesJSON": "../Quellen/notes.json",
+  "nativeTraceCSV": "Klavier-Nativ-Noten.csv",
+  "scope": "Read-only native NOTE interpretation and allocated, enabled synthesis voices. Each channel, pitch, original duration and recovered start tick is compared exactly, without timing tolerance. Stereo audibility is assessed separately."
+}

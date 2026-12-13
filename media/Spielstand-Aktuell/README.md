@@ -2,6 +2,12 @@
 
 `Projekt-Aktuell-PAL11.bps` wird auf die unveränderte europäische Majora’s-Mask-ROM, Revision 1, angewendet. Ausgangs-SHA256: `f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297`. Die ROM selbst ist nicht enthalten. Die früheren Änderungen bleiben im kumulativen Patch erhalten.
 
+## Klavierzugabe und Reiterpose
+
+Die Song-of-Healing-Lehrszene enthält jetzt eine gut einminütige Klavierzugabe: Nach dem Schwenk zu Link geht die Kamera zum Verkäufer zurück. Zwei Notensysteme zeigen die tatsächlichen Klavierereignisse mit originalen A-/C-Grafiken, Halbtonhinweisen, Hilfslinien und gleichzeitig gespielten Akkorden. Anschließend läuft die originale Liedvergabe und Rückverwandlung weiter. Die Kutschen-Visitors haben gebeugte Knie und sitzen auf den Tieren.
+
+Die neue vollständige Spielaufnahme, Quellen und Prüfungen liegen unter [Song-of-Healing-Zugabe](../Song-of-Healing-Zugabe/). Die ältere Übersicht darunter zeigt den Stand vor dieser Zugabe.
+
 ## Milchbar und Sumpf-Spinnenhaus
 
 Am zweiten Abend übernimmt Wawario den Barkeeper. Milch kostet dann 10, Chateau Romani 100 Rubine. Die vier Begrüßungsseiten sind getrennt. An den anderen Tagen bleiben der bisherige Barkeeper und die normalen Preise erhalten. Wawarios Originalmodell verwendet seine eigenen Gelenke; Materialwechsel, Zähne, Haarflächen und die Matrix-Übersetzungen wurden korrigiert.

@@ -1,0 +1,336 @@
+{
+  "nativeSource": "native capture.raw (lokale vollst\u00e4ndige Aufnahme)",
+  "auditionSource": "Song-of-Healing-Klavier-Eskalation.wav",
+  "nativePerformanceStartSeconds": 27.326984126984126,
+  "nativeSecondsPerScoreSecond": 1.00075,
+  "onsetCorrelation": 0.8569623919761226,
+  "semitoneShiftRank": [
+    {
+      "nativeMinusAuditionSemitones": 0,
+      "meanCosine": 0.9135984614110435,
+      "medianCosine": 0.9212679216775792
+    },
+    {
+      "nativeMinusAuditionSemitones": -12,
+      "meanCosine": 0.8072588075656619,
+      "medianCosine": 0.8114106715221707
+    },
+    {
+      "nativeMinusAuditionSemitones": 12,
+      "meanCosine": 0.8008478095258605,
+      "medianCosine": 0.8051937914323726
+    },
+    {
+      "nativeMinusAuditionSemitones": 1,
+      "meanCosine": 0.7897721962818437,
+      "medianCosine": 0.7977203002185815
+    },
+    {
+      "nativeMinusAuditionSemitones": -1,
+      "meanCosine": 0.7864750827409951,
+      "medianCosine": 0.7965219247646855
+    },
+    {
+      "nativeMinusAuditionSemitones": 7,
+      "meanCosine": 0.7718611558947625,
+      "medianCosine": 0.7726407016229676
+    },
+    {
+      "nativeMinusAuditionSemitones": 5,
+      "meanCosine": 0.7693045944746044,
+      "medianCosine": 0.7704085689815876
+    },
+    {
+      "nativeMinusAuditionSemitones": 4,
+      "meanCosine": 0.7691905487001458,
+      "medianCosine": 0.7729553338966862
+    },
+    {
+      "nativeMinusAuditionSemitones": 3,
+      "meanCosine": 0.7675769689431122,
+      "medianCosine": 0.7717852630906857
+    },
+    {
+      "nativeMinusAuditionSemitones": -7,
+      "meanCosine": 0.7656132320278319,
+      "medianCosine": 0.7648592065408646
+    },
+    {
+      "nativeMinusAuditionSemitones": -4,
+      "meanCosine": 0.7626701971769507,
+      "medianCosine": 0.7657354572418738
+    },
+    {
+      "nativeMinusAuditionSemitones": 2,
+      "meanCosine": 0.7610749808581859,
+      "medianCosine": 0.7639377227225159
+    },
+    {
+      "nativeMinusAuditionSemitones": -3,
+      "meanCosine": 0.7596962666018516,
+      "medianCosine": 0.7611137125581351
+    },
+    {
+      "nativeMinusAuditionSemitones": -5,
+      "meanCosine": 0.7596854872384883,
+      "medianCosine": 0.7604575647514092
+    },
+    {
+      "nativeMinusAuditionSemitones": 8,
+      "meanCosine": 0.7569965974767668,
+      "medianCosine": 0.7622128690528792
+    },
+    {
+      "nativeMinusAuditionSemitones": -2,
+      "meanCosine": 0.7564479437724417,
+      "medianCosine": 0.7593356200835124
+    },
+    {
+      "nativeMinusAuditionSemitones": 6,
+      "meanCosine": 0.7470905243292794,
+      "medianCosine": 0.7525324524177317
+    },
+    {
+      "nativeMinusAuditionSemitones": -8,
+      "meanCosine": 0.7455186347131569,
+      "medianCosine": 0.7503501572003246
+    },
+    {
+      "nativeMinusAuditionSemitones": 11,
+      "meanCosine": 0.7451002788584212,
+      "medianCosine": 0.7518857737922751
+    },
+    {
+      "nativeMinusAuditionSemitones": 9,
+      "meanCosine": 0.744201459162847,
+      "medianCosine": 0.7464480192412999
+    },
+    {
+      "nativeMinusAuditionSemitones": 10,
+      "meanCosine": 0.7371296910370633,
+      "medianCosine": 0.7414235385281176
+    },
+    {
+      "nativeMinusAuditionSemitones": -9,
+      "meanCosine": 0.7361603735753346,
+      "medianCosine": 0.7380238202738217
+    },
+    {
+      "nativeMinusAuditionSemitones": 13,
+      "meanCosine": 0.7358708556724755,
+      "medianCosine": 0.7409467212072309
+    },
+    {
+      "nativeMinusAuditionSemitones": 24,
+      "meanCosine": 0.7349584426519121,
+      "medianCosine": 0.7372809275178597
+    },
+    {
+      "nativeMinusAuditionSemitones": -11,
+      "meanCosine": 0.7330412670485313,
+      "medianCosine": 0.7341764199869834
+    },
+    {
+      "nativeMinusAuditionSemitones": -6,
+      "meanCosine": 0.7320695412697203,
+      "medianCosine": 0.7351354845661098
+    },
+    {
+      "nativeMinusAuditionSemitones": 19,
+      "meanCosine": 0.730842183482104,
+      "medianCosine": 0.7341721402995646
+    },
+    {
+      "nativeMinusAuditionSemitones": -24,
+      "meanCosine": 0.7261781309122817,
+      "medianCosine": 0.7291482217799259
+    },
+    {
+      "nativeMinusAuditionSemitones": 16,
+      "meanCosine": 0.7260462365671824,
+      "medianCosine": 0.7297476784737422
+    },
+    {
+      "nativeMinusAuditionSemitones": 15,
+      "meanCosine": 0.7255619421024181,
+      "medianCosine": 0.7291267594161011
+    },
+    {
+      "nativeMinusAuditionSemitones": -10,
+      "meanCosine": 0.7233288593672837,
+      "medianCosine": 0.7234209459285288
+    },
+    {
+      "nativeMinusAuditionSemitones": 17,
+      "meanCosine": 0.719958656857398,
+      "medianCosine": 0.7207937445487294
+    },
+    {
+      "nativeMinusAuditionSemitones": -19,
+      "meanCosine": 0.7194357005440505,
+      "medianCosine": 0.7211512132051927
+    },
+    {
+      "nativeMinusAuditionSemitones": 14,
+      "meanCosine": 0.7178804060577253,
+      "medianCosine": 0.7199669424916506
+    },
+    {
+      "nativeMinusAuditionSemitones": -13,
+      "meanCosine": 0.716998675137601,
+      "medianCosine": 0.7210976514607361
+    },
+    {
+      "nativeMinusAuditionSemitones": -16,
+      "meanCosine": 0.7121876010948572,
+      "medianCosine": 0.7115616991151072
+    },
+    {
+      "nativeMinusAuditionSemitones": 20,
+      "meanCosine": 0.7106397108587954,
+      "medianCosine": 0.7160591927248061
+    },
+    {
+      "nativeMinusAuditionSemitones": 18,
+      "meanCosine": 0.7091340750749705,
+      "medianCosine": 0.7141652149596487
+    },
+    {
+      "nativeMinusAuditionSemitones": -15,
+      "meanCosine": 0.7058828941858643,
+      "medianCosine": 0.7072901415591194
+    },
+    {
+      "nativeMinusAuditionSemitones": 23,
+      "meanCosine": 0.7055885172932758,
+      "medianCosine": 0.7083624152592698
+    },
+    {
+      "nativeMinusAuditionSemitones": 22,
+      "meanCosine": 0.7041497102338623,
+      "medianCosine": 0.7101633935624871
+    },
+    {
+      "nativeMinusAuditionSemitones": 21,
+      "meanCosine": 0.7011768269729713,
+      "medianCosine": 0.7071861688016433
+    },
+    {
+      "nativeMinusAuditionSemitones": -17,
+      "meanCosine": 0.6999500736613836,
+      "medianCosine": 0.6983629061992973
+    },
+    {
+      "nativeMinusAuditionSemitones": -14,
+      "meanCosine": 0.6970625336387227,
+      "medianCosine": 0.6978084723591584
+    },
+    {
+      "nativeMinusAuditionSemitones": -20,
+      "meanCosine": 0.6869598117033844,
+      "medianCosine": 0.6881342773138264
+    },
+    {
+      "nativeMinusAuditionSemitones": -23,
+      "meanCosine": 0.6830377161935289,
+      "medianCosine": 0.6829052219952765
+    },
+    {
+      "nativeMinusAuditionSemitones": -18,
+      "meanCosine": 0.6813071103967232,
+      "medianCosine": 0.6812464164496854
+    },
+    {
+      "nativeMinusAuditionSemitones": -21,
+      "meanCosine": 0.6782728607120638,
+      "medianCosine": 0.6786087475113455
+    },
+    {
+      "nativeMinusAuditionSemitones": -22,
+      "meanCosine": 0.678121668292681,
+      "medianCosine": 0.6786464259415391
+    }
+  ],
+  "firstMelodyFundamentalPeaks": [
+    {
+      "beat": 0,
+      "midi": 71,
+      "expectedHz": 493.8833012561241,
+      "nativePeakHz": 493.60655015057745,
+      "cents": -0.9703815161255326,
+      "amplitude": 76.72524931693518
+    },
+    {
+      "beat": 1,
+      "midi": 69,
+      "expectedHz": 440.0,
+      "nativePeakHz": 439.29260117136334,
+      "cents": -2.785587416501158,
+      "amplitude": 166.7760616288786
+    },
+    {
+      "beat": 2,
+      "midi": 65,
+      "expectedHz": 349.2282314330039,
+      "nativePeakHz": 348.3283159003322,
+      "cents": -4.466921805077155,
+      "amplitude": 111.91653529274099
+    },
+    {
+      "beat": 3,
+      "midi": 71,
+      "expectedHz": 493.8833012561241,
+      "nativePeakHz": 493.45168533424794,
+      "cents": -1.5136265559694118,
+      "amplitude": 131.51660997673986
+    },
+    {
+      "beat": 4,
+      "midi": 69,
+      "expectedHz": 440.0,
+      "nativePeakHz": 439.8252413213347,
+      "cents": -0.6877460764815291,
+      "amplitude": 180.66023727698942
+    },
+    {
+      "beat": 5,
+      "midi": 65,
+      "expectedHz": 349.2282314330039,
+      "nativePeakHz": 348.4004800129798,
+      "cents": -4.108294545472568,
+      "amplitude": 118.00380741704117
+    },
+    {
+      "beat": 6,
+      "midi": 71,
+      "expectedHz": 493.8833012561241,
+      "nativePeakHz": 493.6845110058065,
+      "cents": -0.696969768247921,
+      "amplitude": 191.3321622327324
+    },
+    {
+      "beat": 7,
+      "midi": 69,
+      "expectedHz": 440.0,
+      "nativePeakHz": 439.6301918007832,
+      "cents": -1.455667597122337,
+      "amplitude": 249.23847861827954
+    },
+    {
+      "beat": 8,
+      "midi": 64,
+      "expectedHz": 329.6275569128699,
+      "nativePeakHz": 328.5585345316911,
+      "cents": -5.623727383432928,
+      "amplitude": 159.7685623148549
+    }
+  ],
+  "nativeRMSdB": -20.171262741088867,
+  "nativePeakdB": -1.5617574453353882,
+  "clipSamples": 0,
+  "hundredMsBlocksBelowMinus55dB": 0,
+  "hundredMsBlocks": 643,
+  "limits": "Spectral comparison verifies pitch alignment and continuous multi-part output, not proof of each of1368 attacks audiblyisolated in the stereo mix. Native event/layer logging is needed for an exact all-attacks claim.",
+  "analysisSignal": "Mean of native stereo channels; level results differ slightly from per-channel stereo peaks. Fundamental/pitch timing estimates are analysis fits with roughly10\u201320ms alignment resolution.",
+  "actualNativeLayerAudit": "build3-native/piano-layer-audit.json verifies1368of1368 played pitch/duration/onset events and allocated enabled synthesis voices."
+}

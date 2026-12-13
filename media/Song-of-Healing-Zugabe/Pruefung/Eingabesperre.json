@@ -1,0 +1,17 @@
+{
+  "test": "same-ROM non-recording five-second input stress during encore",
+  "romSHA256": "1cc6beb6fd292706eae00645a5883ec3c287ec4d88fd0b9f503686c826669881",
+  "hostInputFrames": 250,
+  "nativeInputFramesStripped": 83,
+  "nativePhaseStayedEncore": true,
+  "anyQuestGrant": false,
+  "messageModes": [
+    0
+  ],
+  "finalCutsceneFrame": 308,
+  "scoreErrors": 0,
+  "allocationFailureFrames": 0,
+  "recordedFrames": 0,
+  "sequenceDelayShortened": false,
+  "passed": true
+}

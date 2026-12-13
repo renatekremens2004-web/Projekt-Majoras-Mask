@@ -1,6 +1,8 @@
 {
-  "bytes": 58114431,
-  "targetSHA256": "5ea716b92bbeae358c393338656f5b94bf9b0fd9f18bcbd5e5ffc3221374ead0",
-  "patchSHA256": "6b26d7d5ffda5f32cedba9c0e4f1303dd058aeeeaf84b25d44147f43804fb6a4",
+  "bytes": 58208666,
+  "cleanSHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "previousTargetSHA256": "5ea716b92bbeae358c393338656f5b94bf9b0fd9f18bcbd5e5ffc3221374ead0",
+  "targetSHA256": "1cc6beb6fd292706eae00645a5883ec3c287ec4d88fd0b9f503686c826669881",
+  "patchSHA256": "328574961cf8bd343d58e3bac7523179c22242021a2f767b35f8c77e25d5e70e",
   "cleanROMRoundTripExact": true
 }

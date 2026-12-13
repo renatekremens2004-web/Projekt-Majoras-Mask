@@ -1,0 +1,17 @@
+{
+  "changedDMA": [
+    0,
+    2,
+    49,
+    127,
+    418
+  ],
+  "unchangedDMAEntries": 1583,
+  "dmaTableNotExpanded": true,
+  "existingCoreExceptEnOsnEntryUnchanged": true,
+  "originalEnOsnExceptCallbacksUnchanged": true,
+  "allOriginalMusicAndBanksUnchanged": true,
+  "allDialogueAndScenesUnchanged": true,
+  "sameROMBytes": true,
+  "targetSHA256": "1cc6beb6fd292706eae00645a5883ec3c287ec4d88fd0b9f503686c826669881"
+}

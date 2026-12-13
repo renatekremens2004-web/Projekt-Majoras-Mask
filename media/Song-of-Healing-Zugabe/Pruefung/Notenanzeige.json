@@ -1,0 +1,20 @@
+{
+  "events": 1368,
+  "scoreDurationMs": 64286,
+  "boundaryAndFrameSamples": 10872,
+  "peakCommands": 963,
+  "peakAtMs": 56054,
+  "peakDisplayListBytes": 7704,
+  "all1368ActiveHeadBoxesFullyInsideNativeViewport": true,
+  "allOriginalMidiPitchesReconstructedExactlyFromNativeFingeringAndOctave": true,
+  "allVisibleEventsRenderedExactlyOnce": true,
+  "nativeImageBytes": 29696,
+  "uiBytes": 30112,
+  "bassClefFont": "Noto Music U+1D122",
+  "workCapacityGuardsPassed": true,
+  "overlayCommandsPerFrame": 1,
+  "windowMs": 1600,
+  "sameChordHeadPairsTested": 1765,
+  "sameChordHeadOverlapPixels": 0.0,
+  "maxChordColumns": 3
+}

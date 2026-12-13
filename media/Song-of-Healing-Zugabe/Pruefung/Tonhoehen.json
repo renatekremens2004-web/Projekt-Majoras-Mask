@@ -1,0 +1,390 @@
+{
+  "schema": "mm-piano-notation-proof-v1",
+  "fingeringFunctionSHA256": "b7a0ffc67f1f2fc0e587cb24e0c4923be27d3ff56fa7c20cc03fbb2d9c12f28b",
+  "all128MidiFingeringRoundTripsPassed": true,
+  "allGeneratedEventsRetained": true,
+  "notesSHA256": "1036143fa817145174949f7a10b863db1702b589a700cc4eb88f505849574acd",
+  "scoreBinarySHA256": "a1898817ab419a78beaea48aacda03706ce6ae2cabd16abd63a78d10989d8153",
+  "eventCount": 1368,
+  "midiPitchRange": [
+    36,
+    96
+  ],
+  "uniquePitches": 46,
+  "maxSimultaneouslyHeldNotes": 9,
+  "displayTimeUnit": "millisecond",
+  "displayTimeRoundingMaximumMs": 0.5,
+  "sequenceTicksPerQuarter": 48,
+  "tempoBpm": 112,
+  "pitchMappings": [
+    {
+      "midi": 36,
+      "nativeMidi": 60,
+      "glyph": "A",
+      "modifier": "stick-down-2",
+      "octaveDisplacement": -2,
+      "attacks": 12
+    },
+    {
+      "midi": 38,
+      "nativeMidi": 62,
+      "glyph": "A",
+      "modifier": null,
+      "octaveDisplacement": -2,
+      "attacks": 12
+    },
+    {
+      "midi": 40,
+      "nativeMidi": 64,
+      "glyph": "C-down",
+      "modifier": "Z",
+      "octaveDisplacement": -2,
+      "attacks": 18
+    },
+    {
+      "midi": 41,
+      "nativeMidi": 65,
+      "glyph": "C-down",
+      "modifier": null,
+      "octaveDisplacement": -2,
+      "attacks": 44
+    },
+    {
+      "midi": 43,
+      "nativeMidi": 67,
+      "glyph": "C-right",
+      "modifier": "stick-down-2",
+      "octaveDisplacement": -2,
+      "attacks": 19
+    },
+    {
+      "midi": 44,
+      "nativeMidi": 68,
+      "glyph": "C-right",
+      "modifier": "Z",
+      "octaveDisplacement": -2,
+      "attacks": 2
+    },
+    {
+      "midi": 45,
+      "nativeMidi": 69,
+      "glyph": "C-right",
+      "modifier": null,
+      "octaveDisplacement": -2,
+      "attacks": 45
+    },
+    {
+      "midi": 46,
+      "nativeMidi": 70,
+      "glyph": "C-left",
+      "modifier": "Z",
+      "octaveDisplacement": -2,
+      "attacks": 25
+    },
+    {
+      "midi": 47,
+      "nativeMidi": 71,
+      "glyph": "C-left",
+      "modifier": null,
+      "octaveDisplacement": -2,
+      "attacks": 19
+    },
+    {
+      "midi": 48,
+      "nativeMidi": 60,
+      "glyph": "A",
+      "modifier": "stick-down-2",
+      "octaveDisplacement": -1,
+      "attacks": 58
+    },
+    {
+      "midi": 50,
+      "nativeMidi": 62,
+      "glyph": "A",
+      "modifier": null,
+      "octaveDisplacement": -1,
+      "attacks": 45
+    },
+    {
+      "midi": 52,
+      "nativeMidi": 64,
+      "glyph": "C-down",
+      "modifier": "Z",
+      "octaveDisplacement": -1,
+      "attacks": 54
+    },
+    {
+      "midi": 53,
+      "nativeMidi": 65,
+      "glyph": "C-down",
+      "modifier": null,
+      "octaveDisplacement": -1,
+      "attacks": 77
+    },
+    {
+      "midi": 55,
+      "nativeMidi": 67,
+      "glyph": "C-right",
+      "modifier": "stick-down-2",
+      "octaveDisplacement": -1,
+      "attacks": 25
+    },
+    {
+      "midi": 56,
+      "nativeMidi": 68,
+      "glyph": "C-right",
+      "modifier": "Z",
+      "octaveDisplacement": -1,
+      "attacks": 2
+    },
+    {
+      "midi": 57,
+      "nativeMidi": 69,
+      "glyph": "C-right",
+      "modifier": null,
+      "octaveDisplacement": -1,
+      "attacks": 64
+    },
+    {
+      "midi": 58,
+      "nativeMidi": 70,
+      "glyph": "C-left",
+      "modifier": "Z",
+      "octaveDisplacement": -1,
+      "attacks": 28
+    },
+    {
+      "midi": 59,
+      "nativeMidi": 71,
+      "glyph": "C-left",
+      "modifier": null,
+      "octaveDisplacement": -1,
+      "attacks": 13
+    },
+    {
+      "midi": 60,
+      "nativeMidi": 60,
+      "glyph": "A",
+      "modifier": "stick-down-2",
+      "octaveDisplacement": 0,
+      "attacks": 28
+    },
+    {
+      "midi": 62,
+      "nativeMidi": 62,
+      "glyph": "A",
+      "modifier": null,
+      "octaveDisplacement": 0,
+      "attacks": 19
+    },
+    {
+      "midi": 64,
+      "nativeMidi": 64,
+      "glyph": "C-down",
+      "modifier": "Z",
+      "octaveDisplacement": 0,
+      "attacks": 26
+    },
+    {
+      "midi": 65,
+      "nativeMidi": 65,
+      "glyph": "C-down",
+      "modifier": null,
+      "octaveDisplacement": 0,
+      "attacks": 34
+    },
+    {
+      "midi": 67,
+      "nativeMidi": 67,
+      "glyph": "C-right",
+      "modifier": "stick-down-2",
+      "octaveDisplacement": 0,
+      "attacks": 10
+    },
+    {
+      "midi": 68,
+      "nativeMidi": 68,
+      "glyph": "C-right",
+      "modifier": "Z",
+      "octaveDisplacement": 0,
+      "attacks": 1
+    },
+    {
+      "midi": 69,
+      "nativeMidi": 69,
+      "glyph": "C-right",
+      "modifier": null,
+      "octaveDisplacement": 0,
+      "attacks": 26
+    },
+    {
+      "midi": 70,
+      "nativeMidi": 70,
+      "glyph": "C-left",
+      "modifier": "Z",
+      "octaveDisplacement": 0,
+      "attacks": 4
+    },
+    {
+      "midi": 71,
+      "nativeMidi": 71,
+      "glyph": "C-left",
+      "modifier": null,
+      "octaveDisplacement": 0,
+      "attacks": 13
+    },
+    {
+      "midi": 72,
+      "nativeMidi": 72,
+      "glyph": "C-left",
+      "modifier": "R",
+      "octaveDisplacement": 0,
+      "attacks": 15
+    },
+    {
+      "midi": 74,
+      "nativeMidi": 74,
+      "glyph": "C-up",
+      "modifier": null,
+      "octaveDisplacement": 0,
+      "attacks": 25
+    },
+    {
+      "midi": 76,
+      "nativeMidi": 64,
+      "glyph": "C-down",
+      "modifier": "Z",
+      "octaveDisplacement": 1,
+      "attacks": 37
+    },
+    {
+      "midi": 77,
+      "nativeMidi": 65,
+      "glyph": "C-down",
+      "modifier": null,
+      "octaveDisplacement": 1,
+      "attacks": 64
+    },
+    {
+      "midi": 79,
+      "nativeMidi": 67,
+      "glyph": "C-right",
+      "modifier": "stick-down-2",
+      "octaveDisplacement": 1,
+      "attacks": 29
+    },
+    {
+      "midi": 80,
+      "nativeMidi": 68,
+      "glyph": "C-right",
+      "modifier": "Z",
+      "octaveDisplacement": 1,
+      "attacks": 2
+    },
+    {
+      "midi": 81,
+      "nativeMidi": 69,
+      "glyph": "C-right",
+      "modifier": null,
+      "octaveDisplacement": 1,
+      "attacks": 85
+    },
+    {
+      "midi": 82,
+      "nativeMidi": 70,
+      "glyph": "C-left",
+      "modifier": "Z",
+      "octaveDisplacement": 1,
+      "attacks": 20
+    },
+    {
+      "midi": 83,
+      "nativeMidi": 71,
+      "glyph": "C-left",
+      "modifier": null,
+      "octaveDisplacement": 1,
+      "attacks": 29
+    },
+    {
+      "midi": 84,
+      "nativeMidi": 72,
+      "glyph": "C-left",
+      "modifier": "R",
+      "octaveDisplacement": 1,
+      "attacks": 56
+    },
+    {
+      "midi": 86,
+      "nativeMidi": 74,
+      "glyph": "C-up",
+      "modifier": null,
+      "octaveDisplacement": 1,
+      "attacks": 41
+    },
+    {
+      "midi": 88,
+      "nativeMidi": 64,
+      "glyph": "C-down",
+      "modifier": "Z",
+      "octaveDisplacement": 2,
+      "attacks": 56
+    },
+    {
+      "midi": 89,
+      "nativeMidi": 65,
+      "glyph": "C-down",
+      "modifier": null,
+      "octaveDisplacement": 2,
+      "attacks": 57
+    },
+    {
+      "midi": 91,
+      "nativeMidi": 67,
+      "glyph": "C-right",
+      "modifier": "stick-down-2",
+      "octaveDisplacement": 2,
+      "attacks": 24
+    },
+    {
+      "midi": 92,
+      "nativeMidi": 68,
+      "glyph": "C-right",
+      "modifier": "Z",
+      "octaveDisplacement": 2,
+      "attacks": 2
+    },
+    {
+      "midi": 93,
+      "nativeMidi": 69,
+      "glyph": "C-right",
+      "modifier": null,
+      "octaveDisplacement": 2,
+      "attacks": 60
+    },
+    {
+      "midi": 94,
+      "nativeMidi": 70,
+      "glyph": "C-left",
+      "modifier": "Z",
+      "octaveDisplacement": 2,
+      "attacks": 8
+    },
+    {
+      "midi": 95,
+      "nativeMidi": 71,
+      "glyph": "C-left",
+      "modifier": null,
+      "octaveDisplacement": 2,
+      "attacks": 11
+    },
+    {
+      "midi": 96,
+      "nativeMidi": 72,
+      "glyph": "C-left",
+      "modifier": "R",
+      "octaveDisplacement": 2,
+      "attacks": 24
+    }
+  ],
+  "scope": "Event and notation data integrity; not proof that every attack is separately audible or visually unobscured."
+}

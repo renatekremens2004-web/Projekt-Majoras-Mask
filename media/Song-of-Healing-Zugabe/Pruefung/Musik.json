@@ -1,0 +1,95 @@
+{
+  "nativeFont": 19,
+  "nativeProgram": 6,
+  "fontListBytes": [
+    1,
+    19
+  ],
+  "nativeSequenceBytes": 8457,
+  "sequenceTicks": 5760,
+  "sequencePPQ": 48,
+  "tempoBPM": 112,
+  "durationSeconds": 64.28571428571429,
+  "noteAttacks": 1368,
+  "originalMelodyAttacksRetained": 130,
+  "fullNativeMidiRoundTripPassed": true,
+  "looping": false,
+  "maxSimultaneousHeldNotes": 9,
+  "layersPerChannel": {
+    "0": 4,
+    "1": 2,
+    "2": 1,
+    "3": 4,
+    "4": 1,
+    "5": 1
+  },
+  "originalSequenceSHA256": "3bd19d93d543a1e235d0179aa597d0eadbd46c1d5a04daba2048fcb01b59c8cd",
+  "piano": {
+    "font": 19,
+    "program": 6,
+    "regions": [
+      {
+        "range": [
+          0,
+          44
+        ],
+        "sample": 0,
+        "tuning": 2.317720890045166
+      },
+      {
+        "range": [
+          45,
+          65
+        ],
+        "sample": 1,
+        "tuning": 1.0
+      },
+      {
+        "range": [
+          66,
+          127
+        ],
+        "sample": 2,
+        "tuning": 0.5
+      }
+    ],
+    "decayIndex": 186,
+    "samples": [
+      {
+        "loop_start": 47434,
+        "loop_end": 55394,
+        "looped": true,
+        "sampleBank": 1,
+        "sampleAddress": 4165648,
+        "nativeBytes": 31176,
+        "codec": 0
+      },
+      {
+        "loop_start": 50130,
+        "loop_end": 69011,
+        "looped": true,
+        "sampleBank": 1,
+        "sampleAddress": 4196832,
+        "nativeBytes": 38836,
+        "codec": 0
+      },
+      {
+        "loop_start": 41954,
+        "loop_end": 47587,
+        "looped": true,
+        "sampleBank": 1,
+        "sampleAddress": 2817232,
+        "nativeBytes": 26784,
+        "codec": 0
+      }
+    ],
+    "pcmSHA256": [
+      "c655580ec9f8fdb4bd819aeccc8558ff7f32c6604961c5575569a1031960b897",
+      "1856d758d03fa5bd918e146fe8358bee2ff1124942dc32175bea9af372fa93d8",
+      "87b13a6a4ff495f85673f197baf1e21e350d8bdb8a7c7567b1ecda24fa3d72fa"
+    ],
+    "nativeFontUnchanged": true
+  },
+  "auditionExternalRenderer": true,
+  "originalMMSamplesOnly": true
+}

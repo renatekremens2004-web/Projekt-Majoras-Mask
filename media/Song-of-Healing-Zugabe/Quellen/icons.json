@@ -1,0 +1,78 @@
+{
+  "bytes": 30112,
+  "sha256": "69655b657527e72ebdabe2a78b26d522c51b1cc274cc1927f2bd406244160209",
+  "icons": {
+    "offset": 0,
+    "format": "IA8",
+    "width": 16,
+    "height": 16,
+    "count": 5,
+    "order": [
+      "A",
+      "C-down",
+      "C-right",
+      "C-left",
+      "C-up"
+    ],
+    "dma": 1143,
+    "sourceOffsets": [
+      9376,
+      9632,
+      9888,
+      10144,
+      10400
+    ]
+  },
+  "clef": {
+    "offset": 1280,
+    "format": "I4",
+    "width": 16,
+    "height": 32,
+    "dma": 1143,
+    "sourceOffset": 10656
+  },
+  "staff": {
+    "offset": 1536,
+    "format": "IA4",
+    "width": 128,
+    "height": 64,
+    "dma": 37,
+    "sourceOffset": 8192
+  },
+  "textbox": {
+    "offset": 5632,
+    "format": "IA4",
+    "width": 128,
+    "height": 64,
+    "dma": 37,
+    "sourceOffset": 0
+  },
+  "font": {
+    "offset": 9728,
+    "format": "I4",
+    "width": 16,
+    "height": 16,
+    "glyphs": 156,
+    "firstCode": 32,
+    "stride": 128,
+    "dma": 39
+  },
+  "fontWidths": {
+    "offset": 29696,
+    "count": 160,
+    "units": "quarter pixels at native text scale0.75"
+  },
+  "bassClef": {
+    "offset": 29856,
+    "format": "I4",
+    "width": 16,
+    "height": 32,
+    "font": "Noto Music Regular",
+    "unicode": "U+1D122",
+    "source": "/usr/share/fonts/truetype/noto/NotoMusic-Regular.ttf",
+    "antialiasing": "8x supersampled font glyph",
+    "originalMM": false
+  },
+  "originalMMBytes": 29696,
+  "allOtherImageBytesCopiedVerbatimFromOriginalMM": true
+}

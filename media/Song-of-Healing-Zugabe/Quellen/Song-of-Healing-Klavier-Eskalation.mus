@@ -1,0 +1,2865 @@
+; Finite native MM19:6 piano encore. All notes are present in score.bin.
+_start:
+    mutebhv 32
+    mutescale 50
+    initchan 0x003f
+    startchan 0, ch0
+    startchan 1, ch1
+    startchan 2, ch2
+    startchan 3, ch3
+    startchan 4, ch4
+    startchan 5, ch5
+    svol 83
+    tempo 112
+    delay 5760
+    disablechan 0x003f
+    end
+ch0:
+    shortoff
+    instr 6
+    cvol 114
+    cpan 70
+    reverb 20
+    notepriority 10
+    startlayer 0, ch0_l0
+    startlayer 1, ch0_l1
+    startlayer 2, ch0_l2
+    startlayer 3, ch0_l3
+    delay 5760
+    end
+ch0_l0:
+    ltp 0
+    notedvg 50, 46, 100, 0
+    ldelay 2
+    notedvg 48, 45, 115, 0
+    ldelay 3
+    notedvg 44, 44, 96, 0
+    ldelay 4
+    notedvg 50, 48, 100, 0
+    notedvg 48, 46, 106, 0
+    ldelay 2
+    notedvg 44, 50, 96, 0
+    ldelay 46
+    notedvg 48, 51, 118, 0
+    ldelay 21
+    notedvg 41, 29, 113, 0
+    ldelay 139
+    notedvg 50, 47, 115, 0
+    ldelay 1
+    notedvg 48, 46, 106, 0
+    ldelay 2
+    notedvg 44, 48, 103, 0
+    notedvg 50, 47, 113, 0
+    ldelay 1
+    notedvg 48, 53, 99, 0
+    ldelay 43
+    notedvg 50, 46, 111, 0
+    ldelay 2
+    notedvg 48, 47, 102, 0
+    ldelay 1
+    notedvg 43, 29, 96, 0
+    ldelay 19
+    notedvg 43, 151, 100, 0
+    ldelay 41
+    notedvg 39, 42, 99, 0
+    ldelay 6
+    notedvg 38, 50, 100, 0
+    ldelay 46
+    notedvg 39, 45, 100, 0
+    ldelay 3
+    notedvg 38, 53, 96, 0
+    ldelay 43
+    notedvg 43, 51, 102, 0
+    ldelay 21
+    notedvg 36, 30, 96, 0
+    ldelay 138
+    notedvg 44, 47, 113, 0
+    ldelay 1
+    notedvg 39, 43, 102, 0
+    ldelay 5
+    notedvg 38, 47, 96, 0
+    ldelay 1
+    notedvg 44, 50, 96, 0
+    ldelay 46
+    notedvg 38, 54, 96, 0
+    ldelay 42
+    notedvg 43, 39, 96, 0
+    ldelay 9
+    notedvg 43, 39, 96, 0
+    ldelay 9
+    notedvg 43, 108, 96, 0
+    ldelay 36
+    notedvg 48, 29, 96, 0
+    ldelay 19
+    notedvg 48, 33, 96, 0
+    ldelay 15
+    notedvg 44, 31, 99, 0
+    ldelay 17
+    notedvg 48, 29, 111, 0
+    ldelay 19
+    notedvg 48, 29, 96, 0
+    ldelay 19
+    notedvg 48, 29, 96, 0
+    ldelay 19
+    notedvg 43, 29, 103, 0
+    ldelay 19
+    notedvg 46, 29, 119, 0
+    ldelay 19
+    notedvg 43, 30, 96, 0
+    ldelay 18
+    notedvg 51, 31, 102, 0
+    ldelay 17
+    notedvg 43, 77, 96, 0
+    ldelay 19
+    notedvg 44, 29, 102, 0
+    ldelay 19
+    notedvg 41, 29, 102, 0
+    ldelay 19
+    notedvg 41, 29, 99, 0
+    ldelay 19
+    notedvg 44, 29, 106, 0
+    ldelay 19
+    notedvg 44, 29, 103, 0
+    ldelay 19
+    notedvg 44, 29, 102, 0
+    ldelay 19
+    notedvg 39, 30, 96, 0
+    ldelay 18
+    notedvg 39, 29, 96, 0
+    ldelay 19
+    notedvg 39, 29, 96, 0
+    ldelay 19
+    notedvg 39, 119, 96, 0
+    ldelay 25
+    notedvg 44, 30, 100, 0
+    ldelay 18
+    notedvg 44, 29, 106, 0
+    ldelay 19
+    notedvg 44, 30, 103, 0
+    ldelay 18
+    notedvg 53, 31, 108, 0
+    ldelay 17
+    notedvg 48, 29, 106, 0
+    ldelay 19
+    notedvg 48, 29, 113, 0
+    ldelay 19
+    notedvg 46, 30, 123, 0
+    ldelay 18
+    notedvg 43, 29, 100, 0
+    ldelay 19
+    notedvg 43, 29, 96, 0
+    ldelay 19
+    notedvg 51, 33, 96, 0
+    ldelay 15
+    notedvg 46, 77, 96, 0
+    ldelay 19
+    notedvg 41, 37, 96, 0
+    ldelay 11
+    notedvg 41, 31, 96, 0
+    ldelay 17
+    notedvg 44, 29, 96, 0
+    ldelay 19
+    notedvg 44, 33, 111, 0
+    ldelay 15
+    notedvg 44, 29, 96, 0
+    ldelay 19
+    notedvg 44, 29, 115, 0
+    ldelay 19
+    notedvg 44, 33, 96, 0
+    ldelay 15
+    notedvg 44, 29, 96, 0
+    ldelay 19
+    notedvg 44, 29, 97, 0
+    ldelay 19
+    notedvg 41, 53, 96, 0
+    ldelay 91
+    notedvg 62, 43, 119, 0
+    ldelay 5
+    notedvg 60, 43, 119, 0
+    ldelay 5
+    notedvg 56, 43, 119, 0
+    ldelay 5
+    notedvg 62, 43, 119, 0
+    ldelay 5
+    notedvg 60, 43, 119, 0
+    ldelay 5
+    notedvg 56, 43, 119, 0
+    ldelay 5
+    notedvg 62, 43, 119, 0
+    ldelay 5
+    notedvg 60, 43, 119, 0
+    ldelay 5
+    notedvg 55, 31, 119, 0
+    ldelay 17
+    notedvg 55, 43, 119, 0
+    ldelay 101
+    notedvg 62, 43, 119, 0
+    ldelay 5
+    notedvg 60, 43, 119, 0
+    ldelay 5
+    notedvg 56, 43, 119, 0
+    ldelay 5
+    notedvg 62, 43, 119, 0
+    ldelay 5
+    notedvg 60, 43, 119, 0
+    ldelay 5
+    notedvg 56, 43, 119, 0
+    ldelay 5
+    notedvg 62, 19, 117, 0
+    ldelay 5
+    notedvg 60, 19, 117, 0
+    ldelay 5
+    notedvg 56, 19, 117, 0
+    ldelay 5
+    notedvg 55, 19, 117, 0
+    ldelay 5
+    notedvg 53, 19, 117, 0
+    ldelay 5
+    notedvg 55, 19, 117, 0
+    ldelay 11
+    notedvg 51, 124, 116, 0
+    ldelay 14
+    end
+ch0_l1:
+    ltp 0
+    ldelay 288
+    notedvg 50, 48, 115, 0
+    ldelay 48
+    notedvg 43, 29, 111, 0
+    ldelay 19
+    notedvg 43, 131, 102, 0
+    ldelay 253
+    notedvg 44, 51, 96, 0
+    ldelay 117
+    notedvg 41, 30, 96, 0
+    ldelay 138
+    notedvg 44, 45, 108, 0
+    ldelay 99
+    notedvg 44, 44, 113, 0
+    ldelay 100
+    notedvg 44, 45, 96, 0
+    ldelay 51
+    notedvg 38, 29, 96, 0
+    ldelay 19
+    notedvg 38, 147, 106, 0
+    ldelay 189
+    notedvg 39, 51, 96, 0
+    ldelay 45
+    notedvg 44, 47, 96, 0
+    ldelay 49
+    notedvg 50, 39, 96, 0
+    ldelay 9
+    notedvg 46, 115, 123, 0
+    ldelay 29
+    notedvg 44, 30, 96, 0
+    ldelay 18
+    notedvg 44, 34, 103, 0
+    ldelay 14
+    notedvg 48, 33, 96, 0
+    ldelay 15
+    notedvg 53, 30, 118, 0
+    ldelay 18
+    notedvg 53, 29, 96, 0
+    ldelay 19
+    notedvg 53, 29, 96, 0
+    ldelay 19
+    notedvg 46, 29, 123, 0
+    ldelay 19
+    notedvg 43, 30, 96, 0
+    ldelay 18
+    notedvg 46, 31, 107, 0
+    ldelay 17
+    notedvg 43, 34, 96, 0
+    ldelay 14
+    notedvg 46, 80, 99, 0
+    ldelay 16
+    notedvg 41, 30, 99, 0
+    ldelay 18
+    notedvg 44, 29, 113, 0
+    ldelay 19
+    notedvg 44, 29, 108, 0
+    ldelay 19
+    notedvg 49, 29, 103, 0
+    ldelay 19
+    notedvg 49, 29, 96, 0
+    ldelay 19
+    notedvg 49, 29, 106, 0
+    ldelay 19
+    notedvg 43, 31, 96, 0
+    ldelay 17
+    notedvg 41, 29, 100, 0
+    ldelay 19
+    notedvg 48, 29, 96, 0
+    ldelay 19
+    notedvg 43, 123, 96, 0
+    ldelay 21
+    notedvg 48, 31, 108, 0
+    ldelay 17
+    notedvg 48, 30, 113, 0
+    ldelay 18
+    notedvg 48, 35, 113, 0
+    ldelay 13
+    notedvg 48, 33, 99, 0
+    ldelay 15
+    notedvg 53, 29, 113, 0
+    ldelay 19
+    notedvg 53, 29, 123, 0
+    ldelay 19
+    notedvg 43, 31, 108, 0
+    ldelay 17
+    notedvg 46, 29, 123, 0
+    ldelay 19
+    notedvg 46, 29, 111, 0
+    ldelay 19
+    notedvg 43, 34, 96, 0
+    ldelay 14
+    notedvg 43, 79, 96, 0
+    ldelay 17
+    notedvg 44, 39, 96, 0
+    ldelay 9
+    notedvg 46, 36, 113, 0
+    ldelay 12
+    notedvg 48, 30, 106, 0
+    ldelay 18
+    notedvg 49, 37, 121, 0
+    ldelay 11
+    notedvg 51, 29, 123, 0
+    ldelay 19
+    notedvg 53, 29, 123, 0
+    ldelay 19
+    notedvg 48, 33, 123, 0
+    ldelay 15
+    notedvg 50, 29, 123, 0
+    ldelay 19
+    notedvg 53, 29, 123, 0
+    ldelay 19
+    notedvg 47, 73, 104, 0
+    ldelay 479
+    notedvg 53, 31, 119, 0
+    ldelay 577
+    notedvg 55, 122, 118, 0
+    ldelay 14
+    end
+ch0_l2:
+    ltp 0
+    ldelay 4464
+    notedvg 55, 99, 123, 0
+    ldelay 1063
+    notedvg 60, 120, 120, 0
+    ldelay 14
+    end
+ch0_l3:
+    ltp 0
+    ldelay 5628
+    notedvg 63, 118, 122, 0
+    ldelay 14
+    end
+ch1:
+    shortoff
+    instr 6
+    cvol 93
+    cpan 76
+    reverb 20
+    notepriority 10
+    startlayer 0, ch1_l0
+    startlayer 1, ch1_l1
+    delay 5760
+    end
+ch1_l0:
+    ltp 12
+    ldelay 576
+    notedvg 50, 42, 90, 0
+    ldelay 6
+    notedvg 48, 42, 90, 0
+    ldelay 6
+    notedvg 44, 42, 90, 0
+    ldelay 6
+    notedvg 50, 42, 90, 0
+    ldelay 6
+    notedvg 48, 42, 90, 0
+    ldelay 6
+    notedvg 44, 42, 90, 0
+    ldelay 6
+    notedvg 50, 42, 90, 0
+    ldelay 6
+    notedvg 48, 42, 90, 0
+    ldelay 6
+    notedvg 43, 29, 90, 0
+    ldelay 19
+    notedvg 43, 42, 90, 0
+    ldelay 102
+    notedvg 44, 42, 92, 0
+    ldelay 102
+    notedvg 44, 42, 92, 0
+    ldelay 102
+    notedvg 44, 42, 92, 0
+    ldelay 6
+    notedvg 43, 42, 92, 0
+    ldelay 198
+    notedvg 44, 42, 94, 0
+    ldelay 102
+    notedvg 44, 42, 94, 0
+    ldelay 102
+    notedvg 44, 42, 94, 0
+    ldelay 6
+    notedvg 43, 39, 94, 0
+    ldelay 9
+    notedvg 43, 39, 94, 0
+    ldelay 9
+    notedvg 43, 42, 94, 0
+    ldelay 102
+    notedvg 48, 29, 96, 0
+    ldelay 19
+    notedvg 48, 33, 96, 0
+    ldelay 15
+    notedvg 44, 31, 96, 0
+    ldelay 17
+    notedvg 48, 29, 96, 0
+    ldelay 19
+    notedvg 48, 29, 96, 0
+    ldelay 19
+    notedvg 48, 29, 96, 0
+    ldelay 19
+    notedvg 43, 29, 96, 0
+    ldelay 19
+    notedvg 46, 29, 96, 0
+    ldelay 19
+    notedvg 43, 30, 96, 0
+    ldelay 18
+    notedvg 51, 31, 96, 0
+    ldelay 17
+    notedvg 43, 42, 96, 0
+    ldelay 54
+    notedvg 44, 29, 98, 0
+    ldelay 19
+    notedvg 41, 29, 98, 0
+    ldelay 19
+    notedvg 41, 29, 98, 0
+    ldelay 19
+    notedvg 44, 29, 98, 0
+    ldelay 19
+    notedvg 44, 29, 98, 0
+    ldelay 19
+    notedvg 44, 29, 98, 0
+    ldelay 19
+    notedvg 43, 31, 98, 0
+    ldelay 17
+    notedvg 41, 29, 98, 0
+    ldelay 19
+    notedvg 48, 29, 98, 0
+    ldelay 19
+    notedvg 43, 42, 98, 0
+    ldelay 102
+    notedvg 44, 30, 100, 0
+    ldelay 18
+    notedvg 44, 29, 100, 0
+    ldelay 19
+    notedvg 44, 30, 100, 0
+    ldelay 18
+    notedvg 53, 31, 100, 0
+    ldelay 17
+    notedvg 48, 29, 100, 0
+    ldelay 19
+    notedvg 48, 29, 100, 0
+    ldelay 19
+    notedvg 46, 30, 100, 0
+    ldelay 18
+    notedvg 43, 29, 100, 0
+    ldelay 19
+    notedvg 43, 29, 100, 0
+    ldelay 19
+    notedvg 51, 33, 100, 0
+    ldelay 15
+    notedvg 43, 42, 100, 0
+    ldelay 54
+    notedvg 41, 37, 102, 0
+    ldelay 11
+    notedvg 41, 31, 102, 0
+    ldelay 17
+    notedvg 44, 29, 102, 0
+    ldelay 19
+    notedvg 44, 33, 102, 0
+    ldelay 15
+    notedvg 44, 29, 102, 0
+    ldelay 19
+    notedvg 44, 29, 102, 0
+    ldelay 307
+    notedvg 38, 43, 99, 0
+    ldelay 5
+    notedvg 36, 43, 99, 0
+    ldelay 5
+    notedvg 32, 43, 99, 0
+    ldelay 5
+    notedvg 38, 43, 99, 0
+    ldelay 5
+    notedvg 36, 43, 99, 0
+    ldelay 5
+    notedvg 32, 43, 99, 0
+    ldelay 5
+    notedvg 38, 43, 99, 0
+    ldelay 5
+    notedvg 36, 43, 99, 0
+    ldelay 5
+    notedvg 31, 31, 99, 0
+    ldelay 17
+    notedvg 31, 43, 99, 0
+    ldelay 101
+    notedvg 38, 43, 99, 0
+    ldelay 5
+    notedvg 36, 43, 99, 0
+    ldelay 5
+    notedvg 32, 43, 99, 0
+    ldelay 5
+    notedvg 38, 43, 99, 0
+    ldelay 5
+    notedvg 36, 43, 99, 0
+    ldelay 5
+    notedvg 32, 43, 99, 0
+    ldelay 293
+    end
+ch1_l1:
+    ltp 12
+    ldelay 984
+    notedvg 41, 30, 90, 0
+    ldelay 1098
+    notedvg 50, 39, 94, 0
+    ldelay 9
+    notedvg 46, 42, 94, 0
+    ldelay 102
+    notedvg 44, 30, 96, 0
+    ldelay 18
+    notedvg 44, 34, 96, 0
+    ldelay 14
+    notedvg 48, 33, 96, 0
+    ldelay 15
+    notedvg 53, 30, 96, 0
+    ldelay 18
+    notedvg 53, 29, 96, 0
+    ldelay 19
+    notedvg 53, 29, 96, 0
+    ldelay 19
+    notedvg 46, 29, 96, 0
+    ldelay 19
+    notedvg 43, 30, 96, 0
+    ldelay 18
+    notedvg 46, 31, 96, 0
+    ldelay 17
+    notedvg 43, 34, 96, 0
+    ldelay 14
+    notedvg 46, 42, 96, 0
+    ldelay 54
+    notedvg 41, 30, 98, 0
+    ldelay 18
+    notedvg 44, 29, 98, 0
+    ldelay 19
+    notedvg 44, 29, 98, 0
+    ldelay 19
+    notedvg 49, 29, 98, 0
+    ldelay 19
+    notedvg 49, 29, 98, 0
+    ldelay 19
+    notedvg 49, 29, 98, 0
+    ldelay 307
+    notedvg 48, 31, 100, 0
+    ldelay 17
+    notedvg 48, 30, 100, 0
+    ldelay 18
+    notedvg 48, 35, 100, 0
+    ldelay 13
+    notedvg 48, 33, 100, 0
+    ldelay 15
+    notedvg 53, 29, 100, 0
+    ldelay 19
+    notedvg 53, 29, 100, 0
+    ldelay 19
+    notedvg 43, 31, 100, 0
+    ldelay 17
+    notedvg 46, 29, 100, 0
+    ldelay 19
+    notedvg 46, 29, 100, 0
+    ldelay 19
+    notedvg 43, 34, 100, 0
+    ldelay 14
+    notedvg 46, 42, 100, 0
+    ldelay 54
+    notedvg 44, 39, 102, 0
+    ldelay 9
+    notedvg 46, 36, 102, 0
+    ldelay 12
+    notedvg 48, 30, 102, 0
+    ldelay 18
+    notedvg 49, 37, 102, 0
+    ldelay 11
+    notedvg 51, 29, 102, 0
+    ldelay 19
+    notedvg 53, 29, 102, 0
+    ldelay 715
+    notedvg 29, 31, 99, 0
+    ldelay 713
+    end
+ch2:
+    shortoff
+    instr 6
+    cvol 84
+    cpan 78
+    reverb 20
+    notepriority 8
+    startlayer 0, ch2_l0
+    delay 5760
+    end
+ch2_l0:
+    ltp 12
+    ldelay 432
+    notedvg 41, 18, 73, 0
+    ldelay 6
+    notedvg 43, 18, 68, 0
+    ldelay 6
+    notedvg 46, 18, 69, 0
+    ldelay 6
+    notedvg 50, 18, 67, 0
+    ldelay 6
+    notedvg 53, 18, 72, 0
+    ldelay 6
+    notedvg 55, 18, 63, 0
+    ldelay 6
+    notedvg 39, 9, 73, 0
+    ldelay 3
+    notedvg 43, 9, 68, 0
+    ldelay 3
+    notedvg 44, 9, 69, 0
+    ldelay 3
+    notedvg 48, 9, 67, 0
+    ldelay 3
+    notedvg 51, 9, 72, 0
+    ldelay 3
+    notedvg 55, 9, 63, 0
+    ldelay 3
+    notedvg 56, 9, 64, 0
+    ldelay 3
+    notedvg 60, 9, 66, 0
+    ldelay 3
+    notedvg 63, 9, 75, 0
+    ldelay 3
+    notedvg 60, 9, 69, 0
+    ldelay 3
+    notedvg 56, 9, 67, 0
+    ldelay 3
+    notedvg 55, 9, 65, 0
+    ldelay 3
+    notedvg 51, 9, 70, 0
+    ldelay 3
+    notedvg 48, 9, 64, 0
+    ldelay 3
+    notedvg 44, 9, 66, 0
+    ldelay 3
+    notedvg 43, 9, 68, 0
+    ldelay 3
+    notedvg 39, 9, 76, 0
+    ldelay 3
+    notedvg 43, 9, 67, 0
+    ldelay 3
+    notedvg 44, 9, 65, 0
+    ldelay 3
+    notedvg 48, 9, 63, 0
+    ldelay 3
+    notedvg 51, 9, 71, 0
+    ldelay 3
+    notedvg 55, 9, 66, 0
+    ldelay 3
+    notedvg 56, 9, 68, 0
+    ldelay 3
+    notedvg 60, 9, 69, 0
+    ldelay 3
+    notedvg 63, 9, 74, 0
+    ldelay 3
+    notedvg 60, 9, 65, 0
+    ldelay 3
+    notedvg 56, 9, 63, 0
+    ldelay 3
+    notedvg 55, 9, 64, 0
+    ldelay 3
+    notedvg 51, 9, 73, 0
+    ldelay 3
+    notedvg 48, 9, 68, 0
+    ldelay 3
+    notedvg 44, 9, 69, 0
+    ldelay 3
+    notedvg 43, 9, 67, 0
+    ldelay 3
+    notedvg 39, 9, 71, 0
+    ldelay 3
+    notedvg 43, 9, 63, 0
+    ldelay 3
+    notedvg 44, 9, 64, 0
+    ldelay 3
+    notedvg 48, 9, 66, 0
+    ldelay 3
+    notedvg 41, 9, 73, 0
+    ldelay 3
+    notedvg 43, 9, 68, 0
+    ldelay 3
+    notedvg 46, 9, 69, 0
+    ldelay 3
+    notedvg 50, 9, 67, 0
+    ldelay 3
+    notedvg 53, 9, 72, 0
+    ldelay 3
+    notedvg 55, 9, 63, 0
+    ldelay 3
+    notedvg 58, 9, 64, 0
+    ldelay 3
+    notedvg 62, 9, 66, 0
+    ldelay 3
+    notedvg 58, 9, 75, 0
+    ldelay 3
+    notedvg 55, 9, 69, 0
+    ldelay 3
+    notedvg 53, 9, 67, 0
+    ldelay 3
+    notedvg 50, 9, 65, 0
+    ldelay 3
+    notedvg 39, 9, 73, 0
+    ldelay 3
+    notedvg 41, 9, 68, 0
+    ldelay 3
+    notedvg 44, 9, 69, 0
+    ldelay 3
+    notedvg 48, 9, 67, 0
+    ldelay 3
+    notedvg 51, 9, 72, 0
+    ldelay 3
+    notedvg 53, 9, 63, 0
+    ldelay 3
+    notedvg 56, 9, 64, 0
+    ldelay 3
+    notedvg 60, 9, 66, 0
+    ldelay 3
+    notedvg 63, 9, 75, 0
+    ldelay 3
+    notedvg 60, 9, 69, 0
+    ldelay 3
+    notedvg 56, 9, 67, 0
+    ldelay 3
+    notedvg 53, 9, 65, 0
+    ldelay 3
+    notedvg 51, 9, 70, 0
+    ldelay 3
+    notedvg 48, 9, 64, 0
+    ldelay 3
+    notedvg 44, 9, 66, 0
+    ldelay 3
+    notedvg 41, 9, 68, 0
+    ldelay 3
+    notedvg 39, 9, 76, 0
+    ldelay 3
+    notedvg 41, 9, 67, 0
+    ldelay 3
+    notedvg 44, 9, 65, 0
+    ldelay 3
+    notedvg 48, 9, 63, 0
+    ldelay 3
+    notedvg 51, 9, 71, 0
+    ldelay 3
+    notedvg 53, 9, 66, 0
+    ldelay 3
+    notedvg 56, 9, 68, 0
+    ldelay 3
+    notedvg 60, 9, 69, 0
+    ldelay 3
+    notedvg 39, 9, 73, 0
+    ldelay 3
+    notedvg 43, 9, 68, 0
+    ldelay 3
+    notedvg 46, 9, 69, 0
+    ldelay 3
+    notedvg 50, 9, 67, 0
+    ldelay 3
+    notedvg 51, 9, 72, 0
+    ldelay 3
+    notedvg 55, 9, 63, 0
+    ldelay 3
+    notedvg 58, 9, 64, 0
+    ldelay 3
+    notedvg 62, 9, 66, 0
+    ldelay 3
+    notedvg 63, 9, 75, 0
+    ldelay 3
+    notedvg 62, 9, 69, 0
+    ldelay 3
+    notedvg 58, 9, 67, 0
+    ldelay 3
+    notedvg 55, 9, 65, 0
+    ldelay 3
+    notedvg 51, 9, 70, 0
+    ldelay 3
+    notedvg 50, 9, 64, 0
+    ldelay 3
+    notedvg 46, 9, 66, 0
+    ldelay 3
+    notedvg 43, 9, 68, 0
+    ldelay 3
+    notedvg 39, 9, 76, 0
+    ldelay 3
+    notedvg 43, 9, 67, 0
+    ldelay 3
+    notedvg 46, 9, 65, 0
+    ldelay 3
+    notedvg 50, 9, 63, 0
+    ldelay 3
+    notedvg 51, 9, 71, 0
+    ldelay 3
+    notedvg 55, 9, 66, 0
+    ldelay 3
+    notedvg 58, 9, 68, 0
+    ldelay 3
+    notedvg 62, 9, 69, 0
+    ldelay 3
+    notedvg 39, 9, 73, 0
+    ldelay 3
+    notedvg 41, 9, 68, 0
+    ldelay 3
+    notedvg 44, 9, 69, 0
+    ldelay 3
+    notedvg 48, 9, 67, 0
+    ldelay 3
+    notedvg 51, 9, 72, 0
+    ldelay 3
+    notedvg 53, 9, 63, 0
+    ldelay 3
+    notedvg 56, 9, 64, 0
+    ldelay 3
+    notedvg 60, 9, 66, 0
+    ldelay 3
+    notedvg 63, 9, 75, 0
+    ldelay 3
+    notedvg 60, 9, 69, 0
+    ldelay 3
+    notedvg 56, 9, 67, 0
+    ldelay 3
+    notedvg 53, 9, 65, 0
+    ldelay 3
+    notedvg 51, 9, 70, 0
+    ldelay 3
+    notedvg 48, 9, 64, 0
+    ldelay 3
+    notedvg 44, 9, 66, 0
+    ldelay 3
+    notedvg 41, 9, 68, 0
+    ldelay 3
+    notedvg 39, 9, 76, 0
+    ldelay 3
+    notedvg 41, 9, 67, 0
+    ldelay 3
+    notedvg 44, 9, 65, 0
+    ldelay 3
+    notedvg 48, 9, 63, 0
+    ldelay 3
+    notedvg 51, 9, 71, 0
+    ldelay 3
+    notedvg 53, 9, 66, 0
+    ldelay 3
+    notedvg 56, 9, 68, 0
+    ldelay 3
+    notedvg 60, 9, 69, 0
+    ldelay 3
+    notedvg 39, 9, 73, 0
+    ldelay 3
+    notedvg 43, 9, 68, 0
+    ldelay 3
+    notedvg 46, 9, 69, 0
+    ldelay 3
+    notedvg 50, 9, 67, 0
+    ldelay 3
+    notedvg 51, 9, 72, 0
+    ldelay 3
+    notedvg 55, 9, 63, 0
+    ldelay 3
+    notedvg 58, 9, 64, 0
+    ldelay 3
+    notedvg 62, 9, 66, 0
+    ldelay 3
+    notedvg 63, 9, 75, 0
+    ldelay 3
+    notedvg 62, 9, 69, 0
+    ldelay 3
+    notedvg 58, 9, 67, 0
+    ldelay 3
+    notedvg 55, 9, 65, 0
+    ldelay 3
+    notedvg 51, 9, 70, 0
+    ldelay 3
+    notedvg 50, 9, 64, 0
+    ldelay 3
+    notedvg 46, 9, 66, 0
+    ldelay 3
+    notedvg 43, 9, 68, 0
+    ldelay 3
+    notedvg 39, 9, 76, 0
+    ldelay 3
+    notedvg 43, 9, 67, 0
+    ldelay 3
+    notedvg 46, 9, 65, 0
+    ldelay 3
+    notedvg 50, 9, 63, 0
+    ldelay 3
+    notedvg 51, 9, 71, 0
+    ldelay 3
+    notedvg 55, 9, 66, 0
+    ldelay 3
+    notedvg 58, 9, 68, 0
+    ldelay 3
+    notedvg 62, 9, 69, 0
+    ldelay 3
+    notedvg 44, 9, 81, 0
+    ldelay 3
+    notedvg 48, 9, 76, 0
+    ldelay 3
+    notedvg 49, 9, 77, 0
+    ldelay 3
+    notedvg 53, 9, 75, 0
+    ldelay 3
+    notedvg 56, 9, 80, 0
+    ldelay 3
+    notedvg 60, 9, 71, 0
+    ldelay 3
+    notedvg 61, 9, 72, 0
+    ldelay 3
+    notedvg 60, 9, 74, 0
+    ldelay 3
+    notedvg 56, 9, 83, 0
+    ldelay 3
+    notedvg 53, 9, 77, 0
+    ldelay 3
+    notedvg 49, 9, 75, 0
+    ldelay 3
+    notedvg 48, 9, 73, 0
+    ldelay 3
+    notedvg 44, 9, 78, 0
+    ldelay 3
+    notedvg 48, 9, 72, 0
+    ldelay 3
+    notedvg 49, 9, 74, 0
+    ldelay 3
+    notedvg 53, 9, 76, 0
+    ldelay 3
+    notedvg 56, 9, 84, 0
+    ldelay 3
+    notedvg 60, 9, 75, 0
+    ldelay 3
+    notedvg 61, 9, 73, 0
+    ldelay 3
+    notedvg 60, 9, 71, 0
+    ldelay 3
+    notedvg 56, 9, 79, 0
+    ldelay 3
+    notedvg 53, 9, 74, 0
+    ldelay 3
+    notedvg 49, 9, 76, 0
+    ldelay 3
+    notedvg 48, 9, 77, 0
+    ldelay 3
+    notedvg 46, 9, 81, 0
+    ldelay 3
+    notedvg 48, 9, 76, 0
+    ldelay 3
+    notedvg 51, 9, 77, 0
+    ldelay 3
+    notedvg 55, 9, 75, 0
+    ldelay 3
+    notedvg 58, 9, 80, 0
+    ldelay 3
+    notedvg 60, 9, 71, 0
+    ldelay 3
+    notedvg 63, 9, 72, 0
+    ldelay 3
+    notedvg 60, 9, 74, 0
+    ldelay 3
+    notedvg 58, 9, 83, 0
+    ldelay 3
+    notedvg 55, 9, 77, 0
+    ldelay 3
+    notedvg 51, 9, 75, 0
+    ldelay 3
+    notedvg 48, 9, 73, 0
+    ldelay 3
+    notedvg 46, 9, 78, 0
+    ldelay 3
+    notedvg 48, 9, 72, 0
+    ldelay 3
+    notedvg 51, 9, 74, 0
+    ldelay 3
+    notedvg 55, 9, 76, 0
+    ldelay 3
+    notedvg 58, 9, 84, 0
+    ldelay 3
+    notedvg 60, 9, 75, 0
+    ldelay 3
+    notedvg 63, 9, 73, 0
+    ldelay 3
+    notedvg 60, 9, 71, 0
+    ldelay 3
+    notedvg 58, 9, 79, 0
+    ldelay 3
+    notedvg 55, 9, 74, 0
+    ldelay 3
+    notedvg 51, 9, 76, 0
+    ldelay 3
+    notedvg 48, 9, 77, 0
+    ldelay 3
+    notedvg 44, 9, 81, 0
+    ldelay 3
+    notedvg 46, 9, 76, 0
+    ldelay 3
+    notedvg 49, 9, 77, 0
+    ldelay 3
+    notedvg 53, 9, 75, 0
+    ldelay 3
+    notedvg 56, 9, 80, 0
+    ldelay 3
+    notedvg 58, 9, 71, 0
+    ldelay 3
+    notedvg 61, 9, 72, 0
+    ldelay 3
+    notedvg 58, 9, 74, 0
+    ldelay 3
+    notedvg 56, 9, 83, 0
+    ldelay 3
+    notedvg 53, 9, 77, 0
+    ldelay 3
+    notedvg 49, 9, 75, 0
+    ldelay 3
+    notedvg 46, 9, 73, 0
+    ldelay 3
+    notedvg 44, 9, 78, 0
+    ldelay 3
+    notedvg 46, 9, 72, 0
+    ldelay 3
+    notedvg 49, 9, 74, 0
+    ldelay 3
+    notedvg 53, 9, 76, 0
+    ldelay 3
+    notedvg 56, 9, 84, 0
+    ldelay 3
+    notedvg 58, 9, 75, 0
+    ldelay 3
+    notedvg 61, 9, 73, 0
+    ldelay 3
+    notedvg 58, 9, 71, 0
+    ldelay 3
+    notedvg 56, 9, 79, 0
+    ldelay 3
+    notedvg 53, 9, 74, 0
+    ldelay 3
+    notedvg 49, 9, 76, 0
+    ldelay 3
+    notedvg 46, 9, 77, 0
+    ldelay 3
+    notedvg 44, 9, 81, 0
+    ldelay 3
+    notedvg 48, 9, 76, 0
+    ldelay 3
+    notedvg 51, 9, 77, 0
+    ldelay 3
+    notedvg 55, 9, 75, 0
+    ldelay 3
+    notedvg 56, 9, 80, 0
+    ldelay 3
+    notedvg 60, 9, 71, 0
+    ldelay 3
+    notedvg 63, 9, 72, 0
+    ldelay 3
+    notedvg 60, 9, 74, 0
+    ldelay 3
+    notedvg 56, 9, 83, 0
+    ldelay 3
+    notedvg 55, 9, 77, 0
+    ldelay 3
+    notedvg 51, 9, 75, 0
+    ldelay 3
+    notedvg 48, 9, 73, 0
+    ldelay 3
+    notedvg 44, 9, 78, 0
+    ldelay 3
+    notedvg 48, 9, 72, 0
+    ldelay 3
+    notedvg 51, 9, 74, 0
+    ldelay 3
+    notedvg 55, 9, 76, 0
+    ldelay 3
+    notedvg 56, 9, 84, 0
+    ldelay 3
+    notedvg 60, 9, 75, 0
+    ldelay 3
+    notedvg 63, 9, 73, 0
+    ldelay 3
+    notedvg 60, 9, 71, 0
+    ldelay 3
+    notedvg 56, 9, 79, 0
+    ldelay 3
+    notedvg 55, 9, 74, 0
+    ldelay 3
+    notedvg 51, 9, 76, 0
+    ldelay 3
+    notedvg 48, 9, 77, 0
+    ldelay 3
+    notedvg 44, 9, 81, 0
+    ldelay 3
+    notedvg 48, 9, 76, 0
+    ldelay 3
+    notedvg 49, 9, 77, 0
+    ldelay 3
+    notedvg 53, 9, 75, 0
+    ldelay 3
+    notedvg 56, 9, 80, 0
+    ldelay 3
+    notedvg 60, 9, 71, 0
+    ldelay 3
+    notedvg 61, 9, 72, 0
+    ldelay 3
+    notedvg 60, 9, 74, 0
+    ldelay 3
+    notedvg 56, 9, 83, 0
+    ldelay 3
+    notedvg 53, 9, 77, 0
+    ldelay 3
+    notedvg 49, 9, 75, 0
+    ldelay 3
+    notedvg 48, 9, 73, 0
+    ldelay 3
+    notedvg 44, 9, 78, 0
+    ldelay 3
+    notedvg 48, 9, 72, 0
+    ldelay 3
+    notedvg 49, 9, 74, 0
+    ldelay 3
+    notedvg 53, 9, 76, 0
+    ldelay 3
+    notedvg 56, 9, 84, 0
+    ldelay 3
+    notedvg 60, 9, 75, 0
+    ldelay 3
+    notedvg 61, 9, 73, 0
+    ldelay 3
+    notedvg 60, 9, 71, 0
+    ldelay 3
+    notedvg 56, 9, 79, 0
+    ldelay 3
+    notedvg 53, 9, 74, 0
+    ldelay 3
+    notedvg 49, 9, 76, 0
+    ldelay 3
+    notedvg 48, 9, 77, 0
+    ldelay 3
+    notedvg 46, 9, 81, 0
+    ldelay 3
+    notedvg 48, 9, 76, 0
+    ldelay 3
+    notedvg 51, 9, 77, 0
+    ldelay 3
+    notedvg 55, 9, 75, 0
+    ldelay 3
+    notedvg 58, 9, 80, 0
+    ldelay 3
+    notedvg 60, 9, 71, 0
+    ldelay 3
+    notedvg 63, 9, 72, 0
+    ldelay 3
+    notedvg 60, 9, 74, 0
+    ldelay 3
+    notedvg 58, 9, 83, 0
+    ldelay 3
+    notedvg 55, 9, 77, 0
+    ldelay 3
+    notedvg 51, 9, 75, 0
+    ldelay 3
+    notedvg 48, 9, 73, 0
+    ldelay 3
+    notedvg 46, 9, 78, 0
+    ldelay 3
+    notedvg 48, 9, 72, 0
+    ldelay 3
+    notedvg 51, 9, 74, 0
+    ldelay 3
+    notedvg 55, 9, 76, 0
+    ldelay 3
+    notedvg 58, 9, 84, 0
+    ldelay 3
+    notedvg 60, 9, 75, 0
+    ldelay 3
+    notedvg 63, 9, 73, 0
+    ldelay 3
+    notedvg 60, 9, 71, 0
+    ldelay 3
+    notedvg 58, 9, 79, 0
+    ldelay 3
+    notedvg 55, 9, 74, 0
+    ldelay 3
+    notedvg 51, 9, 76, 0
+    ldelay 3
+    notedvg 48, 9, 77, 0
+    ldelay 3
+    notedvg 44, 9, 81, 0
+    ldelay 3
+    notedvg 48, 9, 76, 0
+    ldelay 3
+    notedvg 49, 9, 77, 0
+    ldelay 3
+    notedvg 53, 9, 75, 0
+    ldelay 3
+    notedvg 56, 9, 80, 0
+    ldelay 3
+    notedvg 60, 9, 71, 0
+    ldelay 3
+    notedvg 61, 9, 72, 0
+    ldelay 3
+    notedvg 60, 9, 74, 0
+    ldelay 3
+    notedvg 56, 9, 83, 0
+    ldelay 3
+    notedvg 53, 9, 77, 0
+    ldelay 3
+    notedvg 49, 9, 75, 0
+    ldelay 3
+    notedvg 48, 9, 73, 0
+    ldelay 3
+    notedvg 44, 9, 78, 0
+    ldelay 3
+    notedvg 48, 9, 72, 0
+    ldelay 3
+    notedvg 49, 9, 74, 0
+    ldelay 3
+    notedvg 53, 9, 76, 0
+    ldelay 3
+    notedvg 56, 9, 84, 0
+    ldelay 3
+    notedvg 60, 9, 75, 0
+    ldelay 3
+    notedvg 61, 9, 73, 0
+    ldelay 3
+    notedvg 60, 9, 71, 0
+    ldelay 3
+    notedvg 56, 9, 79, 0
+    ldelay 3
+    notedvg 53, 9, 74, 0
+    ldelay 3
+    notedvg 49, 9, 76, 0
+    ldelay 3
+    notedvg 48, 9, 77, 0
+    ldelay 3
+    notedvg 44, 9, 81, 0
+    ldelay 3
+    notedvg 48, 9, 76, 0
+    ldelay 3
+    notedvg 50, 9, 77, 0
+    ldelay 3
+    notedvg 53, 9, 75, 0
+    ldelay 3
+    notedvg 56, 9, 80, 0
+    ldelay 3
+    notedvg 60, 9, 71, 0
+    ldelay 3
+    notedvg 62, 9, 72, 0
+    ldelay 3
+    notedvg 60, 9, 74, 0
+    ldelay 3
+    notedvg 56, 9, 83, 0
+    ldelay 3
+    notedvg 53, 9, 77, 0
+    ldelay 3
+    notedvg 50, 9, 75, 0
+    ldelay 3
+    notedvg 48, 9, 73, 0
+    ldelay 3
+    notedvg 47, 9, 81, 0
+    ldelay 3
+    notedvg 50, 9, 76, 0
+    ldelay 3
+    notedvg 53, 9, 77, 0
+    ldelay 3
+    notedvg 55, 9, 75, 0
+    ldelay 3
+    notedvg 59, 9, 80, 0
+    ldelay 3
+    notedvg 62, 9, 71, 0
+    ldelay 3
+    notedvg 59, 9, 72, 0
+    ldelay 3
+    notedvg 55, 9, 74, 0
+    ldelay 3
+    notedvg 53, 9, 83, 0
+    ldelay 3
+    notedvg 50, 9, 77, 0
+    ldelay 3
+    notedvg 47, 9, 75, 0
+    ldelay 3
+    notedvg 50, 9, 73, 0
+    ldelay 3
+    notedvg 44, 5, 91, 0
+    ldelay 1
+    notedvg 48, 5, 86, 0
+    ldelay 1
+    notedvg 51, 5, 87, 0
+    ldelay 1
+    notedvg 55, 5, 85, 0
+    ldelay 1
+    notedvg 56, 5, 90, 0
+    ldelay 1
+    notedvg 60, 5, 81, 0
+    ldelay 1
+    notedvg 63, 5, 82, 0
+    ldelay 1
+    notedvg 60, 5, 84, 0
+    ldelay 1
+    notedvg 56, 5, 93, 0
+    ldelay 1
+    notedvg 55, 5, 87, 0
+    ldelay 1
+    notedvg 51, 5, 85, 0
+    ldelay 1
+    notedvg 48, 5, 83, 0
+    ldelay 1
+    notedvg 44, 5, 88, 0
+    ldelay 1
+    notedvg 48, 5, 82, 0
+    ldelay 1
+    notedvg 51, 5, 84, 0
+    ldelay 1
+    notedvg 55, 5, 86, 0
+    ldelay 1
+    notedvg 56, 5, 94, 0
+    ldelay 1
+    notedvg 60, 5, 85, 0
+    ldelay 1
+    notedvg 63, 5, 83, 0
+    ldelay 1
+    notedvg 60, 5, 81, 0
+    ldelay 1
+    notedvg 56, 5, 89, 0
+    ldelay 1
+    notedvg 55, 5, 84, 0
+    ldelay 1
+    notedvg 51, 5, 86, 0
+    ldelay 1
+    notedvg 48, 5, 87, 0
+    ldelay 1
+    notedvg 44, 5, 92, 0
+    ldelay 1
+    notedvg 48, 5, 83, 0
+    ldelay 1
+    notedvg 51, 5, 81, 0
+    ldelay 1
+    notedvg 55, 5, 82, 0
+    ldelay 1
+    notedvg 56, 5, 91, 0
+    ldelay 1
+    notedvg 60, 5, 86, 0
+    ldelay 1
+    notedvg 63, 5, 87, 0
+    ldelay 1
+    notedvg 60, 5, 85, 0
+    ldelay 1
+    notedvg 56, 5, 89, 0
+    ldelay 1
+    notedvg 55, 5, 81, 0
+    ldelay 1
+    notedvg 51, 5, 82, 0
+    ldelay 1
+    notedvg 48, 5, 84, 0
+    ldelay 1
+    notedvg 44, 5, 93, 0
+    ldelay 1
+    notedvg 48, 5, 87, 0
+    ldelay 1
+    notedvg 51, 5, 85, 0
+    ldelay 1
+    notedvg 55, 5, 82, 0
+    ldelay 1
+    notedvg 56, 5, 88, 0
+    ldelay 1
+    notedvg 60, 5, 82, 0
+    ldelay 1
+    notedvg 63, 5, 84, 0
+    ldelay 1
+    notedvg 60, 5, 87, 0
+    ldelay 1
+    notedvg 56, 5, 94, 0
+    ldelay 1
+    notedvg 55, 5, 85, 0
+    ldelay 1
+    notedvg 51, 5, 82, 0
+    ldelay 1
+    notedvg 48, 5, 81, 0
+    ldelay 1
+    notedvg 44, 5, 89, 0
+    ldelay 1
+    notedvg 48, 5, 84, 0
+    ldelay 1
+    notedvg 51, 5, 87, 0
+    ldelay 1
+    notedvg 55, 5, 87, 0
+    ldelay 1
+    notedvg 56, 5, 92, 0
+    ldelay 1
+    notedvg 60, 5, 82, 0
+    ldelay 1
+    notedvg 63, 5, 81, 0
+    ldelay 1
+    notedvg 60, 5, 82, 0
+    ldelay 1
+    notedvg 56, 5, 91, 0
+    ldelay 1
+    notedvg 55, 5, 87, 0
+    ldelay 1
+    notedvg 51, 5, 87, 0
+    ldelay 1
+    notedvg 48, 5, 85, 0
+    ldelay 1
+    notedvg 44, 5, 89, 0
+    ldelay 1
+    notedvg 48, 5, 81, 0
+    ldelay 1
+    notedvg 51, 5, 82, 0
+    ldelay 1
+    notedvg 55, 5, 84, 0
+    ldelay 1
+    notedvg 56, 5, 94, 0
+    ldelay 1
+    notedvg 60, 5, 87, 0
+    ldelay 1
+    notedvg 63, 5, 85, 0
+    ldelay 1
+    notedvg 60, 5, 82, 0
+    ldelay 1
+    notedvg 56, 5, 88, 0
+    ldelay 1
+    notedvg 55, 5, 82, 0
+    ldelay 1
+    notedvg 51, 5, 85, 0
+    ldelay 1
+    notedvg 48, 5, 87, 0
+    ldelay 1
+    notedvg 46, 5, 91, 0
+    ldelay 1
+    notedvg 50, 5, 86, 0
+    ldelay 1
+    notedvg 53, 5, 87, 0
+    ldelay 1
+    notedvg 55, 5, 85, 0
+    ldelay 1
+    notedvg 58, 5, 90, 0
+    ldelay 1
+    notedvg 62, 5, 81, 0
+    ldelay 1
+    notedvg 58, 5, 82, 0
+    ldelay 1
+    notedvg 55, 5, 84, 0
+    ldelay 1
+    notedvg 53, 5, 93, 0
+    ldelay 1
+    notedvg 50, 5, 87, 0
+    ldelay 1
+    notedvg 46, 5, 85, 0
+    ldelay 1
+    notedvg 50, 5, 83, 0
+    ldelay 1
+    notedvg 53, 5, 88, 0
+    ldelay 1
+    notedvg 55, 5, 82, 0
+    ldelay 1
+    notedvg 58, 5, 84, 0
+    ldelay 1
+    notedvg 62, 5, 86, 0
+    ldelay 1
+    notedvg 58, 5, 94, 0
+    ldelay 1
+    notedvg 55, 5, 85, 0
+    ldelay 1
+    notedvg 53, 5, 83, 0
+    ldelay 1
+    notedvg 50, 5, 81, 0
+    ldelay 1
+    notedvg 46, 5, 89, 0
+    ldelay 1
+    notedvg 50, 5, 84, 0
+    ldelay 1
+    notedvg 53, 5, 86, 0
+    ldelay 1
+    notedvg 55, 5, 87, 0
+    ldelay 1
+    notedvg 44, 5, 91, 0
+    ldelay 1
+    notedvg 48, 5, 86, 0
+    ldelay 1
+    notedvg 51, 5, 87, 0
+    ldelay 1
+    notedvg 55, 5, 85, 0
+    ldelay 1
+    notedvg 56, 5, 90, 0
+    ldelay 1
+    notedvg 60, 5, 81, 0
+    ldelay 1
+    notedvg 63, 5, 82, 0
+    ldelay 1
+    notedvg 60, 5, 84, 0
+    ldelay 1
+    notedvg 56, 5, 93, 0
+    ldelay 1
+    notedvg 55, 5, 87, 0
+    ldelay 1
+    notedvg 51, 5, 85, 0
+    ldelay 1
+    notedvg 48, 5, 83, 0
+    ldelay 1
+    notedvg 44, 5, 88, 0
+    ldelay 1
+    notedvg 48, 5, 82, 0
+    ldelay 1
+    notedvg 51, 5, 84, 0
+    ldelay 1
+    notedvg 55, 5, 86, 0
+    ldelay 1
+    notedvg 56, 5, 94, 0
+    ldelay 1
+    notedvg 60, 5, 85, 0
+    ldelay 1
+    notedvg 63, 5, 83, 0
+    ldelay 1
+    notedvg 60, 5, 81, 0
+    ldelay 1
+    notedvg 56, 5, 89, 0
+    ldelay 1
+    notedvg 55, 5, 84, 0
+    ldelay 1
+    notedvg 51, 5, 86, 0
+    ldelay 1
+    notedvg 48, 5, 87, 0
+    ldelay 1
+    notedvg 44, 5, 92, 0
+    ldelay 1
+    notedvg 48, 5, 83, 0
+    ldelay 1
+    notedvg 51, 5, 81, 0
+    ldelay 1
+    notedvg 55, 5, 82, 0
+    ldelay 1
+    notedvg 56, 5, 91, 0
+    ldelay 1
+    notedvg 60, 5, 86, 0
+    ldelay 1
+    notedvg 63, 5, 87, 0
+    ldelay 1
+    notedvg 60, 5, 85, 0
+    ldelay 1
+    notedvg 56, 5, 89, 0
+    ldelay 1
+    notedvg 55, 5, 81, 0
+    ldelay 1
+    notedvg 51, 5, 82, 0
+    ldelay 1
+    notedvg 48, 5, 84, 0
+    ldelay 1
+    notedvg 44, 5, 93, 0
+    ldelay 1
+    notedvg 48, 5, 87, 0
+    ldelay 1
+    notedvg 51, 5, 85, 0
+    ldelay 1
+    notedvg 55, 5, 82, 0
+    ldelay 1
+    notedvg 56, 5, 88, 0
+    ldelay 1
+    notedvg 60, 5, 82, 0
+    ldelay 1
+    notedvg 63, 5, 84, 0
+    ldelay 1
+    notedvg 60, 5, 87, 0
+    ldelay 1
+    notedvg 56, 5, 94, 0
+    ldelay 1
+    notedvg 55, 5, 85, 0
+    ldelay 1
+    notedvg 51, 5, 82, 0
+    ldelay 1
+    notedvg 48, 5, 81, 0
+    ldelay 1
+    notedvg 44, 5, 89, 0
+    ldelay 1
+    notedvg 48, 5, 84, 0
+    ldelay 1
+    notedvg 51, 5, 87, 0
+    ldelay 1
+    notedvg 55, 5, 87, 0
+    ldelay 1
+    notedvg 56, 5, 92, 0
+    ldelay 1
+    notedvg 60, 5, 82, 0
+    ldelay 1
+    notedvg 63, 5, 81, 0
+    ldelay 1
+    notedvg 60, 5, 82, 0
+    ldelay 1
+    notedvg 56, 5, 91, 0
+    ldelay 1
+    notedvg 55, 5, 87, 0
+    ldelay 1
+    notedvg 51, 5, 87, 0
+    ldelay 1
+    notedvg 48, 5, 85, 0
+    ldelay 1
+    notedvg 44, 5, 89, 0
+    ldelay 1
+    notedvg 48, 5, 81, 0
+    ldelay 1
+    notedvg 51, 5, 82, 0
+    ldelay 1
+    notedvg 55, 5, 84, 0
+    ldelay 1
+    notedvg 56, 5, 94, 0
+    ldelay 1
+    notedvg 60, 5, 87, 0
+    ldelay 1
+    notedvg 63, 5, 85, 0
+    ldelay 1
+    notedvg 60, 5, 82, 0
+    ldelay 1
+    notedvg 56, 5, 88, 0
+    ldelay 1
+    notedvg 55, 5, 82, 0
+    ldelay 1
+    notedvg 51, 5, 85, 0
+    ldelay 1
+    notedvg 48, 5, 87, 0
+    ldelay 145
+    end
+ch3:
+    shortoff
+    instr 6
+    cvol 120
+    cpan 51
+    reverb 20
+    notepriority 9
+    startlayer 0, ch3_l0
+    startlayer 1, ch3_l1
+    startlayer 2, ch3_l2
+    startlayer 3, ch3_l3
+    delay 5760
+    end
+ch3_l0:
+    ltp 0
+    notedvg 20, 38, 100, 0
+    ldelay 106
+    notedvg 20, 38, 100, 0
+    ldelay 106
+    notedvg 20, 38, 100, 0
+    ldelay 106
+    notedvg 19, 38, 100, 0
+    ldelay 106
+    notedvg 20, 38, 100, 0
+    ldelay 106
+    notedvg 20, 38, 100, 0
+    ldelay 106
+    notedvg 20, 38, 100, 0
+    ldelay 106
+    notedvg 19, 38, 100, 0
+    ldelay 106
+    notedvg 17, 38, 100, 0
+    ldelay 34
+    notedvg 17, 29, 88, 0
+    ldelay 43
+    notedvg 17, 38, 100, 0
+    ldelay 34
+    notedvg 17, 29, 88, 0
+    ldelay 43
+    notedvg 15, 38, 100, 0
+    ldelay 34
+    notedvg 15, 29, 88, 0
+    ldelay 43
+    notedvg 15, 38, 100, 0
+    ldelay 34
+    notedvg 15, 29, 88, 0
+    ldelay 43
+    notedvg 17, 38, 100, 0
+    ldelay 34
+    notedvg 17, 29, 88, 0
+    ldelay 43
+    notedvg 17, 38, 100, 0
+    ldelay 34
+    notedvg 17, 29, 88, 0
+    ldelay 43
+    notedvg 15, 38, 100, 0
+    ldelay 34
+    notedvg 15, 29, 88, 0
+    ldelay 43
+    notedvg 15, 38, 100, 0
+    ldelay 34
+    notedvg 15, 29, 88, 0
+    ldelay 43
+    notedvg 25, 38, 111, 0
+    ldelay 34
+    notedvg 25, 29, 99, 0
+    ldelay 43
+    notedvg 25, 38, 111, 0
+    ldelay 34
+    notedvg 25, 29, 99, 0
+    ldelay 43
+    notedvg 24, 38, 111, 0
+    ldelay 34
+    notedvg 24, 29, 99, 0
+    ldelay 43
+    notedvg 24, 38, 111, 0
+    ldelay 34
+    notedvg 24, 29, 99, 0
+    ldelay 43
+    notedvg 22, 38, 111, 0
+    ldelay 34
+    notedvg 22, 29, 99, 0
+    ldelay 43
+    notedvg 22, 38, 111, 0
+    ldelay 34
+    notedvg 22, 29, 99, 0
+    ldelay 43
+    notedvg 20, 38, 111, 0
+    ldelay 34
+    notedvg 20, 29, 99, 0
+    ldelay 43
+    notedvg 20, 38, 111, 0
+    ldelay 34
+    notedvg 20, 29, 99, 0
+    ldelay 43
+    notedvg 25, 38, 111, 0
+    ldelay 34
+    notedvg 25, 29, 99, 0
+    ldelay 43
+    notedvg 25, 38, 111, 0
+    ldelay 34
+    notedvg 25, 29, 99, 0
+    ldelay 43
+    notedvg 24, 38, 111, 0
+    ldelay 34
+    notedvg 24, 29, 99, 0
+    ldelay 43
+    notedvg 24, 38, 111, 0
+    ldelay 34
+    notedvg 24, 29, 99, 0
+    ldelay 43
+    notedvg 25, 38, 111, 0
+    ldelay 34
+    notedvg 25, 29, 99, 0
+    ldelay 43
+    notedvg 25, 38, 111, 0
+    ldelay 34
+    notedvg 25, 29, 99, 0
+    ldelay 43
+    notedvg 26, 38, 111, 0
+    ldelay 34
+    notedvg 26, 29, 99, 0
+    ldelay 43
+    notedvg 19, 38, 111, 0
+    ldelay 34
+    notedvg 19, 29, 99, 0
+    ldelay 43
+    notedvg 20, 38, 111, 0
+    ldelay 34
+    notedvg 20, 29, 99, 0
+    ldelay 43
+    notedvg 20, 38, 111, 0
+    ldelay 34
+    notedvg 20, 29, 99, 0
+    ldelay 43
+    notedvg 20, 38, 111, 0
+    ldelay 34
+    notedvg 20, 29, 99, 0
+    ldelay 43
+    notedvg 19, 38, 111, 0
+    ldelay 34
+    notedvg 19, 29, 99, 0
+    ldelay 43
+    notedvg 20, 38, 111, 0
+    ldelay 34
+    notedvg 20, 29, 99, 0
+    ldelay 43
+    notedvg 20, 38, 111, 0
+    ldelay 34
+    notedvg 20, 29, 99, 0
+    ldelay 43
+    notedvg 20, 38, 111, 0
+    ldelay 34
+    notedvg 20, 29, 99, 0
+    ldelay 43
+    notedvg 20, 130, 119, 0
+    ldelay 14
+    end
+ch3_l1:
+    ltp 0
+    notedvg 32, 38, 100, 0
+    ldelay 106
+    notedvg 32, 38, 100, 0
+    ldelay 106
+    notedvg 32, 38, 100, 0
+    ldelay 106
+    notedvg 31, 38, 100, 0
+    ldelay 106
+    notedvg 32, 38, 100, 0
+    ldelay 106
+    notedvg 32, 38, 100, 0
+    ldelay 106
+    notedvg 32, 38, 100, 0
+    ldelay 106
+    notedvg 31, 38, 100, 0
+    ldelay 106
+    notedvg 29, 38, 100, 0
+    ldelay 34
+    notedvg 29, 29, 88, 0
+    ldelay 43
+    notedvg 29, 38, 100, 0
+    ldelay 34
+    notedvg 29, 29, 88, 0
+    ldelay 43
+    notedvg 27, 38, 100, 0
+    ldelay 34
+    notedvg 27, 29, 88, 0
+    ldelay 43
+    notedvg 27, 38, 100, 0
+    ldelay 34
+    notedvg 27, 29, 88, 0
+    ldelay 43
+    notedvg 29, 38, 100, 0
+    ldelay 34
+    notedvg 29, 29, 88, 0
+    ldelay 43
+    notedvg 29, 38, 100, 0
+    ldelay 34
+    notedvg 29, 29, 88, 0
+    ldelay 43
+    notedvg 27, 38, 100, 0
+    ldelay 34
+    notedvg 27, 29, 88, 0
+    ldelay 43
+    notedvg 27, 38, 100, 0
+    ldelay 34
+    notedvg 27, 29, 88, 0
+    ldelay 43
+    notedvg 37, 38, 111, 0
+    ldelay 34
+    notedvg 37, 29, 99, 0
+    ldelay 43
+    notedvg 37, 38, 111, 0
+    ldelay 34
+    notedvg 37, 29, 99, 0
+    ldelay 43
+    notedvg 36, 38, 111, 0
+    ldelay 34
+    notedvg 36, 29, 99, 0
+    ldelay 43
+    notedvg 36, 38, 111, 0
+    ldelay 34
+    notedvg 36, 29, 99, 0
+    ldelay 43
+    notedvg 34, 38, 111, 0
+    ldelay 34
+    notedvg 34, 29, 99, 0
+    ldelay 43
+    notedvg 34, 38, 111, 0
+    ldelay 34
+    notedvg 34, 29, 99, 0
+    ldelay 43
+    notedvg 32, 38, 111, 0
+    ldelay 34
+    notedvg 32, 29, 99, 0
+    ldelay 43
+    notedvg 32, 38, 111, 0
+    ldelay 34
+    notedvg 32, 29, 99, 0
+    ldelay 43
+    notedvg 37, 38, 111, 0
+    ldelay 34
+    notedvg 37, 29, 99, 0
+    ldelay 43
+    notedvg 37, 38, 111, 0
+    ldelay 34
+    notedvg 37, 29, 99, 0
+    ldelay 43
+    notedvg 36, 38, 111, 0
+    ldelay 34
+    notedvg 36, 29, 99, 0
+    ldelay 43
+    notedvg 36, 38, 111, 0
+    ldelay 34
+    notedvg 36, 29, 99, 0
+    ldelay 43
+    notedvg 37, 38, 111, 0
+    ldelay 34
+    notedvg 37, 29, 99, 0
+    ldelay 43
+    notedvg 37, 38, 111, 0
+    ldelay 34
+    notedvg 37, 29, 99, 0
+    ldelay 43
+    notedvg 38, 38, 111, 0
+    ldelay 34
+    notedvg 38, 29, 99, 0
+    ldelay 43
+    notedvg 31, 38, 111, 0
+    ldelay 34
+    notedvg 31, 29, 99, 0
+    ldelay 43
+    notedvg 32, 38, 111, 0
+    ldelay 34
+    notedvg 32, 29, 99, 0
+    ldelay 43
+    notedvg 32, 38, 111, 0
+    ldelay 34
+    notedvg 32, 29, 99, 0
+    ldelay 43
+    notedvg 32, 38, 111, 0
+    ldelay 34
+    notedvg 32, 29, 99, 0
+    ldelay 43
+    notedvg 31, 38, 111, 0
+    ldelay 34
+    notedvg 31, 29, 99, 0
+    ldelay 43
+    notedvg 32, 38, 111, 0
+    ldelay 34
+    notedvg 32, 29, 99, 0
+    ldelay 43
+    notedvg 32, 38, 111, 0
+    ldelay 34
+    notedvg 32, 29, 99, 0
+    ldelay 43
+    notedvg 32, 38, 111, 0
+    ldelay 34
+    notedvg 32, 29, 99, 0
+    ldelay 45
+    notedvg 27, 128, 116, 0
+    ldelay 14
+    end
+ch3_l2:
+    ltp 0
+    ldelay 5620
+    notedvg 32, 126, 113, 0
+    ldelay 14
+    end
+ch3_l3:
+    ltp 0
+    ldelay 5622
+    notedvg 36, 124, 110, 0
+    ldelay 14
+    end
+ch4:
+    shortoff
+    instr 6
+    cvol 103
+    cpan 54
+    reverb 20
+    notepriority 8
+    startlayer 0, ch4_l0
+    delay 5760
+    end
+ch4_l0:
+    ltp 0
+    notedvg 20, 20, 78, 0
+    ldelay 4
+    notedvg 24, 20, 72, 0
+    ldelay 4
+    notedvg 27, 20, 73, 0
+    ldelay 4
+    notedvg 31, 20, 72, 0
+    ldelay 4
+    notedvg 32, 20, 79, 0
+    ldelay 4
+    notedvg 36, 20, 68, 0
+    ldelay 4
+    notedvg 39, 20, 66, 0
+    ldelay 4
+    notedvg 36, 20, 65, 0
+    ldelay 4
+    notedvg 32, 20, 75, 0
+    ldelay 4
+    notedvg 31, 20, 69, 0
+    ldelay 4
+    notedvg 27, 20, 72, 0
+    ldelay 4
+    notedvg 24, 20, 73, 0
+    ldelay 4
+    notedvg 20, 20, 81, 0
+    ldelay 4
+    notedvg 24, 20, 70, 0
+    ldelay 4
+    notedvg 27, 20, 68, 0
+    ldelay 4
+    notedvg 31, 20, 65, 0
+    ldelay 4
+    notedvg 32, 20, 74, 0
+    ldelay 4
+    notedvg 36, 20, 67, 0
+    ldelay 4
+    notedvg 19, 20, 79, 0
+    ldelay 4
+    notedvg 22, 20, 73, 0
+    ldelay 4
+    notedvg 26, 20, 74, 0
+    ldelay 4
+    notedvg 29, 20, 73, 0
+    ldelay 4
+    notedvg 31, 20, 80, 0
+    ldelay 4
+    notedvg 34, 20, 69, 0
+    ldelay 4
+    notedvg 20, 10, 79, 0
+    ldelay 2
+    notedvg 24, 10, 73, 0
+    ldelay 2
+    notedvg 27, 10, 74, 0
+    ldelay 2
+    notedvg 31, 10, 73, 0
+    ldelay 2
+    notedvg 32, 10, 80, 0
+    ldelay 2
+    notedvg 36, 10, 69, 0
+    ldelay 2
+    notedvg 39, 10, 67, 0
+    ldelay 2
+    notedvg 36, 10, 66, 0
+    ldelay 2
+    notedvg 32, 10, 76, 0
+    ldelay 2
+    notedvg 31, 10, 70, 0
+    ldelay 2
+    notedvg 27, 10, 73, 0
+    ldelay 2
+    notedvg 24, 10, 74, 0
+    ldelay 2
+    notedvg 20, 10, 82, 0
+    ldelay 2
+    notedvg 24, 10, 71, 0
+    ldelay 2
+    notedvg 27, 10, 69, 0
+    ldelay 2
+    notedvg 31, 10, 66, 0
+    ldelay 2
+    notedvg 32, 10, 75, 0
+    ldelay 2
+    notedvg 36, 10, 68, 0
+    ldelay 2
+    notedvg 39, 10, 70, 0
+    ldelay 2
+    notedvg 36, 10, 73, 0
+    ldelay 2
+    notedvg 32, 10, 83, 0
+    ldelay 2
+    notedvg 31, 10, 73, 0
+    ldelay 2
+    notedvg 27, 10, 71, 0
+    ldelay 2
+    notedvg 24, 10, 68, 0
+    ldelay 2
+    notedvg 20, 10, 75, 0
+    ldelay 2
+    notedvg 24, 10, 66, 0
+    ldelay 2
+    notedvg 27, 10, 68, 0
+    ldelay 2
+    notedvg 31, 10, 70, 0
+    ldelay 2
+    notedvg 32, 10, 82, 0
+    ldelay 2
+    notedvg 36, 10, 74, 0
+    ldelay 2
+    notedvg 39, 10, 73, 0
+    ldelay 2
+    notedvg 36, 10, 71, 0
+    ldelay 2
+    notedvg 32, 10, 77, 0
+    ldelay 2
+    notedvg 31, 10, 66, 0
+    ldelay 2
+    notedvg 27, 10, 66, 0
+    ldelay 2
+    notedvg 24, 10, 68, 0
+    ldelay 2
+    notedvg 19, 10, 81, 0
+    ldelay 2
+    notedvg 22, 10, 75, 0
+    ldelay 2
+    notedvg 26, 10, 76, 0
+    ldelay 2
+    notedvg 29, 10, 75, 0
+    ldelay 2
+    notedvg 31, 10, 82, 0
+    ldelay 2
+    notedvg 34, 10, 71, 0
+    ldelay 2
+    notedvg 38, 10, 69, 0
+    ldelay 2
+    notedvg 34, 10, 68, 0
+    ldelay 2
+    notedvg 31, 10, 78, 0
+    ldelay 2
+    notedvg 29, 10, 72, 0
+    ldelay 2
+    notedvg 26, 10, 75, 0
+    ldelay 2
+    notedvg 22, 10, 76, 0
+    ldelay 2
+    notedvg 17, 10, 81, 0
+    ldelay 2
+    notedvg 20, 10, 75, 0
+    ldelay 2
+    notedvg 24, 10, 76, 0
+    ldelay 2
+    notedvg 27, 10, 75, 0
+    ldelay 2
+    notedvg 29, 10, 82, 0
+    ldelay 2
+    notedvg 32, 10, 71, 0
+    ldelay 2
+    notedvg 36, 10, 69, 0
+    ldelay 2
+    notedvg 32, 10, 68, 0
+    ldelay 2
+    notedvg 29, 10, 78, 0
+    ldelay 2
+    notedvg 27, 10, 72, 0
+    ldelay 2
+    notedvg 24, 10, 75, 0
+    ldelay 2
+    notedvg 20, 10, 76, 0
+    ldelay 2
+    notedvg 17, 10, 84, 0
+    ldelay 2
+    notedvg 20, 10, 73, 0
+    ldelay 2
+    notedvg 24, 10, 71, 0
+    ldelay 2
+    notedvg 27, 10, 68, 0
+    ldelay 2
+    notedvg 29, 10, 77, 0
+    ldelay 2
+    notedvg 32, 10, 70, 0
+    ldelay 2
+    notedvg 36, 10, 72, 0
+    ldelay 2
+    notedvg 32, 10, 75, 0
+    ldelay 2
+    notedvg 29, 10, 85, 0
+    ldelay 2
+    notedvg 27, 10, 75, 0
+    ldelay 2
+    notedvg 24, 10, 73, 0
+    ldelay 2
+    notedvg 20, 10, 70, 0
+    ldelay 2
+    notedvg 15, 10, 82, 0
+    ldelay 2
+    notedvg 19, 10, 76, 0
+    ldelay 2
+    notedvg 22, 10, 77, 0
+    ldelay 2
+    notedvg 26, 10, 76, 0
+    ldelay 2
+    notedvg 27, 10, 83, 0
+    ldelay 2
+    notedvg 31, 10, 72, 0
+    ldelay 2
+    notedvg 34, 10, 70, 0
+    ldelay 2
+    notedvg 31, 10, 69, 0
+    ldelay 2
+    notedvg 27, 10, 79, 0
+    ldelay 2
+    notedvg 26, 10, 73, 0
+    ldelay 2
+    notedvg 22, 10, 76, 0
+    ldelay 2
+    notedvg 19, 10, 77, 0
+    ldelay 2
+    notedvg 15, 10, 85, 0
+    ldelay 2
+    notedvg 19, 10, 74, 0
+    ldelay 2
+    notedvg 22, 10, 72, 0
+    ldelay 2
+    notedvg 26, 10, 69, 0
+    ldelay 2
+    notedvg 27, 10, 78, 0
+    ldelay 2
+    notedvg 31, 10, 71, 0
+    ldelay 2
+    notedvg 34, 10, 73, 0
+    ldelay 2
+    notedvg 31, 10, 76, 0
+    ldelay 2
+    notedvg 27, 10, 86, 0
+    ldelay 2
+    notedvg 26, 10, 76, 0
+    ldelay 2
+    notedvg 22, 10, 74, 0
+    ldelay 2
+    notedvg 19, 10, 71, 0
+    ldelay 2
+    notedvg 17, 10, 83, 0
+    ldelay 2
+    notedvg 20, 10, 77, 0
+    ldelay 2
+    notedvg 24, 10, 78, 0
+    ldelay 2
+    notedvg 27, 10, 77, 0
+    ldelay 2
+    notedvg 29, 10, 84, 0
+    ldelay 2
+    notedvg 32, 10, 73, 0
+    ldelay 2
+    notedvg 36, 10, 71, 0
+    ldelay 2
+    notedvg 32, 10, 70, 0
+    ldelay 2
+    notedvg 29, 10, 80, 0
+    ldelay 2
+    notedvg 27, 10, 74, 0
+    ldelay 2
+    notedvg 24, 10, 77, 0
+    ldelay 2
+    notedvg 20, 10, 78, 0
+    ldelay 2
+    notedvg 17, 10, 86, 0
+    ldelay 2
+    notedvg 20, 10, 75, 0
+    ldelay 2
+    notedvg 24, 10, 73, 0
+    ldelay 2
+    notedvg 27, 10, 70, 0
+    ldelay 2
+    notedvg 29, 10, 79, 0
+    ldelay 2
+    notedvg 32, 10, 72, 0
+    ldelay 2
+    notedvg 36, 10, 74, 0
+    ldelay 2
+    notedvg 32, 10, 77, 0
+    ldelay 2
+    notedvg 29, 10, 87, 0
+    ldelay 2
+    notedvg 27, 10, 77, 0
+    ldelay 2
+    notedvg 24, 10, 75, 0
+    ldelay 2
+    notedvg 20, 10, 72, 0
+    ldelay 2
+    notedvg 15, 10, 84, 0
+    ldelay 2
+    notedvg 19, 10, 78, 0
+    ldelay 2
+    notedvg 22, 10, 79, 0
+    ldelay 2
+    notedvg 26, 10, 78, 0
+    ldelay 2
+    notedvg 27, 10, 85, 0
+    ldelay 2
+    notedvg 31, 10, 74, 0
+    ldelay 2
+    notedvg 34, 10, 72, 0
+    ldelay 2
+    notedvg 31, 10, 71, 0
+    ldelay 2
+    notedvg 27, 10, 81, 0
+    ldelay 2
+    notedvg 26, 10, 75, 0
+    ldelay 2
+    notedvg 22, 10, 78, 0
+    ldelay 2
+    notedvg 19, 10, 79, 0
+    ldelay 2
+    notedvg 15, 10, 87, 0
+    ldelay 2
+    notedvg 19, 10, 76, 0
+    ldelay 2
+    notedvg 22, 10, 74, 0
+    ldelay 2
+    notedvg 26, 10, 71, 0
+    ldelay 2
+    notedvg 27, 10, 80, 0
+    ldelay 2
+    notedvg 31, 10, 73, 0
+    ldelay 2
+    notedvg 34, 10, 75, 0
+    ldelay 2
+    notedvg 31, 10, 78, 0
+    ldelay 2
+    notedvg 27, 10, 88, 0
+    ldelay 2
+    notedvg 26, 10, 78, 0
+    ldelay 2
+    notedvg 22, 10, 76, 0
+    ldelay 2
+    notedvg 19, 10, 73, 0
+    ldelay 2
+    notedvg 25, 10, 85, 0
+    ldelay 2
+    notedvg 29, 10, 79, 0
+    ldelay 2
+    notedvg 32, 10, 80, 0
+    ldelay 2
+    notedvg 36, 10, 79, 0
+    ldelay 2
+    notedvg 37, 10, 86, 0
+    ldelay 2
+    notedvg 41, 10, 75, 0
+    ldelay 2
+    notedvg 37, 10, 73, 0
+    ldelay 2
+    notedvg 36, 10, 72, 0
+    ldelay 2
+    notedvg 32, 10, 82, 0
+    ldelay 2
+    notedvg 29, 10, 76, 0
+    ldelay 2
+    notedvg 25, 10, 79, 0
+    ldelay 2
+    notedvg 29, 10, 80, 0
+    ldelay 2
+    notedvg 32, 10, 88, 0
+    ldelay 2
+    notedvg 36, 10, 77, 0
+    ldelay 2
+    notedvg 37, 10, 75, 0
+    ldelay 2
+    notedvg 41, 10, 72, 0
+    ldelay 2
+    notedvg 37, 10, 81, 0
+    ldelay 2
+    notedvg 36, 10, 74, 0
+    ldelay 2
+    notedvg 32, 10, 76, 0
+    ldelay 2
+    notedvg 29, 10, 79, 0
+    ldelay 2
+    notedvg 25, 10, 89, 0
+    ldelay 2
+    notedvg 29, 10, 79, 0
+    ldelay 2
+    notedvg 32, 10, 77, 0
+    ldelay 2
+    notedvg 36, 10, 74, 0
+    ldelay 2
+    notedvg 24, 10, 86, 0
+    ldelay 2
+    notedvg 27, 10, 80, 0
+    ldelay 2
+    notedvg 31, 10, 81, 0
+    ldelay 2
+    notedvg 34, 10, 80, 0
+    ldelay 2
+    notedvg 36, 10, 87, 0
+    ldelay 2
+    notedvg 39, 10, 76, 0
+    ldelay 2
+    notedvg 43, 10, 74, 0
+    ldelay 2
+    notedvg 39, 10, 73, 0
+    ldelay 2
+    notedvg 36, 10, 83, 0
+    ldelay 2
+    notedvg 34, 10, 77, 0
+    ldelay 2
+    notedvg 31, 10, 80, 0
+    ldelay 2
+    notedvg 27, 10, 81, 0
+    ldelay 2
+    notedvg 24, 10, 89, 0
+    ldelay 2
+    notedvg 27, 10, 78, 0
+    ldelay 2
+    notedvg 31, 10, 76, 0
+    ldelay 2
+    notedvg 34, 10, 73, 0
+    ldelay 2
+    notedvg 36, 10, 82, 0
+    ldelay 2
+    notedvg 39, 10, 75, 0
+    ldelay 2
+    notedvg 43, 10, 77, 0
+    ldelay 2
+    notedvg 39, 10, 80, 0
+    ldelay 2
+    notedvg 36, 10, 90, 0
+    ldelay 2
+    notedvg 34, 10, 80, 0
+    ldelay 2
+    notedvg 31, 10, 78, 0
+    ldelay 2
+    notedvg 27, 10, 75, 0
+    ldelay 2
+    notedvg 22, 10, 87, 0
+    ldelay 2
+    notedvg 25, 10, 81, 0
+    ldelay 2
+    notedvg 29, 10, 82, 0
+    ldelay 2
+    notedvg 32, 10, 81, 0
+    ldelay 2
+    notedvg 34, 10, 88, 0
+    ldelay 2
+    notedvg 37, 10, 77, 0
+    ldelay 2
+    notedvg 41, 10, 75, 0
+    ldelay 2
+    notedvg 37, 10, 74, 0
+    ldelay 2
+    notedvg 34, 10, 84, 0
+    ldelay 2
+    notedvg 32, 10, 78, 0
+    ldelay 2
+    notedvg 29, 10, 81, 0
+    ldelay 2
+    notedvg 25, 10, 82, 0
+    ldelay 2
+    notedvg 22, 10, 90, 0
+    ldelay 2
+    notedvg 25, 10, 79, 0
+    ldelay 2
+    notedvg 29, 10, 77, 0
+    ldelay 2
+    notedvg 32, 10, 74, 0
+    ldelay 2
+    notedvg 34, 10, 83, 0
+    ldelay 2
+    notedvg 37, 10, 76, 0
+    ldelay 2
+    notedvg 41, 10, 78, 0
+    ldelay 2
+    notedvg 37, 10, 81, 0
+    ldelay 2
+    notedvg 34, 10, 91, 0
+    ldelay 2
+    notedvg 32, 10, 81, 0
+    ldelay 2
+    notedvg 29, 10, 79, 0
+    ldelay 2
+    notedvg 25, 10, 76, 0
+    ldelay 2
+    notedvg 20, 10, 87, 0
+    ldelay 2
+    notedvg 24, 10, 81, 0
+    ldelay 2
+    notedvg 27, 10, 82, 0
+    ldelay 2
+    notedvg 31, 10, 81, 0
+    ldelay 2
+    notedvg 32, 10, 88, 0
+    ldelay 2
+    notedvg 36, 10, 77, 0
+    ldelay 2
+    notedvg 39, 10, 75, 0
+    ldelay 2
+    notedvg 36, 10, 74, 0
+    ldelay 2
+    notedvg 32, 10, 84, 0
+    ldelay 2
+    notedvg 31, 10, 78, 0
+    ldelay 2
+    notedvg 27, 10, 81, 0
+    ldelay 2
+    notedvg 24, 10, 82, 0
+    ldelay 2
+    notedvg 20, 10, 90, 0
+    ldelay 2
+    notedvg 24, 10, 79, 0
+    ldelay 2
+    notedvg 27, 10, 77, 0
+    ldelay 2
+    notedvg 31, 10, 74, 0
+    ldelay 2
+    notedvg 32, 10, 83, 0
+    ldelay 2
+    notedvg 36, 10, 76, 0
+    ldelay 2
+    notedvg 39, 10, 78, 0
+    ldelay 2
+    notedvg 36, 10, 81, 0
+    ldelay 2
+    notedvg 32, 10, 91, 0
+    ldelay 2
+    notedvg 31, 10, 81, 0
+    ldelay 2
+    notedvg 27, 10, 79, 0
+    ldelay 2
+    notedvg 24, 10, 76, 0
+    ldelay 2
+    notedvg 25, 10, 88, 0
+    ldelay 2
+    notedvg 29, 10, 82, 0
+    ldelay 2
+    notedvg 32, 10, 83, 0
+    ldelay 2
+    notedvg 36, 10, 82, 0
+    ldelay 2
+    notedvg 37, 10, 89, 0
+    ldelay 2
+    notedvg 41, 10, 78, 0
+    ldelay 2
+    notedvg 37, 10, 76, 0
+    ldelay 2
+    notedvg 36, 10, 75, 0
+    ldelay 2
+    notedvg 32, 10, 85, 0
+    ldelay 2
+    notedvg 29, 10, 79, 0
+    ldelay 2
+    notedvg 25, 10, 82, 0
+    ldelay 2
+    notedvg 29, 10, 83, 0
+    ldelay 2
+    notedvg 32, 10, 91, 0
+    ldelay 2
+    notedvg 36, 10, 80, 0
+    ldelay 2
+    notedvg 37, 10, 78, 0
+    ldelay 2
+    notedvg 41, 10, 75, 0
+    ldelay 2
+    notedvg 37, 10, 84, 0
+    ldelay 2
+    notedvg 36, 10, 77, 0
+    ldelay 2
+    notedvg 32, 10, 79, 0
+    ldelay 2
+    notedvg 29, 10, 82, 0
+    ldelay 2
+    notedvg 25, 10, 92, 0
+    ldelay 2
+    notedvg 29, 10, 82, 0
+    ldelay 2
+    notedvg 32, 10, 80, 0
+    ldelay 2
+    notedvg 36, 10, 77, 0
+    ldelay 2
+    notedvg 24, 10, 89, 0
+    ldelay 2
+    notedvg 27, 10, 83, 0
+    ldelay 2
+    notedvg 31, 10, 84, 0
+    ldelay 2
+    notedvg 34, 10, 83, 0
+    ldelay 2
+    notedvg 36, 10, 90, 0
+    ldelay 2
+    notedvg 39, 10, 79, 0
+    ldelay 2
+    notedvg 43, 10, 77, 0
+    ldelay 2
+    notedvg 39, 10, 76, 0
+    ldelay 2
+    notedvg 36, 10, 86, 0
+    ldelay 2
+    notedvg 34, 10, 80, 0
+    ldelay 2
+    notedvg 31, 10, 83, 0
+    ldelay 2
+    notedvg 27, 10, 84, 0
+    ldelay 2
+    notedvg 24, 10, 92, 0
+    ldelay 2
+    notedvg 27, 10, 81, 0
+    ldelay 2
+    notedvg 31, 10, 79, 0
+    ldelay 2
+    notedvg 34, 10, 76, 0
+    ldelay 2
+    notedvg 36, 10, 85, 0
+    ldelay 2
+    notedvg 39, 10, 78, 0
+    ldelay 2
+    notedvg 43, 10, 80, 0
+    ldelay 2
+    notedvg 39, 10, 83, 0
+    ldelay 2
+    notedvg 36, 10, 93, 0
+    ldelay 2
+    notedvg 34, 10, 83, 0
+    ldelay 2
+    notedvg 31, 10, 81, 0
+    ldelay 2
+    notedvg 27, 10, 78, 0
+    ldelay 2
+    notedvg 25, 10, 90, 0
+    ldelay 2
+    notedvg 29, 10, 84, 0
+    ldelay 2
+    notedvg 32, 10, 85, 0
+    ldelay 2
+    notedvg 36, 10, 84, 0
+    ldelay 2
+    notedvg 37, 10, 91, 0
+    ldelay 2
+    notedvg 41, 10, 80, 0
+    ldelay 2
+    notedvg 37, 10, 78, 0
+    ldelay 2
+    notedvg 36, 10, 77, 0
+    ldelay 2
+    notedvg 32, 10, 87, 0
+    ldelay 2
+    notedvg 29, 10, 81, 0
+    ldelay 2
+    notedvg 25, 10, 84, 0
+    ldelay 2
+    notedvg 29, 10, 85, 0
+    ldelay 2
+    notedvg 32, 10, 93, 0
+    ldelay 2
+    notedvg 36, 10, 82, 0
+    ldelay 2
+    notedvg 37, 10, 80, 0
+    ldelay 2
+    notedvg 41, 10, 77, 0
+    ldelay 2
+    notedvg 37, 10, 86, 0
+    ldelay 2
+    notedvg 36, 10, 79, 0
+    ldelay 2
+    notedvg 32, 10, 81, 0
+    ldelay 2
+    notedvg 29, 10, 84, 0
+    ldelay 2
+    notedvg 25, 10, 94, 0
+    ldelay 2
+    notedvg 29, 10, 84, 0
+    ldelay 2
+    notedvg 32, 10, 82, 0
+    ldelay 2
+    notedvg 36, 10, 79, 0
+    ldelay 2
+    notedvg 26, 10, 91, 0
+    ldelay 2
+    notedvg 29, 10, 85, 0
+    ldelay 2
+    notedvg 32, 10, 86, 0
+    ldelay 2
+    notedvg 36, 10, 85, 0
+    ldelay 2
+    notedvg 38, 10, 92, 0
+    ldelay 2
+    notedvg 41, 10, 81, 0
+    ldelay 2
+    notedvg 38, 10, 79, 0
+    ldelay 2
+    notedvg 36, 10, 78, 0
+    ldelay 2
+    notedvg 32, 10, 88, 0
+    ldelay 2
+    notedvg 29, 10, 82, 0
+    ldelay 2
+    notedvg 26, 10, 85, 0
+    ldelay 2
+    notedvg 29, 10, 86, 0
+    ldelay 2
+    notedvg 19, 10, 91, 0
+    ldelay 2
+    notedvg 23, 10, 85, 0
+    ldelay 2
+    notedvg 26, 10, 86, 0
+    ldelay 2
+    notedvg 29, 10, 85, 0
+    ldelay 2
+    notedvg 31, 10, 92, 0
+    ldelay 2
+    notedvg 35, 10, 81, 0
+    ldelay 2
+    notedvg 38, 10, 79, 0
+    ldelay 2
+    notedvg 35, 10, 78, 0
+    ldelay 2
+    notedvg 31, 10, 88, 0
+    ldelay 2
+    notedvg 29, 10, 82, 0
+    ldelay 2
+    notedvg 26, 10, 85, 0
+    ldelay 2
+    notedvg 23, 10, 86, 0
+    ldelay 2
+    notedvg 20, 10, 92, 0
+    ldelay 2
+    notedvg 24, 10, 86, 0
+    ldelay 2
+    notedvg 27, 10, 87, 0
+    ldelay 2
+    notedvg 31, 10, 86, 0
+    ldelay 2
+    notedvg 32, 10, 93, 0
+    ldelay 2
+    notedvg 36, 10, 82, 0
+    ldelay 2
+    notedvg 39, 10, 80, 0
+    ldelay 2
+    notedvg 36, 10, 79, 0
+    ldelay 2
+    notedvg 32, 10, 89, 0
+    ldelay 2
+    notedvg 31, 10, 83, 0
+    ldelay 2
+    notedvg 27, 10, 86, 0
+    ldelay 2
+    notedvg 24, 10, 87, 0
+    ldelay 2
+    notedvg 20, 10, 95, 0
+    ldelay 2
+    notedvg 24, 10, 84, 0
+    ldelay 2
+    notedvg 27, 10, 82, 0
+    ldelay 2
+    notedvg 31, 10, 79, 0
+    ldelay 2
+    notedvg 32, 10, 88, 0
+    ldelay 2
+    notedvg 36, 10, 81, 0
+    ldelay 2
+    notedvg 39, 10, 83, 0
+    ldelay 2
+    notedvg 36, 10, 86, 0
+    ldelay 2
+    notedvg 32, 10, 96, 0
+    ldelay 2
+    notedvg 31, 10, 86, 0
+    ldelay 2
+    notedvg 27, 10, 84, 0
+    ldelay 2
+    notedvg 24, 10, 81, 0
+    ldelay 2
+    notedvg 20, 10, 88, 0
+    ldelay 2
+    notedvg 24, 10, 79, 0
+    ldelay 2
+    notedvg 27, 10, 81, 0
+    ldelay 2
+    notedvg 31, 10, 83, 0
+    ldelay 2
+    notedvg 32, 10, 95, 0
+    ldelay 2
+    notedvg 36, 10, 87, 0
+    ldelay 2
+    notedvg 39, 10, 86, 0
+    ldelay 2
+    notedvg 36, 10, 84, 0
+    ldelay 2
+    notedvg 32, 10, 90, 0
+    ldelay 2
+    notedvg 31, 10, 79, 0
+    ldelay 2
+    notedvg 27, 10, 79, 0
+    ldelay 2
+    notedvg 24, 10, 81, 0
+    ldelay 2
+    notedvg 19, 10, 93, 0
+    ldelay 2
+    notedvg 22, 10, 87, 0
+    ldelay 2
+    notedvg 26, 10, 88, 0
+    ldelay 2
+    notedvg 29, 10, 87, 0
+    ldelay 2
+    notedvg 31, 10, 94, 0
+    ldelay 2
+    notedvg 34, 10, 83, 0
+    ldelay 2
+    notedvg 38, 10, 81, 0
+    ldelay 2
+    notedvg 34, 10, 80, 0
+    ldelay 2
+    notedvg 31, 10, 90, 0
+    ldelay 2
+    notedvg 29, 10, 84, 0
+    ldelay 2
+    notedvg 26, 10, 87, 0
+    ldelay 2
+    notedvg 22, 10, 88, 0
+    ldelay 2
+    notedvg 20, 10, 94, 0
+    ldelay 2
+    notedvg 24, 10, 88, 0
+    ldelay 2
+    notedvg 27, 10, 89, 0
+    ldelay 2
+    notedvg 31, 10, 88, 0
+    ldelay 2
+    notedvg 32, 10, 95, 0
+    ldelay 2
+    notedvg 36, 10, 84, 0
+    ldelay 2
+    notedvg 39, 10, 82, 0
+    ldelay 2
+    notedvg 36, 10, 81, 0
+    ldelay 2
+    notedvg 32, 10, 91, 0
+    ldelay 2
+    notedvg 31, 10, 85, 0
+    ldelay 2
+    notedvg 27, 10, 88, 0
+    ldelay 2
+    notedvg 24, 10, 89, 0
+    ldelay 2
+    notedvg 20, 10, 97, 0
+    ldelay 2
+    notedvg 24, 10, 86, 0
+    ldelay 2
+    notedvg 27, 10, 84, 0
+    ldelay 2
+    notedvg 31, 10, 81, 0
+    ldelay 2
+    notedvg 32, 10, 90, 0
+    ldelay 2
+    notedvg 36, 10, 83, 0
+    ldelay 2
+    notedvg 39, 10, 85, 0
+    ldelay 2
+    notedvg 36, 10, 88, 0
+    ldelay 2
+    notedvg 32, 10, 98, 0
+    ldelay 2
+    notedvg 31, 10, 88, 0
+    ldelay 2
+    notedvg 27, 10, 86, 0
+    ldelay 2
+    notedvg 24, 10, 83, 0
+    ldelay 2
+    notedvg 20, 10, 90, 0
+    ldelay 2
+    notedvg 24, 10, 81, 0
+    ldelay 2
+    notedvg 27, 10, 83, 0
+    ldelay 2
+    notedvg 31, 10, 85, 0
+    ldelay 2
+    notedvg 32, 10, 97, 0
+    ldelay 2
+    notedvg 36, 10, 89, 0
+    ldelay 2
+    notedvg 39, 10, 88, 0
+    ldelay 2
+    notedvg 36, 10, 86, 0
+    ldelay 2
+    notedvg 32, 10, 92, 0
+    ldelay 2
+    notedvg 31, 10, 81, 0
+    ldelay 2
+    notedvg 27, 10, 81, 0
+    ldelay 2
+    notedvg 24, 10, 83, 0
+    ldelay 146
+    end
+ch5:
+    shortoff
+    instr 6
+    cvol 103
+    cpan 74
+    reverb 20
+    notepriority 9
+    startlayer 0, ch5_l0
+    delay 5760
+    end
+ch5_l0:
+    ltp 12
+    ldelay 5630
+    notedvg 56, 116, 125, 0
+    ldelay 14
+    end

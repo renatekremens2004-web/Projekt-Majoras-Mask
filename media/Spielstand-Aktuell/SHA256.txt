@@ -1,3 +1,2 @@
-6b26d7d5ffda5f32cedba9c0e4f1303dd058aeeeaf84b25d44147f43804fb6a4  Projekt-Aktuell-PAL11.bps
-5ea716b92bbeae358c393338656f5b94bf9b0fd9f18bcbd5e5ffc3221374ead0  Ziel-ROM (nicht enthalten)
+328574961cf8bd343d58e3bac7523179c22242021a2f767b35f8c77e25d5e70e  Projekt-Aktuell-PAL11.bps
 5b4f1485b80b886ca8f8dd41776140a19aef9657c9290d427e4f40f203b33fce  Spielstand-Uebersicht-720p.mp4
