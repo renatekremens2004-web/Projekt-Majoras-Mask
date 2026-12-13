@@ -1,0 +1,167 @@
+{
+  "v2-intro": {
+    "memory": {
+      "samples": 36,
+      "minArenaFree": 668528,
+      "minArenaLargest": 668528,
+      "arenaFailures": 0,
+      "objectOverflowFrames": 0,
+      "maxObjectsBytes": 1417760,
+      "objectCapacity": 1638400
+    },
+    "playerCutsceneAction": 0,
+    "activeCamera": 0,
+    "BGMEnabled": true,
+    "BGMSequence": 102,
+    "fanfareEnabled": false,
+    "passed": true
+  },
+  "release-whirl": {
+    "memory": {
+      "samples": 26,
+      "minArenaFree": 558464,
+      "minArenaLargest": 558464,
+      "arenaFailures": 0,
+      "objectOverflowFrames": 0,
+      "maxObjectsBytes": 1310192,
+      "objectCapacity": 1638400
+    },
+    "playerCutsceneAction": 0,
+    "activeCamera": 0,
+    "BGMEnabled": true,
+    "BGMSequence": 102,
+    "fanfareEnabled": false,
+    "playerPatrickDistanceAtConversation": 151.9225131440367,
+    "passed": true
+  },
+  "v2-arrow": {
+    "memory": {
+      "samples": 36,
+      "minArenaFree": 734992,
+      "minArenaLargest": 734992,
+      "arenaFailures": 0,
+      "objectOverflowFrames": 0,
+      "maxObjectsBytes": 1308960,
+      "objectCapacity": 1638400
+    },
+    "playerCutsceneAction": 0,
+    "activeCamera": 0,
+    "BGMEnabled": true,
+    "BGMSequence": 102,
+    "fanfareEnabled": false,
+    "passed": true
+  },
+  "v2-boss": {
+    "memory": {
+      "samples": 26,
+      "minArenaFree": 1140544,
+      "minArenaLargest": 1140544,
+      "arenaFailures": 0,
+      "objectOverflowFrames": 0,
+      "maxObjectsBytes": 1089776,
+      "objectCapacity": 1413120
+    },
+    "playerCutsceneAction": 7,
+    "activeCamera": 1,
+    "BGMEnabled": true,
+    "BGMSequence": 102,
+    "fanfareEnabled": false,
+    "passed": true
+  },
+  "exit-fixed": {
+    "memory": {
+      "samples": 21,
+      "minArenaFree": 709088,
+      "minArenaLargest": 701216,
+      "arenaFailures": 0,
+      "objectOverflowFrames": 0,
+      "maxObjectsBytes": 1277104,
+      "objectCapacity": 1413120
+    },
+    "playerCutsceneAction": 0,
+    "activeCamera": 0,
+    "BGMEnabled": true,
+    "BGMSequence": 16,
+    "fanfareEnabled": false,
+    "passed": true
+  },
+  "shore-once": {
+    "memory": {
+      "samples": 36,
+      "minArenaFree": 461776,
+      "minArenaLargest": 459248,
+      "arenaFailures": 0,
+      "objectOverflowFrames": 0,
+      "maxObjectsBytes": 1371520,
+      "objectCapacity": 1413120
+    },
+    "playerCutsceneAction": 0,
+    "activeCamera": 0,
+    "BGMEnabled": true,
+    "BGMSequence": 16,
+    "fanfareEnabled": false,
+    "minForwardFlightAlignment": 1.0,
+    "passed": true
+  },
+  "owl-once": {
+    "memory": {
+      "samples": 34,
+      "minArenaFree": 652704,
+      "minArenaLargest": 652704,
+      "arenaFailures": 0,
+      "objectOverflowFrames": 0,
+      "maxObjectsBytes": 1483328,
+      "objectCapacity": 1638400
+    },
+    "playerCutsceneAction": 0,
+    "activeCamera": 0,
+    "BGMEnabled": true,
+    "BGMSequence": 56,
+    "fanfareEnabled": false,
+    "nativeOwlFanfareConfirmed": true,
+    "passed": true
+  },
+  "release-owned": {
+    "memory": {
+      "samples": 22,
+      "minArenaFree": 737696,
+      "minArenaLargest": 737696,
+      "arenaFailures": 0,
+      "objectOverflowFrames": 0,
+      "maxObjectsBytes": 1308960,
+      "objectCapacity": 1638400
+    },
+    "playerCutsceneAction": 0,
+    "activeCamera": 0,
+    "BGMEnabled": true,
+    "BGMSequence": 102,
+    "fanfareEnabled": false,
+    "passed": true
+  },
+  "lighting": {
+    "zora": {
+      "dayRGB": [
+        108.2816,
+        145.7248,
+        135.0128
+      ],
+      "nightRGB": [
+        59.0416,
+        105.9152,
+        124.5184
+      ]
+    },
+    "deku": {
+      "dayRGB": [
+        141.472,
+        139.5008,
+        15.9984
+      ],
+      "nightRGB": [
+        74.232,
+        103.904,
+        15.8384
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "clips": [
+    {
+      "capture": "v2-intro",
+      "title": "Patrick: flüssigerer Abgang",
+      "seconds": 36.0,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true,
+      "lightingFixture": false
+    },
+    {
+      "capture": "release-whirl",
+      "title": "Bananenschale, Abstand und Schrei",
+      "seconds": 24.0,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true,
+      "lightingFixture": false
+    },
+    {
+      "capture": "v2-arrow",
+      "title": "Krabbenburger und Eispfeile",
+      "seconds": 66.0,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true,
+      "lightingFixture": false
+    },
+    {
+      "capture": "v2-boss",
+      "title": "Das Loch im Gyorg-Raum",
+      "seconds": 34.0,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true,
+      "lightingFixture": false
+    },
+    {
+      "capture": "exit-fixed",
+      "title": "Der geteilte Teleporter",
+      "seconds": 12.0,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true,
+      "lightingFixture": false
+    },
+    {
+      "capture": "shore-once",
+      "title": "Habeck: Abflug am Strand",
+      "seconds": 48.0,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true,
+      "lightingFixture": false
+    },
+    {
+      "capture": "owl-once",
+      "title": "Eulenmusik und Gekkos Angriff",
+      "seconds": 42.0,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true,
+      "lightingFixture": false
+    },
+    {
+      "capture": "release-zora-day",
+      "title": "Thaddäus bei Tag",
+      "seconds": 4,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true,
+      "lightingFixture": true
+    },
+    {
+      "capture": "release-zora-night",
+      "title": "Thaddäus bei Nacht",
+      "seconds": 4,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true,
+      "lightingFixture": true
+    },
+    {
+      "capture": "release-deku-day",
+      "title": "Knofensa-Link bei Tag",
+      "seconds": 4,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true,
+      "lightingFixture": true
+    },
+    {
+      "capture": "release-deku-night",
+      "title": "Knofensa-Link bei Nacht",
+      "seconds": 4,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true,
+      "lightingFixture": true
+    }
+  ],
+  "format": "H264 Constrained Baseline, yuv420p, 30 fps, AAC-LC, faststart",
+  "audio": "Native core PCM, including the uploaded scream played inside the ROM; capture-rate and fixed latency alignment only.",
+  "sceneSetups": "Isolated fixtures; one native hit is staged for Gekko. Lighting comparisons use separate native day/night starts. No complete dungeon traversal is claimed.",
+  "seconds": 294.221333,
+  "bytes": 50634493,
+  "fullDecodePassed": true
+}

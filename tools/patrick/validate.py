@@ -5,7 +5,7 @@ import sys,hashlib,json
 T=Path(__file__).resolve().parents[1];sys.path[:0]=[str(T/'layton'),str(T/'brundle-labor')]
 from build_native import Builder
 base,target=map(Path,sys.argv[1:3]);a,b=Builder(base.read_bytes()),Builder(target.read_bytes())
-allowed={2,8,41,46,49,56,1351,1352,1353,1354,1390,1391,1396,1398,1399,1402};changed=[];preserved=0
+allowed={2,8,41,46,49,56,673,674,1351,1352,1353,1354,1390,1391,1396,1398,1399,1478,1479};changed=[];preserved=0
 for j in range(len(a.r.entries)):
  x,y=a.r.entries[j],b.r.entries[j]
  if x[2]in(0,0xffffffff):continue
@@ -23,7 +23,7 @@ v=u('>2I',b.code,0x11d420+0x1e*8);assert 0<v[1]-v[0]<=8192
 reserve=134206960;assert a.r.data[reserve:]==b.r.data[reserve:]
 ab=a.r.entries[3][2];bb=b.r.entries[3][2];e=0x132a40+11*16
 oldOff,oldN=u('>2I',a.code,e);newOff,newN=u('>2I',b.code,e);f=a.r.data[ab+oldOff:ab+oldOff+oldN];g=b.r.data[bb+newOff:bb+newOff+newN]
-assert f[:28]==g[:28]and f[36:]==g[36:len(f)]
+assert f[:28]==g[:28]and f[40:]==g[40:len(f)]
 assert a.code[0x132ef0:0x1336f0]==b.code[0x132ef0:0x1336f0]
 result={'baseSHA256':hashlib.sha256(a.source).hexdigest(),'targetSHA256':hashlib.sha256(b.source).hexdigest(),'unchangedDMAFiles':preserved,'modifiedDMAFiles':changed,'oldSharedOverlaysRetainedExactly':True,'playerChangedOnlyUnusedGI2CEntry':True,'getItemObjectBytes':v[1]-v[0],'getItemCapacityBytes':8192,'existingFont11ProgramsRetained':True,'existingSequenceRowsRetained':True,'reservedArchiveRetainedExactly':True}
 print(json.dumps(result,indent=2));Path(sys.argv[3]).write_text(json.dumps(result,indent=2))

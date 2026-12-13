@@ -1,0 +1,69 @@
+{
+  "revision": 2,
+  "sourceSequence": "SEQ_Space_action_minigame_theme",
+  "sourceMidiSHA256": "670e6e0390de06f07373b5334bd43cbb8c57eaa5f6d5527292b2dda000a738ea",
+  "originalNotes": 450,
+  "originalVoices": 8,
+  "originalMelodicTimingPitchesVelocitiesPreserved": true,
+  "sourceDrumLoopRebuiltWithMMSamples": true,
+  "sourceGrooveSixteenthVelocities": [
+    96,
+    56,
+    99,
+    95,
+    75,
+    69,
+    102,
+    62,
+    67,
+    89,
+    98,
+    70,
+    120,
+    75,
+    92,
+    81
+  ],
+  "originalKickAndSnareMappedSeparately": true,
+  "writtenEchoUsesSameGainAsItsSource": true,
+  "MMOriginalSamplesOnly": true,
+  "DSAudioImported": false,
+  "secondsPerLoop": 31.735552000000002,
+  "peak": 0.8,
+  "RMS": 0.08767459740819523,
+  "limiter": false,
+  "parts": {
+    "0": {
+      "activeRMS": 0.05199999999999999,
+      "RMS": 0.03581161617341088
+    },
+    "1": {
+      "activeRMS": 0.13567232407433466,
+      "RMS": 0.05634992664203524
+    },
+    "2": {
+      "activeRMS": 0.249308099077497,
+      "RMS": 0.15095129718062025
+    },
+    "3": {
+      "activeRMS": 0.145,
+      "RMS": 0.07911217136442399
+    },
+    "4": {
+      "activeRMS": 0.14000000000000004,
+      "RMS": 0.028672540193019295
+    },
+    "5": {
+      "activeRMS": 0.07748525346433237,
+      "RMS": 0.03540686850211972
+    },
+    "6": {
+      "activeRMS": 0.1392567866033454,
+      "RMS": 0.09030081703293028
+    },
+    "7": {
+      "activeRMS": 0.04380490539870094,
+      "RMS": 0.0157379280966485
+    }
+  }
+}

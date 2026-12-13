@@ -51,7 +51,8 @@ def messages(b):
 
 def static(root,name):
  m=json.loads((root/(name+'.json')).read_text());groups=defaultdict(list)
- for part in m['parts']:groups[(name,str(root/part['texture']))]+=[[(*v[:2],*[q*.4 for q in v[2:5]],*v[5:])for v in tri]for tri in part['triangles']]if name=='Burger'else part['triangles']
+ scale=.4 if name=='Burger'else 1.3
+ for part in m['parts']:groups[(name,str(root/part['texture']))]+=[[(*v[:2],*[q*scale for q in v[2:5]],*v[5:])for v in tri]for tri in part['triangles']]
  return mesh.convert(groups,False,texture_sizes={name:(32,32)} if name=='Burger'else None)
 
 def relocate_blob(raw,offset,segment=11):
@@ -66,6 +67,11 @@ def main():
  if len(sys.argv)<=3:
   with zipfile.ZipFile(T.parent/'media/Patrick/Build-Inputs.zip')as z:z.extractall(assets)
  b=Builder(src.read_bytes());assert hashlib.sha256(b.source).hexdigest()=='4feb798d81f56f07526fa80dfb043d632392725af20e0fbea26974eae2af1960'
+
+ sys.path.insert(0,str(T/'player-lighting'));from repair import repair
+ lighting={}
+ for obj,sk in[(0x14d,0x12c34),(0x154,0xba24)]:
+  vr=u('>2I',b.code,0x11d420+obj*8);slot=next(j for j,e in enumerate(b.r.entries)if e[:2]==vr);fixed,report=repair(b.r.read(slot),sk);place(b,slot,fixed,grow=False);lighting[hex(obj)]=report
  ids,bank=messages(b);rig=assets/'rig';m=json.loads((rig/'rigged.json').read_text());groups=defaultdict(list)
  for part in sorted(m['parts'],key=lambda p:p['texture']=='Face01.png'):
   tris=part['triangles']
@@ -81,13 +87,14 @@ def main():
  sizes={p['texture']:(32,32)if p['texture']=='Skin01.png'else(64,64)for p in m['parts']}
  raw,display,stats=mesh.convert(groups,True,shared_joints=True,bone_count=6,texture_sizes=sizes);poses=bytearray()
  for mode in('Idle','Walk','Talk','Flail','Leap'):
+  assert len(m['animations'][mode])==64
   for frame in m['animations'][mode]:
    for matrix in frame:
     for col in range(4):
      for row in range(3):poses+=pack('>h',round(matrix[row][col]*(16384 if col<3 else 16)))
  pose=append(raw,poses,16);banana,bananaDL,bstats=static(assets/'props','Banana');ba=append(raw,b'',16);raw+=relocate_blob(banana,ba);bananaDL+=ba
  obj=out/'actor.o';subprocess.run(['/tmp/brundle-zig/ziglang/zig','-cc1','-triple','mips-unknown-unknown','-target-cpu','mips2','-target-abi','o32','-mfloat-abi','hard','-target-feature','-soft-float','-target-feature','+noabicalls','-mrelocation-model','static','-emit-obj','-O2','-ffreestanding','-fno-jump-tables','-o',str(obj),'-x','c',str(Path(__file__).with_name('actor.c'))],check=True)
- code,symbol=object_text(obj);ts=(200+len(code)+15)&~15;data=bytearray(ts);data[200:200+len(code)]=code;profile=append(data,bytes(32),16);info=append(data,bytes(156),16)
+ code,symbol=object_text(obj);ts=(200+len(code)+15)&~15;data=bytearray(ts);data[200:200+len(code)]=code;profile=append(data,bytes(32),16);info=append(data,bytes(164),16)
  scripts=[]
  for j,tid in enumerate(ids):
   s=pack('>BH',14,ids[3]if j==4 else tid)+bytes([12,18])
@@ -114,7 +121,7 @@ def main():
  pack_into('>4I',getobj,hole,0xde000000,0x06000000|bdl+(16 if bdl>=hole else 0),0xdf000000,0)
  assert len(getobj)<=0x2000,('native get-item buffer',len(getobj))
 
- old=bytes(b.r.read(8));oldvr=b.r.entries[8][:2];container=bytearray(old);ao=append(container,data,16);oo=append(container,getobj,16);mus,fixmusic=music.prepare(b,assets/'music/Loop.wav',out/'stream');mo=append(container,mus,16);vr=place(b,8,container,compress=False);physical=b.r.entries[8][2];musicinfo=fixmusic(physical+mo);container[mo:mo+len(mus)]=mus;pack_into('>3I',container,ao+info+92,musicinfo['sequenceOffset'],musicinfo['sequenceBytes'],musicinfo['privateFontList']);place(b,8,container,grow=False,compress=False)
+ old=bytes(b.r.read(8));oldvr=b.r.entries[8][:2];container=bytearray(old);ao=append(container,data,16);oo=append(container,getobj,16);mus,fixmusic=music.prepare(b,assets/'music/Loop.wav',out/'stream',assets/'sfx/Patrick.wav');mo=append(container,mus,16);vr=place(b,8,container,compress=False);physical=b.r.entries[8][2];musicinfo=fixmusic(physical+mo);container[mo:mo+len(mus)]=mus;pack_into('>3I',container,ao+info+92,musicinfo['sequenceOffset'],musicinfo['sequenceBytes'],musicinfo['privateFontList']);pack_into('>2I',container,ao+info+152,musicinfo['crySequenceOffset'],musicinfo['crySequenceBytes']);place(b,8,container,grow=False,compress=False)
  delta=vr[0]-oldvr[0]
  for j in range(0x2b2):
   at=0x109b20+j*32;x,y=u('>2I',b.code,at)
@@ -126,7 +133,7 @@ def main():
  assert b.code[0x11d420+0x1e*8:0x11d420+0x1e*8+8]==bytes(8);pack_into('>2I',b.code,0x11d420+0x1e*8,vr[0]+oo,vr[0]+oo+len(getobj))
  player=bytearray(b.r.read(56));table=190884;assert player[table+37*6:table+37*6+6]==bytes.fromhex('03a049260121');idx=table+43*6;gid=abs(u('>b',player,idx+2)[0]);pack_into('>BBbBH',player,idx,0x31,0xa0,gid,0x2c,0x1e);place(b,56,player,grow=False)
  placements=[]
- specs=[(0x49,8,(550,165,1280),0),(0x49,0,(-600,105,60),1),(0x49,7,(-2020,-570,-2050),2),(0x49,11,(-640,-810,1885),3),(0x38,0,(0,0,0),4),(0x37,0,(-200,80,4400),5),(0x49,5,(1120,-510,-2350),6),(0x49,0,(-600,105,15),7)]
+ specs=[(0x49,8,(550,165,1280),0),(0x49,0,(-80,225,640),1),(0x49,7,(-2020,-570,-2050),2),(0x5f,0,(135,2640,220),3),(0x38,0,(0,0,0),4),(0x37,0,(-200,80,4400),5),(0x49,5,(1080,-690,-2280),6),(0x49,0,(-80,225,585),7)]
  for sid in dict.fromkeys(q[0]for q in specs):
   v=u('>2I',b.code,0x11e980+sid*16);ss=next(i for i,e in enumerate(b.r.entries)if e[:2]==v);s=bytearray(b.r.read(ss));_,_,rp=get_command(s,0,4)
   for room in dict.fromkeys(q[1]for q in specs if q[0]==sid):
@@ -136,13 +143,18 @@ def main():
     if op==1:
      if p not in lists:
       entries=bytearray(r[p:p+n*16])
+      if sid==0x49 and room==0:
+       rows=[entries[q*16:(q+1)*16]for q in range(n)]
+       rows=[row for row in rows if not(u('>H',row,0)[0]&2047==0x22d and u('>3h',row,2)==(-605,105,0))]
+       assert len(rows)==n-1
+       entries=bytearray(b''.join(rows))
       if sid==0x49 and room==7:
        found=0
        for q in range(n):
         if u('>H',entries,q*16)[0]&2047==6 and u('>H',entries,q*16+14)[0]==0x14db:pack_into('>H',entries,q*16+14,0x1580|27);found+=1
        assert found==1
       lists[p]=append(r,entries+extra,4)
-     r[at+1]=n+len(selected);pack_into('>I',r,at+4,0x03000000|lists[p])
+     r[at+1]=n+len(selected)-(1 if sid==0x49 and room==0 else 0);pack_into('>I',r,at+4,0x03000000|lists[p])
     if op==0xb and any(role in(5,6)for _,_,_,role in selected):
      vals=list(u('>'+str(n)+'H',r,p))
      if 0xfd not in vals:
@@ -151,6 +163,6 @@ def main():
    pack_into('>2I',s,rp+room*8,*place(b,rs,r));placements+=selected
   write_scene(b,sid,place(b,ss,s))
  place(b,41,bank,grow=False,compress=False);place(b,49,b.code,grow=False);romio.repair_checksum(b.r.data);(out/'final.z64').write_bytes(b.r.data)
- report={'base':hashlib.sha256(b.source).hexdigest(),'target':hashlib.sha256(b.r.data).hexdigest(),'actor':actor,'instanceBytes':0xb00,'overlayBytes':len(data),'containerBytes':len(container),'profile':profile,'info':info,'placements':placements,'music':musicinfo,'textIds':ids,'mesh':stats,'banana':bstats,'burger':bgstats,'getItemId':44,'originalArchiveRetained':True}
+ report={'lighting':lighting,'animationFrames':64,'animationBlendTicks':6,'base':hashlib.sha256(b.source).hexdigest(),'target':hashlib.sha256(b.r.data).hexdigest(),'actor':actor,'instanceBytes':0xb00,'overlayBytes':len(data),'containerBytes':len(container),'profile':profile,'info':info,'placements':placements,'music':musicinfo,'textIds':ids,'mesh':stats,'banana':bstats,'burger':bgstats,'getItemId':44,'originalArchiveRetained':True}
  (out/'build.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

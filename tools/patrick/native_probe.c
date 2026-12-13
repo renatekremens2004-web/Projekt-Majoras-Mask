@@ -164,7 +164,7 @@ int main(int argc,char**argv){
   if(p&&stage==0&&frame>330){
    w32(save+0x1c,1);w8(save+0x22,1);w16(save+0x2a,1);w8(save+0x70,0);w8(save+0x20,argc>9?atoi(argv[9]):2);w8(save+0x21,0);w8(save+5,0);
    for(int j=0;j<5;j++)w32(save+0x3ca0+j*4,0);
-   w8(save+0x3f42,2);w16(save+0x3f4a,0);w16(save+0x3f4e,0xffff);w32(save+0x14,0);w32(save+0x10,0);w8(save+0x3f4c,0);w32(save+8,0);w16(save+0xc,0x8000);w32(save+0x18,1);w8(save+0x38,1);w8(save+0x39,0);w8(save+0x40,1);w8(save+0x71,1);if(argc>11&&atoi(argv[11]))w8(save+0x73,3);w8(save+0xa1,0);w16(save+0x34,0x100);w16(save+0x36,0xe0);w16(save+0x6c,1);w32(save+0xb8,2<<12);w8(save+0xefa,0xc0);w8(save+0xefb,7);if(scene==0x38)w8(save+0xf2f,128);
+   w8(save+0x3f42,2);w16(save+0x3f4a,0);w16(save+0x3f4e,0xffff);w32(save+0x14,0);w32(save+0x10,0);w8(save+0x3f4c,0);w32(save+8,0);w16(save+0xc,argc>12?strtoul(argv[12],0,16):0x8000);if(argc>12){unsigned tod=strtoul(argv[12],0,16);w32(save+0x10,tod<0x4000||tod>=0xc000);}w32(save+0x18,1);w8(save+0x38,1);w8(save+0x39,0);w8(save+0x40,1);w8(save+0x71,1);if(argc>11&&atoi(argv[11]))w8(save+0x73,3);w8(save+0xa1,0);w16(save+0x34,0x100);w16(save+0x36,0xe0);w16(save+0x6c,1);w32(save+0xb8,2<<12);w8(save+0xefa,0xc0);w8(save+0xefb,7);if(scene==0x38)w8(save+0xf2f,128);
    w16(p+0x1887a,entrance);w8(p+0x1887f,2);w8(p+0x18875,20);stage=1;stageFrame=frame;
   }
   if(p&&n64_pointer(pl)&&stage==1&&r16(p+0xa4)==scene&&r8(p+0x186e0)==room&&frame>stageFrame+(scene==0x38?120:800)&&(scene==0x38||r16(p+0x810)==0)&&!r8(p+0x18875)){
@@ -182,12 +182,15 @@ int main(int argc,char**argv){
 
    if(dt==100||dt==500||dt==1000||dt==1500||dt==1800||dt==2200){save_state("start.state");char shot[64];sprintf(shot,"shot-%u.ppm",dt);FILE*q=fopen(shot,"wb");fprintf(q,"P6\n960 720\n255\n");fwrite(pixels,1,sizeof pixels,q);fclose(q);}
    for(int cat=0;cat<12;cat++)for(unsigned q=r32(p+0x1cb4+cat*12);n64_pointer(q);q=r32(q+0x12c))if(r16(q)==0x52&&r16(q+0x1c)<5)pat=q;
-   if(pat&&dt>120&&(room!=7||r8(save+0xf5a)&1)&&(dt<600||room==7)){toward(p,pl,rf(pat+0x24),rf(pat+0x2c),32760);if(hypotf(rf(pl+0x24)-rf(pat+0x24),rf(pl+0x2c)-rf(pat+0x2c))<85)buttons=dt%75<6?1:0;}
+   if(pat&&r32(pat+0x1b0)==0&&dt>120&&(room!=7||r8(save+0xf5a)&1)&&(dt<600||room==7)){float distance=hypotf(rf(pl+0x24)-rf(pat+0x24),rf(pl+0x2c)-rf(pat+0x2c));unsigned role=r16(pat+0x1c);if(distance>(role==1?165:95))toward(p,pl,rf(pat+0x24),rf(pat+0x2c),32760);if(distance<(role==1?205:130))buttons=dt%75<6?1:0;}
+   if(scene==0x5f&&pat&&r32(pat+0x1b0)==9&&rf(pl+0x28)>2300)toward(p,pl,0,0,32760);
    if(dt>260&&dt%100<6)buttons=1;
    if(argc>10&&atoi(argv[10])&&!repeated&&room==8&&pat&&r32(pat+0x1b0)==9&&dt>1350){fprintf(stderr,"QA transition to second Patrick encounter\n");w16(p+0x1887a,0x8c10);w8(p+0x1887f,2);w8(p+0x18875,20);stage=1;stageFrame=frame;room=0;repeated=1;pat=0;}
-   if(dt%100==0){fprintf(stderr,"STATE f=%u room=%u pos=%.1f,%.1f,%.1f msg=%x mode=%x camera=%u flags=%x/%x pat=%x state=%u\n",frame,r8(p+0x186e0),rf(pl+0x24),rf(pl+0x28),rf(pl+0x2c),r16(p+0x16810),r8(p+0x1682e),r16(p+0x810),r8(save+0xf59),r8(save+0xf5a),pat,pat?r32(pat+0x1b0):0);fprintf(stderr,"AUDIO seq=%x font99=%x inventoryIce=%x\n",r8(0x801fc914),r16(0x800a5fe0+0x132cd0+198),r8(save+0x73));sample_memory(p);}
+   if(dt%100==0){fprintf(stderr,"STATE f=%u room=%u pos=%.1f,%.1f,%.1f msg=%x mode=%x camera=%u flags=%x/%x pat=%x state=%u\n",frame,r8(p+0x186e0),rf(pl+0x24),rf(pl+0x28),rf(pl+0x2c),r16(p+0x16810),r8(p+0x1682e),r16(p+0x810),r8(save+0xf59),r8(save+0xf5a),pat,pat?r32(pat+0x1b0):0);fprintf(stderr,"AUDIO seq=%x font99=%x inventoryIce=%x fanfare=%x\n",r8(0x801fc914),r16(0x800a5fe0+0x132cd0+198),r8(save+0x73),r8(0x801fca74));sample_memory(p);
+    for(int cat=0;cat<12;cat++)for(unsigned q=r32(p+0x1cb4+cat*12);n64_pointer(q);q=r32(q+0x12c))if(r16(q)==0x52&&r16(q+0x1c)>=5&&r16(q+0x1c)<7){unsigned st=q+0x1b0,o=r32(st+136);fprintf(stderr,"OWL f=%u role=%u phase=%u timer=%u bird=%x xyz=%.1f,%.1f,%.1f yaw=%d pitch=%d roll=%d oldBgm=%x delay=%u hud=%u\n",frame,r16(q+0x1c),r32(st),r32(st+24),o,o?rf(o+0x24):0,o?rf(o+0x28):0,o?rf(o+0x2c):0,o?(int16_t)r16(o+0xbe):0,o?(int16_t)r16(o+0xbc):0,o?(int16_t)r16(o+0xc0):0,r32(st+112),r32(st+116),r16(save+0x3f22));}
+   }
   }
   run_frame();
  }
- fprintf(stderr,"MEMORY samples=%u minFree=%u minLargest=%u arenaFailures=%u objectOverflowFrames=%u maxObjectsBytes=%u objectCapacity=%u\n",samples,min_free,min_largest,failed_frames,objectOverflowFrames,objectMaxUsed,objectCapacity);if(video)pclose(video);if(audio)fclose(audio);FILE*dump=fopen("ram.bin","wb");fwrite(ram,1,0x800000,dump);fclose(dump);retro_unload_game();retro_deinit();return 0;
+ fprintf(stderr,"MEMORY samples=%u minFree=%u minLargest=%u arenaFailures=%u objectOverflowFrames=%u maxObjectsBytes=%u objectCapacity=%u\n",samples,min_free,min_largest,failed_frames,objectOverflowFrames,objectMaxUsed,objectCapacity);if(video)pclose(video);if(audio)fclose(audio);FILE*dump=fopen("ram.bin","wb");fwrite(ram,1,0x800000,dump);fclose(dump);retro_unload_game();retro_deinit();return capture&&samples>=3?0:70;
 }

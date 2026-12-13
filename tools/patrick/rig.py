@@ -39,20 +39,23 @@ for ob in obs:
 rig.animation_data_create();animations={}
 for mode in ['Idle','Walk','Talk','Flail','Leap']:
  action=bpy.data.actions.new(mode);action.use_fake_user=True;rig.animation_data.action=action;poses=[]
- for frame in range(32):
-  t=frame*math.tau/32;wave=math.sin(t);mats=[]
+ for frame in range(64):
+  t=frame*math.tau/64;wave=math.sin(t);mats=[]
   for j,n in enumerate(names):
    M=Matrix.Identity(4);angle=0;axis='X'
-   if j==0:M=Matrix.Translation((0,(.8 if mode=='Walk'else .3)*abs(wave),0))
+   if j==0:
+    bob=1.5*math.sin(2*t) if mode=='Walk'else .35*wave
+    M=Matrix.Translation((0,bob,0))@Matrix.Translation((0,35,0))@Matrix.Rotation(.025*wave if mode=='Walk'else .008*wave,4,'Z')@Matrix.Rotation(.025 if mode=='Walk'else 0,4,'X')@Matrix.Translation((0,-35,0))
    if j==1:angle=.025*wave
    if j in(2,3):axis='Z';angle=(-1 if j==2 else 1)*.52
-   if mode=='Walk'and j in(4,5):angle=(1 if j==4 else -1)*.42*wave
-   if mode=='Walk'and j in(2,3):angle+=(1 if j==2 else -1)*.13*wave
+   if mode=='Walk'and j in(4,5):angle=(1 if j==4 else -1)*.5*wave
    if mode=='Talk'and j in(2,3):angle+=(1 if j==2 else -1)*(.18+.14*wave)
    if mode in('Flail','Leap')and j in(2,3):angle=(1 if j==2 else -1)*(.7+.24*wave)
    if mode in('Flail','Leap')and j in(4,5):angle=(1 if j==4 else -1)*(.35+.25*wave)
    if j:
-    p=Vector(pivots[j])*factor;M=Matrix.Translation(p)@Matrix.Rotation(angle,4,axis)@Matrix.Translation(-p)
+    p=Vector(pivots[j])*factor;rotation=Matrix.Rotation(angle,4,axis)
+    if mode=='Walk'and j in(2,3):rotation=rotation@Matrix.Rotation((1 if j==2 else -1)*.24*wave,4,'X')
+    M=Matrix.Translation(p)@rotation@Matrix.Translation(-p)
    if parents[j]>=0:M=mats[parents[j]]@M
    mats.append(M);pb=rig.pose.bones[n];pb.matrix=C.inverted()@M@C@pb.bone.matrix_local;pb.keyframe_insert('location',frame=frame+1);pb.keyframe_insert('rotation_quaternion',frame=frame+1);pb.keyframe_insert('rotation_euler',frame=frame+1)
   native=[]
@@ -61,8 +64,8 @@ for mode in ['Idle','Walk','Talk','Flail','Leap']:
   poses.append(native)
  animations[mode]=poses
  track=rig.animation_data.nla_tracks.new();track.strips.new(mode,1,action);track.mute=True
-rig.animation_data.action=bpy.data.actions['Idle'];s=bpy.context.scene;s.frame_start=1;s.frame_end=32;s.frame_set(1)
-(out/'rigged.json').write_text(json.dumps({'parts':parts,'bones':names,'animations':animations,'heightWorld':90,'sourceTriangles':sum(len(p['triangles'])for p in parts)}))
+rig.animation_data.action=bpy.data.actions['Idle'];s=bpy.context.scene;s.frame_start=1;s.frame_end=64;s.frame_set(1)
+(out/'rigged.json').write_text(json.dumps({'parts':parts,'bones':names,'animations':animations,'framesPerAnimation':64,'heightWorld':90,'sourceTriangles':sum(len(p['triangles'])for p in parts)}))
 bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(out/'Patrick-Rig.blend'));bpy.ops.export_scene.gltf(filepath=str(out/'Patrick-Rig.glb'),export_format='GLB',export_animations=True)
 bpy.ops.object.camera_add(location=(140,-245,130));cam=bpy.context.object;cam.rotation_euler=(Vector((0,0,45))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=130;s.camera=cam
 bpy.ops.object.light_add(type='AREA',location=(-100,-150,170));bpy.context.object.data.energy=90000;bpy.context.object.data.size=150;s.world=bpy.data.worlds.new('World');s.world.color=(.2,.2,.2);s.render.engine='CYCLES';s.cycles.samples=16;s.cycles.use_denoising=False;s.render.resolution_x=720;s.render.resolution_y=720;s.render.resolution_percentage=100;s.render.filepath=str(out/'Patrick-Rig.png');bpy.ops.render.render(write_still=True)

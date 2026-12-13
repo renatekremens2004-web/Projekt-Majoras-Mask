@@ -1,0 +1,60 @@
+; Nintendo 64 Music Macro Language (Audioseq) (.mus) sequence: stream
+; Converted by SEQ64 V2.4.0 [https://github.com/sauraen/seq64]
+
+; Sequence Header
+
+_start:
+    mutebhv 32
+    mutescale 50
+    initchan 0x0003
+start:
+    startchan 0, start_chn0
+    startchan 1, start_chn1
+    svol 127
+    tempo 1
+    delay 30000
+    jump start
+    disablechan 0x0003
+    end
+; Section total ticks: 30000
+
+; Channel Headers
+
+; tsec0
+
+start_chn0:
+    shortoff
+    startlayer 0, start_chn0_ly0
+    cvol 127
+    cpan 0
+    reverb 0
+    instr 16
+    delay 30000
+    end
+; Section total ticks: 30000
+
+start_chn1:
+    shortoff
+    startlayer 0, start_chn1_ly0
+    cvol 127
+    cpan 127
+    reverb 0
+    instr 17
+    delay 30000
+    end
+; Section total ticks: 30000
+
+; Note Layers
+
+start_chn0_ly0:
+    ltp 0
+    notedv 39, 30000, 127
+    end
+; Section total ticks: 30000
+
+start_chn1_ly0:
+    ltp 0
+    notedv 39, 30000, 127
+    end
+; Section total ticks: 30000
+
