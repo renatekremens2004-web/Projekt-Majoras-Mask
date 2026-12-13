@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/024483cd0791bb7aa57c777f95450dae20802ea1/media/Patrick/Patrick-MM-V3.mp3",
+    "http": 200,
+    "bytes": 1524758,
+    "sha256": "36f52fe04512dfc9dda02097db44a64fc80934ee7d94e373c729a7a4a80308bd",
+    "matchesPublishedFile": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/024483cd0791bb7aa57c777f95450dae20802ea1/media/Patrick/Patrick-und-Habeck-V3-720p.mp4",
+    "http": 200,
+    "bytes": 30952389,
+    "sha256": "4674345fc237194b3ba5014bba146887b0dc5c7a12107fc5a8157182154a20db",
+    "matchesPublishedFile": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/024483cd0791bb7aa57c777f95450dae20802ea1/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps",
+    "http": 200,
+    "bytes": 59928164,
+    "sha256": "bbe1e4e41e7c96b508771701710338d199b676db23dc2804f6f878bc5df19aba",
+    "matchesPublishedFile": true
+  }
+]
