@@ -1,0 +1,59 @@
+{
+  "clips": [
+    {
+      "capture": "current-intro",
+      "title": "Patrick wartet auf Thaddäus",
+      "seconds": 26.0,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true
+    },
+    {
+      "capture": "release-whirl",
+      "title": "Patrick am Strudel",
+      "seconds": 14.0,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true
+    },
+    {
+      "capture": "release-chest",
+      "title": "Krabbenburger und Eispfeile",
+      "seconds": 52.0,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true
+    },
+    {
+      "capture": "release-landing",
+      "title": "Vor dem Bossabstieg",
+      "seconds": 16.0,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true
+    },
+    {
+      "capture": "qa-exit",
+      "title": "Die gemeinsame Rückkehr",
+      "seconds": 10.0,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true
+    },
+    {
+      "capture": "release-shore",
+      "title": "Robert Habeck am Strand",
+      "seconds": 44.0,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true
+    },
+    {
+      "capture": "release-owl",
+      "title": "Robert Habeck und der Schleim",
+      "seconds": 42.0,
+      "nativeAudio": true,
+      "nativeSceneContinuous": true
+    }
+  ],
+  "format": "H264 Constrained Baseline, yuv420p, 30 fps, AAC-LC, faststart",
+  "audio": "native core PCM, capture-rate and fixed latency alignment only",
+  "sceneSetups": "isolated fixtures; one native hit is staged to reach the Gekko interruption; no complete dungeon traversal is claimed",
+  "seconds": 215.421333,
+  "bytes": 37446703,
+  "fullDecodePassed": true
+}

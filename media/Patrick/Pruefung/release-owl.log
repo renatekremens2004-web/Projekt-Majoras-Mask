@@ -1,0 +1,89 @@
+GEKKO f=1151 state=0 scale=0.075 action=80406628 draw=8040c708 AC=9
+STATE f=1151 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=1 flags=0/0 pat=0 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+GEKKO f=1251 state=2 scale=0.075 action=80406628 draw=8040c708 AC=9
+STATE f=1251 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=1 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=1351 state=2 scale=0.075 action=80409d74 draw=8040c708 AC=9
+STATE f=1351 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+FIXTURE native hit delivered
+GEKKO f=1451 state=2 scale=0.075 action=8040a144 draw=8040c708 AC=8
+STATE f=1451 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=1 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=1551 state=2 scale=0.074 action=8040a2bc draw=8040c2e4 AC=8
+STATE f=1551 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=1 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=1651 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=1651 room=5 pos=1200.0,-690.0,-2150.0 msg=2f97 mode=3 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=1751 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=1751 room=5 pos=1200.0,-690.0,-2150.0 msg=2f97 mode=6 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=1851 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=1851 room=5 pos=1200.0,-690.0,-2150.0 msg=2f97 mode=41 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=1951 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=1951 room=5 pos=1200.0,-690.0,-2150.0 msg=2f97 mode=6 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=2051 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=2051 room=5 pos=1200.0,-690.0,-2150.0 msg=2f97 mode=41 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=2151 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=2151 room=5 pos=1200.0,-690.0,-2150.0 msg=2f97 mode=6 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=2251 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=2251 room=5 pos=1200.0,-690.0,-2150.0 msg=2f97 mode=41 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=2351 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=2351 room=5 pos=1200.0,-690.0,-2150.0 msg=2f97 mode=6 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=2451 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=2451 room=5 pos=1200.0,-690.0,-2150.0 msg=2f97 mode=42 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=2551 state=0 scale=0.075 action=804067dc draw=8040c2e4 AC=8
+STATE f=2551 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=2651 state=0 scale=0.075 action=804067dc draw=8040c2e4 AC=8
+STATE f=2651 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=2751 state=0 scale=0.071 action=804067dc draw=8040c2e4 AC=8
+STATE f=2751 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=2851 state=0 scale=0.075 action=804067dc draw=8040c2e4 AC=8
+STATE f=2851 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=2951 state=0 scale=0.075 action=804067dc draw=8040c2e4 AC=8
+STATE f=2951 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=3051 state=0 scale=0.075 action=804067dc draw=8040c2e4 AC=8
+STATE f=3051 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/0 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=3151 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=3151 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/8 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=3251 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=3251 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/8 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=3351 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=3351 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/8 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=3451 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=3451 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/8 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=3551 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=3551 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/8 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=3651 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=3651 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/8 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=3751 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=3751 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/8 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=3851 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=3851 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/8 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+GEKKO f=3951 state=0 scale=0.079 action=804067dc draw=8040c2e4 AC=8
+STATE f=3951 room=5 pos=1200.0,-690.0,-2150.0 msg=0 mode=0 camera=0 flags=0/8 pat=0 state=0
+AUDIO seq=38 font99=1c7 inventoryIce=ff
+MEMORY samples=29 minFree=683200 minLargest=683200 arenaFailures=0 objectOverflowFrames=0 maxObjectsBytes=1483328 objectCapacity=1638400

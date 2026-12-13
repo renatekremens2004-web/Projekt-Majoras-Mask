@@ -2,13 +2,17 @@
 
 `Projekt-Aktuell-PAL11.bps` wird auf die unveränderte europäische Majora’s-Mask-ROM, Revision 1, angewendet. Ausgangs-SHA256: `f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297`. Die ROM selbst ist nicht enthalten. Die früheren Änderungen bleiben im kumulativen Patch erhalten.
 
+## Patrick und die Robert-Habeck-Eule
+
+Der aktuelle Stand enthält Patricks fünf Auftritte, seine MM-Musik, den Krabbenburger in der Eispfeil-Truhe und die anschließende native Eispfeil-Übergabe. Dazu kommen die Eule am Strand und ihre Unterbrechung des Gekko-Kampfes. [Aufnahmen, Musik, Modellquellen und Prüfung](../Patrick/).
+
 ## Klavierzugabe und Reiterpose
 
 Die Song-of-Healing-Lehrszene enthält eine gut einminütige Klavierzugabe mit stufenlos schnellerer Animation und zwei exakten Notensystemen. Danach erscheinen der schwere Anfang für Link, das originale rote Fehlerkreuz, Tajas Kommentar und die Antwort des Händlers. Erst danach muss der Spieler die einfache Originalfassung selbst nachspielen, um das Lied regulär zu lernen. Die Kutschen-Visitors sitzen mit gebeugten Knien auf den Tieren.
 
 Die neue vollständige Spielaufnahme, Quellen und Prüfungen liegen unter [Song-of-Healing-Zugabe](../Song-of-Healing-Zugabe/). Die ältere Übersicht darunter zeigt den Stand vor dieser Zugabe.
 
-Der gelieferte Krabbenburger liegt als unplatzierte Quellreserve im Patch. Er hat keinen DMA-Eintrag und verursacht keine zusätzliche RAM-Ladung. Quellen und Offset stehen unter [Reserve/Krabbenburger](../Reserve/Krabbenburger/).
+Das gelieferte Krabbenburger-Quellarchiv bleibt als Reserve erhalten. Sein Modell wird jetzt außerdem als natives Fundstück für Patricks Truhen-Gag verwendet. Quellen und Reserve-Offset stehen unter [Reserve/Krabbenburger](../Reserve/Krabbenburger/).
 
 ## Milchbar und Sumpf-Spinnenhaus
 

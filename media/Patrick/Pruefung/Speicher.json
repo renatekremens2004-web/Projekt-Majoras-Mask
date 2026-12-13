@@ -1,0 +1,83 @@
+{
+  "current-intro": {
+    "samples": 19,
+    "minArenaFree": 698800,
+    "minArenaLargest": 698800,
+    "arenaFailures": 0,
+    "objectOverflowFrames": 0,
+    "maxObjectsBytes": 1417760,
+    "objectCapacity": 1638400
+  },
+  "release-whirl": {
+    "samples": 17,
+    "minArenaFree": 580928,
+    "minArenaLargest": 580928,
+    "arenaFailures": 0,
+    "objectOverflowFrames": 0,
+    "maxObjectsBytes": 1310192,
+    "objectCapacity": 1638400
+  },
+  "release-chest": {
+    "samples": 36,
+    "minArenaFree": 764288,
+    "minArenaLargest": 764288,
+    "arenaFailures": 0,
+    "objectOverflowFrames": 0,
+    "maxObjectsBytes": 1308960,
+    "objectCapacity": 1638400
+  },
+  "release-landing": {
+    "samples": 16,
+    "minArenaFree": 725040,
+    "minArenaLargest": 725040,
+    "arenaFailures": 0,
+    "objectOverflowFrames": 0,
+    "maxObjectsBytes": 1322688,
+    "objectCapacity": 1638400
+  },
+  "qa-exit": {
+    "samples": 17,
+    "minArenaFree": 738304,
+    "minArenaLargest": 730432,
+    "arenaFailures": 0,
+    "objectOverflowFrames": 0,
+    "maxObjectsBytes": 1277104,
+    "objectCapacity": 1413120
+  },
+  "release-shore": {
+    "samples": 34,
+    "minArenaFree": 490992,
+    "minArenaLargest": 488464,
+    "arenaFailures": 0,
+    "objectOverflowFrames": 0,
+    "maxObjectsBytes": 1371520,
+    "objectCapacity": 1413120
+  },
+  "release-owl": {
+    "samples": 29,
+    "minArenaFree": 683200,
+    "minArenaLargest": 683200,
+    "arenaFailures": 0,
+    "objectOverflowFrames": 0,
+    "maxObjectsBytes": 1483328,
+    "objectCapacity": 1638400
+  },
+  "qa-human": {
+    "samples": 10,
+    "minArenaFree": 697824,
+    "minArenaLargest": 697824,
+    "arenaFailures": 0,
+    "objectOverflowFrames": 0,
+    "maxObjectsBytes": 1417760,
+    "objectCapacity": 1638400
+  },
+  "qa-twice2": {
+    "samples": 35,
+    "minArenaFree": 580928,
+    "minArenaLargest": 580928,
+    "arenaFailures": 0,
+    "objectOverflowFrames": 0,
+    "maxObjectsBytes": 1417760,
+    "objectCapacity": 1638400
+  }
+}

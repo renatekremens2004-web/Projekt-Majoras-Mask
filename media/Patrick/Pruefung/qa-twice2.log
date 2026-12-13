@@ -1,0 +1,72 @@
+STATE f=1132 room=8 pos=550.0,165.0,1360.0 msg=0 mode=0 camera=0 flags=0/0 pat=80436a70 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=1232 room=8 pos=550.0,165.0,1360.0 msg=0 mode=0 camera=0 flags=0/0 pat=80436a70 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=1332 room=8 pos=549.9,165.0,1326.7 msg=2f90 mode=6 camera=0 flags=0/0 pat=80436a70 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=1432 room=8 pos=549.9,165.0,1326.7 msg=2f90 mode=41 camera=0 flags=0/0 pat=80436a70 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=1532 room=8 pos=549.9,165.0,1326.7 msg=2f90 mode=41 camera=0 flags=0/0 pat=80436a70 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=1632 room=8 pos=549.9,165.0,1326.7 msg=2f90 mode=41 camera=0 flags=0/0 pat=80436a70 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=1732 room=8 pos=549.9,165.0,1326.7 msg=2f90 mode=41 camera=0 flags=0/0 pat=80436a70 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=1832 room=8 pos=549.9,165.0,1326.7 msg=2f90 mode=6 camera=0 flags=0/0 pat=80436a70 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=1932 room=8 pos=549.9,165.0,1326.7 msg=2f90 mode=41 camera=0 flags=0/0 pat=80436a70 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=2032 room=8 pos=549.9,165.0,1326.7 msg=2f90 mode=6 camera=0 flags=0/0 pat=80436a70 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=2132 room=8 pos=549.9,165.0,1326.7 msg=2f90 mode=42 camera=0 flags=0/0 pat=80436a70 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=2232 room=8 pos=549.9,165.0,1326.7 msg=0 mode=0 camera=0 flags=0/0 pat=80436a70 state=2
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=2332 room=8 pos=549.9,165.0,1326.7 msg=0 mode=0 camera=0 flags=1/0 pat=80436a70 state=9
+AUDIO seq=63 font99=1c7 inventoryIce=ff
+STATE f=2432 room=8 pos=549.9,165.0,1326.7 msg=0 mode=0 camera=0 flags=1/0 pat=80436a70 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+QA transition to second Patrick encounter
+STATE f=3552 room=0 pos=-600.0,105.0,0.0 msg=0 mode=0 camera=0 flags=1/0 pat=80452300 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=3652 room=0 pos=-600.0,105.0,0.0 msg=0 mode=0 camera=0 flags=1/0 pat=80452300 state=0
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=3752 room=0 pos=-565.7,105.0,29.7 msg=2f91 mode=6 camera=0 flags=1/0 pat=80452300 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=3852 room=0 pos=-565.7,105.0,29.7 msg=2f91 mode=41 camera=0 flags=1/0 pat=80452300 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=3952 room=0 pos=-565.7,105.0,29.7 msg=0 mode=0 camera=0 flags=1/0 pat=80452300 state=2
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=4052 room=0 pos=-565.7,105.0,29.7 msg=0 mode=0 camera=0 flags=1/0 pat=80452300 state=2
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=4152 room=0 pos=-421.6,66.0,11.9 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=4252 room=0 pos=-48.0,-183.0,10.1 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=4352 room=0 pos=-5.7,-187.0,93.2 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=4452 room=0 pos=345.7,-185.0,-242.7 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=4552 room=0 pos=16.0,-184.8,-467.4 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=4652 room=0 pos=-188.3,-185.3,-510.9 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=4752 room=0 pos=-265.0,-185.1,-480.3 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=4852 room=0 pos=-254.9,-186.1,-174.2 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=4952 room=0 pos=208.2,-185.4,-47.7 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=5052 room=0 pos=240.2,-185.1,-475.3 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=5152 room=0 pos=77.5,-186.5,-523.8 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=5252 room=0 pos=-77.2,-184.5,-527.0 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=5352 room=0 pos=-228.3,-186.7,-517.0 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=5452 room=0 pos=-208.2,-184.3,-232.8 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+STATE f=5552 room=0 pos=185.0,-185.2,-17.8 msg=0 mode=0 camera=0 flags=3/0 pat=80452300 state=9
+AUDIO seq=66 font99=1c7 inventoryIce=ff
+MEMORY samples=35 minFree=580928 minLargest=580928 arenaFailures=0 objectOverflowFrames=0 maxObjectsBytes=1417760 objectCapacity=1638400

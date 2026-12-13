@@ -1,0 +1,35 @@
+STATE f=534 room=0 pos=-5607.0,467.5,1641.0 msg=0 mode=0 camera=0 flags=0/0 pat=804574e0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+STATE f=634 room=0 pos=-5607.0,20.7,1641.0 msg=0 mode=0 camera=0 flags=0/0 pat=804574e0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+STATE f=734 room=0 pos=-5553.0,14.0,1641.0 msg=0 mode=0 camera=0 flags=0/0 pat=804574e0 state=0
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+STATE f=834 room=0 pos=-5517.0,14.0,1641.0 msg=2f95 mode=6 camera=0 flags=0/0 pat=804574e0 state=1
+AUDIO seq=63 font99=208 inventoryIce=ff
+STATE f=934 room=0 pos=-5490.0,14.0,1641.0 msg=0 mode=0 camera=0 flags=10/0 pat=804574e0 state=9
+AUDIO seq=63 font99=1c7 inventoryIce=ff
+STATE f=1034 room=0 pos=-5453.3,14.0,1641.0 msg=0 mode=0 camera=0 flags=10/0 pat=804574e0 state=9
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+STATE f=1134 room=0 pos=-5446.5,14.0,1641.0 msg=0 mode=0 camera=0 flags=10/0 pat=804574e0 state=9
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+STATE f=1234 room=0 pos=-5460.0,14.0,1641.0 msg=0 mode=0 camera=0 flags=10/0 pat=804574e0 state=9
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+STATE f=1334 room=0 pos=-5460.0,14.0,1641.0 msg=0 mode=0 camera=0 flags=10/0 pat=804574e0 state=9
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+STATE f=1434 room=0 pos=-5460.0,14.0,1641.0 msg=0 mode=0 camera=0 flags=10/0 pat=804574e0 state=9
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+STATE f=1534 room=0 pos=-5460.0,14.0,1641.0 msg=0 mode=0 camera=0 flags=10/0 pat=804574e0 state=9
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+STATE f=1634 room=0 pos=-5460.0,14.0,1641.0 msg=0 mode=0 camera=0 flags=10/0 pat=804574e0 state=9
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+STATE f=1734 room=0 pos=-5460.0,14.0,1641.0 msg=0 mode=0 camera=0 flags=10/0 pat=804574e0 state=9
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+STATE f=1834 room=0 pos=-5460.0,14.0,1641.0 msg=0 mode=0 camera=0 flags=10/0 pat=804574e0 state=9
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+STATE f=1934 room=0 pos=-5460.0,14.0,1641.0 msg=0 mode=0 camera=0 flags=10/0 pat=804574e0 state=9
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+STATE f=2034 room=0 pos=-5460.0,14.0,1641.0 msg=0 mode=0 camera=0 flags=10/0 pat=804574e0 state=9
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+STATE f=2134 room=0 pos=-5460.0,14.0,1641.0 msg=0 mode=0 camera=0 flags=10/0 pat=804574e0 state=9
+AUDIO seq=10 font99=1c7 inventoryIce=ff
+MEMORY samples=17 minFree=738304 minLargest=730432 arenaFailures=0 objectOverflowFrames=0 maxObjectsBytes=1277104 objectCapacity=1413120
