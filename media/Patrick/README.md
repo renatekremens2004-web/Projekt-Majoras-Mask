@@ -8,9 +8,9 @@ Die Robert-Habeck-Eule hat einen neuen Strandauftritt und unterbricht den Gekko-
 
 ## Downloads
 
-- [MP4 mit den Auftritten, 720p](Patrick-und-Habeck-720p.mp4)
-- [Patrick-Musik als MP3, zwei Loops](Patrick-MM.mp3)
-- [Aktueller kumulativer PAL11-BPS](../Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps)
+- [MP4 mit den Auftritten, 720p – Direktdownload](https://github.com/renatekremens2004-web/Projekt-Majoras-Mask/releases/download/patrick-2026-12-13/Patrick-und-Habeck-720p.mp4)
+- [Patrick-Musik als MP3, zwei Loops – Direktdownload](https://github.com/renatekremens2004-web/Projekt-Majoras-Mask/releases/download/patrick-2026-12-13/Patrick-MM.mp3)
+- [Aktueller kumulativer PAL11-BPS – Direktdownload](https://github.com/renatekremens2004-web/Projekt-Majoras-Mask/releases/download/patrick-2026-12-13/Projekt-Aktuell-PAL11.bps)
 - [Bearbeitbares Patrick-Rig](Patrick-Rig.blend)
 
 Die MP4 ist ein Überblick aus einzelnen nativen Spieltests mit Schnitten zwischen den Schauplätzen. Die Prüftreiber verwenden isolierte Startstände; für die Gekko-Unterbrechung wird ein einzelner Treffer im Testaufbau ausgelöst. Die Aufnahme ist kein vollständiger Tempel-Durchlauf. Der Ton stammt aus dem Emulator. Ausgabeformat: H.264 Constrained Baseline, 960×720, 30 fps, yuv420p, AAC-LC und faststart.
@@ -27,7 +27,7 @@ Das gelieferte Patrick-OBJ besitzt jetzt ein eigenes Rig mit sechs Gelenken sowi
 
 ## Prüfung und Wiederaufbau
 
-Die gezielten Spieltests prüfen die Warteantwort ohne Patrick-Musik, die Eispfeil-Übergabe, Abgänge, Rückkehr zur Tempelmusik, zwei aufeinanderfolgende Musikstarts im selben Prozess sowie beide Eulen-Szenen mit anschließender Steuerung. Beobachtet wurden keine Arena-Allokationsfehler oder Objektpuffer-Überläufe. Messwerte und Erhaltungsprüfung stehen in `Pruefung/`.
+Die gezielten Spieltests prüfen die Warteantwort ohne Patrick-Musik, die Eispfeil-Übergabe, Abgänge, Rückkehr zur Tempelmusik, zwei aufeinanderfolgende Musikstarts im selben Prozess sowie beide Eulen-Szenen mit anschließender Steuerung. Auch der Wiederholungsfall mit bereits vorhandenen Eispfeilen wird geprüft: Er überspringt die erneute Fundstück-Übergabe und läuft bis zu Patricks Abschied durch. Beobachtet wurden keine Arena-Allokationsfehler oder Objektpuffer-Überläufe. Messwerte und Erhaltungsprüfung stehen in `Pruefung/`.
 
 1.571 bisherige DMA-Dateien sind unverändert. Die bisherigen Helfer-Overlays im gemeinsamen Container bleiben bytegleich. Am vorhandenen Player-Overlay ändert sich ausschließlich der unbenutzte Fundstück-Eintrag `GI_2C`. Vorhandene Musik-Sequenzzeilen und Font-11-Programme bleiben erhalten. Der kumulative BPS wurde auf die saubere PAL-Rev1-ROM angewendet und ergibt exakt das gebaute Ziel.
 

@@ -95,11 +95,15 @@ void update(u8*a,u8*p,Data*i){State*s=S(a);s->tick++;int role=AT(u16,a,0x1c);u8*
  AT(float,a,0x3c)=AT(float,a,0x24);AT(float,a,0x40)=AT(float,a,0x28)+flt(55);AT(float,a,0x44)=AT(float,a,0x2c);
  if(s->phase==0){
   int accepted=role==4?s->tick>90:FN(int(*)(void*,void*),0x800b8254)(a,p);
-  if(accepted){s->phase=1;s->script=0;s->waiting=role!=4&&AT(u8,SAVE,0x20)!=2;if(!s->waiting){camerastart(a,p,s);musicstart(i,s);if(role==4)FN(int(*)(void*,void*,int),0x800b6fd8)(p,a,7);} }
+  if(accepted){s->phase=1;s->script=0;s->waiting=role!=4&&AT(u8,SAVE,0x20)!=2;
+   /* Latch ownership before the native gift changes the inventory. Offering an
+      already-owned arrow skips its textbox, so that path must skip its wait. */
+   if(role==2)s->started=AT(u8,SAVE,0x73)==3;
+   if(!s->waiting){camerastart(a,p,s);musicstart(i,s);if(role==4)FN(int(*)(void*,void*,int),0x800b6fd8)(p,a,7);} }
   else if(AT(u8,SAVE,0x3f42)==2){AT(u16,a,0x116)=i->texts[AT(u8,SAVE,0x20)==2?(role==2?3:role==3?5:role+1):0];FN(int(*)(void*,void*,float,int),0x800b8364)(a,p,flt(130),0);}
  }
  if(s->phase==1){
-  int idx=s->waiting?0:role==2?3:role==3?5:role==4?6:role+1;
+  int idx=s->waiting?0:role==2?(s->started?4:3):role==3?5:role==4?6:role+1;
   if(!s->waiting){
    /* The reward must use the native get-item camera and acceptance. */
    if(role==2&&s->script>=5)cameraend(s);else camera(a,s);

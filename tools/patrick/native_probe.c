@@ -164,7 +164,7 @@ int main(int argc,char**argv){
   if(p&&stage==0&&frame>330){
    w32(save+0x1c,1);w8(save+0x22,1);w16(save+0x2a,1);w8(save+0x70,0);w8(save+0x20,argc>9?atoi(argv[9]):2);w8(save+0x21,0);w8(save+5,0);
    for(int j=0;j<5;j++)w32(save+0x3ca0+j*4,0);
-   w8(save+0x3f42,2);w16(save+0x3f4a,0);w16(save+0x3f4e,0xffff);w32(save+0x14,0);w32(save+0x10,0);w8(save+0x3f4c,0);w32(save+8,0);w16(save+0xc,0x8000);w32(save+0x18,1);w8(save+0x38,1);w8(save+0x39,0);w8(save+0x40,1);w8(save+0x71,1);w8(save+0xa1,0);w16(save+0x34,0x100);w16(save+0x36,0xe0);w16(save+0x6c,1);w32(save+0xb8,2<<12);w8(save+0xefa,0xc0);w8(save+0xefb,7);if(scene==0x38)w8(save+0xf2f,128);
+   w8(save+0x3f42,2);w16(save+0x3f4a,0);w16(save+0x3f4e,0xffff);w32(save+0x14,0);w32(save+0x10,0);w8(save+0x3f4c,0);w32(save+8,0);w16(save+0xc,0x8000);w32(save+0x18,1);w8(save+0x38,1);w8(save+0x39,0);w8(save+0x40,1);w8(save+0x71,1);if(argc>11&&atoi(argv[11]))w8(save+0x73,3);w8(save+0xa1,0);w16(save+0x34,0x100);w16(save+0x36,0xe0);w16(save+0x6c,1);w32(save+0xb8,2<<12);w8(save+0xefa,0xc0);w8(save+0xefb,7);if(scene==0x38)w8(save+0xf2f,128);
    w16(p+0x1887a,entrance);w8(p+0x1887f,2);w8(p+0x18875,20);stage=1;stageFrame=frame;
   }
   if(p&&n64_pointer(pl)&&stage==1&&r16(p+0xa4)==scene&&r8(p+0x186e0)==room&&frame>stageFrame+(scene==0x38?120:800)&&(scene==0x38||r16(p+0x810)==0)&&!r8(p+0x18875)){
@@ -172,6 +172,7 @@ int main(int argc,char**argv){
   }
   if(p&&stage==2){
    unsigned dt=frame-at;
+   if(argc>11&&atoi(argv[11])&&room==7){w8(save+0xf5a,r8(save+0xf5a)|1);w32(p+0x1e68,r32(p+0x1e68)|(1u<<27));}
    if(room==5){for(int cat=0;cat<12;cat++)for(unsigned q=r32(p+0x1cb4+cat*12);n64_pointer(q);q=r32(q+0x12c))if(r16(q)==0x65){
     if(dt%100==0)fprintf(stderr,"GEKKO f=%u state=%u scale=%.3f action=%x draw=%x AC=%x\n",frame,r8(q+0x2b0),rf(q+0x5c),r32(q+0x188),r32(q+0x13c),r8(q+0x63d));
     if(!hit&&dt>200&&(r8(q+0x63d)&1)&&r16(p+0x810)==0){w32(q+0x634,pl);w32(q+0x668,q+0x644);w32(q+0x660,q+0x62c);w8(q+0xb8,1);w8(q+0xb9,0);w8(q+0x63d,r8(q+0x63d)|2);hit=1;fprintf(stderr,"FIXTURE native hit delivered\n");}

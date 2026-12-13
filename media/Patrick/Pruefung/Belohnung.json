@@ -1,0 +1,46 @@
+{
+  "firstAcquisition": {
+    "iceArrowInventory": 3,
+    "patrickPhase": 9,
+    "playerCutsceneAction": 0,
+    "activeCamera": 0,
+    "message": 0,
+    "sequence": 102,
+    "font99": 455,
+    "encounters": 4,
+    "rewards": 3,
+    "nativeIceArrowGiftShown": true,
+    "memory": {
+      "samples": 36,
+      "minArenaFree": 764272,
+      "minArenaLargest": 764272,
+      "arenaFailures": 0,
+      "objectOverflowFrames": 0,
+      "maxObjectsBytes": 1308960,
+      "objectCapacity": 1638400
+    },
+    "passed": true
+  },
+  "alreadyOwned": {
+    "iceArrowInventory": 3,
+    "patrickPhase": 9,
+    "playerCutsceneAction": 0,
+    "activeCamera": 0,
+    "message": 0,
+    "sequence": 102,
+    "font99": 455,
+    "encounters": 4,
+    "rewards": 3,
+    "nativeIceArrowGiftShown": false,
+    "memory": {
+      "samples": 22,
+      "minArenaFree": 765712,
+      "minArenaLargest": 765712,
+      "arenaFailures": 0,
+      "objectOverflowFrames": 0,
+      "maxObjectsBytes": 1308960,
+      "objectCapacity": 1638400
+    },
+    "passed": true
+  }
+}

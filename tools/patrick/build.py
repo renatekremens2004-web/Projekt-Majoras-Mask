@@ -90,8 +90,9 @@ def main():
  code,symbol=object_text(obj);ts=(200+len(code)+15)&~15;data=bytearray(ts);data[200:200+len(code)]=code;profile=append(data,bytes(32),16);info=append(data,bytes(156),16)
  scripts=[]
  for j,tid in enumerate(ids):
-  s=pack('>BH',14,tid)+bytes([12,18])
+  s=pack('>BH',14,ids[3]if j==4 else tid)+bytes([12,18])
   if j==3:s+=pack('>BHHBH',6,0x26,0,0x2f,0)+bytes([0x2e,18])+pack('>BH',14,ids[4])+bytes([12,18])
+  if j==4:s+=pack('>BH',14,ids[4])+bytes([12,18])
   s+=bytes([16]);scripts.append(append(data,s,4))
  mat=append(data,raw,16);pack_into('>4I',data,info,mat-info,display,pose,6);pack_into('>9I',data,info+16,*[s-info for s in scripts]);pack_into('>9I',data,info+52,*ids);pack_into('>I',data,info+88,bananaDL);pack_into('>I',data,info+104,(160-info)&0xffffffff)
  collider=bytearray(b.r.read(281)[0xe70:0xe9c]);pack_into('>3h',collider,32,28,75,0);data[info+108:info+152]=collider

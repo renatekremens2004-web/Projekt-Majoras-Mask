@@ -2,7 +2,7 @@
   "clips": [
     {
       "capture": "current-intro",
-      "title": "Patrick wartet auf Thaddäus",
+      "title": "Patrick wartet auf Thadd\u00e4us",
       "seconds": 26.0,
       "nativeAudio": true,
       "nativeSceneContinuous": true
@@ -30,7 +30,7 @@
     },
     {
       "capture": "qa-exit",
-      "title": "Die gemeinsame Rückkehr",
+      "title": "Die gemeinsame R\u00fcckkehr",
       "seconds": 10.0,
       "nativeAudio": true,
       "nativeSceneContinuous": true
@@ -55,5 +55,8 @@
   "sceneSetups": "isolated fixtures; one native hit is staged to reach the Gekko interruption; no complete dungeon traversal is claimed",
   "seconds": 215.421333,
   "bytes": 37446703,
-  "fullDecodePassed": true
+  "fullDecodePassed": true,
+  "captureROMSHA256": "2d76eec90dd3ed0379f20d26a41ed0229c68efdfae7c7d46bd4dcec75903e669",
+  "finalROMSHA256": "8a3ea10ae83951ba168fec2a3ced6d34191b9a6a81795a785fdcd063481cdb2a",
+  "finalAdjustment": "Already-owned Ice Arrows skip a second get-item wait; first-acquisition scenes and audiovisual assets are unchanged."
 }
