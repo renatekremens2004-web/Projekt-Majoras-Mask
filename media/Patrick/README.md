@@ -8,9 +8,9 @@ Die Robert-Habeck-Eule hat einen neuen Strandauftritt und unterbricht den Gekko-
 
 ## Downloads
 
-- [MP4 mit den Auftritten, 720p – Direktdownload](https://github.com/renatekremens2004-web/Projekt-Majoras-Mask/releases/download/patrick-2026-12-13/Patrick-und-Habeck-720p.mp4)
-- [Patrick-Musik als MP3, zwei Loops – Direktdownload](https://github.com/renatekremens2004-web/Projekt-Majoras-Mask/releases/download/patrick-2026-12-13/Patrick-MM.mp3)
-- [Aktueller kumulativer PAL11-BPS – Direktdownload](https://github.com/renatekremens2004-web/Projekt-Majoras-Mask/releases/download/patrick-2026-12-13/Projekt-Aktuell-PAL11.bps)
+- [MP4 mit den Auftritten, 720p – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/cada48f60d3673af29e4976439311b1036c548a0/media/Patrick/Patrick-und-Habeck-720p.mp4)
+- [Patrick-Musik als MP3, zwei Loops – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/cada48f60d3673af29e4976439311b1036c548a0/media/Patrick/Patrick-MM.mp3)
+- [Aktueller kumulativer PAL11-BPS – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/cada48f60d3673af29e4976439311b1036c548a0/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps)
 - [Bearbeitbares Patrick-Rig](Patrick-Rig.blend)
 
 Die MP4 ist ein Überblick aus einzelnen nativen Spieltests mit Schnitten zwischen den Schauplätzen. Die Prüftreiber verwenden isolierte Startstände; für die Gekko-Unterbrechung wird ein einzelner Treffer im Testaufbau ausgelöst. Die Aufnahme ist kein vollständiger Tempel-Durchlauf. Der Ton stammt aus dem Emulator. Ausgabeformat: H.264 Constrained Baseline, 960×720, 30 fps, yuv420p, AAC-LC und faststart.

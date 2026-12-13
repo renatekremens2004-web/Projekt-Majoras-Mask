@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/cada48f60d3673af29e4976439311b1036c548a0/media/Patrick/Patrick-und-Habeck-720p.mp4",
+    "http": 200,
+    "bytes": 37446703,
+    "sha256": "b6103769757f4eebccaeb44c9bff94ab7a959626d5afe31f05d92afedb5e4d2e",
+    "matchesPublishedFile": true,
+    "contentType": "application/octet-stream"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/cada48f60d3673af29e4976439311b1036c548a0/media/Patrick/Patrick-MM.mp3",
+    "http": 200,
+    "bytes": 1524758,
+    "sha256": "865d78f9c0d35415da79853a06d9a5c13848f4273dec66fd890907f187465d3d",
+    "matchesPublishedFile": true,
+    "contentType": "audio/mpeg"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/cada48f60d3673af29e4976439311b1036c548a0/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps",
+    "http": 200,
+    "bytes": 59821651,
+    "sha256": "200aa2382b359e6d5ed93886f7bad0bf0638ab87b70acf9870c6fd442d39a604",
+    "matchesPublishedFile": true,
+    "contentType": "application/octet-stream"
+  }
+]
