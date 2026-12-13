@@ -1,0 +1,107 @@
+{
+  "file": "Sechs-Szenen-Neuaufnahme-720p.mp4",
+  "seconds": 203.721333,
+  "bytes": 33742941,
+  "sha256": "c59ed40ce97727f8b3bbfb73a90668c045fc8ee87b9d6d08ce9cd9d665518fec",
+  "format": "960x720, 4:3, H264 Constrained Baseline, yuv420p, 30fps, AAC-LC stereo 48kHz, faststart",
+  "completeDecodePassed": true,
+  "allFootageNewlyRecorded": true,
+  "archiveFootageUsed": false,
+  "productionCommit": "f9b2cb3ffa0fae7c75d6a5d8fec33536a48651f9",
+  "productionROMSHA256": "b065a5b37a18b14e47920db396b4287e3f96a2e3be0c744945bdfdf610bdb6c4",
+  "camera": "Normal engine gameplay camera, ordinary Z targeting and native dialogue/cutscene cameras. No external camera/view memory edits.",
+  "startpoints": "Prepared scene/room positions and inventory/progress; the Gekko and deep-combat continuations use states created during these new recordings. No full traversal between locations is claimed.",
+  "audio": "Native core PCM, capture-clock/latency alignment; short fades at edit boundaries, no added score or normalization.",
+  "chapters": [
+    {
+      "title": "Die Tiefenkammer",
+      "startSeconds": 3.0,
+      "endSeconds": 29.2,
+      "clips": [
+        {
+          "file": "deep.mp4",
+          "startSeconds": 0,
+          "durationSeconds": 9,
+          "sha256": "7bf0513c11c8a40092b28da2d8c60c3e138619e29596f894bf912bfdd1e56351"
+        },
+        {
+          "file": "deep-final.mp4",
+          "startSeconds": 0,
+          "durationSeconds": 16,
+          "sha256": "ac1f1093e9a304de835e891ecb37e6b1894534ea59650fd97ed22800d1434840"
+        }
+      ]
+    },
+    {
+      "title": "Die Riesenspinnen",
+      "startSeconds": 29.2,
+      "endSeconds": 54.9,
+      "clips": [
+        {
+          "file": "swamp-final.mp4",
+          "startSeconds": 0,
+          "durationSeconds": 4.5,
+          "sha256": "b1b58892508f85ab709af0b2b1e6db60222ced450702c0d8ddb77c480847af19"
+        },
+        {
+          "file": "coast.mp4",
+          "startSeconds": 0,
+          "durationSeconds": 20,
+          "sha256": "b6f06291b3f257b7b627ea6f411cfcd371ea81c743d8a73a7677907a851fb096"
+        }
+      ]
+    },
+    {
+      "title": "Die Eule und der Frosch",
+      "startSeconds": 54.9,
+      "endSeconds": 92.1,
+      "clips": [
+        {
+          "file": "frog-final.mp4",
+          "startSeconds": 0,
+          "durationSeconds": 36,
+          "sha256": "8224fd61638977204ef997175434b6465c64fe7ec6923df498cf00a7938682fb"
+        }
+      ]
+    },
+    {
+      "title": "Krabbenburger und Eispfeile",
+      "startSeconds": 92.1,
+      "endSeconds": 175.3,
+      "clips": [
+        {
+          "file": "burger-final.mp4",
+          "startSeconds": 0,
+          "durationSeconds": 82,
+          "sha256": "93ff238f7c7da4485013a0882c52148121a05ce9853f6a233a529d01750e548e"
+        }
+      ]
+    },
+    {
+      "title": "Bernd das Brot in Unruhstadt",
+      "startSeconds": 175.3,
+      "endSeconds": 188.5,
+      "clips": [
+        {
+          "file": "bernd-walk.mp4",
+          "startSeconds": 0,
+          "durationSeconds": 12,
+          "sha256": "8743d35b8321a3c3dcf8b162eec6681e00cdf1717d4aaa1b9a4b7da4f71fbe7e"
+        }
+      ]
+    },
+    {
+      "title": "Stefan Raab im Wal",
+      "startSeconds": 188.5,
+      "endSeconds": 203.7,
+      "clips": [
+        {
+          "file": "raab-walk.mp4",
+          "startSeconds": 17,
+          "durationSeconds": 14,
+          "sha256": "854e239fa8ef886345bbff8938ad2c8668517806be62af8a718adcaaabb35ce9"
+        }
+      ]
+    }
+  ]
+}

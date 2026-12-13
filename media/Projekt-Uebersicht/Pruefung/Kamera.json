@@ -1,0 +1,16 @@
+{
+  "freeCameraUsed": false,
+  "externalCameraMemoryWrites": false,
+  "normalEngineGameplayCamera": true,
+  "nativeGameDialogueAndCutsceneCameras": true,
+  "controllerInputs": [
+    "Analog movement",
+    "Z targeting",
+    "A interaction",
+    "B attacks",
+    "Assigned C-button bow"
+  ],
+  "preparedStartsAndSameSessionStates": true,
+  "ordinarySwordHitTriggeredGekkoOwl": true,
+  "captureSourceSHA256": "f2c6c6fe8ddfc0b201ae0011b070f648ba793856614fc966890f1f07c91e6e7b"
+}

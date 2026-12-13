@@ -1,0 +1,66 @@
+[
+  {
+    "name": "deep",
+    "rawVideoSHA256": "4008577df1acacc769a33542183a4c804595f76329f432faeb151467493178ef",
+    "rawAudioSHA256": "1ee04666e70c642dc75336621896d96e2de96a6b37e0e84499254142ebcc2ec0",
+    "seconds": 34.92,
+    "output": "/tmp/fresh-overview/mux/deep.mp4",
+    "capturedInThisSession": true
+  },
+  {
+    "name": "deep-final",
+    "rawVideoSHA256": "b8af09798bbc92742902f1921d07919d7ccfcf96a4c581083d07755a85a04d7a",
+    "rawAudioSHA256": "c614b62ffe113210ef1b3fd282230b7fd1f234aedfe696a8669ab35d6ae11d4c",
+    "seconds": 36.0,
+    "output": "/tmp/fresh-overview/mux/deep-final.mp4",
+    "capturedInThisSession": true
+  },
+  {
+    "name": "swamp-final",
+    "rawVideoSHA256": "6e273d266ae62e473e5662cf27c66463207c57ddb460b54dcc6bac7fbcb06bd0",
+    "rawAudioSHA256": "d2784071d4a6811cb91ccc4c3e6ea06e851b3365a765786deedf62e169f8d7ed",
+    "seconds": 21.02,
+    "output": "/tmp/fresh-overview/mux/swamp-final.mp4",
+    "capturedInThisSession": true
+  },
+  {
+    "name": "coast",
+    "rawVideoSHA256": "8f3b6e3c9f391762d0034689169d9b3205ba7e18e3c426f5ca2d084d6c026413",
+    "rawAudioSHA256": "da24562a6dc0c8580686f1d501899f576bf25e53cbddf78496c183a2367c9484",
+    "seconds": 21.02,
+    "output": "/tmp/fresh-overview/mux/coast.mp4",
+    "capturedInThisSession": true
+  },
+  {
+    "name": "frog-final",
+    "rawVideoSHA256": "6256d540dd4c4ebde650682ba4567d3b40c11faab295839e9221e81434dc011f",
+    "rawAudioSHA256": "d5656048ba4ea1a9163644dd9941d2c5b4a8f0f0e13330d6885b4e54e5a09112",
+    "seconds": 48.0,
+    "output": "/tmp/fresh-overview/mux/frog-final.mp4",
+    "capturedInThisSession": true
+  },
+  {
+    "name": "burger-final",
+    "rawVideoSHA256": "48cea82536ba370ed491ded77e821d4fec3b9a1d03e58f5f5713a536e53ec534",
+    "rawAudioSHA256": "64c9823d5f38fab0903e4c7b4f51088a1c24091a0017ad7cd0636376c9dabe28",
+    "seconds": 86.94,
+    "output": "/tmp/fresh-overview/mux/burger-final.mp4",
+    "capturedInThisSession": true
+  },
+  {
+    "name": "bernd-walk",
+    "rawVideoSHA256": "617316200734bf2ec7d4123d5c2f46b90360a3431527dece5d2c01586c78cc2e",
+    "rawAudioSHA256": "1bbe20de6bc50aa9ecf63bfd950cf70161188f314f2bb5d6caf3fa7665a7c732",
+    "seconds": 28.92,
+    "output": "/tmp/fresh-overview/mux/bernd-walk.mp4",
+    "capturedInThisSession": true
+  },
+  {
+    "name": "raab-walk",
+    "rawVideoSHA256": "d8bf3228fe03af9e4340231abb378a6cac2ff694590cc6aa5b3a2566c3237504",
+    "rawAudioSHA256": "63217fcb368c450f48944631f10f895d24c24081dd04eabd6ed1c99303b17f3b",
+    "seconds": 31.46,
+    "output": "/tmp/fresh-overview/mux/raab-walk.mp4",
+    "capturedInThisSession": true
+  }
+]

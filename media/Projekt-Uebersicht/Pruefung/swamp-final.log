@@ -1,0 +1,255 @@
+mupen64plus: Using full mem base
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK 
+mupen64plus: MD5: F89AF51D18C876C27124C5475A7B8CC4
+mupen64plus: CRC: F1C92560 306EBE7E
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 134217728 bytes (or 128 Mb or 1024 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+SYSTEM RAM 8388608
+SCENE 8 day=1 stage=0 room=0
+SCENE 8 day=2 stage=1 room=0
+KOGORO 80448450 schedule=0 x=-190.000000 y=478.000000 z=-2610.000000
+COMBAT f=560 health=128 phase=0 timer=0 at=11 ac=9 hp=2 tokens=0 distance=97.0
+COMBAT f=570 health=128 phase=0 timer=0 at=11 ac=9 hp=2 tokens=0 distance=87.3
+SPIDER f=575 state=0 xyz=-144.3,326.0,-2544.4 player=-190.0,120.0,-2470.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=0
+COMBAT f=580 health=128 phase=0 timer=0 at=11 ac=9 hp=2 tokens=0 distance=87.3
+COMBAT f=590 health=128 phase=0 timer=0 at=11 ac=9 hp=2 tokens=0 distance=87.3
+SCENE 27 day=2 stage=2 room=5
+COMBAT f=600 health=128 phase=0 timer=0 at=11 ac=9 hp=2 tokens=0 distance=87.3
+YAW 1826 anim=0 schedule=0
+SPIDER f=600 state=0 xyz=-144.3,120.0,-2544.4 player=-190.0,120.0,-2470.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=0
+VIDEO 600 960 720 genuine hardware frame
+COMBAT f=610 health=128 phase=0 timer=0 at=11 ac=9 hp=2 tokens=0 distance=87.3
+COMBAT f=620 health=128 phase=1 timer=1 at=11 ac=9 hp=2 tokens=0 distance=87.3
+SPIDER f=625 state=0 xyz=-144.3,120.0,-2544.4 player=-190.0,120.0,-2470.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=0
+COMBAT f=630 health=128 phase=1 timer=4 at=11 ac=9 hp=2 tokens=0 distance=87.3
+COMBAT f=640 health=128 phase=1 timer=7 at=11 ac=9 hp=2 tokens=0 distance=87.3
+COMBAT f=650 health=128 phase=2 timer=3 at=11 ac=9 hp=2 tokens=0 distance=60.3
+SPIDER f=650 state=0 xyz=-158.4,120.0,-2521.4 player=-190.0,120.0,-2470.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=660 health=128 phase=3 timer=1 at=11 ac=9 hp=2 tokens=0 distance=66.3
+COMBAT f=670 health=128 phase=3 timer=4 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=675 state=0 xyz=-163.1,120.0,-2513.7 player=-199.4,120.0,-2454.7 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=680 health=128 phase=3 timer=8 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=690 health=128 phase=3 timer=11 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SCENE 27 day=2 stage=2 room=5
+COMBAT f=700 health=128 phase=3 timer=14 at=11 ac=9 hp=2 tokens=0 distance=69.3
+YAW ea40 anim=0 schedule=0
+SPIDER f=700 state=0 xyz=-163.1,120.0,-2513.7 player=-199.4,120.0,-2454.7 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+VIDEO 700 960 720 genuine hardware frame
+COMBAT f=710 health=128 phase=3 timer=18 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=720 health=128 phase=3 timer=21 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=725 state=0 xyz=-163.1,120.0,-2513.7 player=-199.4,120.0,-2454.7 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=730 health=128 phase=3 timer=24 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=740 health=128 phase=1 timer=2 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=750 health=128 phase=1 timer=5 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=750 state=0 xyz=-163.1,120.0,-2513.7 player=-199.4,120.0,-2454.7 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=760 health=128 phase=2 timer=0 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=770 health=128 phase=3 timer=1 at=11 ac=9 hp=2 tokens=0 distance=66.3
+SPIDER f=775 state=0 xyz=-172.5,120.0,-2498.4 player=-208.9,120.0,-2439.3 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=780 health=128 phase=3 timer=4 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=790 health=128 phase=3 timer=7 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SCENE 27 day=2 stage=2 room=5
+COMBAT f=800 health=128 phase=3 timer=11 at=11 ac=9 hp=2 tokens=0 distance=69.3
+YAW ea40 anim=0 schedule=0
+SPIDER f=800 state=0 xyz=-172.5,120.0,-2498.4 player=-208.9,120.0,-2439.3 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+VIDEO 800 960 720 genuine hardware frame
+COMBAT f=810 health=128 phase=3 timer=14 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=820 health=128 phase=3 timer=17 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=825 state=0 xyz=-172.5,120.0,-2498.4 player=-208.9,120.0,-2439.3 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=830 health=128 phase=3 timer=21 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=840 health=128 phase=3 timer=24 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=850 health=128 phase=1 timer=1 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=850 state=0 xyz=-172.5,120.0,-2498.4 player=-208.9,120.0,-2439.3 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=860 health=128 phase=1 timer=5 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=870 health=128 phase=2 timer=0 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=875 state=0 xyz=-182.0,120.0,-2483.0 player=-208.9,120.0,-2439.3 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=880 health=128 phase=3 timer=0 at=11 ac=9 hp=2 tokens=0 distance=51.3
+COMBAT f=890 health=128 phase=3 timer=4 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SCENE 27 day=2 stage=2 room=5
+COMBAT f=900 health=128 phase=3 timer=7 at=11 ac=9 hp=2 tokens=0 distance=69.3
+YAW ea41 anim=0 schedule=0
+SPIDER f=900 state=0 xyz=-182.0,120.0,-2483.0 player=-218.3,120.0,-2424.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+VIDEO 900 960 720 genuine hardware frame
+COMBAT f=910 health=128 phase=3 timer=10 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=920 health=128 phase=3 timer=14 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=925 state=0 xyz=-182.0,120.0,-2483.0 player=-218.3,120.0,-2424.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=930 health=128 phase=3 timer=17 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=940 health=128 phase=3 timer=20 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=950 health=128 phase=3 timer=24 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=950 state=0 xyz=-182.0,120.0,-2483.0 player=-218.3,120.0,-2424.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=960 health=128 phase=1 timer=1 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=970 health=128 phase=1 timer=4 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=975 state=0 xyz=-182.0,120.0,-2483.0 player=-218.3,120.0,-2424.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=980 health=128 phase=2 timer=0 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=990 health=128 phase=3 timer=0 at=11 ac=9 hp=2 tokens=0 distance=51.3
+SCENE 27 day=2 stage=2 room=5
+COMBAT f=1000 health=128 phase=3 timer=3 at=11 ac=9 hp=2 tokens=0 distance=69.3
+YAW ea41 anim=0 schedule=0
+SPIDER f=1000 state=0 xyz=-191.4,120.0,-2467.7 player=-227.7,120.0,-2408.7 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+VIDEO 1000 960 720 genuine hardware frame
+COMBAT f=1010 health=128 phase=3 timer=7 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1020 health=128 phase=3 timer=10 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1025 state=0 xyz=-191.4,120.0,-2467.7 player=-227.7,120.0,-2408.7 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1030 health=128 phase=3 timer=13 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1040 health=128 phase=3 timer=17 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1050 health=128 phase=3 timer=20 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1050 state=0 xyz=-191.4,120.0,-2467.7 player=-227.7,120.0,-2408.7 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1060 health=128 phase=3 timer=23 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1070 health=128 phase=1 timer=1 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1075 state=0 xyz=-191.4,120.0,-2467.7 player=-227.7,120.0,-2408.7 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1080 health=128 phase=1 timer=4 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1090 health=128 phase=1 timer=7 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SCENE 27 day=2 stage=2 room=5
+COMBAT f=1100 health=128 phase=3 timer=0 at=11 ac=9 hp=2 tokens=0 distance=51.3
+YAW ea41 anim=0 schedule=0
+SPIDER f=1100 state=0 xyz=-200.8,120.0,-2452.4 player=-227.7,120.0,-2408.7 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+VIDEO 1100 960 720 genuine hardware frame
+COMBAT f=1110 health=128 phase=3 timer=3 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1120 health=128 phase=3 timer=6 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1125 state=0 xyz=-200.8,120.0,-2452.4 player=-237.1,120.0,-2393.3 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1130 health=128 phase=3 timer=10 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1140 health=128 phase=3 timer=13 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1150 health=128 phase=3 timer=16 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1150 state=0 xyz=-200.8,120.0,-2452.4 player=-237.1,120.0,-2393.3 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1160 health=128 phase=3 timer=20 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1170 health=128 phase=3 timer=23 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1175 state=0 xyz=-200.8,120.0,-2452.4 player=-237.1,120.0,-2393.3 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1180 health=128 phase=1 timer=0 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1190 health=128 phase=1 timer=4 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SCENE 27 day=2 stage=2 room=5
+COMBAT f=1200 health=128 phase=1 timer=7 at=11 ac=9 hp=2 tokens=0 distance=69.3
+YAW ea42 anim=0 schedule=0
+SPIDER f=1200 state=0 xyz=-200.8,120.0,-2452.4 player=-237.1,120.0,-2393.3 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+VIDEO 1200 960 720 genuine hardware frame
+COMBAT f=1210 health=128 phase=2 timer=2 at=11 ac=9 hp=2 tokens=0 distance=51.3
+COMBAT f=1220 health=128 phase=3 timer=3 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1225 state=0 xyz=-210.3,120.0,-2437.0 player=-246.6,120.0,-2378.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1230 health=128 phase=3 timer=6 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1240 health=128 phase=3 timer=9 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1250 health=128 phase=3 timer=13 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1250 state=0 xyz=-210.3,120.0,-2437.0 player=-246.6,120.0,-2378.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1260 health=128 phase=3 timer=16 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1270 health=128 phase=3 timer=19 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1275 state=0 xyz=-210.3,120.0,-2437.0 player=-246.6,120.0,-2378.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1280 health=128 phase=3 timer=23 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1290 health=128 phase=1 timer=0 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SCENE 27 day=2 stage=2 room=5
+COMBAT f=1300 health=128 phase=1 timer=3 at=11 ac=9 hp=2 tokens=0 distance=69.3
+YAW ea42 anim=0 schedule=0
+SPIDER f=1300 state=0 xyz=-210.3,120.0,-2437.0 player=-246.6,120.0,-2378.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+VIDEO 1300 960 720 genuine hardware frame
+COMBAT f=1310 health=128 phase=1 timer=7 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1320 health=128 phase=2 timer=2 at=11 ac=9 hp=2 tokens=0 distance=51.3
+SPIDER f=1325 state=0 xyz=-219.7,120.0,-2421.7 player=-254.4,120.0,-2365.2 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1330 health=128 phase=3 timer=2 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1340 health=128 phase=3 timer=6 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1350 health=128 phase=3 timer=9 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1350 state=0 xyz=-219.7,120.0,-2421.7 player=-256.0,120.0,-2362.7 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1360 health=128 phase=3 timer=12 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1370 health=128 phase=3 timer=16 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1375 state=0 xyz=-219.7,120.0,-2421.7 player=-256.0,120.0,-2362.7 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1380 health=128 phase=3 timer=19 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1390 health=128 phase=3 timer=22 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SCENE 27 day=2 stage=2 room=5
+COMBAT f=1400 health=128 phase=1 timer=0 at=11 ac=9 hp=2 tokens=0 distance=69.3
+YAW ea42 anim=0 schedule=0
+SPIDER f=1400 state=0 xyz=-219.7,120.0,-2421.7 player=-256.0,120.0,-2362.7 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+VIDEO 1400 960 720 genuine hardware frame
+COMBAT f=1410 health=128 phase=1 timer=3 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1420 health=128 phase=1 timer=6 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1425 state=0 xyz=-219.7,120.0,-2421.7 player=-256.0,120.0,-2362.7 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1430 health=128 phase=2 timer=2 at=11 ac=9 hp=2 tokens=0 distance=51.3
+COMBAT f=1440 health=128 phase=3 timer=2 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1450 health=128 phase=3 timer=5 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1450 state=0 xyz=-229.1,120.0,-2406.4 player=-265.4,120.0,-2347.3 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1460 health=128 phase=3 timer=9 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1470 health=128 phase=3 timer=12 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1475 state=0 xyz=-229.1,120.0,-2406.4 player=-265.4,120.0,-2347.3 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1480 health=128 phase=3 timer=15 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1490 health=128 phase=3 timer=19 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SCENE 27 day=2 stage=2 room=5
+COMBAT f=1500 health=128 phase=3 timer=22 at=11 ac=9 hp=2 tokens=0 distance=69.3
+YAW ea42 anim=0 schedule=0
+SPIDER f=1500 state=0 xyz=-229.1,120.0,-2406.4 player=-265.4,120.0,-2347.3 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+VIDEO 1500 960 720 genuine hardware frame
+COMBAT f=1510 health=128 phase=0 timer=0 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1520 health=128 phase=1 timer=3 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1525 state=0 xyz=-229.1,120.0,-2406.4 player=-265.4,120.0,-2347.3 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1530 health=128 phase=1 timer=6 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1540 health=128 phase=2 timer=1 at=11 ac=9 hp=2 tokens=0 distance=60.3
+COMBAT f=1550 health=128 phase=3 timer=2 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1550 state=0 xyz=-238.5,120.0,-2391.0 player=-274.8,120.0,-2332.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1560 health=128 phase=3 timer=5 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1570 health=128 phase=3 timer=8 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SPIDER f=1575 state=0 xyz=-238.5,120.0,-2391.0 player=-274.8,120.0,-2332.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+COMBAT f=1580 health=128 phase=3 timer=12 at=11 ac=9 hp=2 tokens=0 distance=69.3
+COMBAT f=1590 health=128 phase=3 timer=15 at=11 ac=9 hp=2 tokens=0 distance=69.3
+SCENE 27 day=2 stage=2 room=5
+COMBAT f=1600 health=128 phase=3 timer=18 at=11 ac=9 hp=2 tokens=0 distance=69.3
+YAW ea42 anim=0 schedule=0
+SPIDER f=1600 state=0 xyz=-238.5,120.0,-2391.0 player=-274.8,120.0,-2332.0 flags=55
+BOW count=0 ammo=30 flags=0 hit=9 target=80448450
+VIDEO 1600 960 720 genuine hardware frame
+RESULT stage=2 min_free=946832 failed=0
+mupen64plus: Stopping emulation.
+mupen64plus: R4300 emulator finished.
+mupen64plus: Rom closed.
+plugin_start_gfx

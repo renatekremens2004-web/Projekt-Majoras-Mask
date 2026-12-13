@@ -2,6 +2,8 @@
 
 Aktueller kumulativer Stand: [Direkte Downloads, neue Aufnahmen und bisherige Änderungen](media/Aktuelle-Downloads.md). Enthält die Geistereule mit metallischer Melodie, Ikana-Begleitung und festen Dialogseiten sowie Patrick-Musik V6.
 
+[Sechs neu aufgenommene Spielszenen – MP4 direkt herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Projekt-Uebersicht/Sechs-Szenen-Neuaufnahme-720p.mp4). Aktueller Build, Spielerkamera und eingebaute Szenenkameras.
+
 Früherer Zwischenstand: [Pikmin tragen Rubine und Herzen](media/Pikmin-Items/README.md) – kumulativer Patch und Spielaufnahme.
 
 Neu: [Kleine animierte Pikmin im Dämmerwald-Tempel](media/Pikmin-Daemmerwald/README.md) – Patch, Spielaufnahme und bearbeitbare Rigs.

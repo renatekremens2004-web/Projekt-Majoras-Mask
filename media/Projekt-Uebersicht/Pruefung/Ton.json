@@ -1,0 +1,50 @@
+[
+  {
+    "chapter": "Die Tiefenkammer",
+    "sampleSeconds": [
+      8.2,
+      10.2
+    ],
+    "rmsDbFS": -22.19
+  },
+  {
+    "chapter": "Die Riesenspinnen",
+    "sampleSeconds": [
+      39.4,
+      41.4
+    ],
+    "rmsDbFS": -22.19
+  },
+  {
+    "chapter": "Die Eule und der Frosch",
+    "sampleSeconds": [
+      76.1,
+      78.1
+    ],
+    "rmsDbFS": -19.61
+  },
+  {
+    "chapter": "Krabbenburger und Eispfeile",
+    "sampleSeconds": [
+      128.3,
+      130.3
+    ],
+    "rmsDbFS": -14.72
+  },
+  {
+    "chapter": "Bernd das Brot in Unruhstadt",
+    "sampleSeconds": [
+      181.5,
+      183.5
+    ],
+    "rmsDbFS": -18.02
+  },
+  {
+    "chapter": "Stefan Raab im Wal",
+    "sampleSeconds": [
+      194.7,
+      196.7
+    ],
+    "rmsDbFS": -19.85
+  }
+]

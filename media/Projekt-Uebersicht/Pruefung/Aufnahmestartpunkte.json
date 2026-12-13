@@ -1,0 +1,92 @@
+{
+  "sourceROM_SHA256": "b065a5b37a18b14e47920db396b4287e3f96a2e3be0c744945bdfdf610bdb6c4",
+  "preparedBeforeRecording": true,
+  "sceneAssetsAndCameraCodeUnchanged": true,
+  "captures": [
+    {
+      "scene": "Tiefenkammer",
+      "sceneId": 2,
+      "entrance": "5C00",
+      "position": [
+        0,
+        1515,
+        0
+      ],
+      "form": "Thaddäus/Zora",
+      "continuation": "State created in this same recording session."
+    },
+    {
+      "scene": "Sumpfspinne",
+      "sceneId": 39,
+      "room": 5,
+      "entrance": "4800",
+      "position": [
+        -190,
+        121,
+        -2470
+      ],
+      "form": "Human Link"
+    },
+    {
+      "scene": "Küstenspinne",
+      "sceneId": 40,
+      "room": 2,
+      "entrance": "4A00",
+      "position": [
+        -600,
+        181,
+        -1190
+      ],
+      "form": "Human Link"
+    },
+    {
+      "scene": "Gekko/Eule",
+      "sceneId": 73,
+      "room": 5,
+      "position": [
+        1080,
+        -690,
+        -2210
+      ],
+      "form": "Human Link",
+      "trigger": "Ordinary sword attack; selected continuation from state created during that same run."
+    },
+    {
+      "scene": "Krabbenburger/Eispfeile",
+      "sceneId": 73,
+      "room": 7,
+      "position": [
+        -1830,
+        -570,
+        -1890
+      ],
+      "form": "Thaddäus/Zora",
+      "progress": "Prepared room-clear state before recording; chest appearance and rewards run through game code."
+    },
+    {
+      "scene": "Bernd",
+      "sceneId": 108,
+      "entrance": "D200",
+      "position": [
+        1190,
+        110,
+        -875
+      ],
+      "form": "Human Link",
+      "time": "Day 1 noon"
+    },
+    {
+      "scene": "Raab",
+      "sceneId": 1,
+      "entrance": "1000",
+      "position": [
+        0,
+        -200,
+        650
+      ],
+      "form": "Human Link",
+      "time": "Day 1",
+      "movement": "Ordinary controller walk toward (43,-70), then native Z targeting and A interaction."
+    }
+  ]
+}
