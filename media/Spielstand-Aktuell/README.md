@@ -4,7 +4,7 @@
 
 ## Patrick und die Robert-Habeck-Eule
 
-Der aktuelle Stand enthält Patricks fünf Auftritte, seine MM-Musik, den Krabbenburger in der Eispfeil-Truhe und die anschließende native Eispfeil-Übergabe. Die Überarbeitung ergänzt flüssigere Bewegungen, eine neue MM-Besetzung, den gelieferten Schrei und eine sichtbare Bananen-Szene mit mehr Abstand. Patrick steht am Loch im tatsächlichen Gyorg-Raum. Die Eule fliegt vorwärts ab und verwendet im Gekko-Kampf ihre originale Musik. Thaddäus und Knofensa-Link reagieren auf das Raumlicht. [Aufnahmen, Musik, Modellquellen und Prüfung](../Patrick/).
+Der aktuelle Stand enthält Patricks fünf Auftritte, seine MM-Musik, den Krabbenburger in der Eispfeil-Truhe und die anschließende native Eispfeil-Übergabe. Die Überarbeitung ergänzt flüssigere Bewegungen, eine neue MM-Besetzung, den gelieferten Schrei und eine sichtbare Bananen-Szene mit mehr Abstand. Patrick steht am Loch im tatsächlichen Gyorg-Raum. Die aktuelle Patrick-Musik rekonstruiert Glocken-Ausklänge, den perkussiven Bass und den Wah-Rhythmus des DS-Originals mit MM-Samples. Die Eule sitzt am Strand auf einem Sonnenschirm; bei beiden neuen Auftritten spielt ihre originale Musik. Gekkos Schleim zieht sie sichtbar hinein, anschließend folgen eine schnelle originale Schlagserie und ein kameraverfolgter Rauswurf auf den Steinboden. Thaddäus und Knofensa-Link reagieren auf das Raumlicht. [Aufnahmen, Musik, Modellquellen und Prüfung](../Patrick/).
 
 ## Klavierzugabe und Reiterpose
 

@@ -1,0 +1,17 @@
+{
+  "format": "H264 Constrained Baseline, yuv420p, 30 fps, AAC-LC, faststart",
+  "audio": "Unmodified native core PCM; capture-clock/latency alignment only. No added audio.",
+  "nativeVideoContinuous": true,
+  "nativeActorSourceSHA256": "be30b372909ee9dc55593c24b39d05f8e67d24e2f15ab5607b341d7e5e54b3bc",
+  "screenshotTimes": "Native throw stages1,5,10,15,20,22,25,30,40; exact 12-tick initial camera",
+  "nativeAttackCount": 14,
+  "nativeSlimeMeshDeformation": true,
+  "endFlag8": true,
+  "owlFanfareEnabledAndRestored": true,
+  "memory": "samples=24 minFree=647120 minLargest=647120 arenaFailures=0 objectOverflowFrames=0 maxObjectsBytes=1483328 objectCapacity=1638400",
+  "scope": "Isolated native room fixture; one native hit triggers original Gekko fight phase, then actual custom cutscene through restoration. No dungeon traversal claimed.",
+  "seconds": 46.566667,
+  "bytes": 9957494,
+  "sha256": "92fc8557a95ff8331f41151e96bb04f436b83e835f7f0915fb44c126a896fae8",
+  "fullDecodePassed": true
+}

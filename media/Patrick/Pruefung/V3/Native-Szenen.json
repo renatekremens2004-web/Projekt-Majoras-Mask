@@ -1,0 +1,53 @@
+{
+  "Patrick": {
+    "memory": {
+      "samples": 25,
+      "minFree": 663120,
+      "minLargest": 663120,
+      "arenaFailures": 0,
+      "objectOverflowFrames": 0,
+      "maxObjectsBytes": 1417760,
+      "objectCapacity": 1638400
+    },
+    "BGMenabled": true,
+    "bgm": 102,
+    "fanfareEnabled": false,
+    "playerCutsceneAction": 0,
+    "activeCamera": 0,
+    "hud": 50
+  },
+  "Strand": {
+    "memory": {
+      "samples": 24,
+      "minFree": 456608,
+      "minLargest": 454080,
+      "arenaFailures": 0,
+      "objectOverflowFrames": 0,
+      "maxObjectsBytes": 1371520,
+      "objectCapacity": 1413120
+    },
+    "BGMenabled": true,
+    "bgm": 16,
+    "fanfareEnabled": false,
+    "playerCutsceneAction": 0,
+    "activeCamera": 0,
+    "hud": 50
+  },
+  "Gekko": {
+    "memory": {
+      "samples": 24,
+      "minFree": 647120,
+      "minLargest": 647120,
+      "arenaFailures": 0,
+      "objectOverflowFrames": 0,
+      "maxObjectsBytes": 1483328,
+      "objectCapacity": 1638400
+    },
+    "BGMenabled": true,
+    "bgm": 56,
+    "fanfareEnabled": false,
+    "playerCutsceneAction": 0,
+    "activeCamera": 0,
+    "hud": 50
+  }
+}

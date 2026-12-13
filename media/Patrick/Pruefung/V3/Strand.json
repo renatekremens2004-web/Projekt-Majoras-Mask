@@ -1,0 +1,48 @@
+{
+  "sourceGeometry": "Original PAL11 Great Bay Coast room0 cullable group1, both sun umbrellas; recursive native display lists including branch-Z",
+  "umbrellaApex": [
+    -49,
+    250,
+    3804
+  ],
+  "finalPerchOrigin": [
+    -49,
+    244,
+    3804
+  ],
+  "heightAdjustment": "6 units lower so spread talons meet the sloped canopy",
+  "triggerRadiusXZ": 450,
+  "nativeOwlTheme": "Audio_PlayFanfare PAL801A3F5C withseq45hex; native fanfareplayer1",
+  "nativeAudioProof": {
+    "duringFlightSavedState": {
+      "fanfareEnabled": true,
+      "fanfareId": "0x45",
+      "bgmEnabled": true,
+      "bgmId": "0x10"
+    },
+    "afterDepartureRAM": {
+      "fanfareEnabled": false,
+      "fanfareId": "0x45",
+      "bgmEnabled": true,
+      "bgmId": "0x10"
+    }
+  },
+  "flight": {
+    "yaw": -32768,
+    "worldZ": [
+      3738.2,
+      3381,
+      3084
+    ],
+    "directionMatchesBeak": true
+  },
+  "nativeMemory": {
+    "minFree": 456608,
+    "arenaFailures": 0,
+    "objectOverflowFrames": 0,
+    "maxObjectBytes": 1371520,
+    "objectCapacity": 1413120,
+    "minLargest": 454080
+  },
+  "nativeCapture": "Exact final perch origin244 and same beach logic, all native gameplay and PCM, 49seconds continuous, 720pH264baselineAAC"
+}

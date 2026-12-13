@@ -1,0 +1,30 @@
+{
+  "clips": [
+    {
+      "title": "Patrick: neue MM-Besetzung",
+      "capture": "/tmp/patrick-v3/native-intro",
+      "seconds": 36.0,
+      "nativePCM": true,
+      "continuousWithinScene": true
+    },
+    {
+      "title": "Habeck: Sonnenschirm und Eulenmusik",
+      "capture": "/tmp/habeck-beach-v3/final-test",
+      "seconds": 48.0,
+      "nativePCM": true,
+      "continuousWithinScene": true
+    },
+    {
+      "title": "Gekko: Einziehen, Schlagserie und Rauswurf",
+      "capture": "/tmp/habeck-v3/release-run",
+      "seconds": 44.0,
+      "nativePCM": true,
+      "continuousWithinScene": true
+    }
+  ],
+  "seconds": "132.521333",
+  "bytes": "30952389",
+  "fullDecodePassed": true,
+  "format": "H264 Constrained Baseline, 960x720, 30 fps, yuv420p, AAC-LC, faststart",
+  "setups": "Three isolated native scene starts; one native hit stages the Gekko encounter. No complete dungeon traversal claimed; no speedup or external replacement audio."
+}

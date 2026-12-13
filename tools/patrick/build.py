@@ -133,7 +133,8 @@ def main():
  assert b.code[0x11d420+0x1e*8:0x11d420+0x1e*8+8]==bytes(8);pack_into('>2I',b.code,0x11d420+0x1e*8,vr[0]+oo,vr[0]+oo+len(getobj))
  player=bytearray(b.r.read(56));table=190884;assert player[table+37*6:table+37*6+6]==bytes.fromhex('03a049260121');idx=table+43*6;gid=abs(u('>b',player,idx+2)[0]);pack_into('>BBbBH',player,idx,0x31,0xa0,gid,0x2c,0x1e);place(b,56,player,grow=False)
  placements=[]
- specs=[(0x49,8,(550,165,1280),0),(0x49,0,(-80,225,640),1),(0x49,7,(-2020,-570,-2050),2),(0x5f,0,(135,2640,220),3),(0x38,0,(0,0,0),4),(0x37,0,(-200,80,4400),5),(0x49,5,(1080,-690,-2280),6),(0x49,0,(-80,225,585),7)]
+ # Original coast umbrella apex (-49,250,3804); the talons sit on its sloping canopy.
+ specs=[(0x49,8,(550,165,1280),0),(0x49,0,(-80,225,640),1),(0x49,7,(-2020,-570,-2050),2),(0x5f,0,(135,2640,220),3),(0x38,0,(0,0,0),4),(0x37,0,(-49,244,3804),5),(0x49,5,(1080,-690,-2280),6),(0x49,0,(-80,225,585),7)]
  for sid in dict.fromkeys(q[0]for q in specs):
   v=u('>2I',b.code,0x11e980+sid*16);ss=next(i for i,e in enumerate(b.r.entries)if e[:2]==v);s=bytearray(b.r.read(ss));_,_,rp=get_command(s,0,4)
   for room in dict.fromkeys(q[1]for q in specs if q[0]==sid):
