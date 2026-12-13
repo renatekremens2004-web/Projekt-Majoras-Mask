@@ -1,0 +1,15 @@
+# Jabus verbundener Innenraum
+
+[Direktdownload: neue 720p-Spielaufnahme](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Jabu-Innenraum-Neu/Jabu-Drei-Maegen-Neu-720p.mp4) · [Kumulativer PAL11-BPS](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps) · [Eule ohne Verständnisfrage vor Gekko](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Jabu-Innenraum-Neu/Eule-Vor-Gekko-720p.mp4)
+
+Ein geschlossener, durchgehend begehbarer Raum ersetzt die drei getrennt geladenen Kammern. Gemeinsame Randpunkte verbinden runde Speiseröhre, Kammern und Gänge; Ladegrenzen und verschwindende Deckflächen entfallen. Die originale OoT-Hauttextur bleibt als Muster erhalten. Ihre Palette und die Beleuchtung werden nach hinten dunkler, im dritten Magen bläulich. Die Haut bewegt sich kontinuierlich, während der Laufboden stabil bleibt.
+
+Der vorhandene innere Mund ist gleichmäßig auf 65 % verkleinert. Seine ursprüngliche Wassergeometrie läuft im transparenten Durchlauf. Drei flache Wasserbereiche besitzen native Wasserboxen, transparente Oberflächen und Texturbewegung. Die Kollision ist gröber als das sichtbare Netz, bleibt aber geschlossen; ihre Knotenzahl wird im laufenden Spiel gegen die native Kapazität geprüft.
+
+Raabs unveränderter Dialoginhalt ist an ID `0x2F80` in sechs Sinnabschnitte gegliedert. Sein gelieferter Tintenfisch ist größer, sichtbar über der Wasseroberfläche platziert und verwendet die originale Textur als 64×64-CI4 mit ausgesparten Armlücken. Die Gesprächskamera blickt höher auf beide Figuren. Raab und Tintenfisch erscheinen weiterhin an Tag 1, das Skelett in Magen 2 an Tag 2, die Knochen in Magen 3 an Tag 3. Fernseher, Woody und Hinweise bleiben enthalten. Die aktuelle Bullworm-Musik und alle ihre Samples bleiben bytegleich.
+
+Vor Gekkos Angriff wird die Verständnisfrage ausgelassen. Küste und Canyon behalten ihre Wiederholen-Auswahl. Die neuen Aufnahmen benutzen die normale Spielkamera und die tatsächlich im Patch enthaltene Raab-Gesprächskamera, keine freie Kamera. Sie rendern intern in 960×720; ältere Jabu-Aufnahmen hatten intern N64-Auflösung. Die erste Tagesaufnahme läuft ohne Sprünge durch den Innenraum zurück zur Küste; danach folgen kurze Ausschnitte der beiden anderen Tage, ohne Titelkarten.
+
+Die vorherigen übrigen Projektdateien bleiben erhalten: 1.579 DMA-Dateien sind bytegleich, geändert sind nur die dokumentierten Laufzeit-, Text- und Jabu-Dateien. Der einzige veränderte Text ist `0x2F80`. Der BPS wurde gegen die unveränderte europäische Revision 1 zurückgeprüft. Berichte und native Logs stehen unter [Pruefung](Pruefung/).
+
+Quellen: [zusammenhängender Raum](../../tools/jabu-stomach/connected_build.py), [Originalmund und Paletten](../../tools/jabu-stomach/connected_mouth.py), [Tintenfisch-Cutout](../../tools/jabu-stomach/squid_cutout.py), [native Atembewegung und Gesprächskamera](../../tools/jabu-stomach/three_actor.c), [Eulensteuerung](../../tools/patrick/actor.c). Die sichtbaren Muster und Modelle stammen aus den bereits bereitgestellten Assets.

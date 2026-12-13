@@ -4,15 +4,17 @@
 
 Aktuelle Download-Übersicht: [Patch, Musik und bisherige Aufnahmen](../Aktuelle-Downloads.md). Die neue Geisterfassung verwendet Ikana-Instrumente; die Eule sitzt erhöht auf der vorhandenen Statue. Die aktuelle Patrick-Musik ist V6.
 
-## Jabu-Musik und Kamera
+## Jabus verbundener Innenraum
 
-Jabus eigener Bullworm-Stream benutzt wieder die dafür vorgesehene MM-Instrumentbank 3. Die frühere gemeinsame Instrumentlisten-Zuordnung wurde zwischenzeitlich für Spider Dance verwendet und ließ den falschen Stream erklingen. Der Jabu-Controller ist jetzt davon getrennt. Die Gesprächskamera für Raab bleibt im engen Raum; die native Verfolgungskamera erhält dort kürzere Abstände und wird beim Verlassen wiederhergestellt. Alle drei Tagesvarianten und die Rückkehr zur Küste sind im Emulator geprüft. Raumgeometrie, Figuren, Texte und vorhandene Sampledaten bleiben erhalten. Die Geistereule enthält die Musikfassung V7.
+Die drei Mägen und ihre runden Verbindungen bilden jetzt einen zusammenhängenden Raum ohne Ladeblenden oder verschwindende Verschlussflächen. Boden und Wände sind geschlossen; die Haut atmet mit drei RSP-Puffern. Flaches natives Wasser liegt in den Kammern. Die originale Mund-Wasserfläche wird transparent gezeichnet. Der innere Mund ist auf 65 % verkleinert, mit gedeckten Schleimhautfarben und dunklerer Beleuchtung. Originale Texturmuster bleiben erhalten; die Kammern gehen von fleischfarben über dunkler bis bläulich über.
+
+Raabs Text 0x2F80 verwendet sechs feste Sinnabschnitte. Sein Tintenfisch hat seine transparenten Armlücken zurück, eine 64×64-CI4-Textur und mehr Abstand zum Boden. Die Gesprächskamera zeigt ihn mit. Der Bullworm-Stream und seine MM-Bank bleiben unverändert. [Frische native 720p-Rundgänge, Bilder und Prüfungen](../Jabu-Innenraum-Neu/).
 
 ## Patrick und die Robert-Habeck-Eule
 
 Der aktuelle Stand enthält Patricks fünf Auftritte, seine MM-Musik, den Krabbenburger in der Eispfeil-Truhe und die anschließende native Eispfeil-Übergabe. Die Überarbeitung ergänzt flüssigere Bewegungen, eine neue MM-Besetzung, den gelieferten Schrei und eine sichtbare Bananen-Szene mit mehr Abstand. Patrick steht am Loch im tatsächlichen Gyorg-Raum. Die aktuelle Patrick-Musik rekonstruiert Glocken-Ausklänge, den perkussiven Bass und den Wah-Rhythmus des DS-Originals mit MM-Samples. Die Eule sitzt am Strand auf einem Sonnenschirm; bei beiden neuen Auftritten spielt ihre originale Musik. Gekkos Schleim zieht sie sichtbar hinein, anschließend folgen eine schnelle originale Schlagserie und ein kameraverfolgter Rauswurf auf den Steinboden. Thaddäus und Knofensa-Link reagieren auf das Raumlicht. [Aufnahmen, Musik, Modellquellen und Prüfung](../Patrick/).
 
-Die Eule erscheint zusätzlich als blaue, durchscheinende Geistereule im Ikana Canyon mit einer neu besetzten Fassung ihres ursprünglichen Themas bei originalen Tempi. Strand, Froschkampf und Canyon bieten eine Ja/Nein-Abschlussfrage; nach Ja bleiben die Auftritte auch beim Zeitrücklauf abgeschlossen. Die Sumpf-Begrüßung verwendet den neuen Dialog; der Flamingo-Absatz folgt nach Erwerb des Lieds. [Neue Aufnahme und bearbeitbare Dialoge mit Text-IDs](../Patrick/Eule/).
+Die Eule erscheint zusätzlich als blaue, durchscheinende Geistereule im Ikana Canyon mit einer neu besetzten Fassung ihres ursprünglichen Themas bei originalen Tempi. Strand und Canyon bieten weiterhin eine Ja/Nein-Abschlussfrage; nach Ja bleiben die Auftritte auch beim Zeitrücklauf abgeschlossen. Vor Gekkos Angriff folgt ohne Verständnisfrage direkt die Unterbrechung; auch dieser Auftritt bleibt danach abgeschlossen. Die Sumpf-Begrüßung verwendet den neuen Dialog; der Flamingo-Absatz folgt nach Erwerb des Lieds. [Neue Aufnahme und bearbeitbare Dialoge mit Text-IDs](../Patrick/Eule/).
 
 ## Klavierzugabe und Reiterpose
 

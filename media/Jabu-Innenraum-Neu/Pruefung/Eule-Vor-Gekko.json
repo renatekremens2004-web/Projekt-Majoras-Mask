@@ -1,0 +1,17 @@
+{
+  "nativeTest": "speech directly into Gekko attack, without a repeat/understanding question",
+  "speechTextID": "2F97",
+  "choiceTextID2F99NeverShown": true,
+  "phases": [
+    0,
+    1,
+    2,
+    9
+  ],
+  "controller52AndEntireHelperContainerMatchFinalROM": true,
+  "persistentCompletionFlagRetained": true,
+  "coastAndCanyonChoiceLogicRetained": true,
+  "nativeMemoryFailures": 0,
+  "nativeObjectOverflows": 0,
+  "nativeMinFreeBytes": 574048
+}

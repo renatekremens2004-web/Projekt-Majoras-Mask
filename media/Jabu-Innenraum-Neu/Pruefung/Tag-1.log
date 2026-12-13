@@ -1,0 +1,500 @@
+mupen64plus: Using full mem base
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK 
+mupen64plus: MD5: 090B93A2AFF3E704CF08B17EF2D142CB
+mupen64plus: CRC: EE5A1C58 260F3693
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 134217728 bytes (or 128 Mb or 1024 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+SYSTEM RAM 8388608
+BOOT f=0 scene=ffff stage=0 trans=255
+BOOT f=100 scene=ffff stage=0 trans=255
+BOOT f=200 scene=8 stage=0 trans=236
+BOOT f=300 scene=8 stage=0 trans=0
+BOOT f=400 scene=8 stage=1 trans=0
+BOOT f=500 scene=1 stage=1 trans=236
+START f=503 day=1
+BOOT f=600 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 600 way=0 room=0 prev=-1 x=0.0 y=-145.8 z=1371.0 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=81 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+VIDEO 600 960 720 genuine hardware frame
+BOOT f=700 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 700 way=0 room=0 prev=-1 x=5.2 y=-213.0 z=1145.4 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=800 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 800 way=0 room=0 prev=-1 x=12.6 y=-213.0 z=865.0 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=900 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 900 way=0 room=0 prev=-1 x=20.0 y=-200.0 z=592.8 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=81 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+VIDEO 900 960 720 genuine hardware frame
+BOOT f=1000 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 1000 way=0 room=0 prev=-1 x=28.4 y=-240.3 z=315.4 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=81 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=1100 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 1100 way=0 room=0 prev=-1 x=37.5 y=-320.0 z=56.2 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+WAY f=1141 next=1
+BOOT f=1200 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 1200 way=1 room=0 prev=-1 x=43.9 y=-320.0 z=-86.9 music=48
+ TEXT id=0 state=0 target=80403b00
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+VIDEO 1200 960 720 genuine hardware frame
+BOOT f=1300 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 1300 way=1 room=0 prev=-1 x=43.9 y=-320.0 z=-86.9 music=48
+ TEXT id=0 state=0 target=80403b00
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=1400 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 1400 way=1 room=0 prev=-1 x=44.1 y=-320.0 z=-76.7 music=48
+ TEXT id=2f80 state=6 target=80403b00
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=1500 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 1500 way=1 room=0 prev=-1 x=44.1 y=-320.0 z=-76.7 music=48
+ TEXT id=2f80 state=65 target=80403b00
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+VIDEO 1500 960 720 genuine hardware frame
+BOOT f=1600 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 1600 way=1 room=0 prev=-1 x=44.1 y=-320.0 z=-76.7 music=48
+ TEXT id=2f80 state=6 target=80403b00
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=1700 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 1700 way=1 room=0 prev=-1 x=44.1 y=-320.0 z=-76.7 music=48
+ TEXT id=2f80 state=6 target=80403b00
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=1800 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 1800 way=1 room=0 prev=-1 x=44.1 y=-320.0 z=-76.7 music=48
+ TEXT id=2f80 state=65 target=80403b00
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+VIDEO 1800 960 720 genuine hardware frame
+BOOT f=1900 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 1900 way=1 room=0 prev=-1 x=44.1 y=-320.0 z=-76.7 music=48
+ TEXT id=2f80 state=6 target=80403b00
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=2000 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 2000 way=1 room=0 prev=-1 x=44.1 y=-320.0 z=-76.7 music=48
+ TEXT id=2f80 state=65 target=80403b00
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=2100 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 2100 way=1 room=0 prev=-1 x=44.1 y=-320.0 z=-76.7 music=48
+ TEXT id=2f80 state=6 target=80403b00
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+VIDEO 2100 960 720 genuine hardware frame
+BOOT f=2200 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 2200 way=1 room=0 prev=-1 x=44.1 y=-320.0 z=-76.7 music=48
+ TEXT id=2f80 state=65 target=80403b00
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=2300 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 2300 way=1 room=0 prev=-1 x=44.1 y=-320.0 z=-76.7 music=48
+ TEXT id=2f80 state=6 target=80403b00
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=2400 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 2400 way=1 room=0 prev=-1 x=44.1 y=-320.0 z=-76.7 music=48
+ TEXT id=2f80 state=66 target=80403b00
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+VIDEO 2400 960 720 genuine hardware frame
+BOOT f=2500 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 2500 way=1 room=0 prev=-1 x=31.2 y=-321.0 z=-291.6 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=81 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=2600 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 2600 way=1 room=0 prev=-1 x=14.8 y=-356.6 z=-563.3 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=81 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+WAY f=2680 next=2
+BOOT f=2700 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 2700 way=2 room=0 prev=-1 x=0.4 y=-360.0 z=-835.1 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+VIDEO 2700 960 720 genuine hardware frame
+BOOT f=2800 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 2800 way=2 room=0 prev=-1 x=-0.4 y=-377.1 z=-1115.6 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=81 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=2900 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 2900 way=2 room=0 prev=-1 x=-0.5 y=-400.0 z=-1387.9 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+WAY f=2920 next=3
+BOOT f=3000 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 3000 way=3 room=0 prev=-1 x=-0.2 y=-400.0 z=-1271.6 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+VIDEO 3000 960 720 genuine hardware frame
+BOOT f=3100 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 3100 way=3 room=0 prev=-1 x=-0.1 y=-362.9 z=-991.1 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=81 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+WAY f=3163 next=4
+BOOT f=3200 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 3200 way=4 room=0 prev=-1 x=0.1 y=-360.0 z=-718.9 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=3300 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 3300 way=4 room=0 prev=-1 x=0.2 y=-335.2 z=-446.6 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=81 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+VIDEO 3300 960 720 genuine hardware frame
+WAY f=3391 next=5
+BOOT f=3400 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 3400 way=5 room=0 prev=-1 x=-0.0 y=-320.0 z=-166.1 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=3500 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 3500 way=5 room=0 prev=-1 x=-0.0 y=-314.7 z=106.1 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=81 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=3600 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 3600 way=5 room=0 prev=-1 x=-0.0 y=-220.8 z=364.8 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=81 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+VIDEO 3600 960 720 genuine hardware frame
+BOOT f=3700 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 3700 way=5 room=0 prev=-1 x=-0.0 y=-200.0 z=643.0 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=81 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=3800 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 3800 way=5 room=0 prev=-1 x=-0.0 y=-213.0 z=915.3 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+BOOT f=3900 scene=1 stage=2 trans=0
+CH 0 font=3 inst=19
+F 3900 way=5 room=0 prev=-1 x=-0.0 y=-206.3 z=1185.4 music=48
+ TEXT id=0 state=0 target=0
+ WALL ptr=0 flags=a1 n=832,8,0 dist=0
+ A role=0 room=0 hint=255 seg=80402a18
+ A role=31 room=-1 hint=255 seg=80402a18
+ A role=8 room=0 hint=255 seg=80402a18
+ A role=9 room=0 hint=255 seg=80402a18
+ A role=12 room=0 hint=240 seg=80402a18
+ A role=10 room=0 hint=255 seg=80402a18
+ A role=13 room=0 hint=241 seg=80402a18
+ A role=11 room=0 hint=255 seg=80402a18
+VIDEO 3900 960 720 genuine hardware frame
+BOOT f=4000 scene=1 stage=2 trans=20
+BOOT f=4100 scene=37 stage=2 trans=236
+EXIT alias=0
+ TEXT id=134 state=71 target=0
+RESULT day=1 rooms=1 way=5 min_free=742496 failed=0 stage=3
+mupen64plus: Stopping emulation.
+mupen64plus: R4300 emulator finished.
+mupen64plus: Rom closed.
+plugin_start_gfx

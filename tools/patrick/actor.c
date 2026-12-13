@@ -118,9 +118,10 @@ INLINE void owlupdate(u8*a,u8*p,Data*i,State*s,int role){
  if(s->phase==1){s->timer++;float h=AT(float,o,0x40);if(s->timer<2||absf(h-AT(float,o,0x28))>flt(300))h=AT(float,o,0x28)+flt(50);
   float x=AT(float,o,0x24),z=AT(float,o,0x2c);s->shotAt[0]=x;s->shotAt[1]=h;s->shotAt[2]=z;s->shotEye[0]=x+flt(role==8?190:role==5?180:-180);s->shotEye[1]=h+flt(role==8?25:45);s->shotEye[2]=z+flt(role==8?260:220);if(role==8){s16 look=AT(s16,o,0x92);h=s->origin[1]+flt(25);s->shotAt[1]=h;s->shotEye[0]=x+sins(look)*flt(250);s->shotEye[1]=s->origin[1]+flt(65);s->shotEye[2]=z+coss(look)*flt(250);}shot(s,x,h,z,s->shotEye[0],s->shotEye[1],s->shotEye[2]);
   int msg=FN(int(*)(void*),0x801529dc)(p+0x4908);int advance=AT(u16,p,0x20)&0x8000;
-  if(!s->waiting&&msg==5&&advance){FN(void(*)(void*,int),0x80151e7c)(p,i->choiceText);s->waiting=1;return;}
-  if(s->waiting&&msg==4&&advance){
-   if(AT(u8,p,0x1692d)!=0){FN(void(*)(void*,int),0x80151e7c)(p,role==9?i->postText:role==8?i->ghostText:i->texts[role==5?7:8]);s->waiting=0;return;}
+  if(role!=6&&!s->waiting&&msg==5&&advance){FN(void(*)(void*,int),0x80151e7c)(p,i->choiceText);s->waiting=1;return;}
+  /* Gekko interrupts this speech; an understanding/repeat choice has no place here. */
+  if((role==6&&!s->waiting&&msg==5&&advance)||(s->waiting&&msg==4&&advance)){
+   if(role!=6&&AT(u8,p,0x1692d)!=0){FN(void(*)(void*,int),0x80151e7c)(p,role==9?i->postText:role==8?i->ghostText:i->texts[role==5?7:8]);s->waiting=0;return;}
    AT(u8,SAVE,0xf5a)|=role==9?32:role==8?16:role==5?4:8;
    FN(void(*)(void*),0x80147cc4)(p);s->phase=2;s->waiting=0;s->timer=0;
    if(role==5||role==8||role==9){AT(void*,o,0x3d4)=o+0x190;animationOnce(p,o,0x190,0x0600cb94);}else{u8*e=(u8*)s->enemy;animation(p,e,0x144,0x0600f990);s->frogStage=0;s->frogTick=s->frogHits=0;AT(s16,e,0x2bc)=0;}

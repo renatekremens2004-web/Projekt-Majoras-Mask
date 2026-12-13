@@ -1,0 +1,24 @@
+{
+  "renderedResolution": [
+    960,
+    720
+  ],
+  "nativeResFactor": 0,
+  "freeCamera": false,
+  "ordinaryNativeFollowCamera": true,
+  "RaabProductionDialogueCamera": true,
+  "day1ContinuousSeconds": 73.5,
+  "day2ExcerptSeconds": [
+    12.7,
+    23.5
+  ],
+  "day3ExcerptSeconds": [
+    18,
+    28
+  ],
+  "titleCardsOrAddedPauses": false,
+  "audio": "native game audio; PAL clock correction, no gain or arrangement change",
+  "PALAudioTempoFactor": 1.002331771022579,
+  "JabuLeadingAudioSecondsTrimmed": 0.02,
+  "H264": "Constrained Baseline 3.1 / yuv420p / AAC LC / faststart"
+}

@@ -1,0 +1,76 @@
+{
+  "sourceSHA256": "5f384fad9d53ee0d1b0a0a3532e75b5c56326b7d3e7c47445d66e53e4257fc17",
+  "targetSHA256": "a145034ced949818f2f55450de93818b9b59323e8731773df0ec78e8cbb24243",
+  "roomBytes": 556700,
+  "sceneBytes": 126392,
+  "nativeRooms": 1,
+  "loadingBoundaryActors": 0,
+  "opaquePassageCaps": 0,
+  "ringCount": 109,
+  "skinTriangles": 6928,
+  "restVertexBytes": 88448,
+  "RSPVertexBuffers": 3,
+  "collisionVertices": 1023,
+  "collisionTriangles": 1999,
+  "waterBoxes": [
+    [
+      -190,
+      -317,
+      -280,
+      380,
+      350
+    ],
+    [
+      -190,
+      -357,
+      -940,
+      380,
+      350
+    ],
+    [
+      -190,
+      -397,
+      -1600,
+      380,
+      350
+    ],
+    [
+      -182,
+      -206,
+      708,
+      364,
+      494
+    ]
+  ],
+  "mouthUniformScale": 0.65,
+  "originalMouthWaterDrawPass": "POLY_XLU",
+  "originalTexturePatternsRetained": true,
+  "RaabTextID": "2F80",
+  "RaabPages": [
+    [
+      "Jaa, meine Damen und Herren.",
+      "Ich bin hier in so einer Art Wal."
+    ],
+    [
+      "Von au\u00dfen war der deutlich gr\u00f6\u00dfer.",
+      "Innen eher Einzimmerwohnung."
+    ],
+    [
+      "Aber gut: zentrale Lage,",
+      "flie\u00dfend Wasser."
+    ],
+    [
+      "Und da liegt ein Tintenfisch.",
+      "Der ist vermutlich schon l\u00e4nger hier."
+    ],
+    [
+      "H\u00f6r mal, wenn du den Ausgang",
+      "findest, sag Bescheid."
+    ],
+    [
+      "Ich habe mit dem Vermieter noch",
+      "ein H\u00fchnchen zu rupfen."
+    ]
+  ],
+  "musicMetadataUnchanged": true
+}
