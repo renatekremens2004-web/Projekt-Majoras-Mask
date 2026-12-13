@@ -1,0 +1,12 @@
+{
+  "targetSHA256": "574588ff2d4f9d2e29ebdedbc4d51f5d256c3cc0c9d9411601bef1ea06c5cd4f",
+  "nativeCanyonMinFreeBytes": 638336,
+  "gameFramesAfterFlight": 1101,
+  "playerWalkedAfterFlight": true,
+  "nativeIkanaFont": 30,
+  "elevatedPerchUsesExistingStatue": true,
+  "nativeVideoSeconds": 38,
+  "noArenaFailureOrObjectOverflow": true,
+  "PatrickV6NativeTest": "../../../Pruefung/V6/Native-Patrick.log",
+  "PatrickV6OriginalMIDINotes": 450
+}

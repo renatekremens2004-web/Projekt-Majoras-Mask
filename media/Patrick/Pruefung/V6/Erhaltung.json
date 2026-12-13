@@ -1,0 +1,17 @@
+{
+  "sourceNotesUnchanged": true,
+  "sourceMIDIIdentical": true,
+  "changedParts": [
+    0,
+    1
+  ],
+  "unchangedPartsBeforeMaster": {
+    "2": 5.960464477539063e-08,
+    "3": 2.9802322387695312e-08,
+    "4": 2.9802322387695312e-08,
+    "5": 1.4901161193847656e-08,
+    "6": 2.9802322387695312e-08,
+    "7": 7.450580596923828e-09
+  },
+  "masterDifferenceDB": -0.03859409734175749
+}

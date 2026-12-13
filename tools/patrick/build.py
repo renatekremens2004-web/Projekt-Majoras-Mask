@@ -39,6 +39,9 @@ def messages(b):
  for tid,text in json.loads(Path(__file__).with_name('swamp_dialogue.json').read_text()).items():
   tid=int(tid,16);add[tid]=(raw[tid][0],raw[tid][1][:11]+wrap(text)+bytes([0xe0 if tid==0xbfe else 0x19,0xbf]))
  add[ids[10]]=(0,raw[0x2937][1][:11]+wrap(TEXTS[10])+b'\x11\x11\x02\xc2Ja\x11Nein\xbf')
+ # Keep the spirit owl's face clear: PAL message-header position 3 is bottom.
+ for tid in (ids[9],ids[10]):
+  kind,body=add[tid];add[tid]=(kind,body[:1]+bytes([(body[1]&15)|0x30])+body[2:])
  add[0x2c]=(0,raw[0x26][1][:2]+b'\xfe'+raw[0x26][1][3:11]+wrap('Du hast den Krabbenburger erhalten. Moment mal.')+b'\xbf')
  content=bytearray();index=bytearray();ordered=[]
  for tid,val in raw.items():
@@ -109,7 +112,7 @@ def main():
  # Private ghost model preserves every other native owl instance.
  from ghost_assets import model
  ghost=model(b);gm=append(data,ghost,16);gs=append(data,(Path(__file__).parent/'ghost-owl.aseq').read_bytes(),16)
- pack_into('>6I',data,info+160,ids[9],gm-info,0,len((Path(__file__).parent/'ghost-owl.aseq').read_bytes()),u('>H',b.code,0x132cd0+0x45*2)[0],ids[10])
+ pack_into('>6I',data,info+160,ids[9],gm-info,0,len((Path(__file__).parent/'ghost-owl.aseq').read_bytes()),u('>H',b.code,0x132cd0+0x11*2)[0],ids[10])
  pack_into('>I',data,info+184,ids[11])
  mat=append(data,raw,16);pack_into('>4I',data,info,mat-info,display,pose,6);pack_into('>9I',data,info+16,*[s-info for s in scripts[:9]]);pack_into('>9I',data,info+52,*ids[:9]);pack_into('>I',data,info+88,bananaDL);pack_into('>I',data,info+104,(160-info)&0xffffffff)
  collider=bytearray(b.r.read(281)[0xe70:0xe9c]);pack_into('>3h',collider,32,28,75,0);data[info+108:info+152]=collider
@@ -144,7 +147,7 @@ def main():
  player=bytearray(b.r.read(56));table=190884;assert player[table+37*6:table+37*6+6]==bytes.fromhex('03a049260121');idx=table+43*6;gid=abs(u('>b',player,idx+2)[0]);pack_into('>BBbBH',player,idx,0x31,0xa0,gid,0x2c,0x1e);place(b,56,player,grow=False)
  placements=[]
  # Original coast umbrella apex (-49,250,3804); the talons sit on its sloping canopy.
- specs=[(0x49,8,(550,165,1280),0),(0x49,0,(-80,225,640),1),(0x49,7,(-2020,-570,-2050),2),(0x5f,0,(135,2640,220),3),(0x38,0,(0,0,0),4),(0x37,0,(-49,244,3804),5),(0x49,5,(1080,-690,-2280),6),(0x49,0,(-80,225,585),7),(0x13,0,(-1250,625,1100),8),(0x45,1,(-362,376,2836),9)]
+ specs=[(0x49,8,(550,165,1280),0),(0x49,0,(-80,225,640),1),(0x49,7,(-2020,-570,-2050),2),(0x5f,0,(135,2640,220),3),(0x38,0,(0,0,0),4),(0x37,0,(-49,244,3804),5),(0x49,5,(1080,-690,-2280),6),(0x49,0,(-80,225,585),7),(0x13,0,(-852,256,2598),8),(0x45,1,(-362,376,2836),9)]
  for sid in dict.fromkeys(q[0]for q in specs):
   v=u('>2I',b.code,0x11e980+sid*16);ss=next(i for i,e in enumerate(b.r.entries)if e[:2]==v);s=bytearray(b.r.read(ss));_,_,rp=get_command(s,0,4)
   for room in dict.fromkeys(q[1]for q in specs if q[0]==sid):

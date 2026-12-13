@@ -42,7 +42,7 @@ INLINE void musicrestore(State*s){if(s->savedEnabled&&!--s->savedEnabled){seq(0x
 INLINE void hud(int mode){if(AT(u16,SAVE,0x3f22)!=mode){AT(u16,SAVE,0x3f22)=AT(u16,SAVE,0x3f20)=mode;AT(u16,SAVE,0x3f24)=1;}}
 INLINE void cameraend(State*s){if(!s->camera)return;u8*c=(u8*)s->camera;FN(int(*)(void*,int),0x800df888)(c,s->setting);AT(s16,c,0x142)=s->setting;AT(s16,c,0x148)=s->bg;AT(u16,c,0x14c)=s->flags;AT(s16,c,0x144)=s->mode;AT(float,c,0xfc)=s->fov;for(int j=0;j<3;j++){AT(float,c,0x50+4*j)=s->at[j];AT(float,c,0x5c+4*j)=s->eye[j];AT(float,c,0x74+4*j)=s->next[j];}s->camera=0;hud(s->hud);}
 INLINE void camerastart(u8*a,u8*p,State*s){if(s->camera)return;u8*c=AT(u8*,p,0x800+4*AT(u16,p,0x810));s->hud=AT(u16,SAVE,0x3f22);s->camera=(u32)c;s->setting=AT(s16,c,0x142);s->bg=AT(s16,c,0x148);s->flags=AT(u16,c,0x14c);s->mode=AT(s16,c,0x144);s->fov=AT(float,c,0xfc);for(int j=0;j<3;j++){s->at[j]=AT(float,c,0x50+j*4);s->eye[j]=AT(float,c,0x5c+j*4);s->next[j]=AT(float,c,0x74+j*4);}FN(int(*)(void*,int),0x800df888)(c,10);}
-INLINE void camera(u8*a,State*s){if(!s->camera)return;hud(52);u8*c=(u8*)s->camera;int role=AT(u16,a,0x1c);AT(s16,c,0x142)=10;AT(s16,c,0x148)=-1;AT(u16,c,0x14c)|=1025;AT(u16,c,0x14a)&=~1u;AT(float,c,0xfc)=flt(55);
+INLINE void camera(u8*a,State*s){if(!s->camera)return;hud(52);u8*c=(u8*)s->camera;int role=AT(u16,a,0x1c);AT(s16,c,0x142)=10;AT(s16,c,0x148)=-1;AT(u16,c,0x14c)|=1025;AT(u16,c,0x14a)&=~1u;AT(float,c,0xfc)=flt(role==8?48:55);
  for(int j=0;j<3;j++){float v=s->origin[j]+flt(j==1?(role>=5?100:50):0);AT(float,c,0x50+j*4)=v;float d=flt(j==0?-180:j==1?(role>=5?175:115):220);if((role==1||role==2||role==5)&&j==0)d=flt(180);if(role==2&&j==2)d=flt(-220);AT(float,c,0x5c+j*4)=AT(float,c,0x74+j*4)=s->origin[j]+d;}}
 INLINE void sfx(u8*a,int id){FN(void(*)(void*,int),0x800b8c4c)(a,id);}
 INLINE int done(int role){return role<5&&(AT(u8,SAVE,0xf59)&(1<<role));}
@@ -91,7 +91,7 @@ INLINE void owlupdate(u8*a,u8*p,Data*i,State*s,int role){
  // into this independent scene, and never alternate the body's roll sign.
  for(int off=0x3d8;off<=0x3de;off+=2)AT(s16,o,off)=0;AT(u16,o,0x3e8)=0;AT(s16,o,0x3e0)=s->tick%90<3?1:0;
  if(s->phase<2)turn(o,(role==5||role==8||role==9)?AT(s16,o,0x92):-0x1c00,768);
- if(s->phase==0){float dx=AT(float,player,0x24)-s->origin[0],dz=AT(float,player,0x2c)-s->origin[2];if((role==5||role==8||role==9)&&dx*dx+dz*dz>flt(200*200))return;if(AT(u32,p,0x1681c)||AT(u16,p,0x810))return;
+ if(s->phase==0){float dx=AT(float,player,0x24)-s->origin[0],dz=AT(float,player,0x2c)-s->origin[2];if((role==5||role==8||role==9)&&dx*dx+dz*dz>flt(200*200))return;if(role==8&&absf(AT(float,player,0x28)-s->origin[1])>flt(180))return;if(AT(u32,p,0x1681c)||AT(u16,p,0x810))return;
   if(role==6){u8*e=(u8*)s->enemy;s->oldUpdate=AT(u32,e,0x138);s->oldFlags=AT(u32,e,4);for(int j=0;j<103;j++)s->backup[j]=AT(u32,e,0x144+j*4);for(int j=0;j<3;j++){s->backup[104+j]=AT(u32,e,0x24+j*4);s->backup[107+j]=AT(u32,e,0x58+j*4);}s->backup[110]=AT(u32,e,0x394);for(int j=0;j<162;j++)AT(u32,a,0x700+j*4)=AT(u32,e,0x398+j*4);AT(u32,e,0x138)=(u32)((u8*)i+i->freeze);AT(u32,e,4)|=1u<<20;owlMusic(s);}
   if(role==5||role==9)owlMusic(s);if(role==8){ghostmusic(i,s);}
   // Halt canyon enemies so Gibdo collision displacement cannot build up during the long talk.
@@ -99,7 +99,7 @@ INLINE void owlupdate(u8*a,u8*p,Data*i,State*s,int role){
  }
  camera(a,s);
  if(s->phase==1){s->timer++;float h=AT(float,o,0x40);if(s->timer<2||absf(h-AT(float,o,0x28))>flt(300))h=AT(float,o,0x28)+flt(50);
-  float x=AT(float,o,0x24),z=AT(float,o,0x2c);s->shotAt[0]=x;s->shotAt[1]=h;s->shotAt[2]=z;s->shotEye[0]=x+flt(role==5?180:-180);s->shotEye[1]=h+flt(45);s->shotEye[2]=z+flt(role==8?-220:220);shot(s,x,h,z,s->shotEye[0],s->shotEye[1],s->shotEye[2]);
+  float x=AT(float,o,0x24),z=AT(float,o,0x2c);s->shotAt[0]=x;s->shotAt[1]=h;s->shotAt[2]=z;s->shotEye[0]=x+flt(role==8?190:role==5?180:-180);s->shotEye[1]=h+flt(role==8?25:45);s->shotEye[2]=z+flt(role==8?260:220);if(role==8){s16 look=AT(s16,o,0x92);h=s->origin[1]+flt(25);s->shotAt[1]=h;s->shotEye[0]=x+sins(look)*flt(250);s->shotEye[1]=s->origin[1]+flt(65);s->shotEye[2]=z+coss(look)*flt(250);}shot(s,x,h,z,s->shotEye[0],s->shotEye[1],s->shotEye[2]);
   int msg=FN(int(*)(void*),0x801529dc)(p+0x4908);int advance=AT(u16,p,0x20)&0x8000;
   if(!s->waiting&&msg==5&&advance){FN(void(*)(void*,int),0x80151e7c)(p,i->choiceText);s->waiting=1;return;}
   if(s->waiting&&msg==4&&advance){
@@ -112,8 +112,8 @@ INLINE void owlupdate(u8*a,u8*p,Data*i,State*s,int role){
  if(s->phase!=2)return;u32 t=++s->timer;
  if(role==5||role==8||role==9){
   // Turn before accelerating, then travel in the same direction as the beak.
-  turn(o,(s16)0x8000,1024);if(t==18)animationOnce(p,o,0x190,0x06001168);if(t==53)animation(p,o,0x190,0x06001adc);
-  float flight=flt(t>20?t-20:0),ramp=smooth(flight/flt(24));AT(float,o,0x28)=s->origin[1]+flight*flt(5)*ramp;AT(float,o,0x2c)=s->origin[2]-flight*flt(9)*ramp;
+  turn(o,(s16)(role==8?0:0x8000),1024);if(t==18)animationOnce(p,o,0x190,0x06001168);if(t==53)animation(p,o,0x190,0x06001adc);
+  float flight=flt(t>20?t-20:0),ramp=smooth(flight/flt(24));AT(float,o,0x28)=s->origin[1]+flight*flt(5)*ramp;AT(float,o,0x2c)=s->origin[2]+flight*flt(role==8?9:-9)*ramp;
   shot(s,s->shotAt[0],s->shotAt[1],s->shotAt[2],s->shotEye[0],s->shotEye[1],s->shotEye[2]);if(t>20&&t%15==1)sfx(o,0x3926);if(t>100)owlend(a,p,s,role);return;
  }
  u8*e=(u8*)s->enemy;gekkocopy(p,e);u32 q=++s->frogTick;

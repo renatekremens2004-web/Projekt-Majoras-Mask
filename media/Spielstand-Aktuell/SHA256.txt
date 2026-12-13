@@ -1,2 +1,2 @@
-7c31803737e9d944120e9d300eb02df3d39776df2de73d6f36b96ef8ca042f52  Projekt-Aktuell-PAL11.bps
-e2ec0f5c04c3bd0f35db9d54eaec20461ae22b08d22fa01ebdb54be572319613  Ziel-ROM (nicht enthalten)
+d3a50366c171434895cf464f264853991d80624138c4fa9c8c0a2623db4c7a7f  Projekt-Aktuell-PAL11.bps
+574588ff2d4f9d2e29ebdedbc4d51f5d256c3cc0c9d9411601bef1ea06c5cd4f  Ziel-ROM (nicht enthalten)

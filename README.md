@@ -1,6 +1,8 @@
 # Projekt-Majoras-Merz
 
-Aktuell: [Pikmin tragen Rubine und Herzen](media/Pikmin-Items/README.md) – kumulativer Patch und Spielaufnahme.
+Aktueller kumulativer Stand: [Direkte Downloads, neue Aufnahmen und bisherige Änderungen](media/Aktuelle-Downloads.md). Enthält die Geistereule mit Ikana-Instrumenten und erhöhtem Sitz sowie Patrick-Musik V6.
+
+Früherer Zwischenstand: [Pikmin tragen Rubine und Herzen](media/Pikmin-Items/README.md) – kumulativer Patch und Spielaufnahme.
 
 Neu: [Kleine animierte Pikmin im Dämmerwald-Tempel](media/Pikmin-Daemmerwald/README.md) – Patch, Spielaufnahme und bearbeitbare Rigs.
 

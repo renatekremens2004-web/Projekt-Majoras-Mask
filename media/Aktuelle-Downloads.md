@@ -1,0 +1,17 @@
+# Direkte Downloads und bisherige Aufnahmen
+
+Der aktuelle BPS enthält die bisherigen Projektänderungen kumulativ. Die Aufnahmen zeigen jeweils den in ihrer Beschreibung genannten Zwischenstand; ältere Videos enthalten entsprechend die damalige Musik und Inszenierung.
+
+- [Aktueller kumulativer PAL11-Patch](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps)
+- [Geistereule auf erhöhtem Sitz mit Ikana-Besetzung, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Eule/Geistereule-Ikana-Statue-720p.mp4)
+- [Patrick-Musik V6, MP3](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Patrick-MM-V6.mp3)
+- [Patrick-Musik V5 zum Vergleich, MP3](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Patrick-MM-V5.mp3)
+- [Maskenhändler: komplette Klavierzugabe und Lernen, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Song-of-Healing-Zugabe/Maskenverkaeufer-Komplett-720p.mp4)
+- [Habeck am Strand und im Gekko-Kampf, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Habeck-Strand-und-Gekko-720p.mp4)
+- [Patrick: frühere Gesamtaufnahme mit damaliger Musik, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Patrick-und-Habeck-V3-720p.mp4)
+- [Frühere Sammelaufnahme mit Pikmin, Farm und Lotterie, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Spielstand-Uebersicht-720p.mp4)
+- [Visitors auf den Tieren: Sitzpose, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Song-of-Healing-Zugabe/Visitors-Sitzpose-720p.mp4)
+- [Layton-Dialog und Zylinder, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Layton-Dialog-Zylinder-V2/Layton-Dialog-und-Zylinder-720p.mp4)
+- [Oma-Skulltula-Treffertest, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Layton-Dialog-Zylinder-V2/Oma-Skulltula-Treffertest-720p.mp4)
+
+Die bearbeitbaren Sumpf-Texte mit IDs stehen in [Sumpf-Dialoge.json](Patrick/Eule/Sumpf-Dialoge.json), die weiteren Eulentexte in [Neue-Dialoge.json](Patrick/Eule/Neue-Dialoge.json).

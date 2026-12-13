@@ -9,7 +9,7 @@ Die Robert-Habeck-Eule sitzt am Strand auf einem originalen Sonnenschirm. Bei be
 ## Downloads
 
 - [Neue MP4 mit Spielton, 720p – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Habeck-Strand-und-Gekko-720p.mp4)
-- [Neue Patrick-Musik als MP3 – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Patrick-MM-V5.mp3)
+- [Neue Patrick-Musik als MP3 – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Patrick-MM-V6.mp3)
 - [Aktueller kumulativer PAL11-BPS – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps)
 - [Bearbeitbares Patrick-Rig](Patrick-Rig.blend)
 
@@ -53,3 +53,5 @@ python tools/patrick/validate.py bisher.z64 build/patrick/final.z64 build/patric
 `bisher.z64` ist der bisherige Zielstand mit SHA256 `4feb798d81f56f07526fa80dfb043d632392725af20e0fbea26974eae2af1960`. `Build-Inputs.zip` enthält die exakten vorbereiteten Geometrien, Posen, Texturen und den Loop. Benötigt werden Python mit Pillow/NumPy, FFmpeg, der vorhandene Zig-MIPS-Compiler, `sampleconv` und `seq64`; die lokalen Werkzeugpfade stehen in den Skripten. Die gelieferten Originalarchive und das gepackte Blender-Rig liegen daneben.
 
 V5 (`--punch`): Wah-Rhythmus4dB und Fläche2dB zurückgenommen, stärkerer bestehender MM-Bass mit leiser Oktavstütze desselben Instruments. Die geschriebenen Akzente entwickeln sich über die Abschnitte; Noten und frühere Fassungen bleiben erhalten.
+
+V6 (`--clarity`) erhält die gesamte Besetzung von V5. Nur die beiden im Vergleich noch zu dunklen Stimmen bekommen gezielt mehr Anschlag: Die Glocken verwenden zusätzlich den echten höheren Bereich ihres vorhandenen MM-Programms, kurz und im Präsenzband. Der Wah-Rhythmus bekommt einen leisen höheren Anteil desselben MM-Gitarrensamples, an den bereits gemessenen Anschlägen. Bass, Antwortstimme, späte Akzente, Fläche, Schlagzeug und Echo bleiben vor dem gemeinsamen Masterfaktor gleich. Alle 450 ursprünglichen MIDI-Noten und ihre Zeitpunkte sind unverändert. Der gemeinsame Pegel ändert sich um weniger als 0,04 dB. V5 bleibt als Vergleich erhalten. MP3: `Patrick-MM-V6.mp3`; Spiel-Inputs und kumulativer Patch enthalten V6.

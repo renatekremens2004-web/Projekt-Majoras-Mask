@@ -11,8 +11,8 @@ from scipy.signal import butter,sosfilt
 R=44100;SPT=495868/48/1e6;T=3072*SPT;N=round(T*R)
 ap=argparse.ArgumentParser(description=__doc__)
 for name in ('source','decoded','phrase','output'):ap.add_argument(name,type=Path)
-ap.add_argument('lifetimes',type=Path,nargs='?');ap.add_argument('--balance',action='store_true');ap.add_argument('--punch',action='store_true')
-args=ap.parse_args();PUNCH=args.punch;BALANCE=args.balance or PUNCH
+ap.add_argument('lifetimes',type=Path,nargs='?');ap.add_argument('--balance',action='store_true');ap.add_argument('--punch',action='store_true');ap.add_argument('--clarity',action='store_true')
+args=ap.parse_args();CLARITY=args.clarity;PUNCH=args.punch or CLARITY;BALANCE=args.balance or PUNCH
 src,decoded,phrasepath,out=args.source,args.decoded,args.phrase,args.output;out.mkdir(parents=True,exist_ok=True)
 inst={f'{i["font"]}:{i["program"]}':i for i in json.loads((decoded/'instruments.json').read_text())};samples=json.loads((decoded/'samples.json').read_text());pcm={}
 inst['3:15-low']=dict(inst['3:15'],regions=[dict(inst['3:15']['regions'][0],range=[0,127])])
@@ -105,6 +105,11 @@ if BALANCE:
  comp=peq(comp,2400,4)
  # The motif becomes accompaniment when the written wobbling answer enters.
  comp*=10**(-2.2*activity(notes[3],gated=True)/20)
+if CLARITY:
+ # The same MM bell program's actual upper register supplies the attack; the
+ # long lower-region body and its original note gates remain intact.
+ bell_attack=filt(voice(1,'3:15',attack=.002,release20=.13,decay=.10,cap=8),1700,6000)
+ comp+=gain(bell_attack,.011)*10**(-1.5*activity(notes[3],gated=True)/20)
 parts[1]=stereo(comp,-.1)
 bass=filt(voice(2,'3:15-low',release20=.771,decay=.34,cap=4,transpose=24,bassColor=BALANCE),250,1600)
 body=filt(voice(2,'8:5',release20=.26,decay=.20,cap=3),45,380)
@@ -146,6 +151,10 @@ for base in original:
 wah=voice(0,phrase.get('patch','19:1'),release20=.09,decay=None,cap=8)
 bright=voice(0,phrase.get('patch','19:1'),release20=.09,decay=None,cap=8,transpose=12)
 wah+=.35*filt(bright,550,5000)
+if CLARITY:
+ # A quiet upper harmonic of the existing guitar sample restores the bright
+ # attacks of the measured wah phrase without increasing its low buzz.
+ detail=filt(voice(0,phrase.get('patch','19:1'),release20=.07,decay=.105,cap=8,transpose=24),850,4200)
 # Swept resonant color is rendered with a filter bank, driven by measured phrase
 # energy/brightness points; sample source stays entirely MM.
 from scipy.signal import iirpeak,lfilter
@@ -160,6 +169,7 @@ wah=gain(wah,.095)
 if BALANCE:
  # Preserve the funky phrase body; open a little space only for snare hits.
  wah+=(peq(wah,350,-2)-wah)*activity([n for n in notes[6]if n['pitch']==61])
+if CLARITY:wah+=gain(detail,.013)
 parts[0]=stereo(wah,-.06)
 notes[0]=original
 if PUNCH:
@@ -175,7 +185,7 @@ mix+=wet
 master=min(.135/rms(mix),.86/np.max(np.abs(mix)));mix*=master
 for ch,a in parts.items():wavfile.write(out/f'stem-{ch}.wav',R,(a*master).astype(np.float32))
 wavfile.write(out/'Patrick-MM-Loop.wav',R,mix.astype(np.float32));wavfile.write(out/'Patrick-MM-Preview.wav',R,np.r_[mix,mix].astype(np.float32))
-report=dict(revision=5 if PUNCH else 4 if BALANCE else 3,originalNotes=count,sourceMidiSHA256=hashlib.sha256(src.read_bytes()).hexdigest(),MMOnly=True,DSAudioImported=False,secondsPerLoop=T,peak=float(abs(mix).max()),RMS=rms(mix),masterGain=master,parts={str(ch):dict(RMS=rms(a),peak=float(abs(a).max()))for ch,a in parts.items()},notes=notes,phrase=phrase)
+report=dict(revision=6 if CLARITY else 5 if PUNCH else 4 if BALANCE else 3,originalNotes=count,sourceMidiSHA256=hashlib.sha256(src.read_bytes()).hexdigest(),MMOnly=True,DSAudioImported=False,secondsPerLoop=T,peak=float(abs(mix).max()),RMS=rms(mix),masterGain=master,parts={str(ch):dict(RMS=rms(a),peak=float(abs(a).max()))for ch,a in parts.items()},notes=notes,phrase=phrase)
 (out/'arrangement.json').write_text(json.dumps(report,indent=2)+'\n');print({k:v for k,v in report.items()if k not in('notes','phrase')})
 
 subprocess.run(['ffmpeg','-v','error','-y','-i',str(out/'Patrick-MM-Preview.wav'),'-c:a','libmp3lame','-b:a','192k',str(out/'Patrick-MM.mp3')],check=True)

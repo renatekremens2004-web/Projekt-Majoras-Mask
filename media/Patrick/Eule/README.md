@@ -16,9 +16,11 @@ Im Canyon verwendet die Eule eine private Kopie ihrer ursprünglichen MM-Objektb
 
 `Sumpf-Dialoge.json` und `Neue-Dialoge.json` enthalten die bearbeitbaren Texte mit ihren IDs. Sprachliche Grundlage und Quellen: [Stilnotizen](../../../tools/patrick/owl-style.md).
 
-## Geistermusik
+## Geistermusik und erhöhter Sitz, Version 2
 
-Grundlage ist die originale MM-Eulensequenz `0x45` mit ihrer ursprünglichen Instrumentenbank. Die Sonderfassung senkt die Tonklassen C, D, G und A jeweils um einen Halbton, verlängert die Tempoabschnitte um den Faktor 1,18 und gibt den Kanälen mehr Hall (MIDI CC91 = 78). Stimmen, Rhythmus und Anschläge stammen aus der ursprünglichen Eulenmusik. `Geistereule.mid` ist die bearbeitbare Vorlage; `tools/patrick/ghost-owl.aseq` ist die daraus mit seq64/Zelda-ABI importierte Spielsequenz. Die Musik spielt auf dem Fanfarenkanal wie der ursprüngliche Eulenauftritt, anschließend ist wieder die Canyon-Musik aktiv.
+Die Geistereule sitzt auf dem Kopf der vorhandenen Eulenstatue im Canyon: Position (-852, 256, 2598), statt am früheren Standort neben der Felswand. Die Statue steht auf ungefähr Y=200, ihr geschlossener Kopf reicht bis Y=255,83. Die Eule spricht von oben zu Link hinunter. Ihr Sitz benötigt kein zusätzliches Objekt; die native Statuebefehls- und Aktivierungslogik bleibt unverändert. Die Kamera blickt von der tatsächlichen Spielerseite zur Eule und fasst Eule und erhöhten Sitz gemeinsam ein.
+
+Die Musik verwendet jetzt die originale Ikana-Instrumentenbank 30 aus Sequenz 0x11. Die sechs Stimmen der Eulenfassung werden den nativen Programmen 6, 5, 7, 1, 0 und 3 zugewiesen. Die Bassstimme liegt eine Oktave tiefer; die Hallwerte und die Balance sind je Stimme abgestimmt. Melodie und Rhythmus der bisherigen Eulenfassung bleiben erhalten. `Geistereule-Ikana.mid` ist die exportierte Hörvorlage, `tools/patrick/ghost-owl.mus` die genaue native Partitur und `ghost-owl.aseq` die Spielsequenz. Die frühere MIDI-Fassung bleibt daneben erhalten. Der Fanfarenkanal beendet die Sondermusik nach dem Abflug und gibt die Canyon-Musik wieder frei.
 
 Die Zusatzbegegnung im Sumpf wartet auf das echte Questbit des erlernten Lieds. Eine bereits gelernte Melodie löst den Absatz beim späteren Betreten nicht erneut aus. Die ursprüngliche Eule und das Erlernen am Stein bleiben erhalten.
 
@@ -29,3 +31,5 @@ Die nativen Tests zeigen die ursprüngliche Sumpf-Begrüßung an den IDs 0x0BF6 
 Der Canyon-Auftritt hält die Gegner mit der dafür vorgesehenen Player-Cutscene-Funktion an. Ohne diese Unterbrechung konnten sich bei Gibdos während des langen Gesprächs ungültige Kollisionsverschiebungen aufbauen. Der Nachlauf prüft deshalb zusätzlich echte Spielframes und eine anschließende Bewegung Links. Die MP4 zeigt die native Szene ab ihrem Beginn, einschließlich Dialog, Ja-Auswahl, Abflug und anschließender Steuerung. Sie verwendet einen isolierten Teststart; während der Szene gibt es keinen Schnitt und keine nachträglich hinzugefügte Musik oder Animation.
 
 Die Prüfungen melden keine Arena-Allokationsfehler oder Raum-Objektpuffer-Überläufe. Der kleinste beobachtete freie Arena-Bereich beträgt 384.880 Byte am Strand. Die Reset-Maske 0x0FF0 erhält die vier Eulen-Dialogbits und lässt die beiden Patrick-Zyklusbits unverändert rücksetzbar. Die native Reset-Regel wurde für alle 256 Werte dieses Bytes geprüft. Ein vollständiger Lied-der-Zeit- und SRAM-Neulade-Durchlauf war kein Bestandteil dieser gezielten Tests.
+
+Die V2-Aufnahme `Geistereule-Ikana-Statue-720p.mp4` enthält den vollständigen nativen Dialog, die Ja-Auswahl, den Abflug und die anschließende Bewegung Links. Die Eule fliegt zum offenen Tal hinaus. `Geistereule-Statue.png` zeigt den erhöhten Sitz unmittelbar vor dem Abflug ohne Textbox. Die normale und geöffnete Statue haben dieselbe Kopfhöhe; ihre originalen Funktionen werden durch den Sitz nicht ersetzt.

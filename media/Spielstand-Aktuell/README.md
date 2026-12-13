@@ -2,6 +2,8 @@
 
 `Projekt-Aktuell-PAL11.bps` wird auf die unveränderte europäische Majora’s-Mask-ROM, Revision 1, angewendet. Ausgangs-SHA256: `f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297`. Die ROM selbst ist nicht enthalten. Die früheren Änderungen bleiben im kumulativen Patch erhalten.
 
+Aktuelle Download-Übersicht: [Patch, Musik und bisherige Aufnahmen](../Aktuelle-Downloads.md). Die neue Geisterfassung verwendet Ikana-Instrumente; die Eule sitzt erhöht auf der vorhandenen Statue. Die aktuelle Patrick-Musik ist V6.
+
 ## Patrick und die Robert-Habeck-Eule
 
 Der aktuelle Stand enthält Patricks fünf Auftritte, seine MM-Musik, den Krabbenburger in der Eispfeil-Truhe und die anschließende native Eispfeil-Übergabe. Die Überarbeitung ergänzt flüssigere Bewegungen, eine neue MM-Besetzung, den gelieferten Schrei und eine sichtbare Bananen-Szene mit mehr Abstand. Patrick steht am Loch im tatsächlichen Gyorg-Raum. Die aktuelle Patrick-Musik rekonstruiert Glocken-Ausklänge, den perkussiven Bass und den Wah-Rhythmus des DS-Originals mit MM-Samples. Die Eule sitzt am Strand auf einem Sonnenschirm; bei beiden neuen Auftritten spielt ihre originale Musik. Gekkos Schleim zieht sie sichtbar hinein, anschließend folgen eine schnelle originale Schlagserie und ein kameraverfolgter Rauswurf auf den Steinboden. Thaddäus und Knofensa-Link reagieren auf das Raumlicht. [Aufnahmen, Musik, Modellquellen und Prüfung](../Patrick/).

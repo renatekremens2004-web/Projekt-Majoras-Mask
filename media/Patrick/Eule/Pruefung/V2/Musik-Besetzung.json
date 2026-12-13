@@ -1,0 +1,30 @@
+{
+  "nativeSequence": 17,
+  "nativeFont": 30,
+  "fontListOffset": 291,
+  "owlProgramsToIkana": {
+    "1": 6,
+    "3": 5,
+    "10": 7,
+    "11": 1,
+    "12": 0,
+    "14": 3
+  },
+  "channelVolumes": {
+    "1": 112,
+    "3": 100,
+    "10": 72,
+    "11": 84,
+    "12": 72,
+    "14": 94
+  },
+  "channelReverb": {
+    "1": 64,
+    "3": 42,
+    "10": 70,
+    "11": 32,
+    "12": 75,
+    "14": 58
+  },
+  "bassChannelOctave": -12
+}
