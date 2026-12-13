@@ -1,0 +1,67 @@
+{
+  "revision": 3,
+  "originalNotes": 450,
+  "sourceMidiSHA256": "670e6e0390de06f07373b5334bd43cbb8c57eaa5f6d5527292b2dda000a738ea",
+  "MMOnly": true,
+  "DSAudioImported": false,
+  "secondsPerLoop": 31.735552000000002,
+  "peak": 0.7867030542515766,
+  "RMS": 0.135,
+  "masterGain": 1.0916980839638892,
+  "parts": {
+    "1": {
+      "RMS": 0.038890872965260115,
+      "peak": 0.22745288352241363
+    },
+    "2": {
+      "RMS": 0.05672968349378603,
+      "peak": 0.21249871001686646
+    },
+    "3": {
+      "RMS": 0.055154328932550706,
+      "peak": 0.3133680820721584
+    },
+    "4": {
+      "RMS": 0.021920310216782972,
+      "peak": 0.29341312590356794
+    },
+    "5": {
+      "RMS": 0.012727922061357854,
+      "peak": 0.1832946994272748
+    },
+    "6": {
+      "RMS": 0.04164917175131287,
+      "peak": 0.36451976721726365
+    },
+    "7": {
+      "RMS": 0.005091168824543142,
+      "peak": 0.058190162486213275
+    },
+    "0": {
+      "RMS": 0.06717514421272203,
+      "peak": 0.5217807010623501
+    }
+  },
+  "sampleSource": {
+    "rom_sha256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+    "audiobank_dma": 3,
+    "audiotable_dma": 5,
+    "code_dma": 49,
+    "native_soundfont_ids": [
+      3,
+      8,
+      10,
+      11,
+      19,
+      29,
+      32
+    ],
+    "original_audiobank_sha256": "e8cea2df8c185a100e37013c993c77a967189ebe3d73817633533ff5a17ea7a3",
+    "original_audiotable_sha256": "c14e048e4200f89b006817c75a3df21078e949ec62a4a28acd386b8b5653a0c2"
+  },
+  "sourceNoteAttacks": 450,
+  "samplePhraseAnchors": 16,
+  "samplePhraseReconstruction": "13 measured internal attacks per source phrase, fixed low-G MM guitar buzz approximation, source-derived formant envelope; no DS waveform imported",
+  "bassColor": "MM mallet at fourth-harmonic register plus quiet written-fundamental bass body",
+  "approximateControls": "Source per-note pitch LFO and pad tremolo/attack restored; gentle pan LFO is a track-phase approximation"
+}

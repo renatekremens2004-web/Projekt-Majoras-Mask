@@ -1,0 +1,434 @@
+{
+  "patch": "19:1",
+  "events": [
+    {
+      "time": 0,
+      "duration": 0.23,
+      "pitch": 31,
+      "velocity": 96,
+      "source_attack_RMS80": 0.2451,
+      "source_flux_relative": 0.7404
+    },
+    {
+      "time": 0.25,
+      "duration": 0.115,
+      "pitch": 31,
+      "velocity": 110,
+      "source_attack_RMS80": 0.32534,
+      "source_flux_relative": 0.7186
+    },
+    {
+      "time": 0.375,
+      "duration": 0.115,
+      "pitch": 31,
+      "velocity": 101,
+      "source_attack_RMS80": 0.27364,
+      "source_flux_relative": 0.7062
+    },
+    {
+      "time": 0.5,
+      "duration": 0.115,
+      "pitch": 31,
+      "velocity": 72,
+      "source_attack_RMS80": 0.1377,
+      "source_flux_relative": 1.0
+    },
+    {
+      "time": 0.625,
+      "duration": 0.115,
+      "pitch": 31,
+      "velocity": 64,
+      "source_attack_RMS80": 0.11056,
+      "source_flux_relative": 0.3123
+    },
+    {
+      "time": 0.75,
+      "duration": 0.067,
+      "pitch": 31,
+      "velocity": 111,
+      "source_attack_RMS80": 0.32774,
+      "source_flux_relative": 0.7293
+    },
+    {
+      "time": 0.827,
+      "duration": 0.163,
+      "pitch": 31,
+      "velocity": 85,
+      "source_attack_RMS80": 0.19482,
+      "source_flux_relative": 0.4167
+    },
+    {
+      "time": 1.0,
+      "duration": 0.115,
+      "pitch": 31,
+      "velocity": 58,
+      "source_attack_RMS80": 0.08986,
+      "source_flux_relative": 0.1981
+    },
+    {
+      "time": 1.125,
+      "duration": 0.115,
+      "pitch": 31,
+      "velocity": 90,
+      "source_attack_RMS80": 0.21667,
+      "source_flux_relative": 0.5217
+    },
+    {
+      "time": 1.25,
+      "duration": 0.23,
+      "pitch": 31,
+      "velocity": 107,
+      "source_attack_RMS80": 0.30965,
+      "source_flux_relative": 0.7442
+    },
+    {
+      "time": 1.496,
+      "duration": 0.105,
+      "pitch": 31,
+      "velocity": 126,
+      "source_attack_RMS80": 0.42509,
+      "source_flux_relative": 0.7283
+    },
+    {
+      "time": 1.611,
+      "duration": 0.126,
+      "pitch": 31,
+      "velocity": 75,
+      "source_attack_RMS80": 0.15182,
+      "source_flux_relative": 0.1806
+    },
+    {
+      "time": 1.747,
+      "duration": 0.2265,
+      "pitch": 31,
+      "velocity": 94,
+      "source_attack_RMS80": 0.23672,
+      "source_flux_relative": 0.3361
+    }
+  ],
+  "brightness": [
+    [
+      0.0,
+      305.5
+    ],
+    [
+      0.025,
+      300.1
+    ],
+    [
+      0.05,
+      300.1
+    ],
+    [
+      0.075,
+      304.2
+    ],
+    [
+      0.1,
+      308.2
+    ],
+    [
+      0.125,
+      305.5
+    ],
+    [
+      0.15,
+      300.1
+    ],
+    [
+      0.175,
+      300.1
+    ],
+    [
+      0.2,
+      384.9
+    ],
+    [
+      0.225,
+      390.3
+    ],
+    [
+      0.25,
+      794.0
+    ],
+    [
+      0.275,
+      799.4
+    ],
+    [
+      0.3,
+      399.7
+    ],
+    [
+      0.325,
+      398.4
+    ],
+    [
+      0.35,
+      388.9
+    ],
+    [
+      0.375,
+      401.1
+    ],
+    [
+      0.4,
+      794.0
+    ],
+    [
+      0.425,
+      398.4
+    ],
+    [
+      0.45,
+      398.4
+    ],
+    [
+      0.475,
+      393.0
+    ],
+    [
+      0.5,
+      384.9
+    ],
+    [
+      0.525,
+      401.1
+    ],
+    [
+      0.55,
+      398.4
+    ],
+    [
+      0.575,
+      406.4
+    ],
+    [
+      0.6,
+      383.6
+    ],
+    [
+      0.625,
+      387.6
+    ],
+    [
+      0.65,
+      405.1
+    ],
+    [
+      0.675,
+      398.4
+    ],
+    [
+      0.7,
+      409.1
+    ],
+    [
+      0.725,
+      960.9
+    ],
+    [
+      0.75,
+      807.5
+    ],
+    [
+      0.775,
+      795.4
+    ],
+    [
+      0.8,
+      803.5
+    ],
+    [
+      0.825,
+      808.8
+    ],
+    [
+      0.85,
+      810.2
+    ],
+    [
+      0.875,
+      808.8
+    ],
+    [
+      0.9,
+      530.3
+    ],
+    [
+      0.925,
+      810.2
+    ],
+    [
+      0.95,
+      807.5
+    ],
+    [
+      0.975,
+      821.0
+    ],
+    [
+      1.0,
+      787.3
+    ],
+    [
+      1.025,
+      798.1
+    ],
+    [
+      1.05,
+      808.8
+    ],
+    [
+      1.075,
+      395.7
+    ],
+    [
+      1.1,
+      388.9
+    ],
+    [
+      1.125,
+      383.6
+    ],
+    [
+      1.15,
+      394.3
+    ],
+    [
+      1.175,
+      398.4
+    ],
+    [
+      1.2,
+      401.1
+    ],
+    [
+      1.225,
+      822.3
+    ],
+    [
+      1.25,
+      802.1
+    ],
+    [
+      1.275,
+      795.4
+    ],
+    [
+      1.3,
+      804.8
+    ],
+    [
+      1.325,
+      803.5
+    ],
+    [
+      1.35,
+      808.8
+    ],
+    [
+      1.375,
+      530.3
+    ],
+    [
+      1.4,
+      531.6
+    ],
+    [
+      1.425,
+      807.5
+    ],
+    [
+      1.45,
+      458.9
+    ],
+    [
+      1.475,
+      456.2
+    ],
+    [
+      1.5,
+      300.1
+    ],
+    [
+      1.525,
+      300.1
+    ],
+    [
+      1.55,
+      300.1
+    ],
+    [
+      1.575,
+      300.1
+    ],
+    [
+      1.6,
+      893.6
+    ],
+    [
+      1.625,
+      803.5
+    ],
+    [
+      1.65,
+      795.4
+    ],
+    [
+      1.675,
+      526.2
+    ],
+    [
+      1.7,
+      411.8
+    ],
+    [
+      1.725,
+      403.7
+    ],
+    [
+      1.75,
+      398.4
+    ],
+    [
+      1.775,
+      401.1
+    ],
+    [
+      1.8,
+      401.1
+    ],
+    [
+      1.825,
+      397.0
+    ],
+    [
+      1.85,
+      374.1
+    ],
+    [
+      1.875,
+      387.6
+    ],
+    [
+      1.9,
+      358.0
+    ],
+    [
+      1.925,
+      349.9
+    ],
+    [
+      1.95,
+      345.9
+    ],
+    [
+      1.975,
+      316.3
+    ]
+  ],
+  "source_sample_duration": 2.0002267573696146,
+  "source_note_duration": 1.983471074,
+  "notes": "Pitch31 is a fixed low-buzz approximation, not an asserted exact chord transcription. Strong near-50Hz harmonic grid with formants sweeping400/800Hz; do not interpret resonances as changing melody. Raw2s phrase is retriggered/truncated every1.98347s at121BPM. Events preserve measured main attacks and quiet articulations; secondary attack0.827s included."
+}
