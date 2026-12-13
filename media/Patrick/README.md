@@ -9,11 +9,11 @@ Die Robert-Habeck-Eule sitzt am Strand auf einem originalen Sonnenschirm. Bei be
 ## Downloads
 
 - [Neue MP4 mit Spielton, 720p – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Habeck-Strand-und-Gekko-720p.mp4)
-- [Neue Patrick-Musik als MP3 – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Patrick-MM-V4.mp3)
+- [Neue Patrick-Musik als MP3 – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Patrick-MM-V5.mp3)
 - [Aktueller kumulativer PAL11-BPS – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps)
 - [Bearbeitbares Patrick-Rig](Patrick-Rig.blend)
 
-Die aktuelle MP4 zeigt beide Eulen-Szenen mit nativem Spielton. Jede Szene ist durchgängig; ein Schnitt kennzeichnet den getrennten Teststart. Für die Gekko-Unterbrechung wird ein einzelner nativer Treffer ausgelöst. Ausgabeformat: H.264 Constrained Baseline, 960×720, 30 fps, yuv420p, AAC-LC und faststart. Die frühere Gesamtübersicht `Patrick-und-Habeck-V3-720p.mp4` mit der damaligen Musik bleibt erhalten. Die aktuelle Musik V4 ist separat als MP3 verfügbar und im kumulativen Patch enthalten.
+Die aktuelle MP4 zeigt beide Eulen-Szenen mit nativem Spielton. Jede Szene ist durchgängig; ein Schnitt kennzeichnet den getrennten Teststart. Für die Gekko-Unterbrechung wird ein einzelner nativer Treffer ausgelöst. Ausgabeformat: H.264 Constrained Baseline, 960×720, 30 fps, yuv420p, AAC-LC und faststart. Die frühere Gesamtübersicht `Patrick-und-Habeck-V3-720p.mp4` mit der damaligen Musik bleibt erhalten. Die aktuelle Musik V5 ist separat als MP3 verfügbar und im kumulativen Patch enthalten.
 
 ![Habeck auf dem Sonnenschirm](Habeck-Sonnenschirm-V3.png)
 
@@ -51,3 +51,5 @@ python tools/patrick/validate.py bisher.z64 build/patrick/final.z64 build/patric
 ```
 
 `bisher.z64` ist der bisherige Zielstand mit SHA256 `4feb798d81f56f07526fa80dfb043d632392725af20e0fbea26974eae2af1960`. `Build-Inputs.zip` enthält die exakten vorbereiteten Geometrien, Posen, Texturen und den Loop. Benötigt werden Python mit Pillow/NumPy, FFmpeg, der vorhandene Zig-MIPS-Compiler, `sampleconv` und `seq64`; die lokalen Werkzeugpfade stehen in den Skripten. Die gelieferten Originalarchive und das gepackte Blender-Rig liegen daneben.
+
+V5 (`--punch`): Wah-Rhythmus4dB und Fläche2dB zurückgenommen, stärkerer bestehender MM-Bass mit leiser Oktavstütze desselben Instruments. Die geschriebenen Akzente entwickeln sich über die Abschnitte; Noten und frühere Fassungen bleiben erhalten.

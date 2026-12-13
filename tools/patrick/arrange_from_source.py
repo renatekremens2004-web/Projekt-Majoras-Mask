@@ -11,8 +11,8 @@ from scipy.signal import butter,sosfilt
 R=44100;SPT=495868/48/1e6;T=3072*SPT;N=round(T*R)
 ap=argparse.ArgumentParser(description=__doc__)
 for name in ('source','decoded','phrase','output'):ap.add_argument(name,type=Path)
-ap.add_argument('lifetimes',type=Path,nargs='?');ap.add_argument('--balance',action='store_true')
-args=ap.parse_args();BALANCE=args.balance
+ap.add_argument('lifetimes',type=Path,nargs='?');ap.add_argument('--balance',action='store_true');ap.add_argument('--punch',action='store_true')
+args=ap.parse_args();PUNCH=args.punch;BALANCE=args.balance or PUNCH
 src,decoded,phrasepath,out=args.source,args.decoded,args.phrase,args.output;out.mkdir(parents=True,exist_ok=True)
 inst={f'{i["font"]}:{i["program"]}':i for i in json.loads((decoded/'instruments.json').read_text())};samples=json.loads((decoded/'samples.json').read_text());pcm={}
 inst['3:15-low']=dict(inst['3:15'],regions=[dict(inst['3:15']['regions'][0],range=[0,127])])
@@ -110,7 +110,11 @@ bass=filt(voice(2,'3:15-low',release20=.771,decay=.34,cap=4,transpose=24,bassCol
 body=filt(voice(2,'8:5',release20=.26,decay=.20,cap=3),45,380)
 bass=gain(bass,.079)
 if BALANCE:bass+=(peq(bass,700,-1.6)-bass)*activity(notes[4],delay=.04)
-bass+=gain(body,.020 if BALANCE else .014)
+bass+=gain(body,.045 if PUNCH else .020 if BALANCE else .014)
+if PUNCH:
+ # Existing MM bass timbre follows the written riff one octave lower, quietly.
+ sub=filt(voice(2,'8:5',release20=.19,decay=.18,cap=3,transpose=-12),35,110)
+ bass+=gain(sub,.020)
 parts[2]=stereo(filt(bass,35),0,5.62465,22/127)
 answer=gain(filt(voice(3,'29:0',attack=.026,release20=.834,vibrato=(76.6,4.12474),cap=4),100,7000),.078)
 if BALANCE:answer=peq(answer,2100,-2)
@@ -158,6 +162,12 @@ if BALANCE:
  wah+=(peq(wah,350,-2)-wah)*activity([n for n in notes[6]if n['pitch']==61])
 parts[0]=stereo(wah,-.06)
 notes[0]=original
+if PUNCH:
+ parts[0]*=10**(-4/20)
+ parts[5]*=10**(-2/20)
+ # Phrase contrast grows with the written handoffs, then returns into the loop.
+ phrase_db=np.interp(np.arange(N)/R,[0,7.8,8.4,15.7,16.3,23.6,24.2,29.7,T],[-.6,-.6,.3,.3,.8,.8,1.3,1.3,-.6])
+ for ch in (4,7):parts[ch]*=10**(phrase_db[:,None]/20)
 mix=sum(parts.values());# short common room, preserving rhythm and clarity
 wet=np.zeros_like(mix)
 for delay,g in[(.037,.055),(.071,.032),(.113,.018)]:wet+=np.roll(mix[:,::-1],round(delay*R),axis=0)*g
@@ -165,7 +175,7 @@ mix+=wet
 master=min(.135/rms(mix),.86/np.max(np.abs(mix)));mix*=master
 for ch,a in parts.items():wavfile.write(out/f'stem-{ch}.wav',R,(a*master).astype(np.float32))
 wavfile.write(out/'Patrick-MM-Loop.wav',R,mix.astype(np.float32));wavfile.write(out/'Patrick-MM-Preview.wav',R,np.r_[mix,mix].astype(np.float32))
-report=dict(revision=4 if BALANCE else 3,originalNotes=count,sourceMidiSHA256=hashlib.sha256(src.read_bytes()).hexdigest(),MMOnly=True,DSAudioImported=False,secondsPerLoop=T,peak=float(abs(mix).max()),RMS=rms(mix),masterGain=master,parts={str(ch):dict(RMS=rms(a),peak=float(abs(a).max()))for ch,a in parts.items()},notes=notes,phrase=phrase)
+report=dict(revision=5 if PUNCH else 4 if BALANCE else 3,originalNotes=count,sourceMidiSHA256=hashlib.sha256(src.read_bytes()).hexdigest(),MMOnly=True,DSAudioImported=False,secondsPerLoop=T,peak=float(abs(mix).max()),RMS=rms(mix),masterGain=master,parts={str(ch):dict(RMS=rms(a),peak=float(abs(a).max()))for ch,a in parts.items()},notes=notes,phrase=phrase)
 (out/'arrangement.json').write_text(json.dumps(report,indent=2)+'\n');print({k:v for k,v in report.items()if k not in('notes','phrase')})
 
 subprocess.run(['ffmpeg','-v','error','-y','-i',str(out/'Patrick-MM-Preview.wav'),'-c:a','libmp3lame','-b:a','192k',str(out/'Patrick-MM.mp3')],check=True)
