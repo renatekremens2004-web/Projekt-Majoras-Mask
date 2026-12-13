@@ -1,0 +1,275 @@
+{
+  "DS": {
+    "section_RMS": {
+      "0": [
+        -19.77,
+        -19.74,
+        -19.79,
+        -19.75
+      ],
+      "1": [
+        -23.95,
+        -23.76,
+        -23.82,
+        -40.87
+      ],
+      "2": [
+        -21.92,
+        -22.03,
+        -22.05,
+        -22.12
+      ],
+      "3": [
+        -200.0,
+        -19.08,
+        -19.07,
+        -61.9
+      ],
+      "4": [
+        -200.0,
+        -200.0,
+        -27.44,
+        -27.28
+      ],
+      "5": [
+        -200.0,
+        -31.76,
+        -200.0,
+        -30.77
+      ],
+      "6": [
+        -24.38,
+        -24.43,
+        -24.44,
+        -24.37
+      ],
+      "7": [
+        -200.0,
+        -200.0,
+        -39.62,
+        -40.59
+      ]
+    },
+    "criticalband_SIR": {
+      "1": [
+        {
+          "median_dB": 8.24,
+          "above_0dB_pct": 85.4,
+          "below_minus6_pct": 6.1
+        },
+        {
+          "median_dB": -6.22,
+          "above_0dB_pct": 29.7,
+          "below_minus6_pct": 51.0
+        },
+        {
+          "median_dB": -5.95,
+          "above_0dB_pct": 26.3,
+          "below_minus6_pct": 50.0
+        },
+        null
+      ],
+      "3": [
+        null,
+        {
+          "median_dB": 9.13,
+          "above_0dB_pct": 96.5,
+          "below_minus6_pct": 0.3
+        },
+        {
+          "median_dB": 8.76,
+          "above_0dB_pct": 96.4,
+          "below_minus6_pct": 0.3
+        },
+        null
+      ],
+      "4": [
+        null,
+        null,
+        {
+          "median_dB": 3.66,
+          "above_0dB_pct": 85.0,
+          "below_minus6_pct": 0.5
+        },
+        {
+          "median_dB": 5.19,
+          "above_0dB_pct": 89.9,
+          "below_minus6_pct": 0.5
+        }
+      ],
+      "5": [
+        null,
+        {
+          "median_dB": 10.54,
+          "above_0dB_pct": 94.2,
+          "below_minus6_pct": 3.1
+        },
+        null,
+        {
+          "median_dB": 11.56,
+          "above_0dB_pct": 93.9,
+          "below_minus6_pct": 3.1
+        }
+      ]
+    },
+    "bass_attack_to_tail": {
+      "median_early_vs_late_dB": 13.8,
+      "10th_90th": [
+        13.15,
+        15.02
+      ],
+      "first_eighths": [
+        15.04,
+        13.59,
+        13.87,
+        14.37,
+        14.11,
+        13.34,
+        13.65,
+        15.28,
+        12.66,
+        13.58,
+        14.08,
+        14.21,
+        13.46
+      ]
+    }
+  },
+  "MM": {
+    "section_RMS": {
+      "0": [
+        -23.8,
+        -23.78,
+        -23.7,
+        -23.89
+      ],
+      "1": [
+        -26.21,
+        -27.89,
+        -28.16,
+        -45.55
+      ],
+      "2": [
+        -24.73,
+        -24.83,
+        -24.88,
+        -24.91
+      ],
+      "3": [
+        -200.0,
+        -22.52,
+        -22.54,
+        -66.41
+      ],
+      "4": [
+        -89.85,
+        -200.0,
+        -30.24,
+        -30.1
+      ],
+      "5": [
+        -51.69,
+        -35.48,
+        -200.0,
+        -34.48
+      ],
+      "6": [
+        -25.95,
+        -26.06,
+        -26.06,
+        -26.02
+      ],
+      "7": [
+        -73.93,
+        -200.0,
+        -43.05,
+        -42.9
+      ]
+    },
+    "criticalband_SIR": {
+      "1": [
+        {
+          "median_dB": 13.68,
+          "above_0dB_pct": 90.4,
+          "below_minus6_pct": 0.9
+        },
+        {
+          "median_dB": 4.82,
+          "above_0dB_pct": 60.2,
+          "below_minus6_pct": 16.7
+        },
+        {
+          "median_dB": -0.7,
+          "above_0dB_pct": 49.4,
+          "below_minus6_pct": 23.4
+        },
+        null
+      ],
+      "3": [
+        null,
+        {
+          "median_dB": 9.13,
+          "above_0dB_pct": 95.6,
+          "below_minus6_pct": 0.1
+        },
+        {
+          "median_dB": 9.19,
+          "above_0dB_pct": 94.9,
+          "below_minus6_pct": 0.1
+        },
+        null
+      ],
+      "4": [
+        null,
+        null,
+        {
+          "median_dB": 3.96,
+          "above_0dB_pct": 71.0,
+          "below_minus6_pct": 3.4
+        },
+        {
+          "median_dB": 5.51,
+          "above_0dB_pct": 73.4,
+          "below_minus6_pct": 2.4
+        }
+      ],
+      "5": [
+        null,
+        {
+          "median_dB": 19.3,
+          "above_0dB_pct": 97.6,
+          "below_minus6_pct": 0.0
+        },
+        null,
+        {
+          "median_dB": 27.42,
+          "above_0dB_pct": 97.3,
+          "below_minus6_pct": 0.0
+        }
+      ]
+    },
+    "bass_attack_to_tail": {
+      "median_early_vs_late_dB": 15.78,
+      "10th_90th": [
+        12.51,
+        16.96
+      ],
+      "first_eighths": [
+        13.21,
+        15.62,
+        15.87,
+        16.62,
+        12.54,
+        16.1,
+        15.65,
+        16.61,
+        16.97,
+        16.78,
+        15.83,
+        15.19,
+        12.08
+      ]
+    }
+  },
+  "measurementScope": "Core balance candidate B; final echo7 is2.5dBlouder, all otherrelativebalances unchanged. Spectral masking proxies, not listening judgments."
+}

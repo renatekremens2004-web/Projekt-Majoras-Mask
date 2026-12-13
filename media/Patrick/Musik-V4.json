@@ -1,0 +1,54 @@
+{
+  "revision": 4,
+  "originalNotes": 450,
+  "sourceMidiSHA256": "670e6e0390de06f07373b5334bd43cbb8c57eaa5f6d5527292b2dda000a738ea",
+  "MMOnly": true,
+  "DSAudioImported": false,
+  "secondsPerLoop": 31.735552000000002,
+  "peak": 0.86,
+  "RMS": 0.1209113089329351,
+  "masterGain": 0.9974896509027087,
+  "parts": {
+    "1": {
+      "RMS": 0.03761641410724858,
+      "peak": 0.2538094522941022
+    },
+    "2": {
+      "RMS": 0.05758201000267736,
+      "peak": 0.4178088154255511
+    },
+    "3": {
+      "RMS": 0.05325431609671036,
+      "peak": 0.29850630416623924
+    },
+    "4": {
+      "RMS": 0.021920310216782972,
+      "peak": 0.29341312590356794
+    },
+    "5": {
+      "RMS": 0.012727922061357854,
+      "peak": 0.1832946994272748
+    },
+    "6": {
+      "RMS": 0.05013203583166544,
+      "peak": 0.5079074682053858
+    },
+    "7": {
+      "RMS": 0.006789182742290038,
+      "peak": 0.07759782881643165
+    },
+    "0": {
+      "RMS": 0.06481419161154868,
+      "peak": 0.5025037929299924
+    }
+  },
+  "samePaletteAsV3": true,
+  "bassColor": "Same MM sample,800 rawframesprerolltrim,.12+.88*exp(-t/.012) transientcontour,.34sdecay;writtenbassbody+3dB",
+  "foreground": "Original organ level; gentle comp ducking on written answer phrases; chime harmonic presence EQ retained",
+  "lateAccents": "Small upper-bass band duck after first40ms; lowbodyunchanged",
+  "snare": "Same sample,320Hzbody+4dB,+1dB; brief2dB350Hzopening in wah on snarehits",
+  "sourceNoteAttacks": 450,
+  "samplePhraseAnchors": 16,
+  "noInstrumentSubstitutions": true,
+  "echo": "Same written echo notes and fading velocities, modest+2.5dB gain; remainsbehindforeground"
+}

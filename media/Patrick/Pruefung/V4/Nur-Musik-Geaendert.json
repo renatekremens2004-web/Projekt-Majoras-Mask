@@ -1,0 +1,22 @@
+{
+  "changedDecodedDMAFilesVsV3": [
+    8
+  ],
+  "completeGameplayPrefixBytesUnchanged": 403632,
+  "actorMachineCodeUnchanged": true,
+  "audioPayloadAndContainerSizeUnchanged": true,
+  "audio": {
+    "left": {
+      "samples": 1015536,
+      "SNRdB": 37.44028065245389,
+      "decodedPeak": 0.85736083984375,
+      "noClippedDecodedSamples": true
+    },
+    "right": {
+      "samples": 1015536,
+      "SNRdB": 37.227446957299456,
+      "decodedPeak": 0.8099365234375,
+      "noClippedDecodedSamples": true
+    }
+  }
+}

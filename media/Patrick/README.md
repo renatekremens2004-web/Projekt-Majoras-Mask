@@ -8,12 +8,12 @@ Die Robert-Habeck-Eule sitzt am Strand auf einem originalen Sonnenschirm. Bei be
 
 ## Downloads
 
-- [Neue MP4 mit Spielton, 720p – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Patrick-und-Habeck-V3-720p.mp4)
-- [Neue Patrick-Musik als MP3 – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Patrick-MM-V3.mp3)
+- [Neue MP4 mit Spielton, 720p – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Habeck-Strand-und-Gekko-720p.mp4)
+- [Neue Patrick-Musik als MP3 – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Patrick-MM-V4.mp3)
 - [Aktueller kumulativer PAL11-BPS – Direktdownload](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps)
 - [Bearbeitbares Patrick-Rig](Patrick-Rig.blend)
 
-Die aktuelle MP4 zeigt Patrick mit der neuen Musik sowie beide Eulen-Szenen. Jede Szene ist eine durchgängige native Aufnahme mit Spielton; Schnitte kennzeichnen die getrennten Teststarts. Für die Gekko-Unterbrechung wird ein einzelner nativer Treffer ausgelöst. Es ist kein vollständiger Tempel-Durchlauf. Ausgabeformat: H.264 Constrained Baseline, 960×720, 30 fps, yuv420p, AAC-LC und faststart. Die frühere Gesamtübersicht einschließlich Eispfeilen, Patrick-Stürzen und Beleuchtungsvergleich bleibt als `Patrick-und-Habeck-V2-720p.mp4` erhalten.
+Die aktuelle MP4 zeigt beide Eulen-Szenen mit nativem Spielton. Jede Szene ist durchgängig; ein Schnitt kennzeichnet den getrennten Teststart. Für die Gekko-Unterbrechung wird ein einzelner nativer Treffer ausgelöst. Ausgabeformat: H.264 Constrained Baseline, 960×720, 30 fps, yuv420p, AAC-LC und faststart. Die frühere Gesamtübersicht `Patrick-und-Habeck-V3-720p.mp4` mit der damaligen Musik bleibt erhalten. Die aktuelle Musik V4 ist separat als MP3 verfügbar und im kumulativen Patch enthalten.
 
 ![Habeck auf dem Sonnenschirm](Habeck-Sonnenschirm-V3.png)
 
@@ -26,6 +26,8 @@ Die DS-Sequenz `SEQ_Space_action_minigame_theme` hat acht Stimmen und 450 Noten 
 Die MM-Fassung erhält den Basslauf, die Glocken-Dyaden, die wackelnde Antwortstimme und die späteren Akzente. Der Wah-Rhythmus wird mit originalen MM-Gitarren-Samples und 13 gemessenen inneren Anschlägen je Phrase rekonstruiert. Sein tiefer Grundton und die Filterbewegung sind eine Annäherung; die DS-Wellenform wird nicht importiert. Für den perkussiven Bass betont ein MM-Mallet die im Original dominante vierte Harmonische, unterstützt von einem leisen Basskörper im geschriebenen Register. Die Antwortstimme übernimmt die ursprüngliche Tonhöhenmodulation. Die ruhige Synth-Fläche erhält den langsamen Anschwellverlauf und das Tremolo. Die Ausklänge berücksichtigen die tatsächlichen Abbrüche der ursprünglichen Stimmenverwaltung.
 
 Verwendet werden ausschließlich originale MM-Samples. Die Melodie und ihre Anschläge bleiben aus der Originalsequenz; es gibt keine neue Gegenmelodie. Ein kurzer gemeinsamer Raumanteil verbindet die Stimmen. Kein Limiter und keine abschnittsweise Lautstärkeangleichung werden verwendet. Der Mix wird als zwei VADPCM-Stimmen vom Modul gestreamt. Die MP3 zeigt denselben Mix vor der N64-Kompression. `Source-Audit-V3/` enthält die gemessenen Original-Hüllkurven, Noten-Lebenszeiten und Wah-Ereignisse; `Musik-V3.json` dokumentiert die Besetzung. `tools/patrick/arrange_from_source.py` erzeugt den Mix aus MIDI, dekodierten MM-Samples und diesen Steuerdaten.
+
+Die Balancefassung V4 behält sämtliche V3-Instrumente. Der obere Bassanteil erhält einen frühen Anschlag und leiseren Nachklang, während der tiefe Körper stärker trägt. Die Glocken gewinnen Anschlag-Obertöne, treten aber während der geschriebenen Antwortphrasen zurück. Spätere Akzente erhalten Platz über dem oberen Bass; die Snare erhält mehr Körper und eine kurze Öffnung im Wah-Klang. Die geschriebene Echo-Stimme ist dezent angehoben. Diese Abstimmung verwendet die Präsenz-Trennung der Labor-Mischung, ohne deren Instrumentierung zu übernehmen. `--balance` wählt sie im Renderer aus; ohne die Option bleibt V3 reproduzierbar. Quellen und Abgleich stehen in `Musik-V4.json` und `Pruefung/V4/`.
 
 Das gelieferte Patrick-OBJ besitzt jetzt ein eigenes Rig mit sechs Gelenken sowie Idle-, Lauf-, Sprech-, Stolper- und Sprungposen mit jeweils 64 Frames. UV-Wiederholungen der Originaltexturen werden vor dem N64-Export aufgeteilt. Die Bananenschale und der Krabbenburger stammen aus den gelieferten Archiven. Der native Krabbenburger benötigt 3.824 der fest reservierten 8.192 Byte des Fundstück-Puffers. Das ursprüngliche Reservearchiv bleibt ebenfalls erhalten.
 
