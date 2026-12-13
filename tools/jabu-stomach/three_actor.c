@@ -4,13 +4,40 @@ typedef struct{u32 a,b;}Gfx;
 INLINE void emit(Gfx**p,u32 a,u32 b){(*p)->a=a;(*p)->b=b;++*p;}
 #define SEQT ((u8*)(0x800a5fe0+0x132ef0+86*16))
 #define FONTT ((u8*)(0x800a5fe0+0x132cd0))
+/* A native conversation shot inside the small chamber. The generic talk
+ * orbit otherwise puts the eye behind the throat wall. */
+INLINE void talk_camera_end(u8*a){
+ u8*c=AT(u8*,a,0x164);if(!c)return;
+ FN(int(*)(void*,int),0x800df888)(c,AT(s16,a,0x168));
+ AT(s16,c,0x142)=AT(s16,a,0x168);AT(s16,c,0x144)=AT(s16,a,0x16a);
+ AT(s16,c,0x148)=AT(s16,a,0x16c);AT(u16,c,0x14c)=AT(u16,a,0x16e);AT(float,c,0xfc)=AT(float,a,0x170);
+ for(int j=0;j<3;j++){AT(float,c,0x50+4*j)=AT(float,a,0x174+4*j);AT(float,c,0x5c+4*j)=AT(float,a,0x180+4*j);AT(float,c,0x74+4*j)=AT(float,a,0x18c+4*j);}
+ AT(u32,a,0x164)=0;
+}
+INLINE void talk_camera(u8*a,u8*p){
+ u8*c=AT(u8*,a,0x164);
+ if(!c){c=AT(u8*,p,0x800+4*AT(u16,p,0x810));if(!c)return;AT(u8*,a,0x164)=c;
+  AT(s16,a,0x168)=AT(s16,c,0x142);AT(s16,a,0x16a)=AT(s16,c,0x144);AT(s16,a,0x16c)=AT(s16,c,0x148);AT(u16,a,0x16e)=AT(u16,c,0x14c);AT(float,a,0x170)=AT(float,c,0xfc);
+  for(int j=0;j<3;j++){AT(float,a,0x174+4*j)=AT(float,c,0x50+4*j);AT(float,a,0x180+4*j)=AT(float,c,0x5c+4*j);AT(float,a,0x18c+4*j)=AT(float,c,0x74+4*j);}
+  FN(int(*)(void*,int),0x800df888)(c,10);
+ }
+ AT(s16,c,0x142)=10;AT(s16,c,0x148)=-1;AT(u16,c,0x14c)|=1025;AT(u16,c,0x14a)&=~1u;AT(float,c,0xfc)=flt(58);
+ AT(float,c,0x50)=flt(36);AT(float,c,0x54)=flt(-276);AT(float,c,0x58)=flt(-134);
+ AT(float,c,0x5c)=AT(float,c,0x74)=flt(85);AT(float,c,0x60)=AT(float,c,0x78)=flt(-262);AT(float,c,0x64)=AT(float,c,0x7c)=flt(8);
+}
 void init(u8*a,u8*p,Models*m){
- int role=AT(s16,a,0x1c);AT(u8,a,0x15e)=0;if(role<3)AT(u32,a,4)|=0x30;AT(u8,a,0x11f)=255;
+ int role=AT(s16,a,0x1c);AT(u8,a,0x15e)=0;AT(u32,a,0x164)=0;if(role<3)AT(u32,a,4)|=0x30;AT(u8,a,0x11f)=255;
  AT(float,a,0x58)=AT(float,a,0x5c)=AT(float,a,0x60)=role>=12&&role<=14?flt(1)/flt(16):flt(1);
- if(role==31){for(u8*q=AT(u8*,p,0x1cfc);q;q=AT(u8*,q,0x12c))if(q!=a&&AT(u16,q,0)==0x31&&AT(s16,q,0x1c)==31){AT(u32,a,0x138)=AT(u32,a,0x13c)=0;return;}AT(s8,a,3)=-1;for(int j=0;j<4;j++)AT(u32,a,0x14c+j*4)=AT(u32,SEQT,j*4);AT(u16,a,0x15c)=AT(u16,FONTT,172);AT(u32,SEQT,0)=m->musicRom;AT(u32,SEQT,4)=m->musicSize;AT(u32,SEQT,8)=0x02020000;AT(u32,SEQT,12)=0;AT(u16,FONTT,172)=AT(u16,FONTT,208);AT(u8,a,0x15e)=1;}
+ if(role==31){for(u8*q=AT(u8*,p,0x1cfc);q;q=AT(u8*,q,0x12c))if(q!=a&&AT(u16,q,0)==0x31&&AT(s16,q,0x1c)==31){AT(u32,a,0x138)=AT(u32,a,0x13c)=0;return;}AT(s8,a,3)=-1;for(int j=0;j<4;j++)AT(u32,a,0x14c+j*4)=AT(u32,SEQT,j*4);AT(u16,a,0x15c)=AT(u16,FONTT,172);AT(u32,SEQT,0)=m->musicRom;AT(u32,SEQT,4)=m->musicSize;AT(u32,SEQT,8)=0x02020000;AT(u32,SEQT,12)=0;AT(u16,FONTT,172)=AT(u16,FONTT,206);AT(u8,a,0x15e)=1;
+  /* Keep the native follow camera inside the streamed necks. No eye/at
+   * coordinates are set during gameplay; normal collision and C controls remain. */
+  u8*n=(u8*)0x801b5bc4,*t=(u8*)0x801b5e10;
+  AT(s16,a,0x198)=AT(s16,n,4);AT(s16,a,0x19a)=AT(s16,n,8);AT(s16,a,0x19c)=AT(s16,t,4);AT(s16,a,0x19e)=AT(s16,t,8);
+  AT(s16,n,4)=100;AT(s16,n,8)=160;AT(s16,t,4)=110;AT(s16,t,8)=150;
+ }
  if(role==12||role==13){AT(u32,a,4)|=9;AT(u8,a,0x11f)=role==12?m->tvHint:m->woodyHint;}
 }
-void destroy(u8*a,u8*p,Models*m){if(AT(u8,a,0x15e)){for(int j=0;j<4;j++)AT(u32,SEQT,j*4)=AT(u32,a,0x14c+j*4);AT(u16,FONTT,172)=AT(u16,a,0x15c);}}
+void destroy(u8*a,u8*p,Models*m){talk_camera_end(a);if(AT(u8,a,0x15e)){u8*n=(u8*)0x801b5bc4,*t=(u8*)0x801b5e10;AT(s16,n,4)=AT(s16,a,0x198);AT(s16,n,8)=AT(s16,a,0x19a);AT(s16,t,4)=AT(s16,a,0x19c);AT(s16,t,8)=AT(s16,a,0x19e);for(int j=0;j<4;j++)AT(u32,SEQT,j*4)=AT(u32,a,0x14c+j*4);AT(u16,FONTT,172)=AT(u16,a,0x15c);}}
 /* Interpolate positions only; native UV/color/material data stays byte exact.
  * Triple buffers keep writes away from the previous in-flight RSP task. */
 INLINE u32 skin_pose(u8*p,Models*m,int role,u32 segment){
@@ -32,7 +59,7 @@ void update(u8*a,u8*p,Models*m){
  if(role>=12&&role<=13){AT(float,a,0x3c)=AT(float,a,0x24);AT(float,a,0x40)=AT(float,a,0x28)+flt(role==12?16:4);AT(float,a,0x44)=AT(float,a,0x2c);return;}
  if(role!=8)return;if(day!=1){AT(u32,a,4)&=~9u;return;}
  AT(u32,a,4)|=9;AT(float,a,0x3c)=AT(float,a,0x24);AT(float,a,0x40)=AT(float,a,0x28)+flt(55);AT(float,a,0x44)=AT(float,a,0x2c);
- if(AT(int,a,0x144)){if(FN(int(*)(void*,void*,void*,void*,void*),0x8010bd58)(a,p,m->script,0,a+0x148))AT(int,a,0x144)=AT(int,a,0x148)=0;}
+ if(AT(int,a,0x144)){talk_camera(a,p);if(FN(int(*)(void*,void*,void*,void*,void*),0x8010bd58)(a,p,m->script,0,a+0x148)){AT(int,a,0x144)=AT(int,a,0x148)=0;talk_camera_end(a);}}
  else if(FN(int(*)(void*,void*),0x800b8254)(a,p))AT(int,a,0x144)=1;
  else{AT(u16,a,0x116)=m->text;FN(int(*)(void*,void*,float,int),0x800b8364)(a,p,flt(85),0);}
 }

@@ -1,0 +1,8 @@
+{
+  "baseline": "V6",
+  "earlyArpeggios": "Native MM font3/program11 string-synth instead of slow Ikana pad; reverb24",
+  "shortIntroDyads": "Native MM font3/program13 organ instead of swelling Ikana texture; reverb28",
+  "unchangedEarlyBassAndLead": true,
+  "approvedLateSettingsRetained": true,
+  "notesOnsetsLengthsVelocitiesTempoUntouched": true
+}

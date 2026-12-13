@@ -4,6 +4,7 @@ Der aktuelle BPS enthält die bisherigen Projektänderungen kumulativ. Die Aufna
 
 - [Aktueller kumulativer PAL11-Patch](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps)
 - [NEU aufgenommen: sechs Spielszenen mit Spielerkamera, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Projekt-Uebersicht/Sechs-Szenen-Neuaufnahme-720p.mp4)
+- [Geistereule V7: überarbeiteter Anfang, nativer Spielton als MP3](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Eule/Geistereule-V7-Spielton.mp3)
 - [Geistereule V5: metallische Melodie und schwebende Ikana-Begleitung, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Eule/Geistereule-V5-720p.mp4)
 - [Geistereule V5, nativer Spielton als MP3](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Eule/Geistereule-V5-Spielton.mp3)
 - [Patrick-Musik V6, MP3](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Patrick-MM-V6.mp3)

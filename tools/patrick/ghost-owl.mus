@@ -64,9 +64,9 @@ tsec0_chn1:
     cvol 103
     notepriority 9
     cpan 48
-    reverb 44
-    bank 0
-    instr 3
+    reverb 28
+    bank 1
+    instr 13
     vibdepth 0
     cvol 103
     delay 24
@@ -163,9 +163,9 @@ tsec0_chn12:
     cvol 72
     notepriority 6
     cpan 108
-    reverb 48
-    bank 0
-    instr 5
+    reverb 24
+    bank 1
+    instr 11
     delay 192
     end
 ; Section total ticks: 192
@@ -184,6 +184,9 @@ tsec0_chn14:
 ; tsec1
 
 tsec1_chn1:
+    bank 0
+    instr 3
+    reverb 44
     shortoff
     startlayer 0, tsec1_chn1_ly0
     startlayer 1, tsec1_chn1_ly1
@@ -290,9 +293,9 @@ tsec1_chn11:
 
 tsec1_chn12:
     shortoff
-    reverb 48
-    bank 0
-    instr 5
+    reverb 24
+    bank 1
+    instr 11
     cvol 72
     notepriority 6
     startlayer 0, tsec1_chn12_ly0

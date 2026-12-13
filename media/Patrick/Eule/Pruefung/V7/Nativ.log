@@ -1,0 +1,1052 @@
+mupen64plus: Using full mem base
+GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+Hardware request context 3 version 3.3 bottom=1
+mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
+mupen64plus: Name: ZELDA MAJORA'S MASK 
+mupen64plus: MD5: 6DDB8359AE759A212942692EF561F79F
+mupen64plus: CRC: F1DE5F80 EEA23077
+mupen64plus: Imagetype: .z64 (native)
+mupen64plus: Rom size: 134217728 bytes (or 128 Mb or 1024 Megabits)
+mupen64plus: ClockRate = F
+mupen64plus: Version: 144B
+mupen64plus: Manufacturer: Nintendo
+mupen64plus: Cartridge_ID: 535A
+mupen64plus: Country: Europe (0x50)
+mupen64plus: PC = 80080000
+mupen64plus: Save type: 0
+mupen64plus: Game controller 0 (Standard controller) has a Memory pak plugged in
+mupen64plus: Game controller 1 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 2 (Standard controller) has nothing plugged in
+mupen64plus: Game controller 3 (Standard controller) has nothing plugged in
+mupen64plus: Using CIC type X105
+mupen64plus: Initializing 4 RDRAM modules for a total of 8 MB
+mupen64plus: Starting R4300 emulator: Dynamic Recompiler
+mupen64plus: Init new dynarec
+CAPTURE fps=50.000000000 sampleRate=44100.000000000
+BOOT f=0 p=0 scene=ff room=255 stage=0
+STATE f=452 room=0 pos=-650.0,200.0,2785.0 msg=0 mode=0 camera=1 flags=0/0 pat=0 state=0 gameFrames=0
+AUDIO seq=0 font99=1c7 inventoryIce=ff fanfare=0
+PLAYER 0 flags=44 id=0 font=0 fade=0.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 1 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 11 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 12 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+BOOT f=500 p=3de360 scene=13 room=0 stage=2
+STATE f=552 room=0 pos=-755.5,199.5,2758.7 msg=141 mode=46 camera=1 flags=0/0 pat=0 state=0 gameFrames=32
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=0
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=1.00000 applied=0.62992
+PLAYER 1 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 11 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 12 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=70
+OWL f=552 role=8 phase=0 timer=0 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=5782 pitch=0 roll=0 oldBgm=0 delay=0 hud=1 wait=0 fanfareActive=0
+VIDEO 600 960 720 genuine hardware frame
+STATE f=652 room=0 pos=-818.8,199.6,2742.9 msg=141 mode=47 camera=1 flags=0/0 pat=0 state=0 gameFrames=66
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=0
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=1.00000 applied=0.62992
+PLAYER 1 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 11 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 12 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=71
+OWL f=652 role=8 phase=0 timer=0 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=0 delay=0 hud=1 wait=0 fanfareActive=0
+STATE f=752 room=0 pos=-818.8,199.6,2742.9 msg=0 mode=0 camera=1 flags=0/0 pat=0 state=0 gameFrames=99
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=0
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=1.00000 applied=0.62992
+PLAYER 1 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 11 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 12 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+OWL f=752 role=8 phase=0 timer=0 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=0 delay=0 hud=1 wait=0 fanfareActive=0
+STATE f=852 room=0 pos=-818.8,199.6,2742.9 msg=0 mode=0 camera=1 flags=0/0 pat=0 state=0 gameFrames=132
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=0
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=1.00000 applied=0.62992
+PLAYER 1 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 11 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 12 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+OWL f=852 role=8 phase=0 timer=0 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=0 delay=0 hud=1 wait=0 fanfareActive=0
+VIDEO 900 960 720 genuine hardware frame
+STATE f=952 room=0 pos=-818.8,199.6,2742.9 msg=0 mode=0 camera=1 flags=0/0 pat=0 state=0 gameFrames=166
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=0
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=1.00000 applied=0.62992
+PLAYER 1 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 11 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 12 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+OWL f=952 role=8 phase=0 timer=0 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=0 delay=0 hud=1 wait=0 fanfareActive=0
+BOOT f=1000 p=3de360 scene=13 room=0 stage=2
+STATE f=1052 room=0 pos=-818.8,199.6,2742.9 msg=0 mode=0 camera=1 flags=0/0 pat=0 state=0 gameFrames=199
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=0
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=1.00000 applied=0.62992
+PLAYER 1 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 11 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 12 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+OWL f=1052 role=8 phase=0 timer=0 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=0 delay=0 hud=1 wait=0 fanfareActive=0
+STATE f=1152 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=6 camera=0 flags=0/0 pat=0 state=0 gameFrames=233
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=3 inst=15 volume=0.81102 applied=0.53933 ptr=803790e0 L0=801ff870
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=30 inst=3 volume=0.88189 applied=0.63770 ptr=80377500 L0=801ff6c0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=88 font=30 inst=5 volume=0.81102 applied=0.53933 ptr=80377540 L0=0
+CH 11 flags=88 font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=0
+CH 12 flags=8a font=3 inst=13 volume=0.56693 applied=0.26354 ptr=803790a0 L0=801ff5a0
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=88 font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=0
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=6
+OWL f=1152 role=8 phase=1 timer=32 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+VIDEO 1200 960 720 genuine hardware frame
+STATE f=1252 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=266
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.53543 applied=0.23507 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=30 inst=3 volume=0.88189 applied=0.63770 ptr=80377500 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=30 inst=5 volume=0.81102 applied=0.53933 ptr=80377540 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=3 inst=13 volume=0.56693 applied=0.26354 ptr=803790a0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=1252 role=8 phase=1 timer=65 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+STATE f=1352 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=299
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.53543 applied=0.23507 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=30 inst=3 volume=0.88189 applied=0.63770 ptr=80377500 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=30 inst=5 volume=0.81102 applied=0.53933 ptr=80377540 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=3 inst=13 volume=0.56693 applied=0.26354 ptr=803790a0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=1352 role=8 phase=1 timer=98 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+STATE f=1452 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=333
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.53543 applied=0.23507 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=30 inst=3 volume=0.88189 applied=0.63770 ptr=80377500 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=30 inst=5 volume=0.81102 applied=0.53933 ptr=80377540 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=3 inst=13 volume=0.56693 applied=0.26354 ptr=803790a0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=1452 role=8 phase=1 timer=132 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+BOOT f=1500 p=3de360 scene=13 room=0 stage=2
+VIDEO 1500 960 720 genuine hardware frame
+STATE f=1552 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=366
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.53543 applied=0.23507 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=30 inst=3 volume=0.88189 applied=0.63770 ptr=80377500 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=30 inst=5 volume=0.81102 applied=0.53933 ptr=80377540 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=3 inst=13 volume=0.56693 applied=0.26354 ptr=803790a0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=1552 role=8 phase=1 timer=165 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+STATE f=1652 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=400
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.53543 applied=0.23507 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=30 inst=3 volume=0.88189 applied=0.63770 ptr=80377500 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=30 inst=5 volume=0.81102 applied=0.53933 ptr=80377540 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=3 inst=13 volume=0.56693 applied=0.26354 ptr=803790a0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=1652 role=8 phase=1 timer=199 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+STATE f=1752 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=433
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.53543 applied=0.23507 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=30 inst=3 volume=0.88189 applied=0.63770 ptr=80377500 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=30 inst=5 volume=0.81102 applied=0.53933 ptr=80377540 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=3 inst=13 volume=0.56693 applied=0.26354 ptr=803790a0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=1752 role=8 phase=1 timer=232 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+VIDEO 1800 960 720 genuine hardware frame
+STATE f=1852 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=466
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.53543 applied=0.23507 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=30 inst=3 volume=0.88189 applied=0.63770 ptr=80377500 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=30 inst=5 volume=0.81102 applied=0.53933 ptr=80377540 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=3 inst=13 volume=0.56693 applied=0.26354 ptr=803790a0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=1852 role=8 phase=1 timer=265 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+STATE f=1952 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=500
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.53543 applied=0.23507 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=30 inst=3 volume=0.88189 applied=0.63770 ptr=80377500 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=30 inst=5 volume=0.81102 applied=0.53933 ptr=80377540 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=3 inst=13 volume=0.56693 applied=0.26354 ptr=803790a0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=1952 role=8 phase=1 timer=299 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+BOOT f=2000 p=3de360 scene=13 room=0 stage=2
+STATE f=2052 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=533
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.53543 applied=0.23507 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=30 inst=3 volume=0.88189 applied=0.63770 ptr=80377500 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=30 inst=5 volume=0.81102 applied=0.53933 ptr=80377540 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=3 inst=13 volume=0.56693 applied=0.26354 ptr=803790a0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=2052 role=8 phase=1 timer=332 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+VIDEO 2100 960 720 genuine hardware frame
+STATE f=2152 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=567
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.53543 applied=0.23507 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=30 inst=3 volume=0.88189 applied=0.63770 ptr=80377500 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=30 inst=5 volume=0.81102 applied=0.53933 ptr=80377540 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=3 inst=13 volume=0.56693 applied=0.26354 ptr=803790a0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=2152 role=8 phase=1 timer=366 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+STATE f=2252 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=600
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.53543 applied=0.23507 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=30 inst=3 volume=0.88189 applied=0.63770 ptr=80377500 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=30 inst=5 volume=0.81102 applied=0.53933 ptr=80377540 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=3 inst=13 volume=0.56693 applied=0.26354 ptr=803790a0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=2252 role=8 phase=1 timer=399 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+STATE f=2352 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=6 camera=0 flags=0/0 pat=0 state=0 gameFrames=634
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.53543 applied=0.23507 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=30 inst=3 volume=0.88189 applied=0.63770 ptr=80377500 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=30 inst=5 volume=0.81102 applied=0.53933 ptr=80377540 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=3 inst=13 volume=0.56693 applied=0.26354 ptr=803790a0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=6
+OWL f=2352 role=8 phase=1 timer=433 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+VIDEO 2400 960 720 genuine hardware frame
+STATE f=2452 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=667
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.56693 applied=0.26354 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=2452 role=8 phase=1 timer=466 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+BOOT f=2500 p=3de360 scene=13 room=0 stage=2
+STATE f=2552 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=6 camera=0 flags=0/0 pat=0 state=0 gameFrames=700
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.56693 applied=0.26354 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=6
+OWL f=2552 role=8 phase=1 timer=499 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+STATE f=2652 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=734
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.56693 applied=0.26354 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=2652 role=8 phase=1 timer=533 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+VIDEO 2700 960 720 genuine hardware frame
+STATE f=2752 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=6 camera=0 flags=0/0 pat=0 state=0 gameFrames=767
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.56693 applied=0.26354 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=6
+OWL f=2752 role=8 phase=1 timer=566 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+STATE f=2852 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=801
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.56693 applied=0.26354 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=2852 role=8 phase=1 timer=600 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+STATE f=2952 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=6 camera=0 flags=0/0 pat=0 state=0 gameFrames=834
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.56693 applied=0.26354 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=6
+OWL f=2952 role=8 phase=1 timer=633 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+BOOT f=3000 p=3de360 scene=13 room=0 stage=2
+VIDEO 3000 960 720 genuine hardware frame
+STATE f=3052 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=41 camera=0 flags=0/0 pat=0 state=0 gameFrames=867
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.56693 applied=0.26354 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=65
+OWL f=3052 role=8 phase=1 timer=666 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+STATE f=3152 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=6 camera=0 flags=0/0 pat=0 state=0 gameFrames=901
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.56693 applied=0.26354 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=6
+OWL f=3152 role=8 phase=1 timer=700 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+STATE f=3252 room=0 pos=-818.8,199.6,2742.9 msg=2f98 mode=42 camera=0 flags=0/0 pat=0 state=0 gameFrames=934
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.56693 applied=0.26354 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=64 mode=66
+OWL f=3252 role=8 phase=1 timer=733 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+VIDEO 3300 960 720 genuine hardware frame
+STATE f=3352 room=0 pos=-818.8,199.6,2742.9 msg=2f99 mode=42 camera=0 flags=0/0 pat=0 state=0 gameFrames=967
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.56693 applied=0.26354 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=16 mode=66
+OWL f=3352 role=8 phase=1 timer=766 bird=80467410 xyz=-852.0,256.0,2598.0 yaw=2343 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=1 fanfareActive=80
+STATE f=3452 room=0 pos=-818.8,199.6,2742.9 msg=0 mode=0 camera=0 flags=0/10 pat=0 state=0 gameFrames=1001
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.56693 applied=0.26354 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+OWL f=3452 role=8 phase=2 timer=34 bird=80467410 xyz=-852.0,299.7,2676.6 yaw=0 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+BOOT f=3500 p=3de360 scene=13 room=0 stage=2
+STATE f=3552 room=0 pos=-818.8,199.6,2742.9 msg=0 mode=0 camera=0 flags=0/10 pat=0 state=0 gameFrames=1034
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.56693 applied=0.26354 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+OWL f=3552 role=8 phase=2 timer=67 bird=80467410 xyz=-852.0,491.0,3021.0 yaw=0 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+VIDEO 3600 960 720 genuine hardware frame
+STATE f=3652 room=0 pos=-818.8,199.6,2742.9 msg=0 mode=0 camera=0 flags=0/10 pat=0 state=0 gameFrames=1067
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 1 flags=80 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=8a font=30 inst=5 volume=0.75591 applied=0.46851 ptr=80377540 L0=801ff480
+CH 2 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=8a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=801ff5a0
+CH 4 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=8a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=801ff6c0
+CH 11 flags=8a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=801ff7e0
+CH 12 flags=8a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=801ff870
+CH 13 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=8a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=801ff360
+CH 15 flags=0 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=0.00000 applied=0.00000
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+OWL f=3652 role=8 phase=2 timer=100 bird=80467410 xyz=-852.0,656.0,3318.0 yaw=0 pitch=0 roll=0 oldBgm=11 delay=0 hud=52 wait=0 fanfareActive=80
+STATE f=3752 room=0 pos=-770.4,199.5,2755.2 msg=0 mode=0 camera=0 flags=0/10 pat=0 state=0 gameFrames=1101
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.55347 applied=0.34864
+PLAYER 1 flags=40 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=4a font=30 inst=5 volume=0.72441 applied=0.43029 ptr=80377540 L0=0
+CH 2 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=4a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=0
+CH 4 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=4a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=0
+CH 11 flags=4a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=0
+CH 12 flags=4a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=0
+CH 13 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=4a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=0
+CH 15 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=80 id=1a font=3 fade=0.62992 volume=0.00000 scale=0.27808 applied=0.17517
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+OWL f=3752 role=8 phase=9 timer=101 bird=0 xyz=0.0,0.0,0.0 yaw=0 pitch=0 roll=0 oldBgm=11 delay=0 hud=50 wait=0 fanfareActive=0
+STATE f=3852 room=0 pos=-717.0,199.4,2768.6 msg=0 mode=0 camera=0 flags=0/10 pat=0 state=0 gameFrames=1134
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.68184 applied=0.42951
+PLAYER 1 flags=40 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=4a font=30 inst=5 volume=0.72441 applied=0.43029 ptr=80377540 L0=0
+CH 2 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=4a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=0
+CH 4 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=4a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=0
+CH 11 flags=4a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=0
+CH 12 flags=4a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=0
+CH 13 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=4a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=0
+CH 15 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=80 id=1a font=3 fade=0.62992 volume=0.00000 scale=0.28871 applied=0.18186
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+OWL f=3852 role=8 phase=9 timer=101 bird=0 xyz=0.0,0.0,0.0 yaw=0 pitch=0 roll=0 oldBgm=11 delay=0 hud=50 wait=0 fanfareActive=0
+VIDEO 3900 960 720 genuine hardware frame
+STATE f=3952 room=0 pos=-663.7,199.3,2782.1 msg=0 mode=0 camera=0 flags=0/10 pat=0 state=0 gameFrames=1167
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.70689 applied=0.44528
+PLAYER 1 flags=40 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=4a font=30 inst=5 volume=0.72441 applied=0.43029 ptr=80377540 L0=0
+CH 2 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=4a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=0
+CH 4 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=4a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=0
+CH 11 flags=4a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=0
+CH 12 flags=4a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=0
+CH 13 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=4a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=0
+CH 15 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=80 id=1a font=3 fade=0.62992 volume=0.00000 scale=0.28769 applied=0.18122
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+OWL f=3952 role=8 phase=9 timer=101 bird=0 xyz=0.0,0.0,0.0 yaw=0 pitch=0 roll=0 oldBgm=11 delay=0 hud=50 wait=0 fanfareActive=0
+BOOT f=4000 p=3de360 scene=13 room=0 stage=2
+STATE f=4052 room=0 pos=-608.8,199.2,2795.9 msg=0 mode=0 camera=0 flags=0/10 pat=0 state=0 gameFrames=1201
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.73316 applied=0.46183
+PLAYER 1 flags=40 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=4a font=30 inst=5 volume=0.72441 applied=0.43029 ptr=80377540 L0=0
+CH 2 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=4a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=0
+CH 4 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=4a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=0
+CH 11 flags=4a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=0
+CH 12 flags=4a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=0
+CH 13 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=4a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=0
+CH 15 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=80 id=1a font=3 fade=0.62992 volume=0.00000 scale=0.26585 applied=0.16746
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+OWL f=4052 role=8 phase=9 timer=101 bird=0 xyz=0.0,0.0,0.0 yaw=0 pitch=0 roll=0 oldBgm=11 delay=0 hud=50 wait=0 fanfareActive=0
+STATE f=4152 room=0 pos=-555.5,199.3,2809.4 msg=0 mode=0 camera=0 flags=0/10 pat=0 state=0 gameFrames=1234
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.74149 applied=0.46708
+PLAYER 1 flags=40 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=4a font=30 inst=5 volume=0.72441 applied=0.43029 ptr=80377540 L0=0
+CH 2 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=4a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=0
+CH 4 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=4a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=0
+CH 11 flags=4a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=0
+CH 12 flags=4a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=0
+CH 13 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=4a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=0
+CH 15 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=80 id=1a font=3 fade=0.62992 volume=0.00000 scale=0.25834 applied=0.16273
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+OWL f=4152 role=8 phase=9 timer=101 bird=0 xyz=0.0,0.0,0.0 yaw=0 pitch=0 roll=0 oldBgm=11 delay=0 hud=50 wait=0 fanfareActive=0
+VIDEO 4200 960 720 genuine hardware frame
+STATE f=4252 room=0 pos=-502.1,199.3,2822.8 msg=0 mode=0 camera=0 flags=0/10 pat=0 state=0 gameFrames=1267
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.76628 applied=0.48270
+PLAYER 1 flags=40 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=4a font=30 inst=5 volume=0.72441 applied=0.43029 ptr=80377540 L0=0
+CH 2 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=4a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=0
+CH 4 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=4a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=0
+CH 11 flags=4a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=0
+CH 12 flags=4a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=0
+CH 13 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=4a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=0
+CH 15 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=80 id=1a font=3 fade=0.62992 volume=0.00000 scale=0.23369 applied=0.14720
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+OWL f=4252 role=8 phase=9 timer=101 bird=0 xyz=0.0,0.0,0.0 yaw=0 pitch=0 roll=0 oldBgm=11 delay=0 hud=50 wait=0 fanfareActive=0
+STATE f=4352 room=0 pos=-447.2,199.9,2836.7 msg=0 mode=0 camera=0 flags=0/10 pat=0 state=0 gameFrames=1301
+AUDIO seq=11 font99=1c7 inventoryIce=ff fanfare=45
+PLAYER 0 flags=80 id=11 font=30 fade=0.62992 volume=0.00000 scale=0.83111 applied=0.52353
+PLAYER 1 flags=40 id=45 font=30 fade=0.90551 volume=0.00000 scale=1.00000 applied=0.90551
+CH 0 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 1 flags=4a font=30 inst=5 volume=0.72441 applied=0.43029 ptr=80377540 L0=0
+CH 2 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 3 flags=4a font=3 inst=10 volume=1.00000 applied=0.81995 ptr=80379060 L0=0
+CH 4 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 5 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 6 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 7 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 8 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 9 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 10 flags=4a font=3 inst=14 volume=0.74803 applied=0.45880 ptr=803790c0 L0=0
+CH 11 flags=4a font=30 inst=3 volume=0.69291 applied=0.39368 ptr=80377500 L0=0
+CH 12 flags=4a font=30 inst=2 volume=0.29921 applied=0.07341 ptr=803774e0 L0=0
+CH 13 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+CH 14 flags=4a font=30 inst=7 volume=0.49606 applied=0.20177 ptr=80377580 L0=0
+CH 15 flags=40 font=0 inst=0 volume=1.00000 applied=0.00000 ptr=0 L0=0
+PLAYER 2 flags=80 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=1.00000
+PLAYER 3 flags=80 id=1a font=3 fade=0.62992 volume=0.00000 scale=0.16889 applied=0.10639
+PLAYER 4 flags=44 id=0 font=0 fade=1.00000 volume=0.00000 scale=1.00000 applied=0.00000
+CHOICE idx=0 endType=0 mode=0
+OWL f=4352 role=8 phase=9 timer=101 bird=0 xyz=0.0,0.0,0.0 yaw=0 pitch=0 roll=0 oldBgm=11 delay=0 hud=50 wait=0 fanfareActive=0
+CAPTURE videoFrames=1316 audioFrames=3495405
+MEMORY samples=40 minFree=637024 minLargest=622720 arenaFailures=0 objectOverflowFrames=0 maxObjectsBytes=1406000 objectCapacity=1413120
+mupen64plus: Stopping emulation.
+mupen64plus: R4300 emulator finished.
+mupen64plus: Rom closed.
+plugin_start_gfx

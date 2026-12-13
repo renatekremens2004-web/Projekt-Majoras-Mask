@@ -1,0 +1,36 @@
+{
+  "targetSHA256": "b9f0ff99843a64ea8c041fd6f416f2cb5f2bfdc0ce485b822e6667d78c5349c6",
+  "nativeOwlSamples": 26,
+  "mainAndBattleSilentDuringTalkAndFlight": true,
+  "nativeIkanaFont": 30,
+  "earlyMelodyFont": 30,
+  "lateLowCounterlineFont": 3,
+  "earlyBassFont": 30,
+  "earlyArpeggiosFont": 3,
+  "earlyArpeggiosProgram": 11,
+  "introProgram": 13,
+  "lateV5SettingsRestoredAtSectionTick": 1536,
+  "nativeOwlSlot": 69,
+  "sequenceCache": "persistent",
+  "owlStopsAndCanyonResumes": true,
+  "originalOwlSequenceAndFontRowsRestored": true,
+  "audioCutsceneFlagRestored": true,
+  "control": "Same native input and ROM, QA_MUTE_OWL=1 in test harness only",
+  "identicalPCMBeforeOwl": true,
+  "comparisonSeconds": [
+    13,
+    26
+  ],
+  "nativeMixRMSdBFS": -20.15438972486432,
+  "mutedOwlControlRMSdBFS": -79.03460774945108,
+  "owlContributionRMSdBFS": -20.154449062790395,
+  "mixDifferenceDb": 58.88021802458677,
+  "peakWindowSeconds": [
+    12,
+    43
+  ],
+  "talkAndFlightPeakdBFS": -4.10788394417653,
+  "talkAndFlightClippedSamples": 0,
+  "noArenaFailureOrObjectOverflow": true,
+  "postProductionMusicOrGainAdded": false
+}

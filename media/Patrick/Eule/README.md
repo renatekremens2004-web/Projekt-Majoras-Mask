@@ -1,5 +1,12 @@
 # Eulen-Auftritte und Dialoge
 
+## Aktuelle Musik V7
+
+[MP3 direkt herunterladen: Geistereule V7](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Patrick/Eule/Geistereule-V7-Spielton.mp3)
+
+Der frühe Abschnitt erhält MM-Orgel und String/Synth statt der chorartigen Flächen. Bass und bereits passende hohe Synth-Stimme bleiben aus V6 erhalten; der gelobte spätere Einsatz behält seine Besetzung. Originale Noten und Tempi bleiben erhalten. [Native Audio- und Partiturprüfung](Pruefung/V7/).
+
+
 Die neuen Auftritte an der Schädelküste, im Gekko-Kampf und im Ikana Canyon werden unabhängig voneinander gespeichert. Die Abschlussfrage hat die Text-ID `0x2F99`: Nein beginnt den gesamten jeweiligen Dialog erneut, Ja bestätigt den Abschluss und startet die folgende Animation. Die drei Bestätigungen bleiben beim Lied der Zeit erhalten. Patricks eigene Begegnungen werden wie bisher pro Zyklus verwaltet.
 
 Im Canyon verwendet die Eule eine private Kopie ihrer ursprünglichen MM-Objektbank mit durchscheinenden blauen Materialien. Alle anderen Eulen behalten ihre ursprüngliche Bank. Die Kopie liegt im bereits geladenen Helfer-Overlay; sie vergrößert den Raum-Objektpuffer nicht. Die Kamera, Musik und Steuerung werden nach dem Abflug freigegeben.

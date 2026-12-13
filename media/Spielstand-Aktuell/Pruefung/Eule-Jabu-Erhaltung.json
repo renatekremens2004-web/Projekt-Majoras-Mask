@@ -1,0 +1,26 @@
+{
+  "sourceSHA256": "b065a5b37a18b14e47920db396b4287e3f96a2e3be0c744945bdfdf610bdb6c4",
+  "targetSHA256": "b9f0ff99843a64ea8c041fd6f416f2cb5f2bfdc0ce485b822e6667d78c5349c6",
+  "unchangedDMAFiles": 1583,
+  "allowedChangedDMA": [
+    2,
+    8,
+    49,
+    1583
+  ],
+  "onlyRuntimeFilesReplaced": [
+    "core actor-table ranges",
+    "Jabu controller",
+    "Patrick/owls controller with embedded ghost score"
+  ],
+  "allOtherRoomsModelsDialoguesSamplesAndQuestsByteExact": true,
+  "existingInstrumentAndSampleBytesRetained": true,
+  "preexistingHelperContainerPrefixExact": true,
+  "nativeStreamPointerRelocationsOnly": [
+    3364,
+    3620,
+    3844
+  ],
+  "dmadataChangesOnlyRuntimeAllocationRows": true,
+  "privateStoredReserveRetained": true
+}

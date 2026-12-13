@@ -1,0 +1,12 @@
+{
+  "seconds": 50,
+  "source": "Native V7 emulator PCM, no added score or EQ",
+  "captureClockCorrection": 1.002331771022579,
+  "rawTrimSeconds": [
+    11.6,
+    61.6
+  ],
+  "postGain": false,
+  "firstTextboxHeldOpenForLongerMusicCapture": true,
+  "nativeAudioSHA256": "94aed2d0e686c8bc204f734871a8db6eef677e22e1f76d1fa1d49f743e4a6246"
+}
