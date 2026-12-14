@@ -1,0 +1,22 @@
+{
+  "order": "Original opening half, MM V7 opening half",
+  "everyExcerptLUFS": -16,
+  "records": [
+    {
+      "sectionStart": 0,
+      "version": "Original",
+      "sourceLUFS": -8.16,
+      "targetLUFS": -16,
+      "gainDb": -7.84,
+      "peak": 0.4295953700306787
+    },
+    {
+      "sectionStart": 0,
+      "version": "MM-V7",
+      "sourceLUFS": -9.79,
+      "targetLUFS": -16,
+      "gainDb": -6.210000000000001,
+      "peak": 0.41583298702805593
+    }
+  ]
+}

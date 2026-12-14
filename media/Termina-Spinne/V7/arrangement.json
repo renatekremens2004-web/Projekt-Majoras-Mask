@@ -1,0 +1,373 @@
+{
+  "revision": 7,
+  "source": "SEQ_Laboratory_Boss_Battle_theme",
+  "sourceSequenceRenderedDirectly": true,
+  "sourceNotes": 1400,
+  "sourceVoices": 8,
+  "originalNativeNoteStartsAndPitchesVerified": true,
+  "nativeSequencerControlsRetained": [
+    "tempo",
+    "ADSR",
+    "note gates",
+    "panning LFO",
+    "16-channel allocation"
+  ],
+  "allAudibleSamplesFromMajorasMask": true,
+  "audibleDSSamples": false,
+  "originalVoiceRMSRatiosRetained": false,
+  "newComposedNotes": 0,
+  "renderedSecondNativeLoopForContinuousTails": true,
+  "loopSeconds": 54.871972789115645,
+  "masterRMS": 0.22399044036865234,
+  "peak": 0.8500000238418579,
+  "sourceAnalysis": {
+    "nativeNotesPerLoop": 1400,
+    "loopStart": 0.0156463,
+    "loopNextStart": 54.8876,
+    "nativeLoopSeconds": 54.8719537,
+    "MIDIClockSeconds": 54.857088,
+    "importantSourceStructure": {
+      "bass": "Octave dyads on the main pulse, 128 notes",
+      "mainHits": "Octave dyads, 128 notes",
+      "chords": "448 short notes, repeated minor-second clusters such as 58/59/63",
+      "crossFigures": "192 notes each on opposite stereo sides; one has inharmonic metallic attack",
+      "secondHalf": "64 notes in a low rough timbre, absent from first half",
+      "firstHalfPad": "8 long detuned notes with native panning modulation"
+    },
+    "sourceSSEQModulation": {
+      "chords": {
+        "type": "pan",
+        "depth": 15,
+        "speed": 6
+      },
+      "metallicFigure": {
+        "type": "pan",
+        "depth": 24,
+        "speed": 15
+      },
+      "pad": {
+        "type": "pan",
+        "depth": 39,
+        "speed": 5
+      }
+    },
+    "MIDITextContainsUnrenderedNitroControls": true
+  },
+  "mapping": {
+    "roles": {
+      "12": [
+        "19:3",
+        0
+      ],
+      "23": [
+        "32:12",
+        0
+      ],
+      "6": [
+        "3:5",
+        0
+      ],
+      "4": [
+        "26:3",
+        0
+      ],
+      "8": [
+        "22:2",
+        0
+      ],
+      "1": [
+        "10:3",
+        0
+      ],
+      "35": [
+        "21:12",
+        12
+      ],
+      "7": [
+        "32:138",
+        0
+      ]
+    },
+    "nativeSourceSSEQUsed": true,
+    "nativeSourceEnvelopesPanningAndVoiceAllocation": true,
+    "allWaveformsFromMM": true,
+    "DSWaveformsAudible": false,
+    "waveCount": 17,
+    "tightAttackRefinement": true,
+    "metallicFigureSamplePrefixSkippedSeconds": 0.12,
+    "upperFigureSamplePrefixSkippedSeconds": 0.015,
+    "tomPitchRaisedWithoutShorteningBody": true,
+    "tomStretchTempo": 0.72,
+    "ensembleOrchestration": true,
+    "ensembleComponents": {
+      "12": [
+        [
+          "8:5",
+          0.55,
+          0,
+          0
+        ],
+        [
+          "19:3",
+          0.25,
+          0,
+          0
+        ],
+        [
+          "3:6",
+          0.2,
+          -12,
+          0
+        ]
+      ],
+      "23": [
+        [
+          "32:12",
+          0.4,
+          0,
+          0
+        ],
+        [
+          "3:5",
+          0.35,
+          12,
+          0
+        ],
+        [
+          "3:11",
+          0.25,
+          0,
+          0.025
+        ]
+      ],
+      "6": [
+        [
+          "3:5",
+          0.5,
+          0,
+          0
+        ],
+        [
+          "3:6",
+          0.25,
+          0,
+          0
+        ],
+        [
+          "3:11",
+          0.25,
+          0,
+          0.025
+        ]
+      ],
+      "4": [
+        [
+          "3:8",
+          0.45,
+          12,
+          0
+        ],
+        [
+          "26:3",
+          0.35,
+          0,
+          0.12
+        ],
+        [
+          "3:13",
+          0.2,
+          24,
+          0
+        ]
+      ],
+      "1": [
+        [
+          "10:3",
+          0.5,
+          0,
+          0.015
+        ],
+        [
+          "3:11",
+          0.25,
+          12,
+          0.025
+        ],
+        [
+          "19:1",
+          0.25,
+          12,
+          0
+        ]
+      ],
+      "35": [
+        [
+          "3:11",
+          0.55,
+          12,
+          0
+        ],
+        [
+          "21:12",
+          0.45,
+          12,
+          0
+        ]
+      ]
+    },
+    "newComposedMelodies": 0
+  },
+  "voices": [
+    {
+      "track": 0,
+      "originalRMS": 0.22658481080699874,
+      "MMRMS": 0.2064566827828901,
+      "peak": 1.3075608969970967,
+      "phraseRoleGains": [
+        0.93,
+        0.93,
+        0.88,
+        0.9
+      ],
+      "sectionRMS": [
+        0.2205290830806595,
+        0.21300061489897093,
+        0.20048687545099658,
+        0.1916068550988695
+      ]
+    },
+    {
+      "track": 1,
+      "originalRMS": 0.09128098619338779,
+      "MMRMS": 0.148291870227056,
+      "peak": 0.9229013959802309,
+      "phraseRoleGains": [
+        1.8,
+        1.7,
+        1.45,
+        1.6
+      ],
+      "sectionRMS": [
+        0.14825422590067575,
+        0.1381242968551256,
+        0.14434964941196549,
+        0.14978508580777652
+      ]
+    },
+    {
+      "track": 2,
+      "originalRMS": 0.133249945621996,
+      "MMRMS": 0.2049915197047707,
+      "peak": 1.8299896593649896,
+      "phraseRoleGains": [
+        1.5,
+        1.65,
+        1.4,
+        1.6
+      ],
+      "sectionRMS": [
+        0.20161416126679063,
+        0.21745464971000836,
+        0.19026796134187646,
+        0.18549636589229093
+      ]
+    },
+    {
+      "track": 3,
+      "originalRMS": 0.09477244618779648,
+      "MMRMS": 0.12675399344544921,
+      "peak": 0.7893128466430971,
+      "phraseRoleGains": [
+        1.3,
+        1.35,
+        1.3,
+        1.4
+      ],
+      "sectionRMS": [
+        0.12321312471363567,
+        0.1278383050357822,
+        0.12320984359443607,
+        0.13251991748237593
+      ]
+    },
+    {
+      "track": 4,
+      "originalRMS": 0.041790297885567186,
+      "MMRMS": 0.07005696987149983,
+      "peak": 0.6399878612076563,
+      "phraseRoleGains": [
+        1.65,
+        1.75,
+        1.25,
+        1.65
+      ],
+      "sectionRMS": [
+        0.07696920912197239,
+        0.08042452049372913,
+        0.005413417399014154,
+        0.08491315630737305
+      ]
+    },
+    {
+      "track": 5,
+      "originalRMS": 0.07542250095736258,
+      "MMRMS": 0.11888795781659202,
+      "peak": 1.4749808056065123,
+      "phraseRoleGains": [
+        1,
+        1,
+        1.6,
+        1.55
+      ],
+      "sectionRMS": [
+        0.0,
+        0.0,
+        0.1775421078096691,
+        0.15816520710215973
+      ]
+    },
+    {
+      "track": 6,
+      "originalRMS": 0.04194401693661778,
+      "MMRMS": 0.0667819185107272,
+      "peak": 0.5650726066185527,
+      "phraseRoleGains": [
+        1.5,
+        1.6,
+        1.25,
+        1.65
+      ],
+      "sectionRMS": [
+        0.06838988064954785,
+        0.06956426762442695,
+        0.002238502077211494,
+        0.0912026511489523
+      ]
+    },
+    {
+      "track": 7,
+      "originalRMS": 0.03453418884577462,
+      "MMRMS": 0.0527414898508235,
+      "peak": 0.6563217175759851,
+      "phraseRoleGains": [
+        1.45,
+        1.6,
+        1,
+        1
+      ],
+      "sectionRMS": [
+        0.06842681687894765,
+        0.07588935045095148,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "wholePhraseOrchestration": true,
+  "foregroundRoles": [
+    "main octave hits",
+    "dissonant short chords",
+    "both fast counterfigures",
+    "low second-half line"
+  ]
+}
