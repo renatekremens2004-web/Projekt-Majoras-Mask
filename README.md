@@ -2,6 +2,8 @@
 
 Aktueller kumulativer Stand: [Direkte Downloads, neue Aufnahmen und bisherige Änderungen](media/Aktuelle-Downloads.md). Enthält die Geistereule mit metallischer Melodie, Ikana-Begleitung und festen Dialogseiten sowie Patrick-Musik V6.
 
+Neu: [Riesenspinne in der Termina-Ebene](media/Termina-Spinne/README.md) – seltene Begegnung an der Stadtmauer, animierter Kampf, dauerhafter Sieg und Laboratory-Boss-Musik mit MM-Klängen.
+
 [Sechs neu aufgenommene Spielszenen – MP4 direkt herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Projekt-Uebersicht/Sechs-Szenen-Neuaufnahme-V2-720p.mp4). Neue vollständige Ausschnitte mit Spielerkamera und eingebauten Szenenkameras, ohne eingefügte Titeltafeln.
 
 Früherer Zwischenstand: [Pikmin tragen Rubine und Herzen](media/Pikmin-Items/README.md) – kumulativer Patch und Spielaufnahme.

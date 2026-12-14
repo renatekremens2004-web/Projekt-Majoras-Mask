@@ -1,0 +1,45 @@
+{
+  "commit": "50b5dd5ac9d1f8783e31b9f90ea12676e047e056",
+  "downloads": [
+    {
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/50b5dd5ac9d1f8783e31b9f90ea12676e047e056/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps",
+      "http": 200,
+      "bytes": 63066817,
+      "sha256": "c5e5833a213416c93359be40f54c78008ff5370e10d6fd5bcdb3fb05fd12556f",
+      "contentType": "application/octet-stream",
+      "matchesPublishedFile": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/50b5dd5ac9d1f8783e31b9f90ea12676e047e056/media/Termina-Spinne/Termina-Spinne-Kampf-720p.mp4",
+      "http": 200,
+      "bytes": 12567734,
+      "sha256": "4d7459f9d04541059ff8f599537788a59f0bce27de499bc2fd6610ebd4126b16",
+      "contentType": "application/octet-stream",
+      "matchesPublishedFile": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/50b5dd5ac9d1f8783e31b9f90ea12676e047e056/media/Termina-Spinne/Laboratory-Boss-MM.mp3",
+      "http": 200,
+      "bytes": 2634439,
+      "sha256": "dce981dc04b311be168cab88fb5de06e1a91343c6b773ae418de29ea462d3d46",
+      "contentType": "audio/mpeg",
+      "matchesPublishedFile": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/50b5dd5ac9d1f8783e31b9f90ea12676e047e056/media/Termina-Spinne/An-der-Mauer.png",
+      "http": 200,
+      "bytes": 1219532,
+      "sha256": "d6eddd37d39172e8de8522a3f7f77c97089026cb24f943955e681609079a6277",
+      "contentType": "image/png",
+      "matchesPublishedFile": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/50b5dd5ac9d1f8783e31b9f90ea12676e047e056/media/Termina-Spinne/Angriff.png",
+      "http": 200,
+      "bytes": 966123,
+      "sha256": "02140d1facee5151da0dc154a3ee5e88fb5eae29c0f4dec4ef58c4ee2085c2ab",
+      "contentType": "image/png",
+      "matchesPublishedFile": true
+    }
+  ]
+}
