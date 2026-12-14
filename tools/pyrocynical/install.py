@@ -6,9 +6,14 @@ from build_native import Builder,append,model,get_command,segment_ptr,extend_col
 from reader import place
 from build import object_text
 from native_material import model
-src,obj,out=map(Path,sys.argv[1:]);b=Builder(src.read_bytes());room=bytearray(b.r.read(1561));scene=bytearray(b.r.read(1560));frames=json.loads(Path(__file__).with_name('frames.json').read_text());assert len(frames)==16
-mapping={tuple(v):[frames[f]['faces'][i][1][j]for f in range(16)]for i,(_,tri)in enumerate(frames[0]['faces'])for j,v in enumerate(tri)}
-blocks=[bytearray()for _ in range(16)]
+src,obj,out=map(Path,sys.argv[1:]);b=Builder(src.read_bytes());room=bytearray(b.r.read(1561));scene=bytearray(b.r.read(1560));frames=json.loads(Path(__file__).with_name('frames.json').read_text());assert len(frames)==12
+mapping={}
+for i,(_,tri)in enumerate(frames[0]['faces']):
+ for j,v in enumerate(tri):
+  poses=[frames[f]['faces'][i][1][j]for f in range(12)];key=tuple(v)
+  if key in mapping:assert poses==mapping[key],'Shared rest vertex has different deformations'
+  mapping[key]=poses
+blocks=[bytearray()for _ in range(12)]
 reference=bytearray()
 def vertex_pack(vertices):
  off=len(reference)
@@ -22,7 +27,7 @@ start=len(room);root=model(room,frames[0],{},vertex_pack=vertex_pack)
 # Retain opaque texels and use original deformed normals with native room lights.
 for at in range((start+7)&~7,len(room)-7,8):
  if struct.unpack_from('>2I',room,at)==(0xd9fdffff,0):struct.pack_into('>2I',room,at,0xd9ffffff,0x00020000)
-poses=[segment_ptr(3,append(room,b''.join(blocks[:8]),16)),segment_ptr(3,append(room,b''.join(blocks[8:]),16))];buffers=[segment_ptr(3,append(room,reference,16))for _ in range(3)]
+poses=[segment_ptr(3,append(room,b''.join(blocks[:4]),16)),segment_ptr(3,append(room,b''.join(blocks[4:]),16))];buffers=[segment_ptr(3,append(room,reference,16))for _ in range(3)]
 wrapper=segment_ptr(3,append(room,struct.pack('>8I',0xdb060038,0,0xde000000,segment_ptr(3,root),0xdb060038,0,0xdf000000,0),8))
 actcommand,count,ap=get_command(room,0,1);entries=room[ap:ap+count*16];assert all(struct.unpack_from('>H',entries,j*16+14)[0]!=14 for j in range(count)),'Character already installed; rebuild from the documented baseline';actor=(104,-360,-735)
 newactors=append(room,entries+struct.pack('>H6hH',0x31,*actor,7,(0<<7)|127,127,14));struct.pack_into('>BB2xI',room,actcommand,1,count+1,segment_ptr(3,newactors))
@@ -36,5 +41,5 @@ for j,name in enumerate(('init','destroy','update','draw')):
  struct.pack_into('>10I',data,origin,0x27bdffe0,0xafbf001c,0x04110001,0,0x27e60000|(imm&65535),0x04110000|(distance&65535),0,0x8fbf001c,0x03e00008,0x27bd0020)
 struct.pack_into('>I4I',data,profile+12,0x200,*(base+j*40 for j in range(4)));data.extend(bytes(-len(data)%16));ft=struct.pack('>9I',ts,len(data)-ts,0,0,4,*[0x82000000|(profile-ts+j)for j in(16,20,24,28)]);ft+=bytes(-(len(ft)+4)%16);data.extend(ft+struct.pack('>I',len(ft)+4));va=place(b,1583,data);struct.pack_into('>8I',b.code,ent,*va,base,base+len(data),0,base+profile,0,0)
 place(b,49,b.code,grow=False);romio.repair_checksum(b.r.data);out.write_bytes(b.r.data)
-report={'sourceSHA256':hashlib.sha256(src.read_bytes()).hexdigest(),'targetSHA256':hashlib.sha256(b.r.data).hexdigest(),'triangles':len(frames[0]['faces']),'roomBytes':len(room),'sourceBones':64,'nativeVertexFrames':16,'vertexBufferBytes':len(reference),'RSPMutableBuffers':3,'heightWorld':58,'position':actor,'sourceRigRetainedInBlend':True,'nativeRoomLighting':True,'newDialogue':False}
+report={'sourceSHA256':hashlib.sha256(src.read_bytes()).hexdigest(),'targetSHA256':hashlib.sha256(b.r.data).hexdigest(),'triangles':len(frames[0]['faces']),'roomBytes':len(room),'sourceBones':64,'nativeVertexFrames':12,'vertexBufferBytes':len(reference),'RSPMutableBuffers':3,'heightWorld':58,'position':actor,'sourceRigRetainedInBlend':True,'nativeRoomLighting':True,'newDialogue':False}
 out.with_suffix('.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

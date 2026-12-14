@@ -73,12 +73,12 @@ void update(u8*a,u8*p,Models*m){
   float f=flt(local<64?local:64)/flt(64);f=f*f*(flt(3)-flt(2)*f);AT(float,a,0x24)=flt(x)+flt(X-x)*f;AT(float,a,0x2c)=flt(z)+flt(Z-z)*f;
   int walk=local<64&&!blocked,blend=walk?(local<8?local:local>56?64-local:8):0;
   int q=16384*(X>x?X-x:x-X)/((X>x?X-x:x-X)+(Z>z?Z-z:z-Z)),yaw=Z<z?32768-q:q;if(X<x)yaw=-yaw;s16 turn=yaw-AT(s16,a,0xbe);if(turn>1024)turn=1024;if(turn<-1024)turn=-1024;if(walk)AT(s16,a,0xbe)+=turn;
-  if(!seg)return;u32 n=m->frames[1][15],phase=(tick/8)&7,step=tick%8,wphase=(local/4)&7,wstep=local%4;
+  if(!seg)return;u32 n=m->frames[1][15],phase=(tick/16)&3,step=tick%16,wphase=(local/4)&7,wstep=local%4;
   u8*idle=(u8*)(seg+(m->frames[1][4]&0xffffff));u8*walking=(u8*)(seg+(m->frames[1][5]&0xffffff));u8*dst=(u8*)(seg+(m->frames[1][12+tick%3]&0xffffff));
-  u8*il=idle+phase*n*10,*ir=idle+((phase+1)&7)*n*10,*wl=walking+wphase*n*10,*wr=walking+((wphase+1)&7)*n*10;
+  u8*il=idle+phase*n*10,*ir=idle+((phase+1)&3)*n*10,*wl=walking+wphase*n*10,*wr=walking+((wphase+1)&7)*n*10;
   for(u32 j=0;j<n;j++){
-   for(int k=0;k<6;k+=2){int a=(AT(s16,il,j*10+k)*(8-step)+AT(s16,ir,j*10+k)*step)/8,b=(AT(s16,wl,j*10+k)*(4-wstep)+AT(s16,wr,j*10+k)*wstep)/4;AT(s16,dst,j*16+k)=(a*(8-blend)+b*blend)/8;}
-   for(int k=0;k<3;k++){int a=(AT(s8,il,j*10+6+k)*(8-step)+AT(s8,ir,j*10+6+k)*step)/8,b=(AT(s8,wl,j*10+6+k)*(4-wstep)+AT(s8,wr,j*10+6+k)*wstep)/4;AT(u8,dst,j*16+12+k)=(a*(8-blend)+b*blend)/8;}
+   for(int k=0;k<6;k+=2){int a=(AT(s16,il,j*10+k)*(16-step)+AT(s16,ir,j*10+k)*step)/16,b=(AT(s16,wl,j*10+k)*(4-wstep)+AT(s16,wr,j*10+k)*wstep)/4;AT(s16,dst,j*16+k)=(a*(8-blend)+b*blend)/8;}
+   for(int k=0;k<3;k++){int a=(AT(s8,il,j*10+6+k)*(16-step)+AT(s8,ir,j*10+6+k)*step)/16,b=(AT(s8,wl,j*10+6+k)*(4-wstep)+AT(s8,wr,j*10+6+k)*wstep)/4;AT(u8,dst,j*16+12+k)=(a*(8-blend)+b*blend)/8;}
   }
   u8*qdl=(u8*)(seg+(m->prop[6]&0xffffff));AT(u32,qdl,4)=(u32)dst&0x1fffffff;AT(u32,qdl,20)=AT(u32,(u8*)0x801efa00,56);
   FN(void(*)(void*,void*),0x800e7bb8)(a,a+0x1a0);FN(int(*)(void*,void*,void*),0x800e26e8)(p,p+0x18884,a+0x1a0);return;

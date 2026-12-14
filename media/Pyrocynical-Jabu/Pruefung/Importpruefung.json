@@ -1,0 +1,57 @@
+{
+  "parts": [
+    {
+      "part": "model_Body",
+      "sourceTriangles": 8972,
+      "nativeTriangles": 649
+    },
+    {
+      "part": "model_eyeball_l",
+      "sourceTriangles": 192,
+      "nativeTriangles": 64
+    },
+    {
+      "part": "model_eyeball_r",
+      "sourceTriangles": 192,
+      "nativeTriangles": 64
+    },
+    {
+      "part": "Jacket_Body",
+      "sourceTriangles": 4180,
+      "nativeTriangles": 259
+    },
+    {
+      "part": "body_Body",
+      "sourceTriangles": 1744,
+      "nativeTriangles": 100
+    },
+    {
+      "part": "arm_Body",
+      "sourceTriangles": 3536,
+      "nativeTriangles": 190
+    },
+    {
+      "part": "plants_Body",
+      "sourceTriangles": 1876,
+      "nativeTriangles": 160
+    },
+    {
+      "part": "feets_Body",
+      "sourceTriangles": 3612,
+      "nativeTriangles": 210
+    }
+  ],
+  "nativeTriangles": 1696,
+  "sourceWeightsByVertexID": true,
+  "sourceUVVerticalFlip": true,
+  "nativePhases": 12,
+  "sourceBindMatricesChecked": 64,
+  "maxSourceBindMatrixError": 1.1326743262429773e-05,
+  "sourceMDLVersion": 48,
+  "sourceVVDVersion": 4,
+  "sourceVertexCount": 16336,
+  "defaultSourceTriangles": 24304,
+  "sourceTriangleOrderReversed": true,
+  "sourceOutwardTrianglesAfterConversion": 24291,
+  "sourceOpposingTrianglesAfterConversion": 13
+}

@@ -4,6 +4,8 @@ R=pathlib.Path(sys.argv[1])if len(sys.argv)>1 else pathlib.Path('/tmp/model-chec
 mdl=(R/'models/fn_pyrocynical.mdl').read_bytes();vvd=(R/'models/fn_pyrocynical.vvd').read_bytes();vtx=(R/'models/fn_pyrocynical.dx90.vtx').read_bytes()
 def u(r,o):assert 0<=o<=len(r)-4;return struct.unpack_from('<I',r,o)[0]
 def st(r,o):return r[o:].split(b'\0')[0].decode(errors='replace')
+assert mdl[:4]==b'IDST'and u(mdl,4)==48
+assert vvd[:4]==b'IDSV'and u(vvd,4)==4
 checksum=u(mdl,8);assert u(vvd,8)==checksum==u(vtx,16)
 materials=[st(mdl,u(mdl,208)+i*64+u(mdl,u(mdl,208)+i*64))for i in range(u(mdl,204))]
 for p in R.rglob('*.vtf'):
@@ -16,7 +18,7 @@ for p in R.rglob('*.vtf'):
 vertices=[]
 for j in range(u(vvd,16)):
  off=u(vvd,56)+j*48;v=struct.unpack_from('<3f4B3f3f2f',vvd,off);vertices.append(v)
-tris=[];counts=[]
+tris=[];counts=[];groups=[]
 for bi in range(u(mdl,232)):
  bp=u(mdl,236)+bi*16;nm=u(mdl,bp+4);chosen=0
  # Default costume, no optional TV, no duplicate clothing variants.
@@ -34,12 +36,14 @@ for bi in range(u(mdl,232)):
     faces=[seq[j:j+3]for j in range(0,n,3)]if flags&1 else[(seq[j],seq[j+1],seq[j+2])if j%2==0 else(seq[j+1],seq[j],seq[j+2])for j in range(n-2)]
     for t in faces:
      ids=[remap[k]for k in t];assert all(k<len(vertices)for k in ids)
-     if len(set(ids))==3:tris.append((materials[mat],ids))
- counts.append({'bodypart':st(mdl,bp+u(mdl,bp)),'triangles':len(tris)-count0})
+     # DX90 VTX triangles are clockwise relative to the Source normals.
+     # Blender/F3DEX2 require the opposite order for outward-facing surfaces.
+     if len(set(ids))==3:tris.append((materials[mat],[ids[0],ids[2],ids[1]]))
+ label=st(mdl,bp+u(mdl,bp));counts.append({'bodypart':label,'triangles':len(tris)-count0});groups.append({'name':label,'faces':tris[count0:]})
 with(O/'character.obj').open('w')as f:
  f.write('mtllib character.mtl\n')
  for v in vertices:f.write('v %f %f %f\n'%tuple(v[7:10]))
- for v in vertices:f.write('vt %f %f\n'%tuple(v[13:15]))
+ for v in vertices:f.write('vt %f %f\n'%(v[13],1-v[14]))
  for v in vertices:f.write('vn %f %f %f\n'%tuple(v[10:13]))
  last=None
  for mat,t in tris:
@@ -49,4 +53,5 @@ with(O/'character.mtl').open('w')as f:
  for mat in materials:
   f.write(f'newmtl {mat}\nKd 1 1 1\nmap_Kd '+('body.png'if mat.lower()=='body'else'eyeball_l.png')+'\n')
 report={'model':'FN_Pyrocynical','sourceVersion':48,'vertices':len(vertices),'defaultTriangles':len(tris),'bones':u(mdl,156),'animations':u(mdl,180),'bodyparts':counts,'optionalTVHead':True,'optionalJacket':True}
+(O/'source_mesh.json').write_text(json.dumps({'triangleWinding':'CCW','uvOrigin':'bottom-left','vertices':[{'position':v[7:10],'normal':v[10:13],'uv':[v[13],1-v[14]],'weights':[[v[3+j],v[j]]for j in range(v[6])]}for v in vertices],'groups':groups},separators=(',',':')))
 (O/'model.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

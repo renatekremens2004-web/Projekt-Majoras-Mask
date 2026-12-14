@@ -48,6 +48,8 @@ static bool env(unsigned cmd,void *data){
  case RETRO_ENVIRONMENT_GET_VARIABLE:{
  struct retro_variable *v=data;v->value=NULL;if(defaults)for(const struct retro_core_option_v2_definition* d=defaults;d->key;d++)if(!strcmp(d->key,v->key)){v->value=d->default_value;break;}
  if(strstr(v->key,"-rdp-plugin"))v->value="gliden64";
+ if(strstr(v->key,"-alt-map"))v->value="False";
+ if(strstr(v->key,"-u-cbutton"))v->value="C4";
  if(strstr(v->key,"-astick-sensitivity"))v->value="100";
  if(strstr(v->key,"-astick-deadzone"))v->value="15";
  if(strstr(v->key,"-rsp-plugin"))v->value="hle";
@@ -201,7 +203,21 @@ int main(int argc,char **argv){
     unsigned wp=r32(pl+0x7c);fprintf(stderr," WALL ptr=%x flags=%x n=%d,%d,%d dist=%d\n",wp,r16(pl+0x90),(int16_t)r16(wp+8),(int16_t)r16(wp+10),(int16_t)r16(wp+12),(int16_t)r16(wp+14));unsigned a=r32(p+0x1cfc);for(int j=0;n64_pointer(a)&&j<70;j++,a=r32(a+0x12c))if(r16(a)==0x31){fprintf(stderr," A role=%u room=%d hint=%u seg=%x\n",r16(a+0x1c),(int8_t)r8(a+3),r8(a+0x11f),r32(a+0x13c));if(r16(a+0x1c)==14)fprintf(stderr," PYRO f=%u x=%.3f y=%.3f z=%.3f routeTick=%u yaw=%d\n",frame,rf(a+0x24),rf(a+0x28),rf(a+0x2c),r32(a+0x144),(int16_t)r16(a+0xbe));}
    }
   }
-  if(stage==2&&way>=2&&frame%150<4)buttons|=1<<12;
+  if(stage==2&&way>=2&&frame<1490&&frame%150<4)buttons|=1<<12;
+  if(stage==2&&scene==1&&frame>=1500&&frame<1510)buttons=(1<<13)|(1<<9);
+  if(stage==2&&scene==1&&frame>=1540){
+   unsigned target=r32(p+0x1cfc),cam=r32(p+0x800+4*r16(p+0x810));
+   for(int j=0;n64_pointer(target)&&j<70;j++,target=r32(target+0x12c))if(r16(target)==0x31&&r16(target+0x1c)==14){
+    float dx=rf(target+0x24)-rf(cam+0x5c),dy=rf(target+0x28)+35-rf(cam+0x60),dz=rf(target+0x2c)-rf(cam+0x64);
+    float ax=rf(cam+0x50)-rf(cam+0x5c),ay=rf(cam+0x54)-rf(cam+0x60),az=rf(cam+0x58)-rf(cam+0x64);
+    float ey=atan2f(dx,dz)-atan2f(ax,az),ep=atan2f(dy,sqrtf(dx*dx+dz*dz))-atan2f(ay,sqrtf(ax*ax+az*az));while(ey>M_PI)ey-=2*M_PI;while(ey<-M_PI)ey+=2*M_PI;
+    static float lastY,lastP;static int sy=1,sp=1,prevX,prevY;
+    if(frame%6==0){if(prevX&&fabsf(ey)>fabsf(lastY)+.008)sy=-sy;if(prevY&&fabsf(ep)>fabsf(lastP)+.008)sp=-sp;lastY=ey;lastP=ep;}
+    stick_x=fabsf(ey)>.07?(ey>0?22000:-22000)*sy:0;stick_y=fabsf(ep)>.07?(ep>0?22000:-22000)*sp:0;prevX=stick_x;prevY=stick_y;
+    if(frame%100==0)fprintf(stderr,"LOOK %u ey=%.3f ep=%.3f sx=%d sy=%d\n",frame,ey,ep,stick_x,stick_y);
+    break;
+   }
+  }
   if(stage==2&&scene==0x37){stage=3;fprintf(stderr,"EXIT alias=%u\n",r32(0x1d8ed0+86*16+4));fprintf(stderr," TEXT id=%x state=%u target=%x\n",r16(p+0x490c+0x11f04),r8(p+0x490c+0x11f22),r32(pl+0x730));if(frame>at+200)break;}
   if(stage==3&&frame>at+140)break;
   run_frame();

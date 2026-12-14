@@ -3,8 +3,8 @@ GL renderer llvmpipe (LLVM 19.1.7, 256 bits), version 4.5 (Compatibility Profile
 Hardware request context 3 version 3.3 bottom=1
 mupen64plus: Goodname: ZELDA MAJORA'S MASK (unknown rom)
 mupen64plus: Name: ZELDA MAJORA'S MASK
-mupen64plus: MD5: EA6763A09871A1F3D8882CB214E80455
-mupen64plus: CRC: EEDCFB60 7135ACFA
+mupen64plus: MD5: 149571C22BDADFA5D117E141941B3E21
+mupen64plus: CRC: EEFC1320 8F189EC1
 mupen64plus: Imagetype: .z64 (native)
 mupen64plus: Rom size: 134217728 bytes (or 128 Mb or 1024 Megabits)
 mupen64plus: ClockRate = F
@@ -105,7 +105,7 @@ F 1000 way=0 room=0 prev=-1 x=0.0 y=-237.5 z=323.3 music=48
  A role=11 room=0 hint=255 seg=80402a18
  A role=14 room=0 hint=255 seg=80402a18
  PYRO f=1000 x=55.494 y=-360.000 z=-704.506 routeTick=187 yaw=-24576
-RESULT day=1 rooms=1 way=0 min_free=405632 failed=0 stage=2
+RESULT day=1 rooms=1 way=0 min_free=458032 failed=0 stage=2
 mupen64plus: Stopping emulation.
 mupen64plus: R4300 emulator finished.
 mupen64plus: Rom closed.

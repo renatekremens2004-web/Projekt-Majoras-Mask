@@ -10,7 +10,7 @@ Die drei Mägen und ihre runden Verbindungen bilden jetzt einen zusammenhängend
 
 Raabs Text 0x2F80 verwendet sechs feste Sinnabschnitte. Sein Tintenfisch hat seine transparenten Armlücken zurück, eine 64×64-CI4-Textur und mehr Abstand zum Boden. Die Gesprächskamera zeigt ihn mit. Der Bullworm-Stream und seine MM-Bank bleiben unverändert. [Frische native 720p-Rundgänge, Bilder und Prüfungen](../Jabu-Innenraum-Neu/).
 
-Das gelieferte Pyrocynical-Modell läuft jetzt im zweiten Magen auf einem kleinen Rundweg, mit Beinschritten, Armschwung, Wendungen und Pausen mit Kopfbewegung. Die Figur benutzt ihr ursprüngliches 64-Knochen-Rig für die neu erstellten Bewegungsphasen und wurde auf 1.099 Dreiecke reduziert. Sie wartet, wenn Link zu nahe steht. Ein nativer Kollisionszylinder und das Raumlicht begleiten die Bewegung. [Neue Aufnahme, bearbeitbares Rig und Prüfung](../Pyrocynical-Jabu/).
+Das gelieferte Pyrocynical-Modell läuft im zweiten Magen auf einem kleinen Rundweg, mit Beinschritten, Armschwung, Wendungen und Pausen mit Kopfbewegung. Der Import korrigiert die vertikale Source-UV-Achse und die DX90-Dreiecksrichtung und führt die an Exportnähten getrennten Eckpunkte vor der Reduktion zusammen. Kopf und Augen haben eigene Detailbudgets; insgesamt bleiben 1.696 Dreiecke. Die Bewegungen benutzen das ursprüngliche 64-Knochen-Rig und über Vertex-IDs übernommene Gewichte. Sie wartet, wenn Link zu nahe steht. Ein nativer Kollisionszylinder und das Raumlicht begleiten die Bewegung. [Korrigierte Aufnahme, bearbeitbares Rig und Prüfung](../Pyrocynical-Jabu/).
 
 ## Patrick und die Robert-Habeck-Eule
 
