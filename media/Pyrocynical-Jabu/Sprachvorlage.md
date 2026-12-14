@@ -6,4 +6,4 @@ Bei 1:25–1:58 folgt auf die direkte Begrüßung und das Aufziehen wegen eines 
 
 Die deutschen Spieltexte bleiben eng an den Nutzervorgaben: An Tag 1 wird die ungewöhnliche Situation nebenbei als persönlicher Kink bezeichnet. An Tag 2 folgt auf die offensichtliche Beobachtung des Skeletts der kurze Nachsatz „Anfänger.“ Die Texte sind eigene Dialoge der Spielfigur, keine übersetzten Originalzitate aus dem Podcast. Die Grundidee und die Pointen stammen aus den vorgegebenen Dialogentwürfen.
 
-Texte und IDs stehen in [Dialoge.json](Dialoge.json). Jeder Text passt in eine einzige native Textbox mit vier Zeilen. Tag 3 verwendet vorerst die Reaktion von Tag 2.
+Texte und IDs stehen in [Dialoge.json](Dialoge.json). Jeder Text passt in eine einzige native Textbox mit vier Zeilen. Tag 3 hat den eigenen Kommentar zu den Knochenresten.

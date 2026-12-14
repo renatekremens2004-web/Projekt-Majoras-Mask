@@ -1,19 +1,15 @@
 {
   "day1": [
-    "Was geht, Leute?",
-    "Ich bin Pyrocynical.",
-    "Und ja, das hier ist auch",
-    "einer meiner Kinks."
+    "Was geht, Leute? Pyrocynical hier. Ja, ich sitze in einem Wal. Freiwillig.",
+    "Das hier ist einer meiner Kinks. Ich werde dazu keine Fragen beantworten."
   ],
   "day2": [
-    "Der Typ mit dem breiten Grinsen?",
-    "Ja, also... dem geht's wohl",
-    "nicht mehr so gut.",
-    "Anfänger."
+    "Der Typ mit dem breiten Grinsen da drüben? Ja, dem geht's offenbar nicht mehr so gut.",
+    "Ich meine, ich bin auch hier drin und mir geht's bestens. Anfänger."
   ],
-  "textIDs": {
-    "day1": "0x2F9B",
-    "day2": "0x2F9C"
-  },
-  "day3": "uses day2 until a separate text is provided"
+  "day3": [
+    "Okay, von dem Typen sind jetzt nur noch Knochen übrig.",
+    "Ich würde ja helfen, aber ich glaube, den Zeitpunkt haben wir verpasst. Ein bisschen.",
+    "Ich nehme das mit dem Anfänger übrigens zurück. Der hat sich der Sache offensichtlich mehr verschrieben als ich."
+  ]
 }

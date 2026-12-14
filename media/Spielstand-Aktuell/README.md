@@ -89,3 +89,5 @@ python tools/farmers-lottery/test_voices.py build/farmer
 ```
 
 `vorher.z64` ist der vorherige kumulative Zielstand mit SHA256 `1cc29bd2af09663781daecae40e429b08b9af6000e6ffafe74d3134318864232`. Die vorübersetzten Modellbänke und die entsprechenden Konverter sind mit abgelegt. Wie bei den bestehenden Projektwerkzeugen müssen Python-Abhängigkeiten und der Zig-MIPS-Compiler verfügbar sein; lokale Compilerpfade stehen im Buildskript.
+
+Die überarbeiteten Fassungen gelten getrennt für Tag 1 (`0x2F9B`), Tag 2 (`0x2F9C`) und Tag 3 (`0x2F9D`). Die längeren Texte haben jetzt Seitenumbrüche an Satzgrenzen. Die älteren Dialogaufnahmen zeigen den vorherigen Wortlaut.

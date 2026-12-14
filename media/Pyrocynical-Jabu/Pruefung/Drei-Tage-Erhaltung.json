@@ -1,0 +1,16 @@
+{
+  "targetSHA256": "e3d0ffef4f266060e9aac4222619b4e226226d7774eafbe9c64d55e7272f94b5",
+  "changedDMA": [
+    2,
+    41,
+    46,
+    49,
+    1583
+  ],
+  "approvedModelRoomMusicAndOtherMessagesPreserved": true,
+  "textIDs": [
+    "0x2F9B",
+    "0x2F9C",
+    "0x2F9D"
+  ]
+}
