@@ -1,0 +1,38 @@
+{
+  "order": "Original intro, MM intro, original second-half, MM second-half",
+  "everyExcerptLUFS": -16,
+  "records": [
+    {
+      "sectionStart": 0,
+      "version": "Original",
+      "sourceLUFS": -8.31,
+      "targetLUFS": -16,
+      "gainDb": -7.6899999999999995,
+      "peak": 0.4305217301793611
+    },
+    {
+      "sectionStart": 0,
+      "version": "MM-V6",
+      "sourceLUFS": -10.97,
+      "targetLUFS": -16,
+      "gainDb": -5.03,
+      "peak": 0.4757947333297105
+    },
+    {
+      "sectionStart": 27.43598,
+      "version": "Original",
+      "sourceLUFS": -7.08,
+      "targetLUFS": -16,
+      "gainDb": -8.92,
+      "peak": 0.3761659484551291
+    },
+    {
+      "sectionStart": 27.43598,
+      "version": "MM-V6",
+      "sourceLUFS": -10.01,
+      "targetLUFS": -16,
+      "gainDb": -5.99,
+      "peak": 0.42600983985748775
+    }
+  ]
+}

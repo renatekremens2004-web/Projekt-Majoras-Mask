@@ -1,0 +1,152 @@
+{
+  "revision": 6,
+  "source": "SEQ_Laboratory_Boss_Battle_theme",
+  "sourceSequenceRenderedDirectly": true,
+  "sourceNotes": 1400,
+  "sourceVoices": 8,
+  "originalNativeNoteStartsAndPitchesVerified": true,
+  "nativeSequencerControlsRetained": [
+    "tempo",
+    "ADSR",
+    "note gates",
+    "panning LFO",
+    "16-channel allocation"
+  ],
+  "allAudibleSamplesFromMajorasMask": true,
+  "audibleDSSamples": false,
+  "originalVoiceRMSRatiosRetained": true,
+  "newComposedNotes": 0,
+  "renderedSecondNativeLoopForContinuousTails": true,
+  "loopSeconds": 54.871972789115645,
+  "masterRMS": 0.22733420133590698,
+  "peak": 0.8490233421325684,
+  "sourceAnalysis": {
+    "nativeNotesPerLoop": 1400,
+    "loopStart": 0.0156463,
+    "loopNextStart": 54.8876,
+    "nativeLoopSeconds": 54.8719537,
+    "MIDIClockSeconds": 54.857088,
+    "importantSourceStructure": {
+      "bass": "Octave dyads on the main pulse, 128 notes",
+      "mainHits": "Octave dyads, 128 notes",
+      "chords": "448 short notes, repeated minor-second clusters such as 58/59/63",
+      "crossFigures": "192 notes each on opposite stereo sides; one has inharmonic metallic attack",
+      "secondHalf": "64 notes in a low rough timbre, absent from first half",
+      "firstHalfPad": "8 long detuned notes with native panning modulation"
+    },
+    "sourceSSEQModulation": {
+      "chords": {
+        "type": "pan",
+        "depth": 15,
+        "speed": 6
+      },
+      "metallicFigure": {
+        "type": "pan",
+        "depth": 24,
+        "speed": 15
+      },
+      "pad": {
+        "type": "pan",
+        "depth": 39,
+        "speed": 5
+      }
+    },
+    "MIDITextContainsUnrenderedNitroControls": true
+  },
+  "mapping": {
+    "roles": {
+      "12": [
+        "19:3",
+        0
+      ],
+      "23": [
+        "32:12",
+        0
+      ],
+      "6": [
+        "3:5",
+        0
+      ],
+      "4": [
+        "26:3",
+        0
+      ],
+      "8": [
+        "22:2",
+        0
+      ],
+      "1": [
+        "10:3",
+        0
+      ],
+      "35": [
+        "21:12",
+        12
+      ],
+      "7": [
+        "32:138",
+        0
+      ]
+    },
+    "nativeSourceSSEQUsed": true,
+    "nativeSourceEnvelopesPanningAndVoiceAllocation": true,
+    "allWaveformsFromMM": true,
+    "DSWaveformsAudible": false,
+    "waveCount": 267,
+    "tightAttackRefinement": true,
+    "metallicFigureSamplePrefixSkippedSeconds": 0.12,
+    "upperFigureSamplePrefixSkippedSeconds": 0.015,
+    "tomPitchRaisedWithoutShorteningBody": true,
+    "tomStretchTempo": 0.72
+  },
+  "voices": [
+    {
+      "track": 0,
+      "originalRMS": 0.22658481080699874,
+      "MMRMS": 0.22658481080699874,
+      "peak": 1.178141605808442
+    },
+    {
+      "track": 1,
+      "originalRMS": 0.09128098619338779,
+      "MMRMS": 0.09128098619338777,
+      "peak": 0.6320289258269938
+    },
+    {
+      "track": 2,
+      "originalRMS": 0.133249945621996,
+      "MMRMS": 0.133249945621996,
+      "peak": 1.104958292708394
+    },
+    {
+      "track": 3,
+      "originalRMS": 0.09477244618779648,
+      "MMRMS": 0.09477244618779648,
+      "peak": 0.5843737864469432
+    },
+    {
+      "track": 4,
+      "originalRMS": 0.041790297885567186,
+      "MMRMS": 0.041790297885567186,
+      "peak": 0.3900809832860616
+    },
+    {
+      "track": 5,
+      "originalRMS": 0.07542250095736258,
+      "MMRMS": 0.0754225009573626,
+      "peak": 0.9185584055624618
+    },
+    {
+      "track": 6,
+      "originalRMS": 0.04194401693661778,
+      "MMRMS": 0.04194401693661778,
+      "peak": 0.2854684963590198
+    },
+    {
+      "track": 7,
+      "originalRMS": 0.03453418884577462,
+      "MMRMS": 0.03453418884577462,
+      "peak": 0.42238419156402096
+    }
+  ]
+}

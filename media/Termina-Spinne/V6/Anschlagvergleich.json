@@ -1,0 +1,56 @@
+[
+  {
+    "sourceTrack": 3,
+    "original": {
+      "attack80ms": 26.98,
+      "centroid150ms": 74.5,
+      "early20msRatio": 0.053
+    },
+    "V5": {
+      "attack80ms": 7.12,
+      "centroid150ms": 20.9,
+      "early20msRatio": 0.545
+    },
+    "V6": {
+      "attack80ms": 16.55,
+      "centroid150ms": 52.4,
+      "early20msRatio": 0.139
+    }
+  },
+  {
+    "sourceTrack": 4,
+    "original": {
+      "attack80ms": 5.76,
+      "centroid150ms": 57.9,
+      "early20msRatio": 0.31
+    },
+    "V5": {
+      "attack80ms": 111.7,
+      "centroid150ms": 99.2,
+      "early20msRatio": 0.01
+    },
+    "V6": {
+      "attack80ms": 7.44,
+      "centroid150ms": 77.3,
+      "early20msRatio": 0.11
+    }
+  },
+  {
+    "sourceTrack": 6,
+    "original": {
+      "attack80ms": 11.61,
+      "centroid150ms": 75.1,
+      "early20msRatio": 0.098
+    },
+    "V5": {
+      "attack80ms": 26.89,
+      "centroid150ms": 66.2,
+      "early20msRatio": 0.079
+    },
+    "V6": {
+      "attack80ms": 11.97,
+      "centroid150ms": 59.5,
+      "early20msRatio": 0.146
+    }
+  }
+]
