@@ -1,0 +1,26 @@
+[
+  {
+    "clip": "Floss",
+    "source": "dance_m_flossing_40f.fbx",
+    "sourceAction": "bip|Take 001|BaseLayer",
+    "frames": 48,
+    "mappedLimbs": 16,
+    "sourceBones": 29
+  },
+  {
+    "clip": "Hype",
+    "source": "dance_hype_100f.fbx",
+    "sourceAction": "bip|Take 001|BaseLayer",
+    "frames": 100,
+    "mappedLimbs": 16,
+    "sourceBones": 29
+  },
+  {
+    "clip": "Riverdance",
+    "source": "dance_riverdance_60f.fbx",
+    "sourceAction": "bip|Take 001|BaseLayer",
+    "frames": 60,
+    "mappedLimbs": 16,
+    "sourceBones": 36
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "encounter": 1,
+    "startSeconds": 0,
+    "durationSeconds": 32.1,
+    "audioPALCorrection": 1.0028976907481582
+  },
+  {
+    "encounter": 2,
+    "startSeconds": 32.1,
+    "durationSeconds": 36.9,
+    "audioPALCorrection": 1.0027856128901425
+  },
+  {
+    "encounter": 3,
+    "startSeconds": 69.0,
+    "durationSeconds": 23.52,
+    "audioPALCorrection": 1.000496513798263
+  },
+  {
+    "encounter": 4,
+    "startSeconds": 92.52,
+    "durationSeconds": 37.62,
+    "audioPALCorrection": 1.0012199811698559
+  },
+  {
+    "encounter": 5,
+    "startSeconds": 130.14,
+    "durationSeconds": 27.84,
+    "audioPALCorrection": 1.0030299476112285
+  }
+]

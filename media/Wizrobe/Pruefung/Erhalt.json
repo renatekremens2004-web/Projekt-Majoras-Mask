@@ -1,0 +1,23 @@
+{
+  "baseSHA256": "941af38cbc550f126ad9eba6eb23546842bb8d034e75ca7e20cd1f864cd7018e",
+  "targetSHA256": "63e237f5b06e87ab1a3069ed941bc84043dcc36d9b40e181c6068f6f6925e9cb",
+  "unchangedDMAFiles": 1582,
+  "changedDMAFiles": [
+    2,
+    41,
+    46,
+    49,
+    332
+  ],
+  "allExistingRoomsModelsMusicAndNPCsByteExact": true,
+  "allOldMessagesByteExact": true,
+  "nativeWizrobeCombatCodeByteExact": true,
+  "originalRelocationRecordsRetained": 121,
+  "newTextIds": [
+    "0x2FA0",
+    "0x2FA1",
+    "0x2FA2",
+    "0x2FA3",
+    "0x2F9F"
+  ]
+}

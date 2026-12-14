@@ -1,0 +1,27 @@
+[
+  {
+    "encounter": "Pic Hibernia: erster Kampf",
+    "textId": "0x2F9F",
+    "text": "Haha!! Mach dich bereit vernichtet zu werden JAAAAA!!!"
+  },
+  {
+    "encounter": "Pic Hibernia: zweiter Kampf",
+    "textId": "0x2FA0",
+    "text": "Oohh, du dachtest du hättest mich besiegt? Nein, niemals! Bereite dich auf eine Revanche vor. Und los geht's!"
+  },
+  {
+    "encounter": "Burg Ikana",
+    "textId": "0x2FA1",
+    "text": "Naaa, du dachtest wohl du seist mich losgeworden, wie? Aber nicht mit mir, Freundchen! Bereite dich auf eine Abreibung vor, die sich gewaschen hat. HA!"
+  },
+  {
+    "encounter": "Felsenturmtempel",
+    "textId": "0x2FA2",
+    "text": "Ene Mene Miste, du landest gleich in der Kiste. Denn ich vernichte dich diesmal. Alles klar? Dann kann's ja losgehen!"
+  },
+  {
+    "encounter": "Verborgener Schrein",
+    "textId": "0x2FA3",
+    "text": "Du denkst du wirst diesen Schrein lebend verlassen? Nicht wenn ich noch ein Wörtchen mitzureden habe, und das habe ich! Bereite dich darauf vor verbrannt zu werden!"
+  }
+]

@@ -4,6 +4,10 @@
 
 Aktuelle Download-Übersicht: [Patch, Musik und bisherige Aufnahmen](../Aktuelle-Downloads.md). Die neue Geisterfassung verwendet Ikana-Instrumente; die Eule sitzt erhöht auf der vorhandenen Statue. Die aktuelle Patrick-Musik ist V6.
 
+## Wizrobes fünf Ansagen
+
+Die beiden Kämpfe in Pic Hibernia sowie Burg Ikana, Felsenturmtempel und Verborgener Schrein haben jeweils den vorgegebenen Dialog vor Kampfbeginn. Drei gelieferte Tänze sind auf Wizrobes originales Skelett übertragen; zusätzlich wird sein Originaltanz beschleunigt verwendet. Kamera und Posen blenden wieder in die native Einleitungssequenz zurück. Die Kampflogik und alle vorhandenen Raum-, Modell-, Musik- und Questdaten bleiben erhalten. [Neue Spielaufnahme, Dialog-IDs und Prüfung](../Wizrobe/).
+
 ## Graggle im Sumpf
 
 Graggle steht auf festem Boden beim Hexenhaus, abseits der vorhandenen Gesprächsfiguren. Sein geliefertes Modell ist auf 1.214 native Dreiecke reduziert und erhält ein eigenes Sechs-Knochen-Rig mit Kopf-, Körper- und Armbewegungen. Er ist normal ansprechbar; Text-ID `0x2F9E` enthält den vorgegebenen Graggle-Zeit-/Oktorok-Dialog mit vier an Satzgrenzen getrennten Seiten. Er bleibt auch im gereinigten Sumpf am selben Platz vorhanden. [Native Spielaufnahme, Bild, Quelle und Prüfungen](../Graggle/).

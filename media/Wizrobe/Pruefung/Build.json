@@ -1,0 +1,32 @@
+{
+  "sourceSHA256": "941af38cbc550f126ad9eba6eb23546842bb8d034e75ca7e20cd1f864cd7018e",
+  "targetSHA256": "63e237f5b06e87ab1a3069ed941bc84043dcc36d9b40e181c6068f6f6925e9cb",
+  "overlaySlot": 332,
+  "overlayBytes": 44192,
+  "addedOverlayBytes": 28704,
+  "instanceBytes": 3776,
+  "originalOverlayBytes": 15488,
+  "wrapperOffset": 14976,
+  "infoOffset": 17392,
+  "textIds": [
+    "0x2F9F",
+    "0x2FA0",
+    "0x2FA1",
+    "0x2FA2",
+    "0x2FA3"
+  ],
+  "texts": [
+    "Haha!! Mach dich bereit vernichtet zu werden JAAAAA!!!",
+    "Oohh, du dachtest du hättest mich besiegt? Nein, niemals! Bereite dich auf eine Revanche vor. Und los geht's!",
+    "Naaa, du dachtest wohl du seist mich losgeworden, wie? Aber nicht mit mir, Freundchen! Bereite dich auf eine Abreibung vor, die sich gewaschen hat. HA!",
+    "Ene Mene Miste, du landest gleich in der Kiste. Denn ich vernichte dich diesmal. Alles klar? Dann kann's ja losgehen!",
+    "Du denkst du wirst diesen Schrein lebend verlassen? Nicht wenn ich noch ein Wörtchen mitzureden habe, und das habe ich! Bereite dich darauf vor verbrannt zu werden!"
+  ],
+  "clipFrames": {
+    "Floss": 48,
+    "Hype": 100,
+    "Riverdance": 60,
+    "NativeDance": 10
+  },
+  "productionSceneAndObjectDataUnchanged": true
+}
