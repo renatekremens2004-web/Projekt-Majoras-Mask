@@ -1,0 +1,33 @@
+{
+  "nativeNotesPerLoop": 1400,
+  "loopStart": 0.0156463,
+  "loopNextStart": 54.8876,
+  "nativeLoopSeconds": 54.8719537,
+  "MIDIClockSeconds": 54.857088,
+  "importantSourceStructure": {
+    "bass": "Octave dyads on the main pulse, 128 notes",
+    "mainHits": "Octave dyads, 128 notes",
+    "chords": "448 short notes, repeated minor-second clusters such as 58/59/63",
+    "crossFigures": "192 notes each on opposite stereo sides; one has inharmonic metallic attack",
+    "secondHalf": "64 notes in a low rough timbre, absent from first half",
+    "firstHalfPad": "8 long detuned notes with native panning modulation"
+  },
+  "sourceSSEQModulation": {
+    "chords": {
+      "type": "pan",
+      "depth": 15,
+      "speed": 6
+    },
+    "metallicFigure": {
+      "type": "pan",
+      "depth": 24,
+      "speed": 15
+    },
+    "pad": {
+      "type": "pan",
+      "depth": 39,
+      "speed": 5
+    }
+  },
+  "MIDITextContainsUnrenderedNitroControls": true
+}
