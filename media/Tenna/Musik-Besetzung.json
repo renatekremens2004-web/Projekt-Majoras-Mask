@@ -1,0 +1,273 @@
+{
+  "title": "MIKE, the BOARD, please!",
+  "sourceSHA256": "3589ac333bc3b53c7d640ff331260bcef07a168ecb507b37dc086bed138c7132",
+  "originalBPM": 190,
+  "originalTracks": 10,
+  "originalNotes": 1048,
+  "allOriginalTracksPresent": true,
+  "allOriginalNoteOnsetsPreserved": true,
+  "pitchedNoteTransposition": 0,
+  "allAudibleSamplesFromMajorasMask": true,
+  "externalAuditionNotEmulatorRecording": true,
+  "gameplayMusicNotYetActivated": true,
+  "loopSeconds": 32.842063492063495,
+  "RMS": 0.2199999988079071,
+  "peak": 0.8354460000991821,
+  "roles": {
+    "0": [
+      [
+        "32:12",
+        0.7
+      ],
+      [
+        "3:4",
+        0.3
+      ]
+    ],
+    "1": [
+      [
+        "32:12",
+        0.5
+      ],
+      [
+        "3:6",
+        0.5
+      ]
+    ],
+    "2": [
+      [
+        "3:5",
+        0.7
+      ],
+      [
+        "3:11",
+        0.3
+      ]
+    ],
+    "3": [
+      [
+        "3:13",
+        0.75
+      ],
+      [
+        "19:1",
+        0.25
+      ]
+    ],
+    "4": [
+      [
+        "3:13",
+        0.75
+      ],
+      [
+        "19:1",
+        0.25
+      ]
+    ],
+    "5": [
+      [
+        "3:0",
+        0.75
+      ],
+      [
+        "8:7",
+        0.25
+      ]
+    ],
+    "6": [
+      [
+        "3:0",
+        1
+      ]
+    ],
+    "7": [
+      [
+        "8:5",
+        0.8
+      ],
+      [
+        "19:3",
+        0.2
+      ]
+    ],
+    "9": [
+      [
+        "3:11",
+        1
+      ]
+    ]
+  },
+  "audits": [
+    {
+      "sourceTrack": 0,
+      "MMpatch": "32:12",
+      "drumSourceKey": null,
+      "notes": 62,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 0,
+      "MMpatch": "3:4",
+      "drumSourceKey": null,
+      "notes": 62,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 1,
+      "MMpatch": "32:12",
+      "drumSourceKey": null,
+      "notes": 80,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 1,
+      "MMpatch": "3:6",
+      "drumSourceKey": null,
+      "notes": 80,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 2,
+      "MMpatch": "3:5",
+      "drumSourceKey": null,
+      "notes": 146,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 2,
+      "MMpatch": "3:11",
+      "drumSourceKey": null,
+      "notes": 146,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 3,
+      "MMpatch": "3:13",
+      "drumSourceKey": null,
+      "notes": 96,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 3,
+      "MMpatch": "19:1",
+      "drumSourceKey": null,
+      "notes": 96,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 4,
+      "MMpatch": "3:13",
+      "drumSourceKey": null,
+      "notes": 84,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 4,
+      "MMpatch": "19:1",
+      "drumSourceKey": null,
+      "notes": 84,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 5,
+      "MMpatch": "3:0",
+      "drumSourceKey": null,
+      "notes": 144,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 5,
+      "MMpatch": "8:7",
+      "drumSourceKey": null,
+      "notes": 144,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 6,
+      "MMpatch": "3:0",
+      "drumSourceKey": null,
+      "notes": 128,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 7,
+      "MMpatch": "8:5",
+      "drumSourceKey": null,
+      "notes": 137,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 7,
+      "MMpatch": "19:3",
+      "drumSourceKey": null,
+      "notes": 137,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 9,
+      "MMpatch": "3:11",
+      "drumSourceKey": null,
+      "notes": 1,
+      "timingAndPitchesPreserved": true,
+      "drumHitTimesPreserved": false
+    },
+    {
+      "sourceTrack": 8,
+      "MMpatch": "32:136",
+      "drumSourceKey": 36,
+      "notes": 50,
+      "timingAndPitchesPreserved": false,
+      "drumHitTimesPreserved": true
+    },
+    {
+      "sourceTrack": 8,
+      "MMpatch": "32:144",
+      "drumSourceKey": 42,
+      "notes": 72,
+      "timingAndPitchesPreserved": false,
+      "drumHitTimesPreserved": true
+    },
+    {
+      "sourceTrack": 8,
+      "MMpatch": "32:144",
+      "drumSourceKey": 46,
+      "notes": 4,
+      "timingAndPitchesPreserved": false,
+      "drumHitTimesPreserved": true
+    },
+    {
+      "sourceTrack": 8,
+      "MMpatch": "32:148",
+      "drumSourceKey": 49,
+      "notes": 4,
+      "timingAndPitchesPreserved": false,
+      "drumHitTimesPreserved": true
+    }
+  ],
+  "partRMS": {
+    "0": 0.12736109122852948,
+    "1": 0.1257161723076277,
+    "2": 0.09841520692594362,
+    "3": 0.07878394414860716,
+    "4": 0.047538922475377714,
+    "5": 0.08771799731973043,
+    "6": 0.030132954036431035,
+    "7": 0.2144958719857333,
+    "9": 0.012157892851340585
+  }
+}

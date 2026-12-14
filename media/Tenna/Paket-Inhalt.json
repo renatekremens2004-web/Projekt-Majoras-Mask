@@ -1,0 +1,86 @@
+{
+  "Prepared/Tenna.bin": {
+    "bytes": 111888,
+    "sha256": "31ced880aa8132e2eeb19208b34ef87b137e6c539db1acb17b95983652ab3351"
+  },
+  "Prepared/Tenna-N64.blend": {
+    "bytes": 1965736,
+    "sha256": "d50a460a13ec1b768a83e2b402e6158e7a5a6a606dcc57ae397bb900027b394e"
+  },
+  "Prepared/Tenna.json": {
+    "bytes": 1148,
+    "sha256": "074eeb7c5abf50f6b4743ba1f32ba34da42b690a0f3feca9635eff8fe637bc4f"
+  },
+  "Prepared/Tenna-N64.glb": {
+    "bytes": 143708,
+    "sha256": "39fca2dfcd27ba66174eb42db222e81ffdfbf2387f45a1ee5bac85c16d5007de"
+  },
+  "Prepared/Tenna-Overlay.bin": {
+    "bytes": 113808,
+    "sha256": "003a85f996e35e1db87a5a2c5ae56047a19eb20fc14d74a1b15d95071e35d48b"
+  },
+  "Prepared/rigged.json": {
+    "bytes": 1361993,
+    "sha256": "11dc78d34852a8a01652f83520a208b04b202e136a08b7f79cdab57d9683422d"
+  },
+  "Prepared/Tenna-MM-Loop-32k.wav": {
+    "bytes": 4203866,
+    "sha256": "565d10a76257811327ec8893a734fa62cddca23bd957c35628da9f6e2d5b09e5"
+  },
+  "Prepared/Tenna-Audio.bin": {
+    "bytes": 1182616,
+    "sha256": "67fd618fb39bddc6c6511b2bc6d1fe053f101ddfe3b1b0edba148815f690b026"
+  },
+  "Prepared/Tenna-Overlay.json": {
+    "bytes": 662,
+    "sha256": "906a03b731e8ad967442d59bf5a6189538a674ee2f871e52cea6b7b4ce47c86c"
+  },
+  "Prepared/tenna_btl.png": {
+    "bytes": 21265,
+    "sha256": "3db9243cfe3c37208ff86437071402fcb2e109e4969973010377064be86637d7"
+  },
+  "Prepared/Tenna-Ready.json": {
+    "bytes": 756,
+    "sha256": "4483668af2cd651de9d0bcfd5a529bf2ba241c1057f1da42b4960ccb5bf2b4c0"
+  },
+  "Prepared/Tenna-Audio.json": {
+    "bytes": 1643,
+    "sha256": "f4ba00ca31a4f2ef013d854e6bbc80b67ed374bd441dffba7082b9974de9199c"
+  },
+  "Source/MIKE-the-BOARD-please.mid": {
+    "bytes": 11111,
+    "sha256": "3589ac333bc3b53c7d640ff331260bcef07a168ecb507b37dc086bed138c7132"
+  },
+  "Source/Tenna-Original.zip": {
+    "bytes": 266740,
+    "sha256": "6cb2eea0ad2b5baa2c4b6a80ef53a1c1a7876faa5020fdeba9b1d5a05e0a7be9"
+  },
+  "Preview/Tenna-MM.mp3": {
+    "bytes": 1578048,
+    "sha256": "d8b12eff4e4a3daf31d2d248efaa71e4ae5618838539c13127e74ea72f26b84b"
+  },
+  "Preview/Musik-Besetzung.json": {
+    "bytes": 5492,
+    "sha256": "f30bbd9dcecd0e9a4bc9c3308c39ae8e9d4e2bd7d8478d59b2ebfe5713356752"
+  },
+  "Preview/Emulator-Pruefung.json": {
+    "bytes": 278,
+    "sha256": "de1020912644427cda046aaf719c88281f6a35f4b8fd306c939f65d4e588a38f"
+  },
+  "Preview/Modell-Pruefung.json": {
+    "bytes": 1153,
+    "sha256": "9cbd67ec2220022b8eee6f12a7e1a22ea09640453ef956f7aabc86b9a6ae790c"
+  },
+  "Preview/Privater-Teststart.json": {
+    "bytes": 330,
+    "sha256": "f0f69eff6201ae321b7ec6292c818e13217f2c6a37b575c6574fdffb1751e8d7"
+  },
+  "Preview/Tenna-Vorschau.png": {
+    "bytes": 522414,
+    "sha256": "ddac8facfe780a0fb6d76ce07a537fda2e0a8e60b35a03d0f58d7dc3a9bc2187"
+  },
+  "README.txt": {
+    "bytes": 1077,
+    "sha256": "d312ffc6b2a776a005871da590233549db553485c9bb05991c5564aa5bb13daf"
+  }
+}

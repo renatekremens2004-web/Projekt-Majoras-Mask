@@ -1,0 +1,27 @@
+{
+  "name": "Tenna",
+  "status": "prepared-unplaced",
+  "model": "Tenna-Overlay.bin",
+  "mesh": "Tenna.bin",
+  "editable": "Tenna-N64.blend",
+  "portableRig": "Tenna-N64.glb",
+  "theme": "Tenna-Audio.bin",
+  "themePCM": "Tenna-MM-Loop-32k.wav",
+  "themeTitle": "MIKE, the BOARD, please!",
+  "musicLinkedToCharacter": true,
+  "musicTriggerPendingPlacement": true,
+  "heightWorld": 100,
+  "clips": [
+    "Idle",
+    "Walk",
+    "Talk"
+  ],
+  "sourceRigRetained": true,
+  "nativeEmulatorModelAndAnimationTestPassed": true,
+  "nativeThemeCodecReadbackPassed": true,
+  "musicRecordedInGame": false,
+  "scene": null,
+  "dialogue": null,
+  "activeROMUnmodified": true,
+  "testedOverlaySHA256": "003a85f996e35e1db87a5a2c5ae56047a19eb20fc14d74a1b15d95071e35d48b"
+}

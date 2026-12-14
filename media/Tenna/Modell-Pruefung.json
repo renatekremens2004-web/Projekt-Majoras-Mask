@@ -1,0 +1,45 @@
+{
+  "originalGeometryNotDecimated": true,
+  "sourceTriangles": 1048,
+  "nativeTriangles": 1370,
+  "bones": 18,
+  "poseFrames": 128,
+  "fixedPointMaxPositionErrorWorld": 0.004618812147739959,
+  "nativeQuantizedGroundContact": {
+    "Idle": {
+      "floorMin": 1.4605873843720474e-08,
+      "floorMax": 1.4605873843720474e-08
+    },
+    "Walk": {
+      "floorMin": 1.4605873843720474e-08,
+      "floorMax": 1.4764635807296145e-06
+    },
+    "Talk": {
+      "floorMin": 1.4605873843720474e-08,
+      "floorMax": 1.4605873843720474e-08
+    }
+  },
+  "loopSeams": {
+    "Idle": {
+      "seamMatrixDelta": 8.390490029694774,
+      "maxAdjacentMatrixDelta": 8.40474369680669
+    },
+    "Walk": {
+      "seamMatrixDelta": 49.19424771465128,
+      "maxAdjacentMatrixDelta": 49.409767635690514
+    },
+    "Talk": {
+      "seamMatrixDelta": 13.5272216796875,
+      "maxAdjacentMatrixDelta": 21.477584838867188
+    }
+  },
+  "GLBAnimations": [
+    "Idle",
+    "Talk",
+    "Walk"
+  ],
+  "nativeControllerCompiled": true,
+  "nativeEmulatorTested": true,
+  "placement": null,
+  "testedOverlaySHA256": "003a85f996e35e1db87a5a2c5ae56047a19eb20fc14d74a1b15d95071e35d48b"
+}

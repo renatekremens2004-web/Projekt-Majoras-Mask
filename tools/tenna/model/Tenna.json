@@ -1,0 +1,58 @@
+{
+  "triangles": 1370,
+  "textureTiles": 12,
+  "bytes": 111888,
+  "tileSpan": 31,
+  "sharedEdgeTexels": 1,
+  "degenerateTrianglesRemoved": 56,
+  "stitchedSourceEdges": 38,
+  "insertedBoundaryPoints": 62,
+  "name": "Tenna",
+  "format": "F3DEX2 opaque lit RGBA16, segmented mesh 0B / matrices 0C",
+  "display": 56480,
+  "poses": 56592,
+  "bones": 18,
+  "boneNames": [
+    "Bone",
+    "Bone.001",
+    "Bone.002",
+    "Bone.003",
+    "Bone.005",
+    "Bone.006",
+    "Bone.007",
+    "Bone.011",
+    "Bone.012",
+    "Bone.013",
+    "Bone.017",
+    "Bone.018",
+    "Bone.019",
+    "Bone.020",
+    "Bone.021",
+    "Bone.022",
+    "Bone.023",
+    "Bone.024"
+  ],
+  "clips": {
+    "Idle": {
+      "startFrame": 0,
+      "frames": 48
+    },
+    "Walk": {
+      "startFrame": 48,
+      "frames": 32
+    },
+    "Talk": {
+      "startFrame": 80,
+      "frames": 48
+    }
+  },
+  "totalPoseFrames": 128,
+  "heightWorld": 100,
+  "sourceTriangles": 1048,
+  "bankSHA256": "31ced880aa8132e2eeb19208b34ef87b137e6c539db1acb17b95983652ab3351",
+  "actorScale": 0.0625,
+  "animationFPS": 16,
+  "usesNativeLighting": true,
+  "sourceRigRetained": true,
+  "placement": null
+}

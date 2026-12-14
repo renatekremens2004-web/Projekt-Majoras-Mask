@@ -1,0 +1,23 @@
+{
+  "sourceSHA256": "3b97593184ae2c2b901b0edb348056bfa97d8c69c2d9f5c9821df1221283fee2",
+  "suggestedActor": 87,
+  "vramBase": 2162556928,
+  "profileOffset": 1744,
+  "infoOffset": 1776,
+  "meshOffset": 1872,
+  "instanceBytes": 2784,
+  "overlayBytes": 113808,
+  "bones": 18,
+  "textIds": [
+    0,
+    0
+  ],
+  "colliderRadius": 18,
+  "colliderHeight": 95,
+  "placement": null,
+  "ROMModified": false,
+  "nativeEmulatorTested": true,
+  "requiresActorTableAndSceneInstallation": true,
+  "overlaySHA256": "003a85f996e35e1db87a5a2c5ae56047a19eb20fc14d74a1b15d95071e35d48b",
+  "testedOverlaySHA256": "003a85f996e35e1db87a5a2c5ae56047a19eb20fc14d74a1b15d95071e35d48b"
+}

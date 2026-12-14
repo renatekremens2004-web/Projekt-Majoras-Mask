@@ -1,0 +1,10 @@
+{
+  "sourceSHA256": "3b97593184ae2c2b901b0edb348056bfa97d8c69c2d9f5c9821df1221283fee2",
+  "privateFixtureSHA256": "7b8cbb63db57582130cdde542aedad8f8a07cc55a5936093e5f91dc0a7fb989b",
+  "memoryPatchBytes": 250154,
+  "temporaryActor": 87,
+  "sourceROMUnmodified": true,
+  "temporaryPlacementOnly": true,
+  "scene": 69,
+  "room": 2
+}
