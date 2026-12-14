@@ -1,0 +1,32 @@
+diff --git a/lib/SSEQPlayer/Channel.cpp b/lib/SSEQPlayer/Channel.cpp
+index e5bb0ee..1c47a95 100644
+--- a/lib/SSEQPlayer/Channel.cpp
++++ b/lib/SSEQPlayer/Channel.cpp
+@@ -15,0 +16 @@
++extern void auditEvent(const char*,double,int,int,int,int);
+@@ -152,0 +154 @@ void Channel::Release()
++	auditEvent("release",ply->secondsIntoPlayback,chnId,trackId,key,ampl);
+@@ -160,0 +163 @@ void Channel::Kill()
++	if(state>CS_NONE) auditEvent("kill",ply->secondsIntoPlayback,chnId,trackId,key,ampl);
+diff --git a/lib/SSEQPlayer/Player.cpp b/lib/SSEQPlayer/Player.cpp
+index 654e8a5..266a688 100644
+--- a/lib/SSEQPlayer/Player.cpp
++++ b/lib/SSEQPlayer/Player.cpp
+@@ -11,0 +12 @@
++extern void auditEvent(const char*,double,int,int,int,int);
+@@ -124,0 +126 @@ int Player::ChannelAlloc(int type, int priority)
++	if(this->channels[curChnNo].state>CS_NONE) auditEvent("steal",secondsIntoPlayback,curChnNo,channels[curChnNo].trackId,channels[curChnNo].key,channels[curChnNo].ampl);
+@@ -183,0 +186,2 @@ static inline int32_t muldiv7(int32_t val, uint8_t mul)
++extern int auditTrack;
++
+@@ -204 +208 @@ void Player::GenerateSamples(std::vector<uint8_t> &buf, unsigned offset, unsigne
+-				if (mute & BIT(i))
++				if ((mute & BIT(i)) || (auditTrack >= 0 && chn.trackId != auditTrack))
+diff --git a/lib/SSEQPlayer/Track.cpp b/lib/SSEQPlayer/Track.cpp
+index 1f1b5f9..ffcda43 100644
+--- a/lib/SSEQPlayer/Track.cpp
++++ b/lib/SSEQPlayer/Track.cpp
+@@ -11,0 +12 @@
++extern void auditEvent(const char*,double,int,int,int,int);
+@@ -212,0 +214 @@ int Track::NoteOn(int key, int vel, int len)
++	auditEvent("start",ply->secondsIntoPlayback,nCh,trackId,key,chn->ampl);

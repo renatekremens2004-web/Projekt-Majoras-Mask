@@ -21,10 +21,19 @@ for expression in sram.split(','):
 assert len(values)==100
 pattern=pack('>80H',*values[:80]);at=b.code.find(pattern);assert at>=0 and b.code.find(pattern,at+1)==-1
 oldmask=u('>H',b.code,at+198)[0];pack_into('>H',b.code,at+198,oldmask|0xff)
+# Reserve the unused native collectible 31 for the one-time heart reward.
+sceneFlags=[]
+for line in Path('/tmp/brundle-mm-ref/include/tables/scene_table.h').read_text().splitlines():
+ if not re.match(r'/\* 0x[0-9A-Fa-f]+ \*/ DEFINE_SCENE',line):continue
+ match=re.search(r'PERSISTENT_CYCLE_FLAGS_SET\((.*)\)\)',line)
+ sceneFlags.append(tuple(eval(x,{'__builtins__':{}},{})for x in match.group(1).split(','))if match else(0,0,0,0))
+scenePattern=b''.join(pack('>4I',*v)for v in sceneFlags[3:32]);sceneMask=b.code.find(scenePattern)-3*16;assert sceneMask>=0 and b.code.find(scenePattern,sceneMask+3*16+1)==-1
+oldCollectibleMask=u('>I',b.code,sceneMask+0x2d*16+12)[0];pack_into('>I',b.code,sceneMask+0x2d*16+12,oldCollectibleMask|0x80000000)
+heartStart,heartEnd=u('>2I',b.code,0x11d420+0x96*8);assert heartEnd-heartStart==0x17b0
 obj=out/'runtime.o';subprocess.run(['/tmp/brundle-zig/ziglang/zig','-cc1','-triple','mips-unknown-unknown','-target-cpu','mips2','-target-abi','o32','-mfloat-abi','hard','-target-feature','-soft-float','-target-feature','+noabicalls','-mrelocation-model','static','-emit-obj','-O2','-ffreestanding','-fno-jump-tables','-o',str(obj),'-x','c',str(T/'ultimate-spider/runtime.c')],check=True)
-code,symbol=object_text(obj);ts=(160+len(code)+15)&~15;data=bytearray(ts);data[160:160+len(code)]=code;profile=append(data,bytes(32),16);info=append(data,bytes(140),16);mesh=0
+code,symbol=object_text(obj);ts=(160+len(code)+15)&~15;data=bytearray(ts);data[160:160+len(code)]=code;profile=append(data,bytes(32),16);info=append(data,bytes(148),16);mesh=0
 pack_into('>5I',data,info,0,m['splitDisplay'],m['dlBytes'],max(m['clipFrames'])*m['bones']*24,m['bones']);pack_into('>5I',data,info+20,*m['clipStarts']);pack_into('>5I',data,info+40,*m['clipFrames']);pack_into('>3I',data,info+60,musicinfo['sequencePhysical'],musicinfo['sequenceBytes'],musicinfo['fontList'])
-coll=bytearray(b.r.read(281)[0xe70:0xe9c]);pack_into('>3h',coll,32,110,120,0);data[info+96:info+140]=coll
+coll=bytearray(b.r.read(281)[0xe70:0xe9c]);pack_into('>3h',coll,32,110,120,0);pack_into('>2I',data,info+96,heartStart,heartEnd-heartStart);data[info+104:info+148]=coll
 actor,base=0x56,0x80e10000;entry=0x109b20+actor*32;assert b.code[entry:entry+32]==bytes(32)
 for j,name in enumerate(('init','destroy','update','draw')):
  origin=j*40;delta=info-origin-16;assert -32768<=delta<32768;target=160+symbol[name];pack_into('>10I',data,origin,0x27bdffe0,0xafbf001c,0x04110001,0,0x27e60000|delta,0x04110000|((target-origin-24)//4&65535),0,0x8fbf001c,0x03e00008,0x27bd0020)
@@ -57,4 +66,4 @@ for off,op,n,ptr in list(field_headers(s,2)):
  if op==0x15:s[off+6]=255;s[off+7]=255
  if op==4:pack_into('>2I',s,ptr&0xffffff,*rv)
 write_scene(b,0x2d,place(b,1331,s));place(b,49,b.code,grow=False);romio.repair_checksum(b.r.data);(out/'final.z64').write_bytes(b.r.data)
-report={'baseSHA256':hashlib.sha256(src.read_bytes()).hexdigest(),'targetSHA256':hashlib.sha256(b.r.data).hexdigest(),'actor':actor,'instanceBytes':size,'overlayBytes':len(data),'model':m,'music':musicinfo,'audioSlot':slot,'sharedActorsRelocated':existing,'persistenceMaskOffset':at+198,'previousPersistenceMask':oldmask,'newPersistenceMask':oldmask|255,'defeatFlag':'WEEKEVENTREG_99_08','missCounter':'WEEKEVENTREG_99_01/02/04','spawnChance':'1/12 per entry, guaranteed by eighth entry; latched until defeated','position':[608,170,1330],'existingEnemiesRemoved':'only on an active appearance, required by measured arena budget','modelStreamedOnlyWhenPresent':True};(out/'build.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+report={'baseSHA256':hashlib.sha256(src.read_bytes()).hexdigest(),'targetSHA256':hashlib.sha256(b.r.data).hexdigest(),'actor':actor,'instanceBytes':size,'overlayBytes':len(data),'model':m,'music':musicinfo,'audioSlot':slot,'sharedActorsRelocated':existing,'persistenceMaskOffset':at+198,'previousPersistenceMask':oldmask,'newPersistenceMask':oldmask|255,'defeatFlag':'WEEKEVENTREG_99_08','health':48,'descentNativeFrames':18,'retreatAfterDamage':18,'retreatAfterBites':4,'heartRewardCollectible':31,'scenePersistenceMaskOffset':sceneMask+0x2d*16+12,'previousCollectibleMask':oldCollectibleMask,'heartObjectVrom':[heartStart,heartEnd],'missCounter':'WEEKEVENTREG_99_01/02/04','spawnChance':'1/12 per entry, guaranteed by eighth entry; latched until defeated','position':[608,170,1330],'existingEnemiesRemoved':'only on an active appearance, required by measured arena budget','modelStreamedOnlyWhenPresent':True};(out/'build.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

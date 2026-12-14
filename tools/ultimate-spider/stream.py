@@ -45,7 +45,7 @@ def prepare(b,wav,out):
   bo=append(font,book,16);lo=append(font,pack('>4I',0,length,0xffffffff,length)+state,16);so=append(font,bytes(16),16);ins=append(font,bytes(32),16);env=append(font,pack('>6h',1,32700,1000,32700,-1,0),4)
   pack_into('>4BIIfIfIf',font,ins,0,0,127,0xf5,env,0,0,so,1.,0,0);pack_into('>I',font,48+j*4,ins);heads.append((so,lo,bo))
  font.extend(bytes(-len(font)%16));payload.extend(font)
- template=(Path(__file__).resolve().parents[1]/'patrick/stream.mus').read_text().replace('instr 16','instr 10').replace('instr 17','instr 11');(out/'stream.mus').write_text(template)
+ template=(Path(__file__).resolve().parents[1]/'patrick/stream.mus').read_text().replace('instr 16','instr 10').replace('instr 17','instr 11').replace('cvol 127','cvol 108');(out/'stream.mus').write_text(template)
  subprocess.run(['/tmp/layton/seq64/seq64_console','--in='+str(out/'stream.mus'),'--out='+str(out/'stream.aseq'),'--abi=zelda','--dialect=communitymusic'],check=True,stdout=subprocess.DEVNULL);seq=(out/'stream.aseq').read_bytes();sq=append(payload,seq,16);payload.extend(bytes(-len(payload)%16))
  # Verify rebasing leaves all original sample headers, tuning and PCM references intact.
  for kind,p in seen:
@@ -54,5 +54,5 @@ def prepare(b,wav,out):
  def relocate(physical):
   for off,(sampledata,book,state),(so,lo,bo)in zip(positions,enc,heads):pack_into('>4I',payload,fs+so,0x08000000|len(sampledata),physical+off,lo,bo)
   pack_into('>2I',b.code,e,physical+fs-ab,len(font));b.code[e+12]=12
-  return {'sequencePhysical':physical+sq,'sequenceBytes':len(seq),'fontList':0x208,'seconds':length/32000,'programs':[10,11],'originalFont11SamplesPreserved':len(seen),'fontBytes':len(font),'voices':2}
+  return {'sequencePhysical':physical+sq,'sequenceBytes':len(seq),'fontList':0x208,'seconds':length/32000,'programs':[10,11],'originalFont11SamplesPreserved':len(seen),'fontBytes':len(font),'voices':2,'gameChannelVolume':108}
  return payload,relocate

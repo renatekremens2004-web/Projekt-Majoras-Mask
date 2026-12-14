@@ -12,3 +12,18 @@ Die Tools erweitern einen bereits kumulativen PAL-Rev-1-Build. Die bisherigen Bu
 8. Der bestehende `tools/patrick/publish_patch.py` erzeugt den BPS gegen die unveränderte europäische Revision 1 und prüft das vollständige Roundtrip-Ergebnis.
 
 PAL-Adressen für DMA, Actor-Kill und Arena-Funktionen wurden am ausgeführten Code geprüft. Besonders `Actor_Kill` liegt hier bei `0x800B6490`; die US-Adresse ist für diese ROM ungeeignet.
+
+V2 ergänzt Rückzug/Neuorientierung und die native Herzcontainer-Aufnahme. Der zuvor unbenutzte Sammelflag 31 der Termina-Ebene erhält eine dauerhafte Reset-Maske. Modellpuffer werden erst drei native Bilder nach dem letzten Zeichnen freigegeben, damit laufende RSP-Aufträge nicht auf wiederverwendeten Speicher zugreifen.
+
+`music_v2.py` verwendet die neue MM-Palette mit Fonts 3, 8, 10, 11, 19, 29 und 32. `palette_audit.py` misst die Klangähnlichkeit; `ds_reference.cpp` rendert die Originalstimmen mit dem vorhandenen SSEQPlayer. Die erzeugten DS-Stems steuern ausschließlich Lautstärkehüllkurven und Stereo-Bewegung der MM-Stimmen.
+
+
+Musik V5: `prepare_source_bank.py DECODED OUT` baut ausschließlich aus den originalen MM-Wellenformen den Ersatzbank-Payload. Benötigte MM-Fonts: 3, 10, 19, 21, 22, 26, 32; native Drum-Indizes 10, 16, 38 aus Font 32. Die vorhandenen `mm_samples.py`-Tools dekodieren sie aus der sauberen PAL-Rev-1-ROM.
+
+`ds_driven_mm.cpp` verwendet SSEQPlayer aus kodi-ncsf mit `sseq-audit.patch`. Der Patch protokolliert Noten und schaltet beim Stem-Export erst hinter der nativen Kanalvergabe stumm. Build mit `g++ -std=c++14 -O2 -D_LIBCPP_VERSION -I SSEQPlayer ds_driven_mm.cpp SSEQPlayer/*.cpp -o render-mm`. Der Aufruf `render-mm ORIGINAL.sdat OUT/MM-bank.bin OUT/native` ersetzt die acht benutzten Instrumente durch MM-Wellenformen und rendert zwei Durchläufe. `mix_source_sequence.py OUT ORIGINAL_REFERENCE` gleicht die acht Stimmen an die gemessene Originalhierarchie an und prüft sämtliche Noteneinsätze. Die Referenz wird mit `ds_reference.cpp` erzeugt; `source-analysis.json` enthält die gemessenen Loopgrenzen. SSEQPlayer-Lizenz und Änderungen sind beigefügt. Der Treiber dient der Offline-Erzeugung; die ROM nutzt weiterhin den bestehenden MM-Stereostream.
+
+Vor dem V5-Mix `media/Termina-Spinne/V5/source-analysis.json` nach `OUT/source-analysis.json` kopieren und `OUT/native` anlegen. Die Referenz- und MM-Exporte enthalten jeweils getrennte Spuren; im Export selbst bleiben alle Spuren gleichzeitig aktiv, damit die originale Kanalvergabe erhalten bleibt.
+
+V6: `prepare_source_bank.py DECODED OUT --tight-attacks` korrigiert nur die internen Sample-Anfänge der beiden schnellen Figuren und den durch Hochstimmen verkürzten Tom. `mix_source_sequence.py OUT ORIGINAL_REFERENCE 6` hält den Master-RMS von V5. Der eigene Spielstream nutzt Kanalpegel 108 für SFX-Reserve.
+
+Den Prüfpatch im kodi-ncsf-Checkout mit `git apply --unidiff-zero sseq-audit.patch` anwenden; die kontextfreien Hunks vermeiden reine Formatierungszeilen im mitgelieferten Patch.

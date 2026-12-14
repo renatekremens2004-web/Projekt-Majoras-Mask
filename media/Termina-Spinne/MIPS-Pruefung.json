@@ -7,6 +7,10 @@
   "pendingActorInitialisersPreserved": true,
   "nativeCollisionHitDeathGate": true,
   "defeatedGateOnReentry": true,
+  "nativeHeartOfferAndCollectionGate": true,
+  "compiledRetreatAndTurnBack": true,
+  "noBiteColliderDuringRetreat": true,
+  "heartClaimSurvivesCycleReset": true,
   "rewindPersistenceCases": 256,
   "existingHighFlagsPreserved": true
 }

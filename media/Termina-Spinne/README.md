@@ -1,5 +1,7 @@
 # Riesenspinne in der Termina-Ebene
 
+Aktuell: [V2 mit schnellem Wandabstieg, Rückzügen, doppelten Lebenspunkten, Herzcontainer und neuer Musik](V2/README.md).
+
 Kumulativer PAL-Rev-1-Patch auf dem bisherigen Spielstand `2e36160`.
 
 Die Tarantel sitzt an der südöstlichen Außenmauer von Unruh-Stadt. Die Begegnung wird pro Betreten mit 1/12 Wahrscheinlichkeit ausgelöst, spätestens beim achten Besuch. Nach dem ersten Auftreten bleibt sie bis zum Sieg vorgemerkt. Näherkommen löst den Wandabstieg und anschließend die Verfolgung aus. Bisse verursachen Schaden; Schwert, Pfeile und weitere normale Waffen treffen den Körper. Die importierte Vorwärtsbewegung des Wurzelknochens wird nicht zusätzlich zur KI-Bewegung angewendet. Die fünf importierten Clips steuern Warten, Krabbeln, Aufrichten, Beißen und Sterben.

@@ -1,0 +1,18 @@
+{
+  "nativeLoopMatches": [
+    {
+      "seconds": 24.244671201814057,
+      "correlation": 0.8805373019854535
+    },
+    {
+      "seconds": 79.12539682539682,
+      "correlation": 0.8844072261486926
+    }
+  ],
+  "measuredLoopSeconds": 54.88072562358276,
+  "masterLoopSeconds": 54.871972789115645,
+  "nativeCaptureSeconds": 103.878231292517,
+  "nativePeak": 1.0,
+  "nativeClippedSamples": 52,
+  "onlyMMRenderRecordedInGame": true
+}
