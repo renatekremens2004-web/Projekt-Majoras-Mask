@@ -13,5 +13,6 @@
   "nativeNoteStartsAndPitchesExact": true,
   "sourceNotes": 1400,
   "lowVoiceNotes": 64,
-  "previewOnly": true
+  "previewOnly": false,
+  "nativePlaybackVerified": "Musik-Nativ.json"
 }

@@ -1,51 +1,35 @@
 {
-  "commit": "49e801c",
+  "commit": "27f286d",
   "downloads": [
     {
-      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/49e801c/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps",
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/27f286d/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps",
       "http": 200,
       "bytes": 63070923,
-      "sha256": "cdec992ce3f33b2459503f9112d6a1343613123372b7ebcc376ea93b728908be",
+      "sha256": "9d40a9643038ffd9eaa67dc6dbc8817d72cbbee0b62a7ed555776e9499f6e206",
       "contentType": "application/octet-stream",
       "matchesPublishedFile": true
     },
     {
-      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/49e801c/media/Termina-Spinne/Laboratory-Boss-MM-V8-Chor.mp3",
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/27f286d/media/Termina-Spinne/Laboratory-Boss-MM-V9-Tiefer-Chor.mp3",
       "http": 200,
       "bytes": 2635693,
-      "sha256": "c1291e0796694f0b4ad545f65e80cf941ea296760fcc300889ecfcc92e562bd4",
+      "sha256": "d72fbe146136a4e31b1281c1380fc9c18e9a152d2624ec7b4e73890007712412",
       "contentType": "audio/mpeg",
       "matchesPublishedFile": true
     },
     {
-      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/49e801c/media/Termina-Spinne/V7-V8-Chor-Vergleich.mp3",
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/27f286d/media/Termina-Spinne/V8-V9-Tiefer-Chor-Vergleich.mp3",
       "http": 200,
-      "bytes": 1200630,
-      "sha256": "ad0735e905e118a71f8b77de0c1daed9a074f717d9b9bd5a0aed2ab68ecc0edb",
+      "bytes": 922270,
+      "sha256": "3393ba204bd891d028327c9471e4442f1c7cf3e761f88c8d1039576a6f223f8d",
       "contentType": "audio/mpeg",
       "matchesPublishedFile": true
     },
     {
-      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/49e801c/media/Termina-Spinne/Laboratory-Boss-MM-V7.mp3",
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/27f286d/media/Termina-Spinne/V9-Tiefer-Chor/Musik-Nativ.json",
       "http": 200,
-      "bytes": 2635693,
-      "sha256": "9359b1a4f10a49f6ff93fe4e1bba643a5e9e5e610b8ac1694a6c567117daa42b",
-      "contentType": "audio/mpeg",
-      "matchesPublishedFile": true
-    },
-    {
-      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/49e801c/media/Termina-Spinne/Termina-Spinne-Kampf-720p.mp4",
-      "http": 200,
-      "bytes": 27551058,
-      "sha256": "60f849823fa33fa3c7cb1305a491be40311fb20d67351a2affd02d9b69a7f706",
-      "contentType": "application/octet-stream",
-      "matchesPublishedFile": true
-    },
-    {
-      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/49e801c/media/Termina-Spinne/V8-Chor/Musik-Nativ.json",
-      "http": 200,
-      "bytes": 430,
-      "sha256": "157847e31e32d42baf02a9e0a174d79dff84394789c2dc26cd5483f2a273d5f6",
+      "bytes": 715,
+      "sha256": "9ac27f1a0ad1d257d88024aec2848faeaff9f5885c210134b6454d1890683b64",
       "contentType": "text/plain; charset=utf-8",
       "matchesPublishedFile": true
     }
