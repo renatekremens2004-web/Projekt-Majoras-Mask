@@ -1,0 +1,43 @@
+{
+  "nativeLoopCorrelations": [
+    {
+      "time": 19.13605442176871,
+      "correlation": 0.9007013624953444
+    },
+    {
+      "time": 74.00181405895691,
+      "correlation": 0.8259031049448731
+    }
+  ],
+  "measuredLoopSeconds": 54.865759637188205,
+  "expectedLoopSeconds": 54.857,
+  "actualMMSampleRenderRecordedInGame": true,
+  "audioPlayers": [
+    {
+      "index": 0,
+      "enabled": true,
+      "sequence": 99
+    },
+    {
+      "index": 1,
+      "enabled": false,
+      "sequence": 0
+    },
+    {
+      "index": 2,
+      "enabled": true,
+      "sequence": 0
+    },
+    {
+      "index": 3,
+      "enabled": false,
+      "sequence": 0
+    },
+    {
+      "index": 4,
+      "enabled": false,
+      "sequence": 0
+    }
+  ],
+  "clippedSampleFraction": 7.198249385749386e-06
+}

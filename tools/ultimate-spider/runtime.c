@@ -1,0 +1,77 @@
+#define Info DoctorInfo
+#include "../doctor/runtime.h"
+#undef Info
+typedef struct{u32 mesh,display,rig,pool,bones,start[5],frames[5],music,size,fontList,vrom,vsize,trom,tsize,vrom2,vsize2;u8 collider[44];}Data;
+typedef struct{int phase,tick,anim,animTick,hp,hurt,mode,timer,buffer,audio,oldCut;u32 sequence[4];u16 font,pad;float vx,vz;u8*mesh;u8*poses;u8*vertices;u8*textures;int loaded;u8*vertices2;}State;
+typedef struct{u32 a,b;}Gfx;
+#define S(a) ((State*)((a)+0x1a0))
+#define COLL 0x150
+#define MAT 0x300
+#define BITE 0x250
+#define SEQT ((u8*)(0x800a5fe0+0x132ef0+99*16))
+#define FONT ((u8*)(0x800a5fe0+0x132cd0+99*2))
+INLINE void seq(u32 c){FN(void(*)(u32),0x801a9868)(c);}
+INLINE void sound(u8*a,int id){FN(void(*)(void*,int),0x800b8c4c)(a,id);}
+INLINE void cacheclear(void){u8*t=(u8*)0x801fafd4;u32 start=AT(u32,t,4),end=start+AT(u32,t,12);if(AT(s16,t,0x1e)==99){AT(s16,t,0x1e)=-1;AT(u32,t,0x14)=AT(u32,t,8)=start;}if(AT(s16,t,0x2a)==99){AT(s16,t,0x2a)=-1;AT(u32,t,0x20)=end;}FN(void(*)(int,int),0x80190298)(99,0);}
+INLINE void musicstart(Data*i,State*s){
+ if(s->audio)return;cacheclear();for(int j=0;j<4;j++)s->sequence[j]=AT(u32,SEQT,j*4);s->font=AT(u16,FONT,0);AT(u16,FONT,0)=i->fontList;
+ AT(u32,SEQT,0)=i->music;AT(u32,SEQT,4)=i->size;AT(u32,SEQT,8)=0x02020000;AT(u32,SEQT,12)=0;s->audio=1;seq(0x100100ff);seq(99);
+}
+INLINE void musicend(State*s){if(!s->audio)return;seq(0x100100ff);FN(void(*)(int),0x8018c354)(99);cacheclear();for(int j=0;j<4;j++)AT(u32,SEQT,j*4)=s->sequence[j];AT(u16,FONT,0)=s->font;s->audio=0;}
+INLINE void quiet(State*s){FN(void(*)(int),0x801a4e1c)(1);seq(0x110000ff);seq(0x130000ff);seq(0x140000ff);if(!s->audio)seq(0x100000ff);}
+INLINE s16 yaw(float x,float z){float ax=absf(x),az=absf(z);int q=ax+az>flt(0)?integer(flt(16384)*ax/(ax+az)):0;int r=z<flt(0)?32768-q:q;return x<flt(0)?-r:r;}
+INLINE void turn(u8*a,s16 target){s16 d=target-AT(s16,a,0xbe);if(d>1300)d=1300;if(d<-1300)d=-1300;AT(s16,a,0xbe)+=d;AT(s16,a,0x32)=AT(s16,a,0xbe);}
+INLINE void ground(u8*a,u8*p){AT(float,a,0x68)-=flt(2);if(AT(float,a,0x68)<flt(-14))AT(float,a,0x68)=flt(-14);AT(float,a,0x28)+=AT(float,a,0x68);FN(void(*)(void*,void*,float,float,float,int),0x800b763c)(p,a,flt(60),flt(80),flt(160),5);}
+INLINE void anim(State*s,int n){if(s->anim!=n){s->anim=n;s->animTick=0;}}
+void init(u8*a,u8*p,Data*i){State*s=S(a);for(unsigned j=0;j<sizeof(*s)/4;j++)((u32*)s)[j]=0;s->hp=24;s->oldCut=AT(u8,(u8*)0x801cefe0,0);s->phase=0;
+ AT(u32,a,4)=0x30;AT(u8,a,0x1f)=3;AT(u8,a,0xb7)=255;AT(float,a,0x58)=AT(float,a,0x5c)=AT(float,a,0x60)=flt(1)/flt(16);AT(s16,a,0xbe)=AT(s16,a,0x32)=5461;AT(s16,a,0xbc)=16384;
+ FN(void(*)(void*,float,void*,float),0x800b3b14)(a+0xbc,flt(0),(void*)0x800b3f30,flt(95));FN(int(*)(void*,void*,void*,void*),0x800e1134)(p,a+COLL,a,i->collider);
+ AT(u8,a,COLL+0x10)=0;AT(u8,a,COLL+0x11)=9;AT(u32,a,COLL+0x18)=0xf7cfffff;AT(u8,a,COLL+0x1d)=16;AT(u32,a,COLL+0x20)=0x01883fba;AT(u8,a,COLL+0x2d)=1;
+ FN(int(*)(void*,void*,void*,void*),0x800e1134)(p,a+BITE,a,i->collider);AT(u8,a,BITE+0x10)=0x11;AT(u8,a,BITE+0x11)=0;AT(u8,a,BITE+0x12)=0;AT(u8,a,BITE+0x13)=0;AT(u32,a,BITE+0x18)=0xf7cfffff;AT(u8,a,BITE+0x1d)=16;AT(u8,a,BITE+0x2d)=1;AT(s16,a,BITE+0x40)=100;AT(s16,a,BITE+0x42)=110;quiet(s);
+ u8 flags=AT(u8,SAVE,0xf5b);if(flags&8){s->phase=7;return;}
+ u32 seed=AT(u32,p,0x18840)*1664525u+AT(u16,SAVE,0xc)*1013904223u+AT(u32,SAVE,0x18)*69069u;seed^=seed>>16;seed*=0x7feb352d;seed^=seed>>15;
+ int count=flags&7;if(count==7||seed%12==0){s->phase=8;AT(u8,SAVE,0xf5b)=(flags&0xf8)|7;AT(u32,a,4)|=1;}else AT(u8,SAVE,0xf5b)=(flags&0xf8)|(count+1);
+}
+void destroy(u8*a,u8*p,Data*i){State*s=S(a);musicend(s);if(s->mesh)FN(void(*)(void*),0x80102ae0)(s->mesh);if(s->poses)FN(void(*)(void*),0x80102ae0)(s->poses);if(s->vertices)FN(void(*)(void*),0x80102ae0)(s->vertices);if(s->vertices2)FN(void(*)(void*),0x80102ae0)(s->vertices2);if(s->textures)FN(void(*)(void*),0x80102ae0)(s->textures);FN(void(*)(int),0x801a4e1c)(s->oldCut);FN(void(*)(void*,void*),0x800e0fac)(p,a+COLL);FN(void(*)(void*,void*),0x800e0fac)(p,a+BITE);}
+void update(u8*a,u8*p,Data*i){State*s=S(a);s->tick++;s->animTick++;if(s->tick%20==1)quiet(s);if(s->phase==0||s->phase==7)return;
+ if(s->phase==8){if(AT(u8,p,0x18875)!=0)return;
+  for(int cat=0;cat<12;cat++)for(u8*q=AT(u8*,p,0x1cb4+cat*12);q;){u8*next=AT(u8*,q,0x12c);int id=AT(u16,q,0);if(q!=a&&!AT(void*,q,0x130)&&(cat==5||id==0x5b||id==0x5f||id==0x112||id==0x11b))FN(void(*)(void*),0x800b6490)(q);q=next;}
+  if(s->tick<10)return;u32 largest,free,allocated;FN(void(*)(u32*,u32*,u32*),0x80102b60)(&largest,&free,&allocated);
+  if(!s->mesh&&largest>=i->rig+64){s->mesh=FN(u8*(*)(u32),0x80102a60)(i->rig);if(s->mesh)FN(void(*)(void*,u32,u32),0x80080ce0)(s->mesh,i->mesh,i->rig);}
+  FN(void(*)(u32*,u32*,u32*),0x80102b60)(&largest,&free,&allocated);
+  if(!s->poses&&largest>=i->pool+64)s->poses=FN(u8*(*)(u32),0x80102a60)(i->pool);
+  FN(void(*)(u32*,u32*,u32*),0x80102b60)(&largest,&free,&allocated);
+  if(!s->vertices&&largest>=i->vsize+64){s->vertices=FN(u8*(*)(u32),0x80102a60)(i->vsize);if(s->vertices)FN(void(*)(void*,u32,u32),0x80080ce0)(s->vertices,i->vrom,i->vsize);}
+  FN(void(*)(u32*,u32*,u32*),0x80102b60)(&largest,&free,&allocated);
+  if(!s->textures&&largest>=i->tsize+64){s->textures=FN(u8*(*)(u32),0x80102a60)(i->tsize);if(s->vertices2)FN(void(*)(void*),0x80102ae0)(s->vertices2);if(s->textures)FN(void(*)(void*,u32,u32),0x80080ce0)(s->textures,i->trom,i->tsize);}
+  FN(void(*)(u32*,u32*,u32*),0x80102b60)(&largest,&free,&allocated);
+  if(!s->vertices2&&largest>=i->vsize2+64){s->vertices2=FN(u8*(*)(u32),0x80102a60)(i->vsize2);if(s->vertices2)FN(void(*)(void*,u32,u32),0x80080ce0)(s->vertices2,i->vrom2,i->vsize2);}
+  if(s->mesh&&s->poses&&s->vertices&&s->textures&&s->vertices2){s->loaded=-1;s->phase=1;}
+  return;
+ }u8*pl=AT(u8*,p,0x1ccc);
+ float dx=AT(float,pl,0x24)-AT(float,a,0x24),dz=AT(float,pl,0x2c)-AT(float,a,0x2c),dist=dx*dx+dz*dz;
+ AT(float,a,0x3c)=AT(float,a,0x24);AT(float,a,0x40)=AT(float,a,0x28)+flt(s->anim==2?140:90);AT(float,a,0x44)=AT(float,a,0x2c);
+ if(s->phase==1){if(dist<flt(850*850)){s->phase=2;s->timer=0;anim(s,1);musicstart(i,s);sound(a,0x39c2);}return;}
+ if(s->phase==2){int t=++s->timer;AT(float,a,0x28)=flt(170)-flt(t)*flt(3);if(t>60){int q=t-60;if(q>30)q=30;AT(s16,a,0xbc)=16384-16384*q/30;AT(float,a,0x24)=flt(608)+flt(q)*flt(2);AT(float,a,0x2c)=flt(1330)+flt(q)*flt(3);}
+  if(t>=90){AT(s16,a,0xbc)=0;AT(float,a,0x28)=flt(-85);s->phase=3;s->timer=0;AT(u32,a,4)|=5;sound(a,0x39e9);}return;}
+ if(s->phase==6){if(s->animTick>=(int)i->frames[4]){musicend(s);s->phase=7;AT(u32,a,4)&=~5u;}return;}
+ if(s->hurt)s->hurt--;
+ if(AT(u8,a,COLL+0x11)&2){AT(u8,a,COLL+0x11)&=~2;AT(u8,a,COLL+0x2e)&=~2;if(!s->hurt){u8*hit=AT(u8*,a,COLL+0x3c);u32 flags=hit?AT(u32,hit,0):0;int damage=flags&0x20000000?4:flags&0x00003828?3:2;s->hp-=damage;s->hurt=12;AT(u16,a,0x11a)=0x5f0c;AT(u8,a,0x11c)=12;sound(a,0x386b);if(s->hp<=0){AT(u8,SAVE,0xf5b)|=8;s->phase=6;anim(s,4);AT(u32,a,4)&=~5u;sound(a,0x3885);return;}}}
+ if(s->phase==3){
+  if(dist<flt(230*230)&&absf(AT(float,pl,0x28)-AT(float,a,0x28))<flt(130)){s->phase=4;s->mode=0;s->timer=0;anim(s,2);float n=rootf(dist);if(n<flt(1))n=flt(1);s->vx=dx/n;s->vz=dz/n;turn(a,yaw(dx,dz));sound(a,0x388d);}
+  else{anim(s,1);turn(a,yaw(dx,dz));float n=rootf(dist);if(n>flt(1)){float x=AT(float,a,0x24),y=AT(float,a,0x28),z=AT(float,a,0x2c);AT(float,a,0x24)+=dx/n*flt(12);AT(float,a,0x2c)+=dz/n*flt(12);ground(a,p);if(absf(AT(float,a,0x28)-y)>flt(65)){AT(float,a,0x24)=x;AT(float,a,0x28)=y;AT(float,a,0x2c)=z;}}}
+ }else if(s->phase==4){s->timer++;
+  if(!s->mode&&s->timer>=(int)i->frames[2]){s->mode=1;s->timer=0;anim(s,3);sound(a,0x39c2);}
+  if(s->mode==1){if(s->timer<9&&dist>flt(170*170)){AT(float,a,0x24)+=s->vx*flt(15);AT(float,a,0x2c)+=s->vz*flt(15);ground(a,p);}if(s->timer>(int)i->frames[3]+8){s->phase=3;anim(s,1);}}
+ }
+ if(s->phase==4&&(!s->mode||s->timer>=9))ground(a,p);if(s->phase==3&&s->tick%9==0)sound(a,0x388c);
+ AT(s16,a,COLL+0x42)=s->anim==2?260:160;FN(void(*)(void*,void*),0x800e7bb8)(a,a+COLL);if(!s->hurt)FN(int(*)(void*,void*,void*),0x800e2500)(p,p+0x18884,a+COLL);
+ AT(s16,a,BITE+0x46)=integer(AT(float,a,0x24)+s->vx*flt(95));AT(s16,a,BITE+0x48)=integer(AT(float,a,0x28)+flt(10));AT(s16,a,BITE+0x4a)=integer(AT(float,a,0x2c)+s->vz*flt(95));
+ if(s->phase==4&&s->mode==1&&s->timer>=2&&s->timer<10)FN(int(*)(void*,void*,void*),0x800e2318)(p,p+0x18884,a+BITE);else{AT(u8,a,BITE+0x10)&=~6;AT(u8,a,BITE+0x2d)&=~2;}
+ FN(int(*)(void*,void*,void*),0x800e26e8)(p,p+0x18884,a+COLL);
+}
+INLINE void emit(Gfx**h,u32 a,u32 b){(*h)->a=a;(*h)->b=b;++*h;}
+void draw(u8*a,u8*p,Data*i){State*s=S(a);if(!s->phase||s->phase==7||s->phase==8)return;u8*mesh=s->mesh;int n=i->frames[s->anim],f=s->animTick*(s->anim==1?2:1);if(s->anim==0||s->anim==1)f%=n;else if(f>=n)f=n-1;if(s->loaded!=s->anim){FN(void(*)(void*,u32,u32),0x80080ce0)(s->poses,i->start[s->anim],n*i->bones*24);s->loaded=s->anim;}s->buffer^=1;u8*dst=a+MAT+s->buffer*i->bones*64;u8*indices=s->poses+f*i->bones*24;
+ for(int j=0;j<i->bones;j++){s16*src=(s16*)(indices+j*24);for(int col=0;col<4;col++)for(int row=0;row<4;row++){int k=col*4+row,v=row==3?(col==3?65536:0):(int)src[col*3+row]*(col<3?4:16384);if(col==3&&(row==0||row==2))v=((int)src[col*3+row]-(int)((s16*)indices)[col*3+row])*16384;AT(u16,dst,j*64+k*2)=(u32)v>>16;AT(u16,dst,j*64+32+k*2)=v;}}
+ u8*gfx=AT(u8*,p,0);Gfx**head=(Gfx**)(gfx+0x2b0);FN(void(*)(void*),0x8012c73c)(gfx);emit(head,0xdb06003c,(u32)s->vertices2&0x1fffffff);emit(head,0xdb060034,(u32)s->vertices&0x1fffffff);emit(head,0xdb060038,(u32)s->textures&0x1fffffff);emit(head,0xdb06002c,(u32)mesh&0x1fffffff);emit(head,0xdb060030,(u32)dst&0x1fffffff);FN(void(*)(void*,u32),0x800bdd44)(p,0x0b000000|i->display);emit(head,0xdb06002c,AT(u32,(u8*)0x801efa00,44));emit(head,0xdb060030,AT(u32,(u8*)0x801efa00,48));emit(head,0xdb060034,AT(u32,(u8*)0x801efa00,52));emit(head,0xdb060038,AT(u32,(u8*)0x801efa00,56));emit(head,0xdb06003c,AT(u32,(u8*)0x801efa00,60));
+}

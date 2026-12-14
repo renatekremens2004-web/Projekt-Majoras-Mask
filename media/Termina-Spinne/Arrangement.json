@@ -1,0 +1,118 @@
+{
+  "source": "SEQ_Laboratory_Boss_Battle_theme",
+  "sourceNotes": 1400,
+  "sourceVoices": 8,
+  "originalTimingAndPitchesPreserved": true,
+  "additionalSubFollowsBassOnly": true,
+  "onlyOriginalMMSamples": true,
+  "loopSeconds": 54.857088,
+  "peak": 0.5985965132713318,
+  "RMS": 0.18000000715255737,
+  "layers": [
+    {
+      "part": 1,
+      "MMpatch": "8:5",
+      "octave": 0,
+      "notes": 128,
+      "key": null
+    },
+    {
+      "part": 1,
+      "MMpatch": "19:0",
+      "octave": 0,
+      "notes": 128,
+      "key": null
+    },
+    {
+      "part": 2,
+      "MMpatch": "3:11",
+      "octave": 0,
+      "notes": 128,
+      "key": null
+    },
+    {
+      "part": 2,
+      "MMpatch": "19:6",
+      "octave": 0,
+      "notes": 128,
+      "key": null
+    },
+    {
+      "part": 3,
+      "MMpatch": "19:1",
+      "octave": 0,
+      "notes": 448,
+      "key": null
+    },
+    {
+      "part": 3,
+      "MMpatch": "3:13",
+      "octave": 0,
+      "notes": 448,
+      "key": null
+    },
+    {
+      "part": 4,
+      "MMpatch": "32:136",
+      "octave": 0,
+      "notes": 96,
+      "key": 60
+    },
+    {
+      "part": 4,
+      "MMpatch": "32:138",
+      "octave": 0,
+      "notes": 80,
+      "key": 61
+    },
+    {
+      "part": 4,
+      "MMpatch": "32:138",
+      "octave": 0,
+      "notes": 64,
+      "key": 62
+    },
+    {
+      "part": 5,
+      "MMpatch": "3:5",
+      "octave": 0,
+      "notes": 192,
+      "key": null
+    },
+    {
+      "part": 6,
+      "MMpatch": "8:7",
+      "octave": 0,
+      "notes": 64,
+      "key": null
+    },
+    {
+      "part": 7,
+      "MMpatch": "3:13",
+      "octave": 0,
+      "notes": 192,
+      "key": null
+    },
+    {
+      "part": 7,
+      "MMpatch": "3:11",
+      "octave": 0,
+      "notes": 192,
+      "key": null
+    },
+    {
+      "part": 8,
+      "MMpatch": "19:6",
+      "octave": 0,
+      "notes": 8,
+      "key": null
+    },
+    {
+      "part": 1,
+      "MMpatch": "19:0",
+      "octave": -12,
+      "notes": 128,
+      "key": null
+    }
+  ]
+}

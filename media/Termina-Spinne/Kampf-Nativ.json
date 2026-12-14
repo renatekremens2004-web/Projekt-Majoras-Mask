@@ -1,0 +1,20 @@
+{
+  "variant": 5,
+  "begin": 1488,
+  "dead": 2739,
+  "nativeHits": 8,
+  "playerDamageFrames": 1236,
+  "defeatFlag": 1,
+  "minFree": 37088,
+  "failedFrames": 0,
+  "videoFrames": 967,
+  "recordStart": 540,
+  "endFrame": 3441,
+  "arrowsRemaining": 42,
+  "testedProductionROMSHA256": "12dc50221c5dd339b5b41d6e2312a1ad19c184c9cfa2a4db336295ebf26d7e52",
+  "normalPlayerCamera": true,
+  "nativeAudioRecorded": true,
+  "sequence99AndFontMappingRestored": true,
+  "testedFixtureROMSHA256": "74c39602f60a7175514d4de6b685d9da7a73dbb5d36983be479c6ca4c32726ae",
+  "fixtureRuntimeModelsAndAudioByteExact": true
+}

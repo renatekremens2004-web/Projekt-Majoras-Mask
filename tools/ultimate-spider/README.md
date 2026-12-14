@@ -1,0 +1,14 @@
+# Build und Prüfung
+
+Die Tools erweitern einen bereits kumulativen PAL-Rev-1-Build. Die bisherigen Build-Helfer unter `doctor`, `layton`, `brundle-labor` und `patrick` werden wiederverwendet.
+
+1. `export.py` mit Blender auf die entpackte `Tarantula-Quelle.zip` anwenden. Das FBX benutzt unterschiedliche Objekt- und Armature-Maßstäbe; vor dem Export wird die Mesh-Weltmatrix an die Armature angepasst. Die ursprüngliche Bind-Pose und die originalen Clips werden verwendet.
+2. `bake.py source.json Trantula_1.png AUSGABE` erzeugt die nativen Mesh- und Animationsdaten. Die 1.704 Quelldreiecke ergeben nach UV-Kachelgrenzen 2.128 native Dreiecke. 49 dominierende Deform-Gruppen werden als native Matrizen animiert. Spannweite: 330 Welteinheiten.
+3. `split.py AUSGABE` trennt Displaylisten, zwei Vertex-Blöcke und Texturen. Alle RSP-Segmentzuweisungen werden nach dem Zeichnen wiederhergestellt. Animationsclips werden bei Bedarf per DMA geladen; das Actor-Overlay bleibt klein.
+4. `music.py media/Labor-Boss-DS.mid MM-Auswahl.sf2 patches.json MUSIK` rendert jede Stimme getrennt mit der bestehenden MM-Sample-Auswahl, mischt Bass, Hauptstimme, Streicherfiguren, Gegenstimmen, Blech und Schlagzeug und erstellt den Loop sowie die MP3. `stream.py` ergänzt Soundfont 11 um zwei Instrumente; bestehende Instrumente, Samples, Hüllkurven und Abstimmungen bleiben erhalten.
+5. `build.py BASIS.z64 AUSGABE MUSIK/Laboratory-Boss-MM-Loop.wav BUILD` schreibt den endgültigen kumulativen Build. Keine zusätzliche DMA-Tabellenzeile ist nötig; der vorhandene unkomprimierte Container 8 wird erweitert. Die X/Z-Verschiebung des Wurzelknochens wird beim Zeichnen entfernt: Die KI steuert die Bewegung, die Clips steuern die Haltung und Gliedmaßen. Ein eigener Beiß-Collider liegt vor dem Körper; der Körper-Collider bleibt für Waffen und Kollision getrennt. Laufzeit-Sequenzadressen sind absolute Cartridge-Adressen, nicht die relativen Offsets der ROM-Sequenztabelle.
+6. `validate.py BASIS.z64 BUILD/final.z64 erhaltung.json` prüft alle DMA-Dateien, die bestehenden gemeinsamen Actor-Profile und alle zehn ursprünglichen Feld-Actor-Listen. `test_progress.py BUILD` führt den tatsächlich kompilierten MIPS-Code für Begegnungswürfe, maximale Wartezeit, Reset und Sieg aus.
+7. `fixture.py` und `native_test.c` sind ausschließlich Testhilfen. Sie ersetzen keinen regulären Spielerzugang im veröffentlichten Build. Der Libretro-Test benutzt Controller-Eingaben, den normalen Renderer und die normale Kamera. Er protokolliert native Treffer, Spielerschaden, Speicher und Wiedereintritt.
+8. Der bestehende `tools/patrick/publish_patch.py` erzeugt den BPS gegen die unveränderte europäische Revision 1 und prüft das vollständige Roundtrip-Ergebnis.
+
+PAL-Adressen für DMA, Actor-Kill und Arena-Funktionen wurden am ausgeführten Code geprüft. Besonders `Actor_Kill` liegt hier bei `0x800B6490`; die US-Adresse ist für diese ROM ungeeignet.
