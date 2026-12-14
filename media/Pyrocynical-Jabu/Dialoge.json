@@ -1,0 +1,19 @@
+{
+  "day1": [
+    "Was geht, Leute?",
+    "Ich bin Pyrocynical.",
+    "Und ja, das hier ist auch",
+    "einer meiner Kinks."
+  ],
+  "day2": [
+    "Der Typ mit dem breiten Grinsen?",
+    "Ja, also... dem geht's wohl",
+    "nicht mehr so gut.",
+    "Anfänger."
+  ],
+  "textIDs": {
+    "day1": "0x2F9B",
+    "day2": "0x2F9C"
+  },
+  "day3": "uses day2 until a separate text is provided"
+}

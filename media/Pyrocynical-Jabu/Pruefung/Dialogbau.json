@@ -1,0 +1,22 @@
+{
+  "sourceSHA256": "446358de6badd56473e6804fd2ae9a2ce4809eed186fe1ef1a5c1c98aecb6aa5",
+  "targetSHA256": "2830a63292ad8fa08f5a3c2f8857ab21a2f84d1ebe4d5d6faa15a84a7736f043",
+  "day1TextID": "0x2f9b",
+  "day2TextID": "0x2f9c",
+  "day3UsesDay2UntilFurtherDialogue": true,
+  "approvedRoomAndModelByteExact": true,
+  "dialogues": {
+    "day1": [
+      "Was geht, Leute?",
+      "Ich bin Pyrocynical.",
+      "Und ja, das hier ist auch",
+      "einer meiner Kinks."
+    ],
+    "day2": [
+      "Der Typ mit dem breiten Grinsen?",
+      "Ja, also... dem geht's wohl",
+      "nicht mehr so gut.",
+      "Anfänger."
+    ]
+  }
+}

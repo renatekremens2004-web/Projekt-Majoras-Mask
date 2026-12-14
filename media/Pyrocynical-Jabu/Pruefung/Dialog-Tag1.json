@@ -1,0 +1,19 @@
+{
+  "day": 1,
+  "roomsSeen": 1,
+  "waypoints": 3,
+  "minFree": 457488,
+  "failedFrames": 0,
+  "stage": 2,
+  "videoFrames": 566,
+  "minLargest": 457488,
+  "roomAllocation": 837920,
+  "collisionNodesUsed": 10771,
+  "collisionNodeCapacity": 28552,
+  "waterFrames": 644,
+  "movingSkinVertices": 3799,
+  "testedROMSHA256": "2830a63292ad8fa08f5a3c2f8857ab21a2f84d1ebe4d5d6faa15a84a7736f043",
+  "dialogueBegins": true,
+  "dialogueFinishes": true,
+  "dayTextID": "0x2F9B"
+}

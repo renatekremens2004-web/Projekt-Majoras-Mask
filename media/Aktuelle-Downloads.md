@@ -3,6 +3,7 @@
 Der aktuelle BPS enthält die bisherigen Projektänderungen kumulativ. Die Aufnahmen zeigen jeweils den in ihrer Beschreibung genannten Zwischenstand; ältere Videos enthalten entsprechend die damalige Musik und Inszenierung.
 
 - [Aktueller kumulativer PAL11-Patch](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps)
+- [Pyrocynical: Tag-1- und Tag-2-Dialoge im Spiel, neue native 720p-Aufnahme](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Pyrocynical-Jabu/Pyrocynical-Dialoge-720p.mp4)
 - [Pyrocynical: korrigiertes Modell und nähere native 720p-Aufnahme](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Pyrocynical-Jabu/Pyrocynical-Korrigiert-720p.mp4)
 - [Jabu: verbundene Mägen, Wasser, Raab und Tagesvarianten – neue native 720p-Aufnahme](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Jabu-Innenraum-Neu/Jabu-Drei-Maegen-Neu-720p.mp4)
 - [Eule vor Gekko: direkte Unterbrechung ohne Verständnisfrage, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Jabu-Innenraum-Neu/Eule-Vor-Gekko-720p.mp4)

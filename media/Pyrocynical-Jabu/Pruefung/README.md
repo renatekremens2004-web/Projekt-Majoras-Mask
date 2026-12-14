@@ -9,3 +9,8 @@ Der geprüfte ROM-Zielhash steht in `Build.json`. Der Patch wurde erneut auf die
 `Importpruefung.json` prüft die Source-Körpergruppen und die Übereinstimmung aller 64 Bindematrizen. Die Gewichte kommen aus den ursprünglichen Vertex-IDs. Korrigierte UV-Achse und Dreiecksrichtung, verschweißte Exportnähte und getrennte Budgets für Kopf und Augen beheben den bisherigen Import. Die Standbewegung verwendet vier, die Laufbewegung acht interpolierte Phasen.
 
 `Quelldateien.json` enthält die ursprünglichen Archiv- und Datei-Hashes. Die Archive enthalten Source-MDL/VVD/VTX sowie VMT/VTF-Materialien; der Konverter liest diese Daten, statt Inhalte daraus auszuführen. Die Inventarprüfung ist keine Garantie für Schadsoftwarefreiheit.
+
+
+Die Tagesdialoge werden in `Dialogbau.json`, `Dialog-Erhaltung.json` und `Dialog-Patch.json` geprüft. Gegen den freigegebenen Modellstand `3915e52` bleiben 1.582 DMA-Dateien bytegleich, darunter die komplette Szene und der komplette Raum mitsamt Modell- und Bewegungsdaten. Alle alten Meldungen und die Musikdaten bleiben gleich. Es kommen genau `0x2F9B` und `0x2F9C` hinzu. Die deutsche Textbank behält ihre feste VROM-Basis.
+
+`Dialog-Tag1` und `Dialog-Tag2` protokollieren jeweils einen echten A-Knopf-Dialog, sein Ende und die anschließende Spielerbewegung. Der Gesprächsstatus des Actors wird gelesen; es werden keine Message- oder Kamerakoordinaten von außen gesetzt. Die Filmfassung schneidet die beiden Tagesproben direkt hintereinander, ohne Titelkarten.

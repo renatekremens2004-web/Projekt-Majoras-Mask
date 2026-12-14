@@ -35,7 +35,7 @@ void init(u8*a,u8*p,Models*m){
   AT(s16,a,0x198)=AT(s16,n,4);AT(s16,a,0x19a)=AT(s16,n,8);AT(s16,a,0x19c)=AT(s16,t,4);AT(s16,a,0x19e)=AT(s16,t,8);
   AT(s16,n,4)=100;AT(s16,n,8)=160;AT(s16,t,4)=110;AT(s16,t,8)=150;
  }
- if(role==14){AT(u32,a,0x144)=0;FN(void(*)(void*,float,void*,float),0x800b3b14)(a+0xbc,flt(0),(void*)0x800b3f30,flt(14));FN(int(*)(void*,void*,void*,void*),0x800e1134)(p,a+0x1a0,a,&m->frames[2][3]);}
+ if(role==14){AT(u32,a,4)|=9;AT(u32,a,0x144)=AT(u32,a,0x148)=AT(u32,a,0x14c)=0;FN(void(*)(void*,float,void*,float),0x800b3b14)(a+0xbc,flt(0),(void*)0x800b3f30,flt(14));FN(int(*)(void*,void*,void*,void*),0x800e1134)(p,a+0x1a0,a,&m->frames[2][3]);}
  if(role==12||role==13){AT(u32,a,4)|=9;AT(u8,a,0x11f)=role==12?m->tvHint:m->woodyHint;}
 }
 void destroy(u8*a,u8*p,Models*m){if(AT(s16,a,0x1c)==14)FN(void(*)(void*,void*),0x800e0fac)(p,a+0x1a0);talk_camera_end(a);if(AT(u8,a,0x15e)){u8*n=(u8*)0x801b5bc4,*t=(u8*)0x801b5e10;AT(s16,n,4)=AT(s16,a,0x198);AT(s16,n,8)=AT(s16,a,0x19a);AT(s16,t,4)=AT(s16,a,0x19c);AT(s16,t,8)=AT(s16,a,0x19e);for(int j=0;j<4;j++)AT(u32,SEQT,j*4)=AT(u32,a,0x14c+j*4);AT(u16,FONTT,172)=AT(u16,a,0x15c);}}
@@ -66,13 +66,21 @@ void update(u8*a,u8*p,Models*m){
  if(role==31)return;
  if(role==14){
   u32 seg=AT(u32,p,0x186ec),tick=AT(u32,p,0x18840),t=AT(u32,a,0x144),leg=(t/128)&3,local=t%128;u8*player=AT(u8*,p,0x1ccc);
-  float dx=player?AT(float,player,0x24)-AT(float,a,0x24):flt(100),dz=player?AT(float,player,0x2c)-AT(float,a,0x2c):flt(100);int blocked=dx*dx+dz*dz<flt(28*28);
+  float dx=player?AT(float,player,0x24)-AT(float,a,0x24):flt(100),dz=player?AT(float,player,0x2c)-AT(float,a,0x2c):flt(100);int talking=AT(u32,a,0x148)!=0,blocked=talking||dx*dx+dz*dz<flt(28*28);
   if(!blocked)AT(u32,a,0x144)=t+1;
   int x=leg==0?104:leg==1?75:leg==2?55:85,z=leg==0?-735:leg==1?-685:leg==2?-705:-755;
   int X=leg==0?75:leg==1?55:leg==2?85:104,Z=leg==0?-685:leg==1?-705:leg==2?-755:-735;
   float f=flt(local<64?local:64)/flt(64);f=f*f*(flt(3)-flt(2)*f);AT(float,a,0x24)=flt(x)+flt(X-x)*f;AT(float,a,0x2c)=flt(z)+flt(Z-z)*f;
   int walk=local<64&&!blocked,blend=walk?(local<8?local:local>56?64-local:8):0;
   int q=16384*(X>x?X-x:x-X)/((X>x?X-x:x-X)+(Z>z?Z-z:z-Z)),yaw=Z<z?32768-q:q;if(X<x)yaw=-yaw;s16 turn=yaw-AT(s16,a,0xbe);if(turn>1024)turn=1024;if(turn<-1024)turn=-1024;if(walk)AT(s16,a,0xbe)+=turn;
+  if(talking){int rx=integer(dx),rz=integer(dz),ax=rx<0?-rx:rx,az=rz<0?-rz:rz,q=16384*ax/(ax+az?ax+az:1),yaw=rz<0?32768-q:q;if(rx<0)yaw=-yaw;s16 turn=yaw-AT(s16,a,0xbe);if(turn>1024)turn=1024;if(turn<-1024)turn=-1024;AT(s16,a,0xbe)+=turn;}
+  AT(float,a,0x3c)=AT(float,a,0x24);AT(float,a,0x40)=AT(float,a,0x28)+flt(47);AT(float,a,0x44)=AT(float,a,0x2c);
+  u8*script=(u8*)&m->frames[1][6+2*(day<=1?0:day==2?1:2)];
+  if(script[0]==14){
+   if(talking){if(FN(int(*)(void*,void*,void*,void*,void*),0x8010bd58)(a,p,script,0,a+0x14c))AT(u32,a,0x148)=AT(u32,a,0x14c)=0;}
+   else if(FN(int(*)(void*,void*),0x800b8254)(a,p))AT(u32,a,0x148)=1;
+   else{AT(u16,a,0x116)=(script[1]<<8)|script[2];FN(int(*)(void*,void*,float,int),0x800b8364)(a,p,flt(65),0);}
+  }
   if(!seg)return;u32 n=m->frames[1][15],phase=(tick/16)&3,step=tick%16,wphase=(local/4)&7,wstep=local%4;
   u8*idle=(u8*)(seg+(m->frames[1][4]&0xffffff));u8*walking=(u8*)(seg+(m->frames[1][5]&0xffffff));u8*dst=(u8*)(seg+(m->frames[1][12+tick%3]&0xffffff));
   u8*il=idle+phase*n*10,*ir=idle+((phase+1)&3)*n*10,*wl=walking+wphase*n*10,*wr=walking+((wphase+1)&7)*n*10;

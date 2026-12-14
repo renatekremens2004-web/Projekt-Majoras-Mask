@@ -1,0 +1,20 @@
+{
+  "sourceSHA256": "446358de6badd56473e6804fd2ae9a2ce4809eed186fe1ef1a5c1c98aecb6aa5",
+  "targetSHA256": "2830a63292ad8fa08f5a3c2f8857ab21a2f84d1ebe4d5d6faa15a84a7736f043",
+  "unchangedDMAFiles": 1582,
+  "changedDMA": [
+    2,
+    41,
+    46,
+    49,
+    1583
+  ],
+  "approvedJabuRoomSceneModelsByteExact": true,
+  "allOldMessagesByteExact": true,
+  "newMessages": [
+    "0x2F9B",
+    "0x2F9C"
+  ],
+  "allMusicByteExact": true,
+  "allStoredReserveRetained": true
+}
