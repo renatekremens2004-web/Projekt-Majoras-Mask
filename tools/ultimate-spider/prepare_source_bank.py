@@ -13,6 +13,7 @@ components={
  1:[('10:3',.50,0,.015),('3:11',.25,12,.025),('19:1',.25,12,0)],
  35:[('3:11',.55,12,0),('21:12',.45,12,0)]}
 if choir:components[35]=[('21:12',.85,0,0),('3:11',.15,12,0)]
+if '--low-choir'in sys.argv:components[8]=[('21:12',.85,-12,0),('22:2',.15,0,0)]
 pcm={}
 def mm_wave(patch,pitch,seek):
  r=next((x for x in inst[patch]['regions']if x['range'][0]<=pitch<=x['range'][1]),inst[patch]['regions'][0]);s=samples[r['sample']]
@@ -63,4 +64,4 @@ with(out/'MM-bank.bin').open('wb')as f:
  for loop,timer,start,end,a in waves:f.write(struct.pack('<5I',loop,timer,start,end,len(a)));f.write(a.tobytes())
  f.write(struct.pack('<I',len(regions)))
  for p,rows in regions.items():f.write(struct.pack('<I',p));f.write(b''.join(struct.pack('<2I',*r)for r in rows))
-(out/'mapping.json').write_text(json.dumps({'roles':roles,'nativeSourceSSEQUsed':True,'nativeSourceEnvelopesPanningAndVoiceAllocation':True,'allWaveformsFromMM':True,'DSWaveformsAudible':False,'waveCount':len(waves),'tightAttackRefinement':tight,'metallicFigureSamplePrefixSkippedSeconds':.12 if tight else 0,'upperFigureSamplePrefixSkippedSeconds':.015 if tight else 0,'tomPitchRaisedWithoutShorteningBody':tight,'tomStretchTempo':.72 if tight else None,'ensembleOrchestration':ensemble,'ensembleComponents':components if ensemble else None,'choirVariant':choir,'newComposedMelodies':0},indent=2));print('prepared',len(waves),'MM waves')
+(out/'mapping.json').write_text(json.dumps({'roles':roles,'nativeSourceSSEQUsed':True,'nativeSourceEnvelopesPanningAndVoiceAllocation':True,'allWaveformsFromMM':True,'DSWaveformsAudible':False,'waveCount':len(waves),'tightAttackRefinement':tight,'metallicFigureSamplePrefixSkippedSeconds':.12 if tight else 0,'upperFigureSamplePrefixSkippedSeconds':.015 if tight else 0,'tomPitchRaisedWithoutShorteningBody':tight,'tomStretchTempo':.72 if tight else None,'ensembleOrchestration':ensemble,'ensembleComponents':components if ensemble else None,'choirVariant':choir,'lowChoirVariant':'--low-choir'in sys.argv,'newComposedMelodies':0},indent=2));print('prepared',len(waves),'MM waves')

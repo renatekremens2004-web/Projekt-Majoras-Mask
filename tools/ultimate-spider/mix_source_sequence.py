@@ -32,9 +32,10 @@ if revision>=7:
  for i in(0,2):parts[i]-=.22*late[:,None]*band(parts[i],220,950)
  mix=sum(parts.values())
  for i in parts:details[i]['sectionRMS']=[float(np.sqrt(np.mean(a*a)))for a in np.array_split(parts[i],4)]
- if '--choir-controls-only'in sys.argv:
-  np.savez_compressed(out/'choir-control.npz',pad=parts[7].astype(np.float32),upperGate=upper.astype(np.float32),masterGain=np.array(.24/np.sqrt(np.mean(mix*mix))))
-  print('Saved accepted V7 pad contribution and master gain');sys.exit(0)
+ if '--choir-controls-only'in sys.argv or '--save-choir-controls'in sys.argv:
+  np.savez_compressed(out/'choir-control.npz',pad=parts[7].astype(np.float32),low=parts[5].astype(np.float32),upperGate=upper.astype(np.float32),masterGain=np.array(.24/np.sqrt(np.mean(mix*mix))))
+  print('Saved accepted V7 pad contribution and master gain')
+  if '--choir-controls-only'in sys.argv:sys.exit(0)
 # A bounded master retains room for native combat sound effects.
 mix*=.24/np.sqrt(np.mean(mix*mix));wavfile.write(out/'input.wav',44100,mix.astype(np.float32));subprocess.run(['ffmpeg','-v','error','-y','-i',str(out/'input.wav'),'-af','alimiter=limit=0.85:attack=1:release=40:level=0:latency=1','-c:a','pcm_f32le',str(out/'Laboratory-Boss-MM-Loop.wav')],check=True);(out/'input.wav').unlink();_,mix=wavfile.read(out/'Laboratory-Boss-MM-Loop.wav');mix*=min(.22733420133590698/max(np.sqrt(np.mean(mix*mix)),1e-10),.85/max(abs(mix).max(),1e-10))if revision>=6 else 1;wavfile.write(out/'Laboratory-Boss-MM-Loop.wav',44100,mix.astype(np.float32));subprocess.run(['ffmpeg','-v','error','-y','-stream_loop','1','-i',str(out/'Laboratory-Boss-MM-Loop.wav'),'-c:a','libmp3lame','-b:a','192k',str(out/f'Laboratory-Boss-MM-V{revision}.mp3')],check=True)
 def starts(p):

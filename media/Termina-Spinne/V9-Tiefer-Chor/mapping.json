@@ -1,0 +1,180 @@
+{
+  "roles": {
+    "12": [
+      "19:3",
+      0
+    ],
+    "23": [
+      "32:12",
+      0
+    ],
+    "6": [
+      "3:5",
+      0
+    ],
+    "4": [
+      "26:3",
+      0
+    ],
+    "8": [
+      "22:2",
+      0
+    ],
+    "1": [
+      "10:3",
+      0
+    ],
+    "35": [
+      "21:12",
+      12
+    ],
+    "7": [
+      "32:138",
+      0
+    ]
+  },
+  "nativeSourceSSEQUsed": true,
+  "nativeSourceEnvelopesPanningAndVoiceAllocation": true,
+  "allWaveformsFromMM": true,
+  "DSWaveformsAudible": false,
+  "waveCount": 18,
+  "tightAttackRefinement": true,
+  "metallicFigureSamplePrefixSkippedSeconds": 0.12,
+  "upperFigureSamplePrefixSkippedSeconds": 0.015,
+  "tomPitchRaisedWithoutShorteningBody": true,
+  "tomStretchTempo": 0.72,
+  "ensembleOrchestration": true,
+  "ensembleComponents": {
+    "12": [
+      [
+        "8:5",
+        0.55,
+        0,
+        0
+      ],
+      [
+        "19:3",
+        0.25,
+        0,
+        0
+      ],
+      [
+        "3:6",
+        0.2,
+        -12,
+        0
+      ]
+    ],
+    "23": [
+      [
+        "32:12",
+        0.4,
+        0,
+        0
+      ],
+      [
+        "3:5",
+        0.35,
+        12,
+        0
+      ],
+      [
+        "3:11",
+        0.25,
+        0,
+        0.025
+      ]
+    ],
+    "6": [
+      [
+        "3:5",
+        0.5,
+        0,
+        0
+      ],
+      [
+        "3:6",
+        0.25,
+        0,
+        0
+      ],
+      [
+        "3:11",
+        0.25,
+        0,
+        0.025
+      ]
+    ],
+    "4": [
+      [
+        "3:8",
+        0.45,
+        12,
+        0
+      ],
+      [
+        "26:3",
+        0.35,
+        0,
+        0.12
+      ],
+      [
+        "3:13",
+        0.2,
+        24,
+        0
+      ]
+    ],
+    "1": [
+      [
+        "10:3",
+        0.5,
+        0,
+        0.015
+      ],
+      [
+        "3:11",
+        0.25,
+        12,
+        0.025
+      ],
+      [
+        "19:1",
+        0.25,
+        12,
+        0
+      ]
+    ],
+    "35": [
+      [
+        "21:12",
+        0.85,
+        0,
+        0
+      ],
+      [
+        "3:11",
+        0.15,
+        12,
+        0
+      ]
+    ],
+    "8": [
+      [
+        "21:12",
+        0.85,
+        -12,
+        0
+      ],
+      [
+        "22:2",
+        0.15,
+        0,
+        0
+      ]
+    ]
+  },
+  "choirVariant": true,
+  "lowChoirVariant": true,
+  "newComposedMelodies": 0
+}

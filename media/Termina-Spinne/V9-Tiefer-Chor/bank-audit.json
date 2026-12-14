@@ -1,0 +1,17 @@
+{
+  "unchangedSourcePrograms": [
+    12,
+    23,
+    6,
+    4,
+    1,
+    35,
+    7
+  ],
+  "onlyChangedSourceProgram": 8,
+  "originalOtherSevenProgramsWaveformsAndMappingsExact": true,
+  "nativeNoteStartsAndPitchesExact": true,
+  "sourceNotes": 1400,
+  "lowVoiceNotes": 64,
+  "previewOnly": true
+}

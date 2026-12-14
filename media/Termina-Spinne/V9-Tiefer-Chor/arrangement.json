@@ -1,0 +1,24 @@
+{
+  "revision": 9,
+  "acceptedReference": 8,
+  "changedSourceTrack": 5,
+  "originalSourceProgram": 8,
+  "nativeOriginalNotesPerLoop": 64,
+  "choir": "MM21:12 Vocal Aahs, one octave lower",
+  "retainedAttackColor": "15 percent MM22:2",
+  "otherSevenInstrumentAssignmentsUnchanged": true,
+  "V8MasterLosslesslyReproducedAndVerified": true,
+  "first27SecondsSampleExactToV8": true,
+  "masterRescaled": false,
+  "changedSeconds": [
+    27.3,
+    54.871972789115645
+  ],
+  "choirRoleGain": 1.05,
+  "RMS": 0.227462038397789,
+  "referenceRMS": 0.2236108034849167,
+  "peak": 0.8500000238418579,
+  "comparisonOrder": "V8 seconds 25\u201344, then V9 seconds 25\u201344",
+  "allSamplesFromMM": true,
+  "newComposedNotes": 0
+}
