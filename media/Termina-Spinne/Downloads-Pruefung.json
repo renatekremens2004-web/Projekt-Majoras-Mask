@@ -1,43 +1,67 @@
 {
-  "commit": "50b5dd5ac9d1f8783e31b9f90ea12676e047e056",
+  "commit": "5bbeb77",
   "downloads": [
     {
-      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/50b5dd5ac9d1f8783e31b9f90ea12676e047e056/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps",
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/5bbeb77/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps",
       "http": 200,
-      "bytes": 63066817,
-      "sha256": "c5e5833a213416c93359be40f54c78008ff5370e10d6fd5bcdb3fb05fd12556f",
+      "bytes": 63070920,
+      "sha256": "affc74d3892c6d38a2367ddd5024207cf99a0309b2975b8c035a6aec5a24be06",
       "contentType": "application/octet-stream",
       "matchesPublishedFile": true
     },
     {
-      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/50b5dd5ac9d1f8783e31b9f90ea12676e047e056/media/Termina-Spinne/Termina-Spinne-Kampf-720p.mp4",
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/5bbeb77/media/Termina-Spinne/Termina-Spinne-Kampf-720p.mp4",
       "http": 200,
-      "bytes": 12567734,
-      "sha256": "4d7459f9d04541059ff8f599537788a59f0bce27de499bc2fd6610ebd4126b16",
+      "bytes": 27551058,
+      "sha256": "60f849823fa33fa3c7cb1305a491be40311fb20d67351a2affd02d9b69a7f706",
       "contentType": "application/octet-stream",
       "matchesPublishedFile": true
     },
     {
-      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/50b5dd5ac9d1f8783e31b9f90ea12676e047e056/media/Termina-Spinne/Laboratory-Boss-MM.mp3",
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/5bbeb77/media/Termina-Spinne/Laboratory-Boss-MM-V6.mp3",
       "http": 200,
-      "bytes": 2634439,
-      "sha256": "dce981dc04b311be168cab88fb5de06e1a91343c6b773ae418de29ea462d3d46",
+      "bytes": 2635693,
+      "sha256": "1e11ab14e3b8cabf99bb9f6672360d51d22cdc8a662217f0deb1881c5cf2f465",
       "contentType": "audio/mpeg",
       "matchesPublishedFile": true
     },
     {
-      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/50b5dd5ac9d1f8783e31b9f90ea12676e047e056/media/Termina-Spinne/An-der-Mauer.png",
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/5bbeb77/media/Termina-Spinne/Original-MM-V6-Lautstaerkevergleich.mp3",
       "http": 200,
-      "bytes": 1219532,
-      "sha256": "d6eddd37d39172e8de8522a3f7f77c97089026cb24f943955e681609079a6277",
+      "bytes": 1342319,
+      "sha256": "b38e4222e6d3659c632012226e75095b16e054df4c161196c54bcda13a8f663f",
+      "contentType": "audio/mpeg",
+      "matchesPublishedFile": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/5bbeb77/media/Termina-Spinne/An-der-Mauer.png",
+      "http": 200,
+      "bytes": 665260,
+      "sha256": "6fbd0ddd4c1842d8ea5253af36c2753b2792d35ab65304c37a18f178bb763c06",
       "contentType": "image/png",
       "matchesPublishedFile": true
     },
     {
-      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/50b5dd5ac9d1f8783e31b9f90ea12676e047e056/media/Termina-Spinne/Angriff.png",
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/5bbeb77/media/Termina-Spinne/Angriff.png",
       "http": 200,
-      "bytes": 966123,
-      "sha256": "02140d1facee5151da0dc154a3ee5e88fb5eae29c0f4dec4ef58c4ee2085c2ab",
+      "bytes": 478105,
+      "sha256": "ee04fc036e1fc1c642c6015b454b43216e10201e2f66d4472dbb5ce1708f8761",
+      "contentType": "image/png",
+      "matchesPublishedFile": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/5bbeb77/media/Termina-Spinne/V2/Rueckzug.png",
+      "http": 200,
+      "bytes": 564955,
+      "sha256": "11601e3c1cf7f7e75496f129f777db95192970b7ac6451f27753d9edd57b012e",
+      "contentType": "image/png",
+      "matchesPublishedFile": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/5bbeb77/media/Termina-Spinne/V2/Herzcontainer.png",
+      "http": 200,
+      "bytes": 626254,
+      "sha256": "d6bf5db006cfc0d3ed5269bf6501c2ac50848761d6c1136faaeeebedd87e22ab",
       "contentType": "image/png",
       "matchesPublishedFile": true
     }
