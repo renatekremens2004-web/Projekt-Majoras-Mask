@@ -1,0 +1,51 @@
+{
+  "triangles": 1214,
+  "textureTiles": 4,
+  "bytes": 34232,
+  "tileSpan": 31,
+  "sharedEdgeTexels": 1,
+  "degenerateTrianglesRemoved": 20,
+  "stitchedSourceEdges": 0,
+  "insertedBoundaryPoints": 0,
+  "sourceTriangles": 7948,
+  "rigTriangles": 1234,
+  "heightWorld": 64,
+  "bones": 6,
+  "instanceBytes": 1248,
+  "overlayBytes": 49904,
+  "relocatedActors": [
+    69,
+    75,
+    78,
+    82
+  ],
+  "textId": "0x2F9E",
+  "dialogue": "Oh wowie! Das sieht gar nicht gut aus. Dem Sumpf geht es echt ganz schön schlecht. Donnerwetter. Das ist gar nicht gut für die Natur. Und jetzt versperrt auch noch ein riesiger Oktorok den Weg. Am liebsten würde ich da einfach hingehen und überall hin gragglen. Ja, denn es ist wieder Graggle-Zeit und dann graggle ich diesen Oktorok weg. Oh Mann, was eine Misere!",
+  "pages": 4,
+  "placements": [
+    {
+      "scene": 69,
+      "sceneSlot": 1379,
+      "roomSlot": 1382,
+      "position": [
+        3800,
+        15,
+        -1300
+      ],
+      "yaw": -32768
+    },
+    {
+      "scene": 0,
+      "sceneSlot": 1158,
+      "roomSlot": 1161,
+      "position": [
+        3800,
+        15,
+        -1300
+      ],
+      "yaw": -32768
+    }
+  ],
+  "sourceSHA256": "e3d0ffef4f266060e9aac4222619b4e226226d7774eafbe9c64d55e7272f94b5",
+  "targetSHA256": "aaae8aa2f056d9b746b5977681790c5145f1e6259b5fa3d83a9b8a4a53fd186a"
+}

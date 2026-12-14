@@ -1,0 +1,20 @@
+{
+  "day": 1,
+  "roomsSeen": 4,
+  "waypoints": 2,
+  "minFree": 870512,
+  "failedFrames": 0,
+  "stage": 2,
+  "videoFrames": 654,
+  "minLargest": 868080,
+  "roomAllocation": 206480,
+  "collisionNodesUsed": 6326,
+  "collisionNodeCapacity": 28459,
+  "dialogueBegin": 1322,
+  "dialogueEnd": 2402,
+  "sampledMatrixWordChanges": 1,
+  "testedROMSHA256": "aaae8aa2f056d9b746b5977681790c5145f1e6259b5fa3d83a9b8a4a53fd186a",
+  "normalPlayerCamera": true,
+  "productionSceneSpawnsUnchanged": true,
+  "dialogueID": "0x2F9E"
+}

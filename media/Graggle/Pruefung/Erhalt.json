@@ -1,0 +1,30 @@
+{
+  "sourceSHA256": "e3d0ffef4f266060e9aac4222619b4e226226d7774eafbe9c64d55e7272f94b5",
+  "targetSHA256": "aaae8aa2f056d9b746b5977681790c5145f1e6259b5fa3d83a9b8a4a53fd186a",
+  "unchangedDMAFiles": 1578,
+  "changedDMAFiles": [
+    2,
+    8,
+    41,
+    46,
+    49,
+    1158,
+    1161,
+    1379,
+    1382
+  ],
+  "allExistingNPCProfilesRetained": true,
+  "relocatedContainerActors": [
+    69,
+    75,
+    78,
+    82
+  ],
+  "allExistingSharedOverlaysByteExact": true,
+  "allOldMessagesByteExact": true,
+  "newMessageIDs": [
+    "0x2F9E"
+  ],
+  "allMusicAndOtherScenesByteExact": true,
+  "originalSwampActorsByteExact": true
+}

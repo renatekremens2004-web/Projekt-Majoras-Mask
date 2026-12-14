@@ -4,6 +4,10 @@
 
 Aktuelle Download-Übersicht: [Patch, Musik und bisherige Aufnahmen](../Aktuelle-Downloads.md). Die neue Geisterfassung verwendet Ikana-Instrumente; die Eule sitzt erhöht auf der vorhandenen Statue. Die aktuelle Patrick-Musik ist V6.
 
+## Graggle im Sumpf
+
+Graggle steht auf festem Boden beim Hexenhaus, abseits der vorhandenen Gesprächsfiguren. Sein geliefertes Modell ist auf 1.214 native Dreiecke reduziert und erhält ein eigenes Sechs-Knochen-Rig mit Kopf-, Körper- und Armbewegungen. Er ist normal ansprechbar; Text-ID `0x2F9E` enthält den vorgegebenen Graggle-Zeit-/Oktorok-Dialog mit vier an Satzgrenzen getrennten Seiten. Er bleibt auch im gereinigten Sumpf am selben Platz vorhanden. [Native Spielaufnahme, Bild, Quelle und Prüfungen](../Graggle/).
+
 ## Jabus verbundener Innenraum
 
 Die drei Mägen und ihre runden Verbindungen bilden jetzt einen zusammenhängenden Raum ohne Ladeblenden oder verschwindende Verschlussflächen. Boden und Wände sind geschlossen; die Haut atmet mit drei RSP-Puffern. Flaches natives Wasser liegt in den Kammern. Die originale Mund-Wasserfläche wird transparent gezeichnet. Der innere Mund ist auf 65 % verkleinert, mit gedeckten Schleimhautfarben und dunklerer Beleuchtung. Originale Texturmuster bleiben erhalten; die Kammern gehen von fleischfarben über dunkler bis bläulich über.
