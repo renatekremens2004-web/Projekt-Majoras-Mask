@@ -189,7 +189,7 @@ int main(int argc,char **argv){
   npc=0;for(unsigned q=r32(p+0x1cf0),j=0;n64_pointer(q)&&j<100;j++,q=r32(q+0x12c))if(r16(q)==0x15d){npc=q;break;}
   if(stage==1&&scene==scenes[variant]&&npc){stage=2;at=frame;if(record){video=popen("ffmpeg -v error -y -f rawvideo -pixel_format rgb24 -video_size 960x720 -framerate 50/3 -i pipe:0 -an -c:v libx264 -preset fast -crf 18 -threads 2 -pix_fmt yuv420p video.mp4","w");audio=fopen("audio.raw","wb");capture=1;}}
   if(stage==2&&npc){
-   sample_memory(p);unsigned phase=r32(npc+0xd88);if(phase==1&&!began){began=frame;fprintf(stderr,"INTRO BEGIN %u variant=%u\n",frame,r32(npc+0xd90));}
+   sample_memory(p);if(frame%100==0)fprintf(stderr,"BGM enabled=%u sequence=%u\n",r8(0x801fc910),r8(0x801fc914));if(frame%100==0)for(int sp=1;sp<4;sp++)fprintf(stderr,"PLAYER %d flags=%u seq=%u\n",sp,r8(0x801fc910+sp*0x420),r8(0x801fc914+sp*0x420));unsigned phase=r32(npc+0xd88);if(phase==1&&!began){began=frame;fprintf(stderr,"INTRO BEGIN %u variant=%u\n",frame,r32(npc+0xd90));}
    if(phase==3&&!ended){ended=frame;fprintf(stderr,"INTRO END %u\n",frame);}
    unsigned pose=0;for(unsigned j=0;j<120;j+=4)pose=pose*33+r32(npc+0x188+j);if(pose!=lastPose){poses++;lastPose=pose;}
    if(began&&!ended&&frame>began+180&&frame%240<6)buttons=1;

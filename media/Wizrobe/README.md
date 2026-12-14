@@ -17,3 +17,7 @@ Die MP4 enthält fünf frisch aufgenommene native Sequenzen ohne Titeltafeln. Al
 Alle fünf Einleitungen beginnen und enden im nativen Test; anschließend erreicht der Gegner wieder den normalen Kampfzustand. Die Gelenktabellen ändern sich sichtbar. Der kleinste gemessene freie Arena-Bereich beträgt 757.824 Byte, ohne Allokationsfehler. Dies sind gezielte Einleitungs-/Übergangsproben, keine fünf vollständig durchgespielten Bosskämpfe.
 
 1.582 bestehende DMA-Dateien sind bytegleich zum Basisstand. Insbesondere bleiben alle vorhandenen Räume, Modelle, Musikstücke und NPC-Overlays erhalten. Am ursprünglichen Wizrobe-Overlay bleiben der Kampfcode und seine 121 Relokationseinträge erhalten. Der Zusatz braucht 28.704 Byte im Overlay und 320 Byte pro Instanz. Der BPS wurde erneut auf die saubere europäische Rev-1-ROM angewendet und ergibt exakt den gebauten Zielstand.
+
+## Technische Musikprüfung
+
+Der Felsenturm-Wizrobe ist die originale Variante `EN_WIZ_TYPE_FIRE_NO_BGM` (Typ 2). Sie fordert bewusst keine Miniboss-Sequenz an. Der Raum setzt Sequenz 7 (Felsenturm, umgedreht); in Gegnernähe läuft die normale Gegnersequenz 26 auf dem zweiten BGM-Player. Die private Testeingangs-Konfiguration wurde von `0x4102` auf `0x0102` korrigiert und die Musiksteuerung ohne neue Veröffentlichung einer Aufnahme geprüft. Der Produktionspatch, seine Musikdaten und Wizrobes Laufzeitcode sind unverändert. Die ältere MP4 enthält weiterhin den ursprünglichen Teststart.

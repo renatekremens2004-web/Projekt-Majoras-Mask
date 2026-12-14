@@ -1,0 +1,10 @@
+{
+  "productionROMChanged": false,
+  "scene": "0x18",
+  "wizrobeType": "EN_WIZ_TYPE_FIRE_NO_BGM (2)",
+  "sceneSequence": {"id": 7, "name": "NA_BGM_INV_STONE_TOWER_TEMPLE"},
+  "enemySequence": {"id": 26, "name": "NA_BGM_ENEMY", "nativeSecondaryPlayer": 1},
+  "qaEntranceFlagsBefore": "0x4102",
+  "qaEntranceFlagsAfter": "0x0102",
+  "note": "The private test entrance is corrected; runtime, production scene and music data remain unchanged. Observe both BGM players: the main sequence is suspended while the enemy sequence runs on the secondary player."
+}

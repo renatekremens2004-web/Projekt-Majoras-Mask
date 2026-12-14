@@ -14,5 +14,5 @@ for at,op,n,ptr in headers(s,2):
   for j in range(n):pack_into('>3h',s,p+16*j+2,*pos);pack_into('>h',s,p+16*j+10,-16384);pack_into('>H',s,p+16*j+14,0xdff)
  if op==6:s[p]=0;s[p+1]=room
 # Existing laboratory entrance is a simple, already verified PAL entrance group.
-ptr=u('>I',b.code,0x120400+8*12+4)[0]-0x800a5fe0;entry=u('>I',b.code,ptr)[0]-0x800a5fe0;pack_into('>BBH',b.code,entry,sc,0,0x4102)
+ptr=u('>I',b.code,0x120400+8*12+4)[0]-0x800a5fe0;entry=u('>I',b.code,ptr)[0]-0x800a5fe0;pack_into('>BBH',b.code,entry,sc,0,0x0102)
 write_scene(b,sc,place(b,ss,s));place(b,49,b.code,grow=False);romio.repair_checksum(b.r.data);Path(dst).write_bytes(b.r.data)
