@@ -8,7 +8,7 @@ Die Tarantel sitzt an der südöstlichen Außenmauer von Unruh-Stadt. Die Begegn
 
 Verlassen setzt Gesundheit und Ablauf beim nächsten Betreten zurück. Ein Sieg setzt `WEEKEVENTREG_99_08`; dieser Eintrag übersteht die Hymne der Zeit. Die drei ebenfalls unbenutzten unteren Bits zählen erfolglose Begegnungswürfe. Bestehende obere Bits bleiben erhalten.
 
-Die Hintergrundmusik und Natursequenz der Ebene sind abgeschaltet. Der Kampf verwendet `SEQ_Laboratory_Boss_Battle_theme`: acht Originalstimmen, 1.400 Noten, gleiche Tonhöhen und Einsätze, ausschließlich Klänge aus Majora's Mask. Die aus diesen Klängen gerenderte Stereomischung wird über zwei native Cartridge-ADPCM-Instrumente abgespielt. Laufzeit pro Loop: 54,857 Sekunden. Der frühere Inhalt von Sequenzslot 99 wird beim Verlassen und beim Sieg wiederhergestellt.
+Die Hintergrundmusik und Natursequenz der Ebene sind abgeschaltet. Der Kampf verwendet `SEQ_Laboratory_Boss_Battle_theme`: acht Originalstimmen, 1.400 Noten, gleiche Tonhöhen und Einsätze, ausschließlich Klänge aus Majora's Mask. Die aus diesen Klängen gerenderte Stereomischung wird über zwei native Cartridge-ADPCM-Instrumente abgespielt. Laufzeit pro Loop: 54,872 Sekunden. Der frühere Inhalt von Sequenzslot 99 wird beim Verlassen und beim Sieg wiederhergestellt.
 
 Die Ebene hatte mit den vorhandenen Gegnern nur etwa 41 KB freien Actor-Speicher. Deshalb werden ausschließlich bei einer aktiven Begegnung andere Gegner und deren Spawner entfernt. Das Modell wird danach in getrennten Blöcken nachgeladen. Ohne Begegnung und nach einem Sieg bleiben die normalen Gegner vorhanden. Andere Szenen, Texte, Modelle und bestehende Musikdaten sind bytegleich erhalten; die zehn Actor-Listen der Ebene behalten alle bisherigen Einträge.
 
