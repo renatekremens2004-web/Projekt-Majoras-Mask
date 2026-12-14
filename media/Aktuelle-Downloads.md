@@ -3,8 +3,8 @@
 Der aktuelle BPS enthält die bisherigen Projektänderungen kumulativ. Die Aufnahmen zeigen jeweils den in ihrer Beschreibung genannten Zwischenstand; ältere Videos enthalten entsprechend die damalige Musik und Inszenierung.
 
 - [Aktueller kumulativer PAL11-Patch](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps)
-- [Termina-Riesenspinne: neuer vollständiger Kampf mit normaler Spielkamera und Spielton, 720p](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Termina-Spinne/Termina-Spinne-Kampf-720p.mp4)
-- [Laboratory Boss V6: Originalsequenz mit MM-Klängen, MP3](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Termina-Spinne/Laboratory-Boss-MM-V6.mp3)
+- [Termina-Riesenspinne: vollständiger Kampf mit Spielkamera und Spielton, 720p (Aufnahme mit Musik V6)](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Termina-Spinne/Termina-Spinne-Kampf-720p.mp4)
+- [Laboratory Boss V8: große MM-Besetzung mit Aah-Chor, MP3](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Termina-Spinne/Laboratory-Boss-MM-V8-Chor.mp3)
 - [Wizrobe: alle fünf Auftritte, neue native 720p-Aufnahme](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Wizrobe/Wizrobe-Fuenf-Auftritte-720p.mp4)
 - [Graggle beim Hexenhaus: native 720p-Spielaufnahme](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Graggle/Graggle-Im-Spiel-720p.mp4)
 - [Pyrocynical: Tag-1- und Tag-2-Dialoge im Spiel, neue native 720p-Aufnahme](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Pyrocynical-Jabu/Pyrocynical-Dialoge-720p.mp4)

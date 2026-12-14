@@ -19,5 +19,5 @@ int main(int argc,char**argv){
  }
  if(!bank.good())return 2;sdat.sbnk->waveArc[0]=&mm;
  const int sr=22050,n=sr*(argc>4?atoi(argv[4]):112);std::vector<uint8_t>pcm(n*4);eventFile.open(std::string(argv[3])+"/events.csv");eventFile<<"event,seconds,channel,track,key,ampl\n";
- for(int tr=-1;tr<8;tr++){auditTrack=tr;Player p;p.sseqVol=Cnv_Scale(sdat.sseq->info.vol);p.sampleRate=sr;p.interpolation=INTERPOLATION_SINC;p.Setup(sdat.sseq.get());p.GenerateSamples(pcm,0,n);std::string fn=std::string(argv[3])+"/voice-"+std::to_string(tr)+".wav";std::ofstream f(fn,std::ios::binary);f.write("RIFF",4);u32(f,pcm.size()+36);f.write("WAVEfmt ",8);u32(f,16);u16(f,1);u16(f,2);u32(f,sr);u32(f,sr*4);u16(f,4);u16(f,16);f.write("data",4);u32(f,pcm.size());f.write((char*)pcm.data(),pcm.size());std::cerr<<fn<<"\n";}
+ for(int tr=argc>5?atoi(argv[5]):-1;tr<=(argc>5?atoi(argv[5]):7);tr++){auditTrack=tr;Player p;p.sseqVol=Cnv_Scale(sdat.sseq->info.vol);p.sampleRate=sr;p.interpolation=INTERPOLATION_SINC;p.Setup(sdat.sseq.get());p.GenerateSamples(pcm,0,n);std::string fn=std::string(argv[3])+"/voice-"+std::to_string(tr)+".wav";std::ofstream f(fn,std::ios::binary);f.write("RIFF",4);u32(f,pcm.size()+36);f.write("WAVEfmt ",8);u32(f,16);u16(f,1);u16(f,2);u32(f,sr);u32(f,sr*4);u16(f,4);u16(f,16);f.write("data",4);u32(f,pcm.size());f.write((char*)pcm.data(),pcm.size());std::cerr<<fn<<"\n";}
 }
