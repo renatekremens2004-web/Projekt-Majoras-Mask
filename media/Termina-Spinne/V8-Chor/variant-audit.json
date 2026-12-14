@@ -1,0 +1,12 @@
+{
+  "acceptedVersion": 7,
+  "changedNativeWaves": [
+    11,
+    12
+  ],
+  "otherNativeWavesByteExact": true,
+  "allOriginalInstrumentNoteMappingsByteExact": true,
+  "changedSourceProgram": 35,
+  "choir": "MM21:12 Vocal Aahs / Resonant Vocal Aahs, one octave below the prior high pad",
+  "otherSevenInstrumentAssignmentsUnchanged": true
+}
