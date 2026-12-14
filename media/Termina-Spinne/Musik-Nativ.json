@@ -2,17 +2,29 @@
   "nativeLoopMatches": [
     {
       "seconds": 24.244671201814057,
-      "correlation": 0.8536625883412972
+      "correlation": 0.8538821492861149
     },
     {
       "seconds": 79.12539682539682,
-      "correlation": 0.9219937999583702
+      "correlation": 0.922045675220105
+    }
+  ],
+  "lowChoirPassageMatches": [
+    {
+      "masterSeconds": 30.0,
+      "captureSeconds": 54.249433106575964,
+      "correlation": 0.876171878014852
+    },
+    {
+      "masterSeconds": 42.0,
+      "captureSeconds": 66.25124716553287,
+      "correlation": 0.8493881658769007
     }
   ],
   "measuredLoopSeconds": 54.88072562358276,
   "masterLoopSeconds": 54.871972789115645,
-  "nativeCaptureSeconds": 87.397641723356,
+  "nativeCaptureSeconds": 87.39913832199547,
   "nativePeak": 1.0,
-  "nativeClippedSamples": 12,
+  "nativeClippedSamples": 26,
   "onlyMMRenderRecordedInGame": true
 }

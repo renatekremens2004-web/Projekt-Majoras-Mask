@@ -1,0 +1,14 @@
+{
+  "baseSHA256": "48ab50078b44dda0601ba0b023f23bf913c0651424066a205dd9bb19c59b1f50",
+  "targetSHA256": "3b97593184ae2c2b901b0edb348056bfa97d8c69c2d9f5c9821df1221283fee2",
+  "changedDMAFiles": [
+    8
+  ],
+  "entireExecutableCodeByteExactToNativeV8": true,
+  "allSceneRoomNPCAndObjectDMAFilesByteExact": true,
+  "allSharedActorOverlaysAndSpiderModelByteExact": true,
+  "changedBytesRestrictedToTwoPrivateMusicSamplesAndTheirCodecData": true,
+  "existingFont11InstrumentsAndSamplePointersByteExact": true,
+  "changedBytes": 1421874,
+  "nativeV6FullBattleAuditRemainsApplicableToCombatLogic": true
+}
