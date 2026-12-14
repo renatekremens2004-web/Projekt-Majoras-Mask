@@ -67,7 +67,7 @@ for track in (2,3,4,5):stems[track]-=.12*gate*band(stems[track],1000,3500)
 for track,a in stems.items():
  pan=pans[track];mix[:,0]+=a*math.sqrt(1-pan);mix[:,1]+=a*math.sqrt(pan)
 drums=np.zeros(length)
-for key,patch,gain in [(36,'32:136',.21),(38,'32:166',.16),(42,'32:144',.06),(46,'32:144',.075),(49,'32:148',.10)]:
+for key,patch,gain in [(36,'32:136',.21),(38,'32:166',.16),(40,'32:166',.16),(42,'32:144',.06),(46,'32:144',.075),(49,'32:148',.10)]:
  if any(e.type=='note_on'and e.velocity and e.note==key for e in score.tracks[8]):drums+=level(render(8,patch,key),gain)
 mix+=drums[:,None]*math.sqrt(.5)
 # Compact room, with the direct signal dominant and no changes to note attacks.
@@ -77,6 +77,8 @@ for delay,gain in [(.041,.045),(.073,.030),(.113,.018)]:
 mix+=wet;mix*=.24/math.sqrt(float(np.mean(mix*mix)));p=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(R),'-ac','2','-i','pipe:0','-af','alimiter=limit=0.85:attack=1:release=45:level=0:latency=1','-f','f32le','pipe:1'],input=mix.astype('<f4').tobytes(),stdout=subprocess.PIPE,check=True);mix=np.frombuffer(p.stdout,dtype='<f4').reshape(-1,2).copy();mix*=min(1,.22/math.sqrt(float(np.mean(mix*mix))));assert np.isfinite(mix).all() and abs(mix).max()<=.85001
 from scipy.io import wavfile
 wavfile.write(out/'Tenna-MM-Loop.wav',R,mix);subprocess.run(['ffmpeg','-v','error','-y','-stream_loop','1','-i',str(out/'Tenna-MM-Loop.wav'),'-c:a','libmp3lame','-b:a','192k',str(out/'Tenna-MM.mp3')],check=True)
+primary=sum(next(a['notes']for a in audits if a['sourceTrack']==track)for track in roles)+sum(a['notes']for a in audits if a['sourceTrack']==8)
+assert primary==1048,primary
 notes=sum(e.type=='note_on'and e.velocity>0 for t in score.tracks for e in t);assert notes==1048
 r={'title':'MIKE, the BOARD, please!','sourceSHA256':hashlib.sha256(src.read_bytes()).hexdigest(),'originalBPM':190,'originalTracks':10,'originalNotes':notes,'allOriginalTracksPresent':True,'allOriginalNoteOnsetsPreserved':True,'pitchedNoteTransposition':0,'allAudibleSamplesFromMajorasMask':True,'externalAuditionNotEmulatorRecording':True,'gameplayMusicNotYetActivated':True,'loopSeconds':len(mix)/R,'RMS':float(np.sqrt(np.mean(mix*mix))),'peak':float(abs(mix).max()),'roles':roles,'audits':audits,'partRMS':{str(k):float(np.sqrt(np.mean(a*a)))for k,a in stems.items()}}
 (out/'Tenna-Musik.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r,indent=2))

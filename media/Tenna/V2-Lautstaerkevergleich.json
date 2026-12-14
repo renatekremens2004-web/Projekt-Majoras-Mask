@@ -1,0 +1,19 @@
+{
+  "V1IntegratedLUFS": -10.86,
+  "V2IntegratedLUFS": -10.88,
+  "V1TruePeakDBTP": -0.63,
+  "V2TruePeakDBTP": -0.65,
+  "V2MasterGainDB": -0.2,
+  "comparisonExtractSeconds": [
+    0,
+    16
+  ],
+  "comparisonOrder": "V1, then V2",
+  "comparisonCommonLUFS": -14.55,
+  "comparisonIndividualGainDB": [
+    0.0,
+    -0.05000000000000071
+  ],
+  "snareRestored": 40,
+  "tempoAndNoteOnsetsUnchanged": true
+}

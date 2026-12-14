@@ -23,5 +23,9 @@
   "scene": null,
   "dialogue": null,
   "activeROMUnmodified": true,
-  "testedOverlaySHA256": "003a85f996e35e1db87a5a2c5ae56047a19eb20fc14d74a1b15d95071e35d48b"
+  "testedOverlaySHA256": "003a85f996e35e1db87a5a2c5ae56047a19eb20fc14d74a1b15d95071e35d48b",
+  "themeRevision": 2,
+  "originalMIDIStems": 10,
+  "actualRenderedPrimaryNoteStarts": 1048,
+  "restoredElectricSnareHits": 40
 }

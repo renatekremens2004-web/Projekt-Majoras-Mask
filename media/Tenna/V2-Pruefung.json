@@ -1,0 +1,49 @@
+{
+  "perTrack": {
+    "0": {
+      "expected": 62,
+      "rendered": 62
+    },
+    "1": {
+      "expected": 80,
+      "rendered": 80
+    },
+    "2": {
+      "expected": 146,
+      "rendered": 146
+    },
+    "3": {
+      "expected": 96,
+      "rendered": 96
+    },
+    "4": {
+      "expected": 84,
+      "rendered": 84
+    },
+    "5": {
+      "expected": 144,
+      "rendered": 144
+    },
+    "6": {
+      "expected": 128,
+      "rendered": 128
+    },
+    "7": {
+      "expected": 137,
+      "rendered": 137
+    },
+    "8": {
+      "expected": 170,
+      "rendered": 170
+    },
+    "9": {
+      "expected": 1,
+      "rendered": 1
+    }
+  },
+  "all1048PrimaryNotesRendered": true,
+  "all170DrumHitsRendered": true,
+  "nativeCodecReadbackAbove99Percent": true,
+  "packageCRCValid": true,
+  "activeROMSHA256": "3b97593184ae2c2b901b0edb348056bfa97d8c69c2d9f5c9821df1221283fee2"
+}

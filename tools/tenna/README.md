@@ -15,8 +15,11 @@ blender -b --factory-startup --disable-autoexec --python tools/tenna/prepare.py 
 python3 tools/tenna/bake.py RIG BANK
 python3 tools/tenna/overlay.py BASIS.z64 BANK BANK
 python3 tools/tenna/validate.py RIG BANK pruefung.json
-python3 tools/tenna/music.py QUELLE.mid MM.sf2 patches.json MUSIK
+python3 tools/tenna/music_v2.py QUELLE.mid MM.sf2 patches.json WORK/music
+python3 tools/tenna/match_music.py WORK BASELINE.wav
 python3 tools/tenna/native_audio.py MUSIK/Tenna-MM-Loop.wav MUSIK
 ```
 
 Für die Musik werden mido, NumPy, SciPy und libfluidsynth verwendet. Die MM-Bank entsteht mit `tools/plankton-music/mm_samples.py` und `mm_soundfont.py` aus der vorhandenen PAL11-ROM. Native Controller und Testtreiber verwenden die vorhandenen Zig-/Mupen-Helfer. Die endgültige NPC-Platzierung und die Aktivierung seines Themas bleiben ein separater Einbauschritt.
+
+Musik V2 korrigiert die fehlende Zuordnung der elektrischen Snare (MIDI-Key 40). Die tatsächlich gerenderten Primärnoten werden gegen die Quelle gezählt; die 1.048 Quellnoten dürfen nicht nur als Dateieigenschaft gemeldet werden. V2 behält die V1-Instrumentenschichten bei und ergänzt metrische Spielakzente, vier Phrasenbögen, eine kurze frühe Raumreflexion für Bläser und breitere Reflexionen für die Begleitung. `match_music.py` verwendet einen konstanten Pegelabgleich und misst die beiden Vergleichsausschnitte separat. Die unveränderte V1-PCM-Referenz liegt im Git-Stand `dbd5bde` unter `tools/tenna/model/Tenna-MM-Loop-32k.wav`. Die erste Fassung hatte tatsächlich 1.008 gerenderte Primärnoten; V2 enthält alle 1.048.

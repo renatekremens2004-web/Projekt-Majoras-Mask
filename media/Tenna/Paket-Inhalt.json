@@ -25,11 +25,11 @@
   },
   "Prepared/Tenna-MM-Loop-32k.wav": {
     "bytes": 4203866,
-    "sha256": "565d10a76257811327ec8893a734fa62cddca23bd957c35628da9f6e2d5b09e5"
+    "sha256": "b59fb94b9c7fbc7b56bb5c190f9326d217f898773274b2c340b3d36ee4fcc996"
   },
   "Prepared/Tenna-Audio.bin": {
     "bytes": 1182616,
-    "sha256": "67fd618fb39bddc6c6511b2bc6d1fe053f101ddfe3b1b0edba148815f690b026"
+    "sha256": "636253b0bf6b44d29cef3049c8f3e17c18a144810933d8f39e9ac900f15834b3"
   },
   "Prepared/Tenna-Overlay.json": {
     "bytes": 662,
@@ -40,12 +40,12 @@
     "sha256": "3db9243cfe3c37208ff86437071402fcb2e109e4969973010377064be86637d7"
   },
   "Prepared/Tenna-Ready.json": {
-    "bytes": 756,
-    "sha256": "4483668af2cd651de9d0bcfd5a529bf2ba241c1057f1da42b4960ccb5bf2b4c0"
+    "bytes": 883,
+    "sha256": "92cf114e7603a1689cf01cb734968fb60e93eff03bf5b6f66aa4f00a210e93a8"
   },
   "Prepared/Tenna-Audio.json": {
-    "bytes": 1643,
-    "sha256": "f4ba00ca31a4f2ef013d854e6bbc80b67ed374bd441dffba7082b9974de9199c"
+    "bytes": 1639,
+    "sha256": "d01b74c8d5f9f8ab268376542e03d308d944902a050627377a1282076a876aa1"
   },
   "Source/MIKE-the-BOARD-please.mid": {
     "bytes": 11111,
@@ -57,11 +57,11 @@
   },
   "Preview/Tenna-MM.mp3": {
     "bytes": 1578048,
-    "sha256": "d8b12eff4e4a3daf31d2d248efaa71e4ae5618838539c13127e74ea72f26b84b"
+    "sha256": "acec7d6013082e205eb22cbd98498979e495066b514730d5c3eac26ae12aec3d"
   },
   "Preview/Musik-Besetzung.json": {
-    "bytes": 5492,
-    "sha256": "f30bbd9dcecd0e9a4bc9c3308c39ae8e9d4e2bd7d8478d59b2ebfe5713356752"
+    "bytes": 7099,
+    "sha256": "105f938b3704696f1676b72fec4aa9d768017c5f7ee4dd11872db4620df9528e"
   },
   "Preview/Emulator-Pruefung.json": {
     "bytes": 278,
@@ -79,8 +79,16 @@
     "bytes": 522414,
     "sha256": "ddac8facfe780a0fb6d76ce07a537fda2e0a8e60b35a03d0f58d7dc3a9bc2187"
   },
+  "Preview/V2-Lautstaerkevergleich.json": {
+    "bytes": 399,
+    "sha256": "e99153c2b35d399a46910ee6748bead4b2882656124310a4c1d4f54808c819c2"
+  },
+  "Preview/V2-Quellpruefung.json": {
+    "bytes": 2522,
+    "sha256": "e909aae290b289637b3c850597df724818354a504f48bbd145ec657f320c9636"
+  },
   "README.txt": {
-    "bytes": 1077,
-    "sha256": "d312ffc6b2a776a005871da590233549db553485c9bb05991c5564aa5bb13daf"
+    "bytes": 1230,
+    "sha256": "1a4eb78bcbba4ce886a61688cbaf7e64d9e58bae7390b067b42482112874a52a"
   }
 }

@@ -1,4 +1,67 @@
 {
+  "revision": 2,
+  "actualRenderedPrimaryNoteStarts": 1048,
+  "restoredSnareKey": 40,
+  "restoredSnareNotes": 40,
+  "performanceAccentsAdded": true,
+  "instrumentLayersUnchangedFromV1": true,
+  "phrases": {
+    "0": [
+      0.94,
+      1.04,
+      1.08,
+      1.0
+    ],
+    "1": [
+      0.94,
+      1.06,
+      1.1,
+      1.0
+    ],
+    "2": [
+      0.94,
+      1.02,
+      1.0,
+      1.1
+    ],
+    "3": [
+      0.93,
+      1.0,
+      1.07,
+      1.08
+    ],
+    "4": [
+      0.93,
+      1.0,
+      1.07,
+      1.08
+    ],
+    "5": [
+      0.96,
+      1.0,
+      1.08,
+      1.02
+    ],
+    "6": [
+      0.96,
+      1.02,
+      1.04,
+      1.0
+    ],
+    "7": [
+      0.98,
+      1.02,
+      1.04,
+      1.02
+    ],
+    "9": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "depthBuses": "early front reflections, wider backing reflections, short snare chamber",
   "title": "MIKE, the BOARD, please!",
   "sourceSHA256": "3589ac333bc3b53c7d640ff331260bcef07a168ecb507b37dc086bed138c7132",
   "originalBPM": 190,
@@ -11,8 +74,8 @@
   "externalAuditionNotEmulatorRecording": true,
   "gameplayMusicNotYetActivated": true,
   "loopSeconds": 32.842063492063495,
-  "RMS": 0.2199999988079071,
-  "peak": 0.8354460000991821,
+  "RMS": 0.21823422610759735,
+  "peak": 0.8500000238418579,
   "roles": {
     "0": [
       [
@@ -236,6 +299,14 @@
     },
     {
       "sourceTrack": 8,
+      "MMpatch": "32:166",
+      "drumSourceKey": 40,
+      "notes": 40,
+      "timingAndPitchesPreserved": false,
+      "drumHitTimesPreserved": true
+    },
+    {
+      "sourceTrack": 8,
       "MMpatch": "32:144",
       "drumSourceKey": 42,
       "notes": 72,
@@ -260,14 +331,35 @@
     }
   ],
   "partRMS": {
-    "0": 0.12736109122852948,
-    "1": 0.1257161723076277,
-    "2": 0.09841520692594362,
-    "3": 0.07878394414860716,
-    "4": 0.047538922475377714,
-    "5": 0.08771799731973043,
-    "6": 0.030132954036431035,
-    "7": 0.2144958719857333,
-    "9": 0.012157892851340585
-  }
+    "0": 0.13652618801590774,
+    "1": 0.13575124602744346,
+    "2": 0.09936599352069898,
+    "3": 0.08209398492483821,
+    "4": 0.048339867514973406,
+    "5": 0.0910083195543514,
+    "6": 0.03227113100758194,
+    "7": 0.21571414902174477,
+    "9": 0.012242976109533416
+  },
+  "masterLoudness": {
+    "V1IntegratedLUFS": -10.86,
+    "V2IntegratedLUFS": -10.88,
+    "V1TruePeakDBTP": -0.63,
+    "V2TruePeakDBTP": -0.65,
+    "V2MasterGainDB": -0.2,
+    "comparisonExtractSeconds": [
+      0,
+      16
+    ],
+    "comparisonOrder": "V1, then V2",
+    "comparisonCommonLUFS": -14.55,
+    "comparisonIndividualGainDB": [
+      0.0,
+      -0.05000000000000071
+    ],
+    "snareRestored": 40,
+    "tempoAndNoteOnsetsUnchanged": true
+  },
+  "RMSAfterLoudnessMatch": 0.21326660863883046,
+  "peakAfterLoudnessMatch": 0.8306516611115901
 }
