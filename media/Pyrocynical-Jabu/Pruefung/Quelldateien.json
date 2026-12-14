@@ -1,0 +1,130 @@
+[
+  {
+    "archive": "materials.7z",
+    "sha256": "2457823e815f24c6db221ac620d0f6eb98882215608f943995fb58e94a24fe28",
+    "expandedBytes": 39171977,
+    "files": [
+      {
+        "path": "materials/models/yok/common/lightwarp.vtf",
+        "bytes": 16525,
+        "sha256": "37007c1e16a5cf0b136b257b49363c957416c03b393d501dd4805abe48a37784",
+        "magic": "565446000700000002000000"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/body.vmt",
+        "bytes": 366,
+        "sha256": "ffc338c7d00184d2ee2687fa15f538de6011e4cf21d2c3d2b713d85894ae1893",
+        "magic": "225665727465784c69744765"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/body.vtf",
+        "bytes": 5592640,
+        "sha256": "21f9ab7834b3d099b7047d3eca711df51473f8193d9a167faf3b557b306022d9",
+        "magic": "565446000700000002000000"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/eyeball_l.vmt",
+        "bytes": 146,
+        "sha256": "3a1cd704bd2dc54ded15674045d618b9a462dd114336d7d4531b56760674b569",
+        "magic": "2265796573220d0a7b0d0a09"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/eyeball_l.vtf",
+        "bytes": 5696,
+        "sha256": "0162e307be11c8f2c9e2eed618e31a70f4cf2355873251c7e4e7b4455ad23676",
+        "magic": "565446000700000002000000"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/eyeball_l_medium.vmt",
+        "bytes": 155,
+        "sha256": "5744390902ba675527d4a4e1b2429b821e20c0dfe407f8b052b84973d0516b87",
+        "magic": "2265796573220d0a7b0d0a09"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/eyeball_l_small.vmt",
+        "bytes": 154,
+        "sha256": "0772759d53722bb32b08a4de97fbff27f96d730d244e32730072d86d953e01b0",
+        "magic": "2265796573220d0a7b0d0a09"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/eyeball_r.vmt",
+        "bytes": 146,
+        "sha256": "ee710e6535e181cfe071c9aafb32e427287c8be1d1351768f16e70f274f84ec5",
+        "magic": "2265796573220d0a7b0d0a09"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/eyeball_r_medium.vmt",
+        "bytes": 155,
+        "sha256": "e5f7195a39d8483a1e32a5178770035fc22a34e987a90c09e82b02aa39a411da",
+        "magic": "2265796573220d0a7b0d0a09"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/eyeball_r_small.vmt",
+        "bytes": 154,
+        "sha256": "e325666b583dbd76d42ff8c5f5e577f860c4185c2687b84f08caf5b4f3cc8101",
+        "magic": "2265796573220d0a7b0d0a09"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/pupil_l.vtf",
+        "bytes": 5592640,
+        "sha256": "45040417d26cb203e5f4baadee4ebecc3a355482fe1028fdc769bf28f9b15c5e",
+        "magic": "565446000700000002000000"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/pupil_l_medium.vtf",
+        "bytes": 5592640,
+        "sha256": "780df2252d2051ffef01876b6301dc13d84e816d6de329ea596dbe4308f1d836",
+        "magic": "565446000700000002000000"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/pupil_l_small.vtf",
+        "bytes": 5592640,
+        "sha256": "333bc4084b4f604cebb28edd226d44fc617e1fd52e18f5d43184aef1577bb06e",
+        "magic": "565446000700000002000000"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/pupil_r.vtf",
+        "bytes": 5592640,
+        "sha256": "45040417d26cb203e5f4baadee4ebecc3a355482fe1028fdc769bf28f9b15c5e",
+        "magic": "565446000700000002000000"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/pupil_r_medium.vtf",
+        "bytes": 5592640,
+        "sha256": "780df2252d2051ffef01876b6301dc13d84e816d6de329ea596dbe4308f1d836",
+        "magic": "565446000700000002000000"
+      },
+      {
+        "path": "materials/models/yok/pyrocy/pupil_r_small.vtf",
+        "bytes": 5592640,
+        "sha256": "333bc4084b4f604cebb28edd226d44fc617e1fd52e18f5d43184aef1577bb06e",
+        "magic": "565446000700000002000000"
+      }
+    ]
+  },
+  {
+    "archive": "models.7z",
+    "sha256": "e9ff0f247f1cd5ba101aa1c71a608b335e2444d2dec870abbe42583571e40bf2",
+    "expandedBytes": 1559901,
+    "files": [
+      {
+        "path": "models/fn_pyrocynical.dx90.vtx",
+        "bytes": 325357,
+        "sha256": "72f010bcf347e20c090fde8161172ed92f7fb05c3d84ba8db897fbf68d12aaf1",
+        "magic": "070000001800000035000900"
+      },
+      {
+        "path": "models/fn_pyrocynical.mdl",
+        "bytes": 188976,
+        "sha256": "90151d5b8af42828648e3b04ccc71b653ae0a26bd59b597699661d805dc7762e",
+        "magic": "4944535430000000e3b78580"
+      },
+      {
+        "path": "models/fn_pyrocynical.vvd",
+        "bytes": 1045568,
+        "sha256": "42dedc885c91f2b7e46e55c33f8788de4c0c527924c54d925f994f06542c9d4c",
+        "magic": "4944535604000000e3b78580"
+      }
+    ]
+  }
+]

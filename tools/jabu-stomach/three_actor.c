@@ -35,9 +35,10 @@ void init(u8*a,u8*p,Models*m){
   AT(s16,a,0x198)=AT(s16,n,4);AT(s16,a,0x19a)=AT(s16,n,8);AT(s16,a,0x19c)=AT(s16,t,4);AT(s16,a,0x19e)=AT(s16,t,8);
   AT(s16,n,4)=100;AT(s16,n,8)=160;AT(s16,t,4)=110;AT(s16,t,8)=150;
  }
+ if(role==14){AT(u32,a,0x144)=0;FN(void(*)(void*,float,void*,float),0x800b3b14)(a+0xbc,flt(0),(void*)0x800b3f30,flt(14));FN(int(*)(void*,void*,void*,void*),0x800e1134)(p,a+0x1a0,a,&m->frames[2][3]);}
  if(role==12||role==13){AT(u32,a,4)|=9;AT(u8,a,0x11f)=role==12?m->tvHint:m->woodyHint;}
 }
-void destroy(u8*a,u8*p,Models*m){talk_camera_end(a);if(AT(u8,a,0x15e)){u8*n=(u8*)0x801b5bc4,*t=(u8*)0x801b5e10;AT(s16,n,4)=AT(s16,a,0x198);AT(s16,n,8)=AT(s16,a,0x19a);AT(s16,t,4)=AT(s16,a,0x19c);AT(s16,t,8)=AT(s16,a,0x19e);for(int j=0;j<4;j++)AT(u32,SEQT,j*4)=AT(u32,a,0x14c+j*4);AT(u16,FONTT,172)=AT(u16,a,0x15c);}}
+void destroy(u8*a,u8*p,Models*m){if(AT(s16,a,0x1c)==14)FN(void(*)(void*,void*),0x800e0fac)(p,a+0x1a0);talk_camera_end(a);if(AT(u8,a,0x15e)){u8*n=(u8*)0x801b5bc4,*t=(u8*)0x801b5e10;AT(s16,n,4)=AT(s16,a,0x198);AT(s16,n,8)=AT(s16,a,0x19a);AT(s16,t,4)=AT(s16,a,0x19c);AT(s16,t,8)=AT(s16,a,0x19e);for(int j=0;j<4;j++)AT(u32,SEQT,j*4)=AT(u32,a,0x14c+j*4);AT(u16,FONTT,172)=AT(u16,a,0x15c);}}
 /* One rest bank and three RSP-safe mutable banks replace eight full poses.
  * Vtx.flag stores the per-vertex breathing weight. Duplicated seam vertices
  * use world coordinates, so adjacent rings always deform identically. */
@@ -63,6 +64,25 @@ void update(u8*a,u8*p,Models*m){
   AT(u32,(u8*)(seg+(m->frames[1][0]&0xffffff)),4)=m->frames[1][1+k];
  }return;}
  if(role==31)return;
+ if(role==14){
+  u32 seg=AT(u32,p,0x186ec),tick=AT(u32,p,0x18840),t=AT(u32,a,0x144),leg=(t/128)&3,local=t%128;u8*player=AT(u8*,p,0x1ccc);
+  float dx=player?AT(float,player,0x24)-AT(float,a,0x24):flt(100),dz=player?AT(float,player,0x2c)-AT(float,a,0x2c):flt(100);int blocked=dx*dx+dz*dz<flt(28*28);
+  if(!blocked)AT(u32,a,0x144)=t+1;
+  int x=leg==0?104:leg==1?75:leg==2?55:85,z=leg==0?-735:leg==1?-685:leg==2?-705:-755;
+  int X=leg==0?75:leg==1?55:leg==2?85:104,Z=leg==0?-685:leg==1?-705:leg==2?-755:-735;
+  float f=flt(local<64?local:64)/flt(64);f=f*f*(flt(3)-flt(2)*f);AT(float,a,0x24)=flt(x)+flt(X-x)*f;AT(float,a,0x2c)=flt(z)+flt(Z-z)*f;
+  int walk=local<64&&!blocked,blend=walk?(local<8?local:local>56?64-local:8):0;
+  int q=16384*(X>x?X-x:x-X)/((X>x?X-x:x-X)+(Z>z?Z-z:z-Z)),yaw=Z<z?32768-q:q;if(X<x)yaw=-yaw;s16 turn=yaw-AT(s16,a,0xbe);if(turn>1024)turn=1024;if(turn<-1024)turn=-1024;if(walk)AT(s16,a,0xbe)+=turn;
+  if(!seg)return;u32 n=m->frames[1][15],phase=(tick/8)&7,step=tick%8,wphase=(local/4)&7,wstep=local%4;
+  u8*idle=(u8*)(seg+(m->frames[1][4]&0xffffff));u8*walking=(u8*)(seg+(m->frames[1][5]&0xffffff));u8*dst=(u8*)(seg+(m->frames[1][12+tick%3]&0xffffff));
+  u8*il=idle+phase*n*10,*ir=idle+((phase+1)&7)*n*10,*wl=walking+wphase*n*10,*wr=walking+((wphase+1)&7)*n*10;
+  for(u32 j=0;j<n;j++){
+   for(int k=0;k<6;k+=2){int a=(AT(s16,il,j*10+k)*(8-step)+AT(s16,ir,j*10+k)*step)/8,b=(AT(s16,wl,j*10+k)*(4-wstep)+AT(s16,wr,j*10+k)*wstep)/4;AT(s16,dst,j*16+k)=(a*(8-blend)+b*blend)/8;}
+   for(int k=0;k<3;k++){int a=(AT(s8,il,j*10+6+k)*(8-step)+AT(s8,ir,j*10+6+k)*step)/8,b=(AT(s8,wl,j*10+6+k)*(4-wstep)+AT(s8,wr,j*10+6+k)*wstep)/4;AT(u8,dst,j*16+12+k)=(a*(8-blend)+b*blend)/8;}
+  }
+  u8*qdl=(u8*)(seg+(m->prop[6]&0xffffff));AT(u32,qdl,4)=(u32)dst&0x1fffffff;AT(u32,qdl,20)=AT(u32,(u8*)0x801efa00,56);
+  FN(void(*)(void*,void*),0x800e7bb8)(a,a+0x1a0);FN(int(*)(void*,void*,void*),0x800e26e8)(p,p+0x18884,a+0x1a0);return;
+ }
  if(role>=12&&role<=13){AT(float,a,0x3c)=AT(float,a,0x24);AT(float,a,0x40)=AT(float,a,0x28)+flt(role==12?16:4);AT(float,a,0x44)=AT(float,a,0x2c);return;}
  if(role!=8)return;if(day!=1){AT(u32,a,4)&=~9u;return;}
  AT(u32,a,4)|=9;AT(float,a,0x3c)=AT(float,a,0x24);AT(float,a,0x40)=AT(float,a,0x28)+flt(55);AT(float,a,0x44)=AT(float,a,0x2c);

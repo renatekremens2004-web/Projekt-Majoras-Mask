@@ -1,0 +1,16 @@
+{
+  "day": 3,
+  "roomsSeen": 1,
+  "waypoints": 0,
+  "minFree": 405632,
+  "failedFrames": 0,
+  "stage": 2,
+  "videoFrames": 0,
+  "minLargest": 405632,
+  "roomAllocation": 890336,
+  "collisionNodesUsed": 10771,
+  "collisionNodeCapacity": 28552,
+  "waterFrames": 173,
+  "movingSkinVertices": 3758,
+  "testedROMSHA256": "745e76fc8b63526d33c76e6d0ad6773021ecc5eae440d703ab05d6394218a412"
+}
