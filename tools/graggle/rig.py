@@ -48,7 +48,7 @@ for mode in('Idle','Walk','Talk'):
    p=rig.pose.bones[n];p.rotation_mode='XYZ';p.rotation_euler=(0,0,0);p.location=(0,0,0)
    if j==0:p.rotation_euler.y=.015*math.sin(t)
    if j==1:p.rotation_euler=(.035*math.sin(t*2),.055*math.sin(t),0)
-   if j in(2,3):p.rotation_euler.y=(1 if j==2 else-1)*(.5+(.12 if mode=='Talk'else .035)*math.sin(t))
+   if j in(2,3):p.rotation_euler.z=(-1 if j==2 else 1)*(1.15+(.16 if mode=='Talk'else .025)*math.sin(t))
    if mode=='Talk'and j==1:p.rotation_euler.x+=.06*math.sin(t*2)
    if mode=='Walk'and j in(4,5):p.rotation_euler.x=(1 if j==4 else-1)*.25*math.sin(t)
    p.keyframe_insert('rotation_euler',frame=frame+1);p.keyframe_insert('location',frame=frame+1)
