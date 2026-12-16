@@ -6,7 +6,7 @@ Aktuelle Download-Übersicht: [Patch, Musik und bisherige Aufnahmen](../Aktuelle
 
 ## Spinnenfinale
 
-Die [neue Spielaufnahme](../Termina-Finale/README.md) zeigt den vollständigen Kampf mit der Bossmusik V9. Die Fanfare V4 beginnt, während die Spinne in Flammen aufgeht. [Tenna V3](../Tenna/README.md) bleibt separat vorbereitet.
+Die [neue Spielaufnahme](../Termina-Finale/README.md) zeigt den längeren Kampf mit 60 Lebenspunkten, zwei Wellen von Jungspinnen und der Bossmusik V9. Die Fanfare V4 beginnt, während die Spinne in Flammen aufgeht. [Tenna V3](../Tenna/README.md) bleibt separat vorbereitet.
 
 ## Wizrobes fünf Ansagen
 

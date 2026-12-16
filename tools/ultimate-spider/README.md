@@ -1,5 +1,30 @@
 # Build und Prüfung
 
+## Aktueller Build mit Brutphase
+
+`brood.py` setzt auf dem PAL-Stand `ac7cbeb` mit Fanfare V4 auf. Benötigt werden Python mit NumPy, SciPy und Unicorn sowie die gleiche Zig-Installation wie für `victory.py`. Das Modell und die Gangart der Jungspinnen gewinnt das Werkzeug aus der bereits eingebauten Vogelspinne. Zusätzliche Modelldateien sind für diesen Schritt unnötig.
+
+Aus dem Repository-Stamm mit der privaten PAL-Revision 1 in `../pal.z64` und dem bereits gepatchten V4-Spiel in `../final4/final.z64` ausführen. Die Prüfsumme der Basis steht als `previousSHA256` im [Prüfbericht](../../media/Termina-Finale/preservation.json).
+
+```sh
+U=tools/ultimate-spider
+git show ac7cbeb:media/Termina-Finale/build.json > ../final4/build.json
+git show ac7cbeb:media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps > ../final4/Projekt-Aktuell-PAL11.bps
+python3 "$U/brood.py" ../final4/final.z64 ../brood
+python3 "$U/test_progress.py" ../brood
+python3 tools/layton/patch.py ../pal.z64 ../final4/Projekt-Aktuell-PAL11.bps ../final4/final.z64 ../brood/final.z64 ../brood/Projekt-Aktuell-PAL11.bps
+python3 "$U/check_brood.py" ../pal.z64 ../final4/final.z64 ../brood ../brood/Projekt-Aktuell-PAL11.bps
+python3 "$U/fixture.py" ../brood/final.z64 ../brood/start.mmqa 0 --memory-patch
+```
+
+Die Spielinstanz bleibt 7.040 Byte groß. Die neue Bank liegt hinter dem unverändert übernommenen Anfang von DMA-Eintrag 1565. Sie enthält vier aus den Originalposen 0, 4, 8 und 12 berechnete Modelle mit je 268 Dreiecken sowie den Code für die Brutphase. Während dieser Phase braucht die Mutter vier Laufposen. Der übrige Platz in ihrem 37.632 Byte großen Animationspuffer reicht für 24 unabhängige Körper, Kollisionszylinder, zwei Matrixpuffer und die gemeinsame Bank. Die ursprüngliche Animation wird erst nach drei weiteren Updates wieder geladen.
+
+Die Brutphase beginnt einmalig bei höchstens 36 Lebenspunkten. In Schritt 26 schlüpft die erste Gruppe und in Schritt 142 die zweite. Die kleinen Spinnen bekommen pro Angriff eine feste Sprungrichtung, prüfen die Bodenhöhe über den nativen Kollisionscode und reagieren einzeln auf Treffer. Wer den Schwarm schnell besiegt, kann früher wieder die Mutter angreifen. Die übrigen Jungen graben sich ab Schritt 270 nacheinander ein.
+
+Die normale Aufnahme erfolgt mit Variante 9 des Testprogramms. Variante 10 mit Modus 0 und 6.400 Schritten prüft einen Feldwechsel mitten in der zweiten Welle. Variante 7 prüft den noch ausstehenden Herzcontainer nach dem Sieg. Für diese beiden separaten Testläufe wurde die Renderauflösung auf 320 × 240 gestellt. Die MIPS-Prüfung deckt zusätzlich den Abbruch an sechs verschiedenen Stellen ab. Die Befehle zur Aufnahme und zum Verpacken der MP4 stehen weiter unten.
+
+## Frühere Installation und Musikversionen
+
 Die Tools erweitern einen bereits kumulativen PAL-Rev-1-Build. Die bisherigen Build-Helfer unter `doctor`, `layton`, `brundle-labor` und `patrick` werden wiederverwendet.
 
 1. `export.py` mit Blender auf die entpackte `Tarantula-Quelle.zip` anwenden. Das FBX benutzt unterschiedliche Objekt- und Armature-Maßstäbe; vor dem Export wird die Mesh-Weltmatrix an die Armature angepasst. Die ursprüngliche Bind-Pose und die originalen Clips werden verwendet.
@@ -35,9 +60,9 @@ Bei wenig Plattenplatz schreibt `fixture.py ROM START.mmqa 0 --memory-patch` nur
 
 V9 ergänzt `--low-choir` zusammen mit `--choir`: Quellprogramm 8 erhält einen tieferen MM-Aah-Chor. `--save-choir-controls` im V7-Mixer exportiert zusätzlich die unveränderte tiefe Stimme und rendert den Master weiter. `low_choir_variant.py V7 V8 OUT RENDER_MM SDAT` erzeugt die isolierte Hörfassung; die ersten 27 Sekunden bleiben samplegenau erhalten.
 
-## Finale auf dem V9-Gesamtstand
+## Vorheriger Build mit Fanfare V4 auf dem V9-Gesamtstand
 
-Die folgenden Schritte benötigen die saubere PAL-Revision 1, den kumulativen V9-Build und den privaten DS-Datenträger. Die Prüfsummen stehen in [preservation.json](../../media/Termina-Finale/preservation.json). Der V9-Patch stammt aus Commit `27f286d`. `build.py` dient weiterhin der historischen Erstinstallation. Für das Update auf V9 nur `victory.py` verwenden. Der ältere Build enthält bereits die Figur, den Kampf und die Musik.
+Die folgenden Schritte benötigen die saubere PAL-Revision 1, den kumulativen V9-Build und den privaten DS-Datenträger. Die früheren Prüfsummen stehen im [Prüfbericht zu V4](https://github.com/renatekremens2004-web/Projekt-Majoras-Mask/blob/ac7cbeb/media/Termina-Finale/preservation.json). Der V9-Patch stammt aus Commit `27f286d`. `build.py` dient weiterhin der historischen Erstinstallation. Für das Update auf V9 nur `victory.py` verwenden. Der ältere Build enthält bereits die Figur, den Kampf und die Musik.
 
 Die Musikwerkzeuge benötigen NumPy, SciPy, mido, ndspy, libfluidsynth und FFmpeg. Die MIPS- und Audio-Werkzeuge verwenden die bisherigen lokalen Installationen von Zig, seq64, sampleconv und Unicorn. Aus dem Repository-Stamm mit privaten Arbeitsdateien außerhalb der Git-Kopie ausführen.
 
@@ -60,7 +85,7 @@ python3 "$U/fixture.py" ../build/final.z64 ../build/start.mmqa 0 --memory-patch
 
 Beim letzten Treffer blendet das Spiel die Bossmusik aus und spielt den Todeslaut der Spinne. In Schritt 14 folgt einmal der kurze Effekt `0x3878`. Der frühere Aufpralleffekt `0x28D5` erzeugte einen lang anhaltenden, absinkenden Dreiklang. Die neue Sterbesequenz ruft ihn nicht auf.
 
-Der Todesclip läuft über alle 32 Posen. In Schritt 22 erzeugt das Spiel die erste Flamme, die zunächst hinter der Spinne liegt. In Schritt 23 startet die Fanfare. Der erste hörbare Anschlag fällt nach der Pufferung auf die sichtbaren Flammen. In Schritt 61 endet die Darstellung des Körpers. Erst in Schritt 64 werden die fünf Puffer freigegeben. Die letzten Funken beginnen ab Schritt 65. In Schritt 73 wechselt der Darsteller zum Herzcontainer. Ab Schritt 104 kann Link ihn nehmen.
+Der Todesclip läuft über alle 32 Posen. In Schritt 22 erzeugt das Spiel die erste Flamme, die zunächst hinter der Spinne liegt. In Schritt 23 startet die Fanfare. Die Sichtbarkeit der ersten Flamme hängt von der Kameraposition und dem Gelände ab. Der Filmtest prüft den zeitlichen Abstand zum ersten Anschlag im Bild und im dekodierten Ton. In Schritt 61 endet die Darstellung des Körpers. Erst in Schritt 64 werden die fünf Puffer freigegeben. Die letzten Funken beginnen ab Schritt 65. In Schritt 73 wechselt der Darsteller zum Herzcontainer. Ab Schritt 104 kann Link ihn nehmen.
 
 Die Programme 12 und 13 in Font 11 enthalten die beiden einmalig gespielten VADPCM-Kanäle der Fanfare. Die Musik V9 verwendet unverändert 10 und 11. Die Fanfare dauert 4,5 Sekunden einschließlich Hall. Die Teststeuerung erfasst den Wechsel zur Fanfare am erneuten Aktivieren der Musik. Der MIPS-Test kontrolliert die tatsächlichen Befehle und die Freigabe des Speichers.
 

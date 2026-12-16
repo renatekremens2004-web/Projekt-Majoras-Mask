@@ -1,8 +1,16 @@
 #define Info DoctorInfo
 #include "../doctor/runtime.h"
 #undef Info
-typedef struct{u32 mesh,display,rig,pool,bones,start[5],frames[5],music,size,fontList,vrom,vsize,trom,tsize,vrom2,vsize2,heartRom,heartBytes;u8 collider[44];u32 victory,victorySize;}Data;
-typedef struct{int phase,tick,anim,animTick,hp,hurt,mode,timer,buffer,audio,oldCut;u32 sequence[4];u16 font,pad;float vx,vz;u8*mesh;u8*poses;u8*vertices;u8*textures;int loaded;u8*vertices2;int cooldown,attacks,damage,retreats,blocked,pressured,burst;float ex,ez;}State;
+typedef struct{u32 mesh,display,rig,pool,bones,start[5],frames[5],music,size,fontList,vrom,vsize,trom,tsize,vrom2,vsize2,heartRom,heartBytes;u8 collider[44];u32 victory,victorySize;
+#ifdef SPIDER_BROOD
+ u32 broodRom,broodBytes,broodDL[4],updateEntry,drawEntry;
+#endif
+}Data;
+typedef struct{int phase,tick,anim,animTick,hp,hurt,mode,timer,buffer,audio,oldCut;u32 sequence[4];u16 font,pad;float vx,vz;u8*mesh;u8*poses;u8*vertices;u8*textures;int loaded;u8*vertices2;int cooldown,attacks,damage,retreats,blocked,pressured,burst;float ex,ez;
+#ifdef SPIDER_BROOD
+ int brood,hatched,living,peak,kills,bites;
+#endif
+}State;
 typedef struct{u32 a,b;}Gfx;
 #define S(a) ((State*)((a)+0x1a0))
 #define COLL 0x150
@@ -23,7 +31,16 @@ INLINE s16 yaw(float x,float z){float ax=absf(x),az=absf(z);int q=ax+az>flt(0)?i
 INLINE void turn(u8*a,s16 target){s16 d=target-AT(s16,a,0xbe);if(d>1300)d=1300;if(d<-1300)d=-1300;AT(s16,a,0xbe)+=d;AT(s16,a,0x32)=AT(s16,a,0xbe);}
 INLINE void ground(u8*a,u8*p){AT(float,a,0x68)-=flt(2);if(AT(float,a,0x68)<flt(-14))AT(float,a,0x68)=flt(-14);AT(float,a,0x28)+=AT(float,a,0x68);FN(void(*)(void*,void*,float,float,float,int),0x800b763c)(p,a,flt(60),flt(80),flt(160),5);}
 INLINE void anim(State*s,int n){if(s->anim!=n){s->anim=n;s->animTick=0;}}
-void init(u8*a,u8*p,Data*i){State*s=S(a);for(unsigned j=0;j<sizeof(*s)/4;j++)((u32*)s)[j]=0;s->hp=48;s->oldCut=AT(u8,(u8*)0x801cefe0,0);s->phase=0;
+INLINE void fastturn(u8*a,s16 target){s16 d=target-AT(s16,a,0xbe);if(d>3000)d=3000;if(d<-3000)d=-3000;AT(s16,a,0xbe)+=d;AT(s16,a,0x32)=AT(s16,a,0xbe);}
+INLINE void emit(Gfx**h,u32 a,u32 b){(*h)->a=a;(*h)->b=b;++*h;}
+#ifdef SPIDER_BROOD
+#include "brood.h"
+#define ENCOUNTER_HP 60
+#else
+#define ENCOUNTER_HP 48
+#endif
+#ifndef BROOD_CODE_ONLY
+void init(u8*a,u8*p,Data*i){State*s=S(a);for(unsigned j=0;j<sizeof(*s)/4;j++)((u32*)s)[j]=0;s->hp=ENCOUNTER_HP;s->oldCut=AT(u8,(u8*)0x801cefe0,0);s->phase=0;
  AT(u32,a,4)=0x30;AT(u8,a,0x1f)=3;AT(u8,a,0xb7)=255;AT(float,a,0x58)=AT(float,a,0x5c)=AT(float,a,0x60)=flt(1)/flt(16);AT(s16,a,0xbe)=AT(s16,a,0x32)=5461;AT(s16,a,0xbc)=16384;
  FN(void(*)(void*,float,void*,float),0x800b3b14)(a+0xbc,flt(0),(void*)0x800b3f30,flt(95));FN(int(*)(void*,void*,void*,void*),0x800e1134)(p,a+COLL,a,i->collider);
  AT(u8,a,COLL+0x10)=0;AT(u8,a,COLL+0x11)=9;AT(u32,a,COLL+0x18)=0xf7cfffff;AT(u8,a,COLL+0x1d)=16;AT(u32,a,COLL+0x20)=0x01883fba;AT(u8,a,COLL+0x2d)=1;
@@ -43,7 +60,6 @@ INLINE void retreat(u8*a,u8*pl,State*s){
  if(ex*rx+ez*rz<flt(1)/flt(4)){ex=rz*flt(side)+rx*flt(3)/flt(5);ez=-rx*flt(side)+rz*flt(3)/flt(5);}else{float ox=ex;ex+=ez*flt(side)/flt(3);ez-=ox*flt(side)/flt(3);}
  n=rootf(ex*ex+ez*ez);s->ex=ex/n;s->ez=ez/n;s->phase=5;s->mode=s->timer=s->blocked=s->pressured=s->damage=s->attacks=0;anim(s,1);s->animTick=0;sound(a,0x388d);
 }
-INLINE void fastturn(u8*a,s16 target){s16 d=target-AT(s16,a,0xbe);if(d>3000)d=3000;if(d<-3000)d=-3000;AT(s16,a,0xbe)+=d;AT(s16,a,0x32)=AT(s16,a,0xbe);}
 // Native soft-sprite parameters contain values only. No particle retains a
 // pointer to the actor, its matrices, the model bank or the pending reward.
 typedef struct {float pos[3],v[3],acc[3];s16 scale,step;u32 prim,env;int life;} DeathFlame;
@@ -154,6 +170,18 @@ void update(u8*a,u8*p,Data*i){State*s=S(a);s->tick++;s->animTick++;if(s->tick%20
   }
   sound(a,0x386b);
  }}
+#ifdef SPIDER_BROOD
+ if(!s->brood&&s->hp<=36){
+  // The RSP reads only the two joint palettes, never this CPU pose bank.
+  FN(void(*)(void*,u32,u32),0x80080ce0)(s->poses+BROOD_BANK,i->broodRom,i->broodBytes);
+  FN(void(*)(void*,u32),0x8008f410)(s->poses+BROOD_BANK+BROOD_TEXT,i->broodBytes-BROOD_TEXT);
+  s->phase=BROOD;s->timer=0;
+ }
+ if(s->phase==BROOD){
+  FN(void(*)(void*,void*,void*),s->poses+BROOD_BANK+i->updateEntry)(a,p,i);
+  return;
+ }
+#endif
  if((s->phase==3||s->phase==4)&&!s->cooldown&&(s->damage>=18||s->attacks>=4))retreat(a,pl,s);
  if(s->phase==3){
   if(dist<flt(230*230)&&absf(AT(float,pl,0x28)-AT(float,a,0x28))<flt(130)){s->phase=4;s->mode=0;s->timer=0;anim(s,2);float n=rootf(dist);if(n<flt(1))n=flt(1);s->vx=dx/n;s->vz=dz/n;turn(a,yaw(dx,dz));sound(a,0x388d);}
@@ -176,10 +204,23 @@ void update(u8*a,u8*p,Data*i){State*s=S(a);s->tick++;s->animTick++;if(s->tick%20
  if(s->phase==4&&s->mode==1&&s->timer>=2&&s->timer<10)FN(int(*)(void*,void*,void*),0x800e2318)(p,p+0x18884,a+BITE);else{AT(u8,a,BITE+0x10)&=~6;AT(u8,a,BITE+0x2d)&=~2;}
  FN(int(*)(void*,void*,void*),0x800e26e8)(p,p+0x18884,a+COLL);
 }
-INLINE void emit(Gfx**h,u32 a,u32 b){(*h)->a=a;(*h)->b=b;++*h;}
 void draw(u8*a,u8*p,Data*i){State*s=S(a);if(!s->phase||s->phase==7||s->phase==8||s->phase==10||(s->phase==6&&s->animTick>=LAST))return;
  if(s->phase==9){if(!s->mesh)return;u8*gfx=AT(u8*,p,0);Gfx**head=(Gfx**)(gfx+0x2b0);FN(void(*)(void*),0x8012c73c)(gfx);emit(head,0xdb060018,(u32)s->mesh&0x1fffffff);FN(void(*)(void*,u32),0x800bdd44)(p,0x06001290);FN(void(*)(void*,u32),0x800bdd44)(p,0x06001470);emit(head,0xdb060018,AT(u32,(u8*)0x801efa00,24));return;}
- u8*mesh=s->mesh;int n=i->frames[s->anim],f=s->animTick*(s->anim==1?(s->phase==2?4:s->phase==5?3:2):1);if(s->anim==0||s->anim==1)f%=n;else if(f>=n)f=n-1;if(s->loaded!=s->anim){FN(void(*)(void*,u32,u32),0x80080ce0)(s->poses,i->start[s->anim],n*i->bones*24);s->loaded=s->anim;}s->buffer^=1;u8*dst=a+MAT+s->buffer*i->bones*64;u8*indices=s->poses+f*i->bones*24;
+ u8*mesh=s->mesh;int n=i->frames[s->anim],f=s->animTick*(s->anim==1?(s->phase==2?4:s->phase==5?3:2):1);if(s->anim==0||s->anim==1)f%=n;else if(f>=n)f=n-1;
+#ifdef SPIDER_BROOD
+ if(s->phase==BROOD)f=(s->timer<18||s->timer>160?(s->timer>>1):(s->timer>>3))&3;
+ else
+#endif
+ if(s->loaded!=s->anim){FN(void(*)(void*,u32,u32),0x80080ce0)(s->poses,i->start[s->anim],n*i->bones*24);s->loaded=s->anim;}s->buffer^=1;u8*dst=a+MAT+s->buffer*i->bones*64;u8*indices=s->poses+f*i->bones*24;
  for(int j=0;j<i->bones;j++){s16*src=(s16*)(indices+j*24);for(int col=0;col<4;col++)for(int row=0;row<4;row++){int k=col*4+row,v=row==3?(col==3?65536:0):(int)src[col*3+row]*(col<3?4:16384);if(col==3&&(row==0||row==2))v=((int)src[col*3+row]-(int)((s16*)indices)[col*3+row])*16384;AT(u16,dst,j*64+k*2)=(u32)v>>16;AT(u16,dst,j*64+32+k*2)=v;}}
- u8*gfx=AT(u8*,p,0);Gfx**head=(Gfx**)(gfx+0x2b0);FN(void(*)(void*),0x8012c73c)(gfx);emit(head,0xdb06003c,(u32)s->vertices2&0x1fffffff);emit(head,0xdb060034,(u32)s->vertices&0x1fffffff);emit(head,0xdb060038,(u32)s->textures&0x1fffffff);emit(head,0xdb06002c,(u32)mesh&0x1fffffff);emit(head,0xdb060030,(u32)dst&0x1fffffff);FN(void(*)(void*,u32),0x800bdd44)(p,0x0b000000|i->display);emit(head,0xdb06002c,AT(u32,(u8*)0x801efa00,44));emit(head,0xdb060030,AT(u32,(u8*)0x801efa00,48));emit(head,0xdb060034,AT(u32,(u8*)0x801efa00,52));emit(head,0xdb060038,AT(u32,(u8*)0x801efa00,56));emit(head,0xdb06003c,AT(u32,(u8*)0x801efa00,60));
+ u8*gfx=AT(u8*,p,0);Gfx**head=(Gfx**)(gfx+0x2b0);FN(void(*)(void*),0x8012c73c)(gfx);emit(head,0xdb06003c,(u32)s->vertices2&0x1fffffff);emit(head,0xdb060034,(u32)s->vertices&0x1fffffff);emit(head,0xdb060038,(u32)s->textures&0x1fffffff);emit(head,0xdb06002c,(u32)mesh&0x1fffffff);emit(head,0xdb060030,(u32)dst&0x1fffffff);FN(void(*)(void*,u32),0x800bdd44)(p,0x0b000000|i->display);
+#ifdef SPIDER_BROOD
+ if(s->phase==BROOD&&s->living){
+  FN(void(*)(void*,Gfx**,void*),s->poses+BROOD_BANK+i->drawEntry)(a,head,i);
+  FN(void(*)(void*),0x8012c73c)(gfx);
+ }
+#endif
+ emit(head,0xdb06002c,AT(u32,(u8*)0x801efa00,44));emit(head,0xdb060030,AT(u32,(u8*)0x801efa00,48));emit(head,0xdb060034,AT(u32,(u8*)0x801efa00,52));emit(head,0xdb060038,AT(u32,(u8*)0x801efa00,56));emit(head,0xdb06003c,AT(u32,(u8*)0x801efa00,60));
 }
+
+#endif // BROOD_CODE_ONLY

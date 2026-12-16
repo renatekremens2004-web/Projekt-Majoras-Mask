@@ -178,9 +178,11 @@ int main(int argc,char **argv){
 
 
 
+ unsigned broodStart=0,broodEnd=0,firstYoung=0,secondYoung=0,emerged=0,alivePeak=0,squashed=0,contacts=0;
  unsigned attacks=0,guards=0,dodges=0,lastDodge=0,lastSwing=0,pursuits=0,prevPhase=0,prevMode=0;
  unsigned oldPhase=99,guardedTicks=0,audioStart=0,flames=0,lastModel=0,stopped=0;
- unsigned stage=0,at=0,save=0x1e6ef0,npc=0,began=0,dead=0,playerHit=0,hits=0,oldhp=48,reentry=0,collectedAt=0,shotAt=0;unsigned hpStart=0x100;
+ unsigned stage=0,at=0,save=0x1e6ef0,npc=0,began=0,dead=0,playerHit=0,hits=0,oldhp=60,reentry=0,collectedAt=0,shotAt=0;unsigned hpStart=0x100;
+ unsigned baseSeq=0,baseFont=0,reloaded=0;
  for(frame=0;frame<total;frame++){
   unsigned p=frame>120?play():0;buttons=0;stick_x=stick_y=right_x=right_y=0;unsigned scene=p?r16(p+0xa4):0xffff,pl=p?r32(p+0x1ccc):0;
   if(p&&stage==0&&frame>330){
@@ -196,11 +198,29 @@ int main(int argc,char **argv){
   if(stage==1&&scene==0x2d&&npc){stage=2;at=frame;if(record){if(record==1)video=popen("ffmpeg -v error -y -f rawvideo -pixel_format rgb24 -video_size 960x720 -framerate 50/3 -i pipe:0 -an -c:v libx264 -preset fast -crf 18 -threads 2 -pix_fmt yuv420p video.mp4","w");audio=fopen("audio.raw","wb");capture=1;}}
   if(stage==2&&npc){if(!collectedAt&&r16(save+0x34)>hpStart)collectedAt=frame;
    sample_memory(p);unsigned phase=r32(npc+0x1a0),hp=r32(npc+0x1b0);
+   if(variant==10){
+    unsigned seq=r32(0x800a5fe0+0x132ef0+99*16),font=r16(0x800a5fe0+0x132cd0+99*2);
+    unsigned born=r32(npc+0x228),live=r32(npc+0x22c),flags=r8(save+0xf5b)&15;
+    if(frame==at){baseSeq=seq;baseFont=font;}
+    if(!reentry&&phase==11&&r32(npc+0x1bc)>=160){
+     fprintf(stderr,"INTERRUPT f=%u hp=%u born=%u live=%u flags=%x seq=%x font=%x\n",frame,hp,born,live,flags,seq,font);
+     if(hp!=36||born!=24||!live||flags!=7||seq==baseSeq)return 34;
+     reentry=frame;w16(p+0x1887a,0x1000);w8(p+0x1887f,2);w8(p+0x18875,20);
+    }
+    if(reentry){
+     if(frame>reentry+500&&phase==1){
+      fprintf(stderr,"RELOADED f=%u hp=%u born=%u live=%u flags=%x seq=%x font=%x\n",frame,hp,born,live,flags,seq,font);
+      if(hp!=60||born||live||flags!=7||seq!=baseSeq||font!=baseFont||r32(npc+0x1c4)||r32(npc+0x224))return 35;
+      reloaded=1;break;
+     }
+     run_frame();continue;
+    }
+   }
    if(hp<oldhp){hits++;oldhp=hp;fprintf(stderr,"NATIVE HIT f=%u hp=%u\n",frame,hp);}
    if(r16(save+0x36)<hpStart)playerHit++;
    if(phase==2&&!began){began=frame;fprintf(stderr,"AMBUSH BEGIN %u\n",frame);}
    if(phase==6&&!dead){dead=frame;fprintf(stderr,"DEFEATED %u flags=%x\n",frame,r8(save+0xf5b));}
-   if(variant!=9){
+   if(variant!=9&&variant!=10){
    if((phase==1&&frame%150<6)||phase==2)buttons=1<<12;
    if(frame>at+150&&phase==1)toward(p,pl,830,1780,23000);
    if((phase==7||phase==9)&&frame%60<8)buttons=1;
@@ -246,6 +266,37 @@ int main(int argc,char **argv){
      if(lastSwing&&frame<lastSwing+6)buttons|=B;
      if(r32(pl+0xa6c)&0x400000)guardedTicks++;
     }
+    if(phase==11){
+     if(!broodStart)broodStart=frame;
+     emerged=r32(npc+0x228);alivePeak=r32(npc+0x230);squashed=r32(npc+0x234);contacts=r32(npc+0x238);
+     if(emerged&&!firstYoung)firstYoung=frame;
+     if(emerged>16&&!secondYoung)secondYoung=frame;
+     if(frame%30==0)fprintf(stderr,"BROOD f=%u t=%u born=%u live=%u peak=%u kills=%u hits=%u d=%.1f hp=%u\n",
+       frame,tick,emerged,r32(npc+0x22c),alivePeak,squashed,contacts,dist,r16(save+0x36));
+     if(record==1&&frame%36==0){
+      char fileName[48];sprintf(fileName,"brood-%u.ppm",frame);
+      FILE*f=fopen(fileName,"wb");fprintf(f,"P6\n960 720\n255\n");fwrite(pixels,1,sizeof pixels,f);fclose(f);
+     }
+     buttons=Z;
+     if(tick<=24&&dist<310)stick_y=29600;
+     if(tick>=47&&tick<=59)stick_x=-25000;
+     if(tick>=60&&tick<=82)buttons|=B;
+     if(tick>89&&tick<130){
+      stick_x=23500;
+      if(tick<=93)buttons|=A;
+      if(tick>=106&&tick%14<3)buttons|=B;
+     }
+     if(tick>=130&&tick<153&&dist>195)stick_y=-24500;
+     if(tick>=155&&tick<180&&dist<335)stick_y=28800;
+     if(tick>=177&&tick<=195)buttons|=B;
+     if(tick>=202&&tick<241){
+      stick_x=-26700;
+      if(tick<207)buttons|=A;
+      if(tick>=219&&tick%15<3)buttons|=B;
+     }
+     if(tick>=244&&dist>150)stick_y=-26300;
+     if(tick>=246&&tick%16<3)buttons|=B;
+    }else if(broodStart&&!broodEnd)broodEnd=frame;
     if(phase==6){
      // Make room for the fall, turn back to watch it and tap Z to centre.
      if(age<14){buttons=Z;stick_y=28500;}
@@ -265,6 +316,7 @@ int main(int argc,char **argv){
     }
     prevPhase=phase;prevMode=mode;
     if(collectedAt&&frame>=collectedAt+310){
+      fprintf(stderr,"SWARM start=%u first=%u second=%u end=%u hatched=%u peak=%u kills=%u contacts=%u\n",broodStart,firstYoung,secondYoung,broodEnd,emerged,alivePeak,squashed,contacts);
       fprintf(stderr,"COMPLETE hits=%u shield=%u guards=%u dodges=%u pursuits=%u music=%u flames=%u modelGone=%u pickup=%u audioFrames=%zu videoFrames=%zu\n",hits,guardedTicks,guards,dodges,pursuits,audioStart,flames,lastModel,collectedAt,audio_frames,video_frames);
       break;
     }
@@ -276,10 +328,11 @@ int main(int argc,char **argv){
    if(frame%100==0){memory_stats(p);fprintf(stderr,"SPIDER f=%u phase=%u hp=%u anim=%u pos=%.1f %.1f %.1f player=%.1f %.1f %.1f health=%u target=%x flags=%x BGM=%u/%u\n",frame,phase,hp,r32(npc+0x1a8),rf(npc+0x24),rf(npc+0x28),rf(npc+0x2c),rf(pl+0x24),rf(pl+0x28),rf(pl+0x2c),r16(save+0x36),r32(pl+0x730),r8(save+0xf5b),r8(0x801fc910),r8(0x801fc914));if(record!=2&&frame%300==0){FILE*d=fopen("live-ram.bin","wb");fwrite(ram,1,8388608,d);fclose(d);}if(record==1&&frame%300==0){char name[50];sprintf(name,"shot-%u.ppm",frame);FILE*f=fopen(name,"wb");fprintf(f,"P6\n960 720\n255\n");fwrite(pixels,1,sizeof pixels,f);fclose(f);}}
    if(variant==2&&began&&frame>began+650&&!reentry){fprintf(stderr,"ABANDON hp=%u flags=%x\n",hp,r8(save+0xf5b));reentry=frame;w16(p+0x1887a,0x1000);w8(p+0x1887f,2);w8(p+0x18875,20);}
    if(variant!=9&&(dead||variant==7)&&collectedAt&&frame>collectedAt+250&&!reentry){reentry=frame;w16(p+0x1887a,0x1000);w8(p+0x1887f,2);w8(p+0x18875,20);}
-   if(reentry&&frame>reentry+500){fprintf(stderr,"REENTRY phase=%u hp=%u flags=%x\n",phase,hp,r8(save+0xf5b));if(variant==2&&(hp!=48||(r8(save+0xf5b)&8)))return 33;break;}
+   if(reentry&&frame>reentry+500){fprintf(stderr,"REENTRY phase=%u hp=%u flags=%x\n",phase,hp,r8(save+0xf5b));if(variant==2&&(hp!=60||(r8(save+0xf5b)&8)))return 33;break;}
    if(variant==1&&frame>at+200)break;
   }
   run_frame();
  }
+ if(variant==10&&!reloaded)return 36;
  if(video&&pclose(video))return 12;if(audio)fclose(audio);FILE*f=fopen("proof.json","w");fprintf(f,"{\"variant\":%u,\"begin\":%u,\"dead\":%u,\"nativeHits\":%u,\"playerDamageFrames\":%u,\"defeatFlag\":%u,\"minFree\":%u,\"failedFrames\":%u,\"videoFrames\":%zu,\"recordStart\":%u,\"endFrame\":%u,\"arrowsRemaining\":%u,\"maxHealth\":%u,\"heartCollectedFlag\":%u}",variant,began,dead,hits,playerHit,(r8(save+0xf5b)&8)!=0,min_free,failed_frames,video_frames,at,frame,r8(save+0xa1),r16(save+0x34),(r32(play()+0x1e74)>>31)&1);fclose(f);if(record!=2){FILE*d=fopen("ram.bin","wb");fwrite(ram,1,8388608,d);fclose(d);}retro_unload_game();retro_deinit();free(data);return !failed_frames&&(variant!=9||(dead&&collectedAt&&pursuits&&dodges&&guards))?0:10;
 }

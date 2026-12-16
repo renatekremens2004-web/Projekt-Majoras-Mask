@@ -1,28 +1,47 @@
 {
   "variant": 9,
   "begin": 1353,
-  "dead": 3666,
-  "nativeHits": 24,
-  "playerDamageFrames": 2586,
+  "dead": 5049,
+  "nativeHits": 30,
+  "playerDamageFrames": 4020,
   "defeatFlag": 1,
-  "minFree": 31328,
+  "minFree": 31024,
   "failedFrames": 0,
-  "videoFrames": 1285,
+  "videoFrames": 1749,
   "recordStart": 540,
-  "endFrame": 4393,
+  "endFrame": 5785,
   "arrowsRemaining": 50,
   "maxHealth": 272,
   "heartCollectedFlag": 1,
-  "hits": 24,
-  "shield": 429,
-  "guards": 399,
-  "dodges": 4,
+  "hits": 30,
+  "shield": 555,
+  "guards": 513,
+  "dodges": 5,
   "pursuits": 2,
-  "music": 3738,
-  "flames": 3735,
-  "modelGone": 3852,
-  "pickup": 4083,
-  "audioFrames": 3406111,
+  "music": 5121,
+  "flames": 5118,
+  "modelGone": 5235,
+  "pickup": 5475,
+  "audioFrames": 4636605,
+  "brood": {
+    "start": 2625,
+    "first": 2703,
+    "second": 3057,
+    "end": 3567,
+    "hatched": 24,
+    "peak": 22,
+    "kills": 10,
+    "contacts": 10,
+    "startSec": 29.756,
+    "firstSec": 31.319,
+    "secondSec": 38.412,
+    "endSec": 48.632
+  },
+  "health": 60,
+  "retreatSec": [
+    19.657,
+    61.917
+  ],
   "capture": "Mupen64Plus Next, GLideN64, PAL Rev 1, scripted pad input, private starting save only",
   "normalCamera": true,
   "continuous": true,
@@ -30,15 +49,15 @@
   "gameAudioGainDB": -2,
   "rawSampleRate": 44100,
   "encounterSec": 4.268,
-  "deathSec": 50.609,
-  "cueAudioSec": 52.21695,
-  "heartSec": 58.964,
-  "firstVisibleFlameFrame": 868,
-  "firstVisibleFlameSec": 52.1719,
-  "cueMinusVisibleFlameMs": 45.0,
-  "firstFlameUpdateSec": 51.992,
-  "bodyHiddenSec": 54.336,
-  "cueMinusFlameUpdateSec": 0.2249,
+  "deathSec": 78.328,
+  "cueAudioSec": 79.93675,
+  "heartSec": 86.864,
+  "firstVisibleFlameFrame": 1331,
+  "firstVisibleFlameSec": 80.011,
+  "cueMinusVisibleFlameMs": -74.3,
+  "firstFlameUpdateSec": 79.71,
+  "bodyHiddenSec": 82.055,
+  "cueMinusFlameUpdateSec": 0.2268,
   "selectedSfxAtAndAfterDeath": [
     "3885",
     "3878"
@@ -47,47 +66,47 @@
     "startAfterFirstFlame": 4.75,
     "windowSec": 0.25,
     "thresholdDBFS": -40,
-    "windows": 33,
+    "windows": 34,
     "matchingWindows": 0,
     "longestRunSec": 0.0,
     "medianPeakDBFS": [
-      -63.4,
-      -63.0,
-      -63.3
+      -58.9,
+      -64.6,
+      -65.9
     ]
   },
   "measuredCueOnsetAndCorrelation": [
     [
-      52.2167,
-      0.7087
+      79.9365,
+      0.7214
     ],
     [
-      52.2168,
-      0.7108
+      79.9366,
+      0.7185
     ],
     [
-      52.2168,
-      0.8792
+      79.9367,
+      0.8851
     ],
     [
-      52.2169,
-      0.9916
+      79.9367,
+      0.9893
     ],
     [
-      52.217,
-      0.9891
-    ],
-    [
-      52.217,
-      0.9913
-    ],
-    [
-      52.2171,
+      79.9368,
       0.9917
     ],
     [
-      52.2172,
-      0.9836
+      79.9368,
+      0.9936
+    ],
+    [
+      79.9369,
+      0.9882
+    ],
+    [
+      79.937,
+      0.9868
     ]
   ],
   "streams": [
@@ -95,24 +114,26 @@
       "codec_name": "h264",
       "width": 960,
       "height": 720,
-      "r_frame_rate": "88577/5324",
-      "duration": "65.214898",
-      "nb_frames": "1085"
+      "r_frame_rate": "86553/5203",
+      "duration": "93.115744",
+      "nb_frames": "1549"
     },
     {
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
       "r_frame_rate": "0/0",
-      "duration": "65.215011",
-      "nb_frames": "2810"
+      "duration": "93.115011",
+      "nb_frames": "4012"
     }
   ],
-  "outputFrames": 1085,
+  "outputFrames": 1549,
   "faststart": true,
   "bossRevision": 9,
-  "sha256": "e1987ffcbbfd7f1c5c0471e1246a1ac72f2300e09e029b6de77e638bf3d21b8f",
-  "excerptStartSec": 45.079422,
+  "sha256": "778d3f91e694b6b93d319ce6f816aecefbe30225f4ac732c8d62337d7b1b95da",
+  "excerptStartSec": 74.360346,
   "excerptPacketsIdentical": true,
-  "excerptSHA256": "412b189653de121c96ea3365afe9927cf1dc171b80e6e8251fa515e7157ffbca"
+  "excerptSHA256": "7f6386ef6c9a88893ef891781cd813583568e699253c2da26eaa36a390b464d3",
+  "broodExcerptStartSec": 26.810602,
+  "broodExcerptSHA256": "367e6bb20bf3533312980c2ad4ff4d41104fc6912603d3fefe777eef7b68a3b5"
 }

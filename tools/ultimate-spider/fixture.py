@@ -28,6 +28,6 @@ if '--memory-patch'in sys.argv[4:]:
    previous=index
   runs.append((start,previous+1))
  patch=b'MMQA'+struct.pack('<I',len(runs))+b''.join(struct.pack('<II',a,z-a)+target[a:z]for a,z in runs);Path(dst).write_bytes(patch)
- base=Builder(original);assert base.r.read(8)==b.r.read(8)and base.r.read(1332)==b.r.read(1332);assert base.code[0x132a40:0x133100]==b.code[0x132a40:0x133100]
+ base=Builder(original);assert base.r.read(8)==b.r.read(8)and base.r.read(1565)==b.r.read(1565)and base.r.read(1332)==b.r.read(1332);assert base.code[0x132a40:0x133100]==b.code[0x132a40:0x133100]
  report={'productionSHA256':hashlib.sha256(original).hexdigest(),'testedFixtureSHA256':hashlib.sha256(target).hexdigest(),'memoryPatchSHA256':hashlib.sha256(patch).hexdigest(),'memoryPatchBytes':len(patch),'nativeRuntimeModelsAndAudioByteExact':True,'productionFileUnmodified':True};Path(dst).with_suffix('.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
 else:Path(dst).write_bytes(b.r.data)

@@ -1,9 +1,9 @@
 {
-  "baseSHA256": "3b97593184ae2c2b901b0edb348056bfa97d8c69c2d9f5c9821df1221283fee2",
-  "targetSHA256": "d71f13b1d3286b0cb050a223da4b49b625cdfda9487cc120c60cccb2aa0ebf5c",
+  "baseSHA256": "d71f13b1d3286b0cb050a223da4b49b625cdfda9487cc120c60cccb2aa0ebf5c",
+  "targetSHA256": "5bc019aae7bd0f9c2a2712a7211dd19d24ef23700ec370129d6f6e35910dfb2a",
   "actor": 86,
   "instanceBytes": 7040,
-  "overlayBytes": 13184,
+  "overlayBytes": 13488,
   "model": {
     "triangles": 2128,
     "textureTiles": 9,
@@ -117,7 +117,7 @@
   "previousPersistenceMask": 49152,
   "newPersistenceMask": 49407,
   "defeatFlag": "WEEKEVENTREG_99_08",
-  "health": 48,
+  "health": 60,
   "descentNativeFrames": 18,
   "retreatAfterDamage": 18,
   "retreatAfterBites": 4,
@@ -159,5 +159,50 @@
   "firstFlameAt": 22,
   "rewardVisibleAfter": 73,
   "claimAt": 104,
-  "jingleRevision": 4
+  "jingleRevision": 4,
+  "overlaySlot": 1565,
+  "overlayVrom": 73477680,
+  "brood": {
+    "phase": 11,
+    "triggerHP": 36,
+    "waves": [
+      16,
+      8
+    ],
+    "meshVrom": 73458144,
+    "meshBytes": 14912,
+    "meshSHA256": "2019b1aa3e6dc58002b0ada07f5ec10c1016bc2634dae7245ddf024d0485b450",
+    "displayOffsets": [
+      2592,
+      6320,
+      10048,
+      13776
+    ],
+    "bankBytes": 19536,
+    "codeOffset": 15104,
+    "codeBytes": 4420,
+    "codeSHA256": "ad8373dce8526f9fc820e2c681e5dc6e13a0861a9572e5688863573dfbf4c0c3",
+    "updateEntry": 15104,
+    "drawEntry": 18704,
+    "model": {
+      "sourceTriangles": 2128,
+      "sourceRigBones": 49,
+      "sourceWalkFrames": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "trianglesPerFrame": 268,
+      "verticesPerFrame": 162,
+      "bytes": 14912,
+      "displayOffsets": [
+        2592,
+        6320,
+        10048,
+        13776
+      ],
+      "sha256": "2019b1aa3e6dc58002b0ada07f5ec10c1016bc2634dae7245ddf024d0485b450"
+    }
+  }
 }

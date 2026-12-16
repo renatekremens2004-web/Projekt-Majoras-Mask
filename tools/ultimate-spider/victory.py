@@ -48,10 +48,13 @@ def audio(b,wav,out,start):
     b.r.data[start:start+len(payload)]=payload
     return {'sequencePhysical':start+sq,'sequenceBytes':len(block),'payloadPhysical':start,'payloadBytes':len(payload),'programs':[12,13],'frames':length,'loopCount':0,'sampleRate':32000,'seconds':length/32000,'wavSHA256':sha(wav.read_bytes())}
 
-def overlay(info,profile,out):
-    obj=out/'runtime.o'
-    subprocess.run(['/tmp/brundle-zig/ziglang/zig','-cc1','-triple','mips-unknown-unknown','-target-cpu','mips2','-target-abi','o32','-mfloat-abi','hard','-target-feature','-soft-float','-target-feature','+noabicalls','-mrelocation-model','static','-emit-obj','-Os','-ffreestanding','-fno-jump-tables','-o',str(obj),'-x','c',str(HERE/'runtime.c')],check=True)
-    code,symbol=object_text(obj)
+def compile_text(source,out,defines=()):
+    obj=out/(source+'.o')
+    subprocess.run(['/tmp/brundle-zig/ziglang/zig','-cc1',*defines,'-triple','mips-unknown-unknown','-target-cpu','mips2','-target-abi','o32','-mfloat-abi','hard','-target-feature','-soft-float','-target-feature','+noabicalls','-mrelocation-model','static','-emit-obj','-Os','-ffreestanding','-fno-jump-tables','-o',str(obj),'-x','c',str(HERE/(source+'.c'))],check=True)
+    return object_text(obj)
+
+def overlay(info,profile,out,defines=()):
+    code,symbol=compile_text('runtime',out,defines)
     data=bytearray(160)+code
     ts=append(data,profile,16)
     infoOffset=append(data,info,16)

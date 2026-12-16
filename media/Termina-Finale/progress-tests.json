@@ -41,5 +41,24 @@
       2153342216
     ]
   ],
-  "victorySequenceRestoredBeforeHeart": true
+  "victorySequenceRestoredBeforeHeart": true,
+  "brood": {
+    "exitAndReentryAtSteps": [
+      12,
+      26,
+      125,
+      160,
+      287,
+      302
+    ],
+    "hatched": 24,
+    "testPeak": 23,
+    "independentHatchlingHitAndBite": true,
+    "earlyClearWithoutForcedDelay": true,
+    "nativeHatchlingAC": 4740,
+    "nativeHatchlingAT": 605,
+    "ticksUntilMotherReturns": 304,
+    "broodCleared": true
+  },
+  "health": 60
 }
