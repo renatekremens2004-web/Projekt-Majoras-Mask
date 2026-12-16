@@ -1,4 +1,4 @@
-"""Tenna V2: restore the electric snare and add phrasing, transients and depth.
+"""Tenna V2 or V3. Supply the decoded sample directory as argument 5 for V3.
 The approved V1 instrument layers and all original note pitches/onsets are retained.
 """
 from pathlib import Path
@@ -6,7 +6,8 @@ import sys,json,ctypes as C,math,struct,subprocess,hashlib
 import mido,numpy as np
 from scipy.signal import butter,sosfilt
 from scipy.ndimage import uniform_filter1d
-src,font,pmap,out=map(Path,sys.argv[1:]);out.mkdir(parents=True,exist_ok=True);patches=json.loads(pmap.read_text());score=mido.MidiFile(src);tempos={e.tempo for t in score.tracks for e in t if e.type=='set_tempo'};assert tempos=={315789};R=44100;length=round(score.length*R);N=length+2*R;sec=315789/1e6/score.ticks_per_beat
+samples=Path(sys.argv[5]) if len(sys.argv)==6 else None
+src,font,pmap,out=map(Path,sys.argv[1:5]);out.mkdir(parents=True,exist_ok=True);patches=json.loads(pmap.read_text());score=mido.MidiFile(src);tempos={e.tempo for t in score.tracks for e in t if e.type=='set_tempo'};assert tempos=={315789};R=44100;length=round(score.length*R);N=length+2*R;sec=315789/1e6/score.ticks_per_beat
 # Original ten-part transcription: sax, brass, saw/squares, keyboard, bass, drums, stinger.
 roles={0:[('32:12',.70),('3:4',.30)],1:[('32:12',.50),('3:6',.50)],2:[('3:5',.70),('3:11',.30)],3:[('3:13',.75),('19:1',.25)],4:[('3:13',.75),('19:1',.25)],5:[('3:0',.75),('8:7',.25)],6:[('3:0',1)],7:[('8:5',.80),('19:3',.20)],9:[('3:11',1)]}
 targets={0:.205,1:.18,2:.135,3:.13,4:.105,5:.115,6:.075,7:.255,9:.105};pans={0:.48,1:.56,2:.42,3:.67,4:.33,5:.61,6:.44,7:.50,9:.62};audits=[]
@@ -92,10 +93,15 @@ for track,a in stems.items():
  elif track in(2,3,4,5,9):backbus+=stereo
 # Audit all drum keys, including the 40 electric-snare hits absent from V1.
 drumkeys={e.note for e in score.tracks[8]if e.type=='note_on'and e.velocity}
-drummap={36:('32:136',.21),38:('32:166',.16),40:('32:166',.16),42:('32:144',.06),46:('32:144',.075),49:('32:148',.10)}
-assert drumkeys<=set(drummap)
+drummap={36:('32:136',.21),38:('32:166',.16),40:('32:166',.16)}
+# Only the historical V2 renderer shares a preset for the two hats.
+if not samples:drummap.update({42:('32:144',.06),46:('32:144',.075),49:('32:148',.10)})
+assert drumkeys<=set(drummap)|({42,46,49} if samples else set())
 drums=np.zeros(length);snare=np.zeros(length)
-for key in sorted(drumkeys):
+if samples:
+ from cymbals import play
+ mix+=play(samples,score,R,length,sec,out,audits)
+for key in sorted(drumkeys & set(drummap)):
  patch,gain=drummap[key];a=level(render(8,patch,key),gain)
  if key in(36,38,40):a*=1+.28*envelope(8,{key},.014)
  drums+=a
@@ -108,9 +114,9 @@ for delay,gain in [(.029,.14),(.053,.10),(.079,.07),(.113,.05),(.151,.035)]:wet+
 for delay,gain in [(.043,.10),(.079,.065),(.121,.035)]:wet+=gain*np.roll(snare[:,None]*np.sqrt([.6,.4]),round(delay*R),axis=0)
 mix+=wet;mix*=.24/math.sqrt(float(np.mean(mix*mix)));p=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(R),'-ac','2','-i','pipe:0','-af','alimiter=limit=0.85:attack=1:release=45:level=0:latency=1','-f','f32le','pipe:1'],input=mix.astype('<f4').tobytes(),stdout=subprocess.PIPE,check=True);mix=np.frombuffer(p.stdout,dtype='<f4').reshape(-1,2).copy();mix*=min(1,.22/math.sqrt(float(np.mean(mix*mix))));assert np.isfinite(mix).all() and abs(mix).max()<=.85001
 from scipy.io import wavfile
-wavfile.write(out/'Tenna-MM-Loop.wav',R,mix);subprocess.run(['ffmpeg','-v','error','-y','-stream_loop','1','-i',str(out/'Tenna-MM-Loop.wav'),'-c:a','libmp3lame','-b:a','192k',str(out/'Tenna-MM-V2.mp3')],check=True)
+wavfile.write(out/'Tenna-MM-Loop.wav',R,mix);subprocess.run(['ffmpeg','-v','error','-y','-stream_loop','1','-i',str(out/'Tenna-MM-Loop.wav'),'-c:a','libmp3lame','-b:a','192k',str(out/('Tenna-MM-V3.mp3' if samples else 'Tenna-MM-V2.mp3'))],check=True)
 primary=sum(next(a['notes']for a in audits if a['sourceTrack']==track)for track in roles)+sum(a['notes']for a in audits if a['sourceTrack']==8)
 assert primary==1048,primary
 notes=sum(e.type=='note_on'and e.velocity>0 for t in score.tracks for e in t);assert notes==1048
-r={'revision':2,'actualRenderedPrimaryNoteStarts':primary,'restoredSnareKey':40,'restoredSnareNotes':40,'performanceAccentsAdded':True,'instrumentLayersUnchangedFromV1':True,'phrases':phrase,'depthBuses':'early front reflections, wider backing reflections, short snare chamber','title':'MIKE, the BOARD, please!','sourceSHA256':hashlib.sha256(src.read_bytes()).hexdigest(),'originalBPM':190,'originalTracks':10,'originalNotes':notes,'allOriginalTracksPresent':True,'allOriginalNoteOnsetsPreserved':True,'pitchedNoteTransposition':0,'allAudibleSamplesFromMajorasMask':True,'externalAuditionNotEmulatorRecording':True,'gameplayMusicNotYetActivated':True,'loopSeconds':len(mix)/R,'RMS':float(np.sqrt(np.mean(mix*mix))),'peak':float(abs(mix).max()),'roles':roles,'audits':audits,'partRMS':{str(k):float(np.sqrt(np.mean(a*a)))for k,a in stems.items()}}
+r={'revision':3 if samples else 2,'actualRenderedPrimaryNoteStarts':primary,'restoredSnareKey':40,'restoredSnareNotes':40,'performanceAccentsAdded':True,'instrumentLayersUnchangedFromV1':not bool(samples),'phrases':phrase,'depthBuses':'early front reflections, wider backing reflections, short snare chamber','title':'MIKE, the BOARD, please!','sourceSHA256':hashlib.sha256(src.read_bytes()).hexdigest(),'originalBPM':190,'originalTracks':10,'originalNotes':notes,'allOriginalTracksPresent':True,'allOriginalNoteOnsetsPreserved':True,'pitchedNoteTransposition':0,'allAudibleSamplesFromMajorasMask':True,'externalAuditionNotEmulatorRecording':True,'gameplayMusicNotYetActivated':True,'loopSeconds':len(mix)/R,'RMS':float(np.sqrt(np.mean(mix*mix))),'peak':float(abs(mix).max()),'roles':roles,'audits':audits,'partRMS':{str(k):float(np.sqrt(np.mean(a*a)))for k,a in stems.items()}}
 (out/'Tenna-Musik.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r,indent=2))

@@ -1,15 +1,19 @@
 {
-  "Prepared/Tenna.bin": {
-    "bytes": 111888,
-    "sha256": "31ced880aa8132e2eeb19208b34ef87b137e6c539db1acb17b95983652ab3351"
+  "Prepared/Tenna-Audio.bin": {
+    "bytes": 1182616,
+    "sha256": "745c76ae796888631519779d88fa26142a4372ef64f68dbea8d281de28b41bcc"
+  },
+  "Prepared/Tenna-Audio.json": {
+    "bytes": 1642,
+    "sha256": "849a1a52fc642bf615bca8e9e84162104d7fdbe26c114027fbd958a8a0a3d05f"
+  },
+  "Prepared/Tenna-MM-Loop-32k.wav": {
+    "bytes": 4203866,
+    "sha256": "dfd43d41b7878cbe4af3358bb93e1f4d947646a975f0a096eaa779903f41d1eb"
   },
   "Prepared/Tenna-N64.blend": {
     "bytes": 1965736,
     "sha256": "d50a460a13ec1b768a83e2b402e6158e7a5a6a606dcc57ae397bb900027b394e"
-  },
-  "Prepared/Tenna.json": {
-    "bytes": 1148,
-    "sha256": "074eeb7c5abf50f6b4743ba1f32ba34da42b690a0f3feca9635eff8fe637bc4f"
   },
   "Prepared/Tenna-N64.glb": {
     "bytes": 143708,
@@ -19,49 +23,29 @@
     "bytes": 113808,
     "sha256": "003a85f996e35e1db87a5a2c5ae56047a19eb20fc14d74a1b15d95071e35d48b"
   },
-  "Prepared/rigged.json": {
-    "bytes": 1361993,
-    "sha256": "11dc78d34852a8a01652f83520a208b04b202e136a08b7f79cdab57d9683422d"
-  },
-  "Prepared/Tenna-MM-Loop-32k.wav": {
-    "bytes": 4203866,
-    "sha256": "b59fb94b9c7fbc7b56bb5c190f9326d217f898773274b2c340b3d36ee4fcc996"
-  },
-  "Prepared/Tenna-Audio.bin": {
-    "bytes": 1182616,
-    "sha256": "636253b0bf6b44d29cef3049c8f3e17c18a144810933d8f39e9ac900f15834b3"
-  },
   "Prepared/Tenna-Overlay.json": {
     "bytes": 662,
     "sha256": "906a03b731e8ad967442d59bf5a6189538a674ee2f871e52cea6b7b4ce47c86c"
   },
+  "Prepared/Tenna-Ready.json": {
+    "bytes": 1047,
+    "sha256": "e7ebd9c69d86062e83e4962ef250bc0d832490ce280a3cd491afa2d9d0ae6e37"
+  },
+  "Prepared/Tenna.bin": {
+    "bytes": 111888,
+    "sha256": "31ced880aa8132e2eeb19208b34ef87b137e6c539db1acb17b95983652ab3351"
+  },
+  "Prepared/Tenna.json": {
+    "bytes": 1148,
+    "sha256": "074eeb7c5abf50f6b4743ba1f32ba34da42b690a0f3feca9635eff8fe637bc4f"
+  },
+  "Prepared/rigged.json": {
+    "bytes": 1361993,
+    "sha256": "11dc78d34852a8a01652f83520a208b04b202e136a08b7f79cdab57d9683422d"
+  },
   "Prepared/tenna_btl.png": {
     "bytes": 21265,
     "sha256": "3db9243cfe3c37208ff86437071402fcb2e109e4969973010377064be86637d7"
-  },
-  "Prepared/Tenna-Ready.json": {
-    "bytes": 883,
-    "sha256": "92cf114e7603a1689cf01cb734968fb60e93eff03bf5b6f66aa4f00a210e93a8"
-  },
-  "Prepared/Tenna-Audio.json": {
-    "bytes": 1639,
-    "sha256": "d01b74c8d5f9f8ab268376542e03d308d944902a050627377a1282076a876aa1"
-  },
-  "Source/MIKE-the-BOARD-please.mid": {
-    "bytes": 11111,
-    "sha256": "3589ac333bc3b53c7d640ff331260bcef07a168ecb507b37dc086bed138c7132"
-  },
-  "Source/Tenna-Original.zip": {
-    "bytes": 266740,
-    "sha256": "6cb2eea0ad2b5baa2c4b6a80ef53a1c1a7876faa5020fdeba9b1d5a05e0a7be9"
-  },
-  "Preview/Tenna-MM.mp3": {
-    "bytes": 1578048,
-    "sha256": "acec7d6013082e205eb22cbd98498979e495066b514730d5c3eac26ae12aec3d"
-  },
-  "Preview/Musik-Besetzung.json": {
-    "bytes": 7099,
-    "sha256": "105f938b3704696f1676b72fec4aa9d768017c5f7ee4dd11872db4620df9528e"
   },
   "Preview/Emulator-Pruefung.json": {
     "bytes": 278,
@@ -71,24 +55,44 @@
     "bytes": 1153,
     "sha256": "9cbd67ec2220022b8eee6f12a7e1a22ea09640453ef956f7aabc86b9a6ae790c"
   },
+  "Preview/Musik-Besetzung.json": {
+    "bytes": 6908,
+    "sha256": "453f72e85a4d4b9214c398f5838e2b5524e8e41d3240b951e2bb4006294dfc03"
+  },
   "Preview/Privater-Teststart.json": {
     "bytes": 330,
     "sha256": "f0f69eff6201ae321b7ec6292c818e13217f2c6a37b575c6574fdffb1751e8d7"
+  },
+  "Preview/Tenna-Becken-V3.mp3": {
+    "bytes": 60856,
+    "sha256": "68fdb7095ee9892ca9bcdda39cc830384a00fdee6c194866cbb466cea63772e1"
+  },
+  "Preview/Tenna-MM.mp3": {
+    "bytes": 1841049,
+    "sha256": "9a3a40a2b0998b42a9eeffc1e84a6b9761864c9fd855c240b3c047aff9534ea2"
+  },
+  "Preview/Tenna-V2-V3.mp3": {
+    "bytes": 1852021,
+    "sha256": "cc545fdae36eb336461507250d89a8766b10ae0199bdf8741d4b0d552ff77d15"
   },
   "Preview/Tenna-Vorschau.png": {
     "bytes": 522414,
     "sha256": "ddac8facfe780a0fb6d76ce07a537fda2e0a8e60b35a03d0f58d7dc3a9bc2187"
   },
-  "Preview/V2-Lautstaerkevergleich.json": {
-    "bytes": 399,
-    "sha256": "e99153c2b35d399a46910ee6748bead4b2882656124310a4c1d4f54808c819c2"
+  "Preview/V3-Becken.json": {
+    "bytes": 9410,
+    "sha256": "6411aaddfb530b7ea3802fa709db2f7b82173762db49efce1e219c6f7eb2fdd7"
   },
-  "Preview/V2-Quellpruefung.json": {
-    "bytes": 2522,
-    "sha256": "e909aae290b289637b3c850597df724818354a504f48bbd145ec657f320c9636"
+  "Preview/V3-Lautheit.json": {
+    "bytes": 326,
+    "sha256": "3f7439ddfa0eb7a29b6d99b2a4dfb6e3ee13cac27647124b50c43b7881b5f4cc"
+  },
+  "Preview/V3-Pruefung.json": {
+    "bytes": 539,
+    "sha256": "3916cc8a8a4408debf725b7f52b8ccfe1a6a9803313c391a695d6309a0ff673b"
   },
   "README.txt": {
-    "bytes": 1230,
-    "sha256": "1a4eb78bcbba4ce886a61688cbaf7e64d9e58bae7390b067b42482112874a52a"
+    "bytes": 515,
+    "sha256": "3e17e1456470ed1d8359c68ea33643e6ce3391420313ad2906a4f24a3ea04422"
   }
 }

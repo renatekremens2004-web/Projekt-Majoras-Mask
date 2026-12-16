@@ -1,10 +1,10 @@
 {
-  "revision": 2,
+  "revision": 3,
   "actualRenderedPrimaryNoteStarts": 1048,
   "restoredSnareKey": 40,
   "restoredSnareNotes": 40,
   "performanceAccentsAdded": true,
-  "instrumentLayersUnchangedFromV1": true,
+  "instrumentLayersUnchangedFromV1": false,
   "phrases": {
     "0": [
       0.94,
@@ -74,7 +74,7 @@
   "externalAuditionNotEmulatorRecording": true,
   "gameplayMusicNotYetActivated": true,
   "loopSeconds": 32.842063492063495,
-  "RMS": 0.21823422610759735,
+  "RMS": 0.21808870136737823,
   "peak": 0.8500000238418579,
   "roles": {
     "0": [
@@ -291,6 +291,48 @@
     },
     {
       "sourceTrack": 8,
+      "MMpatch": "32:151",
+      "drumSourceKey": 42,
+      "notes": 72,
+      "drumHitTimesPreserved": true,
+      "pan": 0.63,
+      "firstHit": {
+        "lengthMs": 93.99,
+        "energy90Ms": 37.78,
+        "energy99Ms": 67.94,
+        "centroidHz": 5707
+      }
+    },
+    {
+      "sourceTrack": 8,
+      "MMpatch": "32:144",
+      "drumSourceKey": 46,
+      "notes": 4,
+      "drumHitTimesPreserved": true,
+      "pan": 0.63,
+      "firstHit": {
+        "lengthMs": 312.79,
+        "energy90Ms": 213.31,
+        "energy99Ms": 285.53,
+        "centroidHz": 5067
+      }
+    },
+    {
+      "sourceTrack": 8,
+      "MMpatch": "32:164",
+      "drumSourceKey": 49,
+      "notes": 4,
+      "drumHitTimesPreserved": true,
+      "pan": 0.34,
+      "firstHit": {
+        "lengthMs": 1095.53,
+        "energy90Ms": 525.1,
+        "energy99Ms": 891.43,
+        "centroidHz": 4211
+      }
+    },
+    {
+      "sourceTrack": 8,
       "MMpatch": "32:136",
       "drumSourceKey": 36,
       "notes": 50,
@@ -302,30 +344,6 @@
       "MMpatch": "32:166",
       "drumSourceKey": 40,
       "notes": 40,
-      "timingAndPitchesPreserved": false,
-      "drumHitTimesPreserved": true
-    },
-    {
-      "sourceTrack": 8,
-      "MMpatch": "32:144",
-      "drumSourceKey": 42,
-      "notes": 72,
-      "timingAndPitchesPreserved": false,
-      "drumHitTimesPreserved": true
-    },
-    {
-      "sourceTrack": 8,
-      "MMpatch": "32:144",
-      "drumSourceKey": 46,
-      "notes": 4,
-      "timingAndPitchesPreserved": false,
-      "drumHitTimesPreserved": true
-    },
-    {
-      "sourceTrack": 8,
-      "MMpatch": "32:148",
-      "drumSourceKey": 49,
-      "notes": 4,
       "timingAndPitchesPreserved": false,
       "drumHitTimesPreserved": true
     }
@@ -340,26 +358,5 @@
     "6": 0.03227113100758194,
     "7": 0.21571414902174477,
     "9": 0.012242976109533416
-  },
-  "masterLoudness": {
-    "V1IntegratedLUFS": -10.86,
-    "V2IntegratedLUFS": -10.88,
-    "V1TruePeakDBTP": -0.63,
-    "V2TruePeakDBTP": -0.65,
-    "V2MasterGainDB": -0.2,
-    "comparisonExtractSeconds": [
-      0,
-      16
-    ],
-    "comparisonOrder": "V1, then V2",
-    "comparisonCommonLUFS": -14.55,
-    "comparisonIndividualGainDB": [
-      0.0,
-      -0.05000000000000071
-    ],
-    "snareRestored": 40,
-    "tempoAndNoteOnsetsUnchanged": true
-  },
-  "RMSAfterLoudnessMatch": 0.21326660863883046,
-  "peakAfterLoudnessMatch": 0.8306516611115901
+  }
 }

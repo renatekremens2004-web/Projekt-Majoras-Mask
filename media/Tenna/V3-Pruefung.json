@@ -1,0 +1,36 @@
+{
+  "primaryNotes": 1048,
+  "perTrack": [
+    62,
+    80,
+    146,
+    96,
+    84,
+    144,
+    128,
+    137,
+    170,
+    1
+  ],
+  "drumNoteStarts": {
+    "36": 50,
+    "42": 72,
+    "40": 40,
+    "46": 4,
+    "49": 4
+  },
+  "codecReadback": [
+    {
+      "channel": 0,
+      "correlation": 0.9993567397399183,
+      "decodedPeak": 0.896759033203125
+    },
+    {
+      "channel": 1,
+      "correlation": 0.9993974823919075,
+      "decodedPeak": 0.909942626953125
+    }
+  ],
+  "gameplayMusicActivated": false,
+  "overlayUnchanged": true
+}

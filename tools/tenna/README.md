@@ -23,3 +23,15 @@ python3 tools/tenna/native_audio.py MUSIK/Tenna-MM-Loop.wav MUSIK
 Für die Musik werden mido, NumPy, SciPy und libfluidsynth verwendet. Die MM-Bank entsteht mit `tools/plankton-music/mm_samples.py` und `mm_soundfont.py` aus der vorhandenen PAL11-ROM. Native Controller und Testtreiber verwenden die vorhandenen Zig-/Mupen-Helfer. Die endgültige NPC-Platzierung und die Aktivierung seines Themas bleiben ein separater Einbauschritt.
 
 Musik V2 korrigiert die fehlende Zuordnung der elektrischen Snare (MIDI-Key 40). Die tatsächlich gerenderten Primärnoten werden gegen die Quelle gezählt; die 1.048 Quellnoten dürfen nicht nur als Dateieigenschaft gemeldet werden. V2 behält die V1-Instrumentenschichten bei und ergänzt metrische Spielakzente, vier Phrasenbögen, eine kurze frühe Raumreflexion für Bläser und breitere Reflexionen für die Begleitung. `match_music.py` verwendet einen konstanten Pegelabgleich und misst die beiden Vergleichsausschnitte separat. Die unveränderte V1-PCM-Referenz liegt im Git-Stand `dbd5bde` unter `tools/tenna/model/Tenna-MM-Loop-32k.wav`. Die erste Fassung hatte tatsächlich 1.008 gerenderte Primärnoten; V2 enthält alle 1.048.
+
+## V3 mit getrennter Beckenartikulation
+
+Die PAL-Bank wie in [der Anleitung für das Spinnenfinale](../ultimate-spider/README.md) mit allen 64 Schlagzeugplätzen von Font 32 erzeugen. Das fünfte Argument von `music_v2.py` aktiviert V3. Ohne das Verzeichnis der dekodierten Samples bleibt das Verhalten von V2 erhalten.
+
+```sh
+python3 tools/tenna/music_v2.py tools/tenna/assets/MIKE-the-BOARD-please.mid ../bank/MM-Auswahl.sf2 ../bank/patches.json ../tenna/music ../samples
+python3 tools/tenna/compare.py media/Tenna/Tenna-MM-V2.mp3 ../tenna/music/Tenna-MM-Loop.wav ../tenna/match Tenna
+python3 tools/tenna/native_audio.py ../tenna/match/Tenna-MM-Loop.wav ../tenna/native
+```
+
+Der Vergleich misst die getrennten Abschnitte nach der MP3-Kodierung erneut. Der VADPCM-Rücklesetest prüft die vorbereitete Musik außerhalb des Spiels. Die Platzierung und das auslösende Ereignis bleiben offen.

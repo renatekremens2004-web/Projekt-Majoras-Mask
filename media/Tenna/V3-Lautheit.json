@@ -1,0 +1,22 @@
+{
+  "title": "Tenna",
+  "order": [
+    "V2",
+    "V3"
+  ],
+  "previewLUFS": [
+    -11.21,
+    -11.21
+  ],
+  "previewTruePeakDBTP": -0.7,
+  "comparisonLUFS": [
+    -14.18,
+    -14.18
+  ],
+  "perVersionSeconds": 32.842063492063495,
+  "gapSeconds": 0.4,
+  "staticGainDB": [
+    -2.8499999999999996,
+    -2.8599999999999994
+  ]
+}
