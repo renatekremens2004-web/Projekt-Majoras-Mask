@@ -50,20 +50,22 @@ typedef struct {float pos[3],v[3],acc[3];s16 scale,step;u32 prim,env;int life;} 
 typedef struct {float pos[3],v[3],acc[3];u32 prim,env;s16 alpha,scale;int life;s16 spin,yaw;u8 mode;} Mote;
 _Static_assert(sizeof(DeathFlame)==52 && sizeof(Mote)==60,"EffectSs ABI");
 _Static_assert(0x1a0+sizeof(State)<=BITE,"state would overlap bite collider");
-enum { BURN=22, LAST=61, CUE=65, CLAIM=145 };
+// Queue on the update after spawning the first flame. It starts behind the body.
+// Keep visual effects, model retirement and reward independent of music onset.
+enum { BURN=22, CUE=23, LAST=61, SPARKS=65, REWARD=73, CLAIM=104 };
 INLINE void dissolve(u8*p,u8*a,int t){
  // Two opposite spirals close around the thorax, with a final outward spray.
  int radius=t<32?104:(t<LAST?(LAST-t)*3:0);
- int count=t==LAST?12:t>=CUE?1:2;
+ int count=t==LAST?12:t>=SPARKS?1:2;
  for(int k=0;k<count;k++){
   int angle=t*0x29b1+k*(t==LAST?5461:32768);
   float sn=flt(16384)-absf(flt((s16)angle));
   float cs=flt(16384)-absf(flt((s16)(angle+16384)));
   float len=rootf(sn*sn+cs*cs);sn/=len;cs/=len;
   union{DeathFlame f;Mote m;} e;
-  e.f.pos[0]=AT(float,a,0x24)+sn*flt(t>=CUE?26:radius);
+  e.f.pos[0]=AT(float,a,0x24)+sn*flt(t>=SPARKS?26:radius);
   e.f.pos[1]=AT(float,a,0x28)+flt(15+(t*11+k*13)%37);
-  e.f.pos[2]=AT(float,a,0x2c)+cs*flt(t>=CUE?26:radius);
+  e.f.pos[2]=AT(float,a,0x2c)+cs*flt(t>=SPARKS?26:radius);
   e.f.v[0]=sn*flt(t==LAST?6:1);e.f.v[1]=flt(2+(k%4));e.f.v[2]=cs*flt(t==LAST?6:1);
   e.f.acc[0]=e.f.acc[2]=flt(0);e.f.acc[1]=-flt(1)/flt(12);
   if(t<LAST&&k==0){
@@ -125,11 +127,11 @@ void update(u8*a,u8*p,Data*i){State*s=S(a);s->tick++;s->animTick++;if(s->tick%20
 #else
  if(s->phase==6){
   int t=s->animTick;
-  if(t==14)sound(a,0x28d5);
-  if(t==BURN){musicend(s);sound(a,0x2822);}
-  if(t==42||t==LAST)sound(a,0x3878);
-  if(t==LAST-3)sound(a,0x28e1);
-  if((t>=BURN&&t<LAST&&!(t&1))||t==LAST||(t>=CUE&&t<CLAIM&&t%5==0))dissolve(p,a,t);
+  // 0x28D5 has a long descending chord. Keep only the spider death
+  // cry and a short native extinction effect ahead of the first attack.
+  if(t==14){musicend(s);sound(a,0x3878);}
+  if(t==CUE)playtrack(i,s,1);
+  if((t>=BURN&&t<LAST&&!(t&1))||t==LAST||(t>=SPARKS&&t<CLAIM&&t%5==0))dissolve(p,a,t);
   if(t>=32&&t<LAST){
    // Ease to zero while sinking the carapace. Last pose is clamped in draw().
    float q=flt(LAST-t)/flt(LAST-32);
@@ -140,13 +142,18 @@ void update(u8*a,u8*p,Data*i){State*s=S(a);s->tick++;s->animTick++;if(s->tick%20
   if(t==LAST){AT(void*,a,0xc8)=0;AT(u32,a,4)&=~5u;}
   // draw() stops at LAST. Drain three whole updates before freeing all five blocks.
   if(t==LAST+3)release(s);
-  if(t==CUE)playtrack(i,s,1);
-  if(t==CUE+8){s->phase=9;AT(float,a,0x28)+=flt(20);}
+  if(t==REWARD){s->phase=9;AT(float,a,0x28)+=flt(20);}
   return;
  }
 #endif
  if(s->hurt)s->hurt--;if(s->cooldown)s->cooldown--;
- if(AT(u8,a,COLL+0x11)&2){AT(u8,a,COLL+0x11)&=~2;AT(u8,a,COLL+0x2e)&=~2;if(!s->hurt){u8*hit=AT(u8*,a,COLL+0x3c);u32 flags=hit?AT(u32,hit,0):0;int damage=flags&0x20000000?4:flags&0x00003828?3:2;s->hp-=damage;s->damage+=damage;if(s->phase==5&&s->mode)s->pressured=1;s->hurt=12;AT(u16,a,0x11a)=0x5f0c;AT(u8,a,0x11c)=12;sound(a,0x386b);if(s->hp<=0){AT(u8,SAVE,0xf5b)|=8;s->phase=6;anim(s,4);AT(u32,a,4)&=~5u;sound(a,0x3885);return;}}}
+ if(AT(u8,a,COLL+0x11)&2){AT(u8,a,COLL+0x11)&=~2;AT(u8,a,COLL+0x2e)&=~2;if(!s->hurt){u8*hit=AT(u8*,a,COLL+0x3c);u32 flags=hit?AT(u32,hit,0):0;int damage=flags&0x20000000?4:flags&0x00003828?3:2;s->hp-=damage;s->damage+=damage;if(s->phase==5&&s->mode)s->pressured=1;s->hurt=12;AT(u16,a,0x11a)=0x5f0c;AT(u8,a,0x11c)=12;if(s->hp<=0){
+   // Fade the boss track under the death cry, without stacking the hit cry.
+   seq(0x100500ff);
+   AT(u8,SAVE,0xf5b)|=8;s->phase=6;anim(s,4);AT(u32,a,4)&=~5u;sound(a,0x3885);return;
+  }
+  sound(a,0x386b);
+ }}
  if((s->phase==3||s->phase==4)&&!s->cooldown&&(s->damage>=18||s->attacks>=4))retreat(a,pl,s);
  if(s->phase==3){
   if(dist<flt(230*230)&&absf(AT(float,pl,0x28)-AT(float,a,0x28))<flt(130)){s->phase=4;s->mode=0;s->timer=0;anim(s,2);float n=rootf(dist);if(n<flt(1))n=flt(1);s->vx=dx/n;s->vz=dz/n;turn(a,yaw(dx,dz));sound(a,0x388d);}

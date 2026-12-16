@@ -18,7 +18,10 @@ parser=argparse.ArgumentParser(description=__doc__)
 for name in ('source','font','patchfile','out'):parser.add_argument(name,type=Path)
 parser.add_argument('--rev2',action='store_true');parser.add_argument('--profile',type=Path)
 parser.add_argument('--victory',action='store_true',help='Render the revised one-shot victory cue only')
+parser.add_argument('--victory-v4',action='store_true',help='PAL finale with MM choir and a single cymbal on the closing chord')
 args=parser.parse_args()
+v4=args.victory_v4
+if v4:args.victory=True
 if args.victory:args.rev2=True
 REVISION=2 if args.rev2 else 1
 SOURCE,FONT,PATCHFILE,OUT=args.source,args.font,args.patchfile,args.out;OUT.mkdir(parents=True,exist_ok=True)
@@ -49,6 +52,9 @@ scan(12,len(sf));inst,bags,gens=(chunks[k][0]for k in(b'inst',b'ibag',b'igen'))
 for patch,index in PATCHES.items():
     release=.16 if patch in('3:10','3:11','3:8')else .12 if patch in('3:4','3:5','3:6','3:14')else .065
     if patch.startswith('32:'):release=.045
+    if v4:
+        release={'3:5':.085,'3:6':.10,'3:8':.14,'3:11':.15,'3:14':.073,
+                 '3:12':.07,'21:12':.215,'8:5':.055,'19:0':.060}.get(patch,release)
     first=unpack_from('<H',sf,inst+index*22+20)[0];end=unpack_from('<H',sf,inst+(index+1)*22+20)[0]
     for bag in range(first,end):
         a=unpack_from('<H',sf,bags+bag*4)[0];z=unpack_from('<H',sf,bags+(bag+1)*4)[0]
@@ -111,6 +117,11 @@ if args.victory:
         0:('3:8','sparkle',.136,.45,False),1:('3:5','lead',.245,.49,False),
         2:('3:11','answer',.232,.52,True),4:('3:14','patterns',.148,.81,False),
         5:('3:15','patterns',.141,.19,False)}
+if v4:
+    CONFIG['Level-Completed']={
+        0:('3:8','sparkle',.084,.56,False),1:('3:5','lead',.235,.46,False),
+        2:('3:11','answer',.173,.55,True),4:('3:14','patterns',.168,.76,False),
+        5:('3:12','patterns',.142,.23,False)}
 all_reports={}
 for title in TITLES:
     score=mido.MidiFile(SOURCE/(title+'-Original.mid'));ex=EXTRACTION[title]
@@ -141,6 +152,22 @@ for title in TITLES:
                 if nxt is not None and nxt-tick<=score.ticks_per_beat:
                     end=round(tick+(nxt-tick)*.88)
                     if end>events[b][0]:events[b][0]=end;changes+=1
+        if v4:
+            # Remove the low semitone clash between the C and B octaves at
+            # 3 seconds. Shape the cadence around the existing last note.
+            starts=sorted({original[a][0] for a,b in pairs})
+            last=starts[-1]
+            for a,b in pairs:
+                tick=events[a][0]
+                end=events[b][0]
+                if tick==last:
+                    end=tick+{0:14,1:26,2:33,3:25,4:11,5:10}[voice]
+                    if patch=='32:166':end=tick+82
+                elif voice==3:
+                    end=min(end,next(t for t in starts if t>tick)-2)
+                elif voice in (4,5):
+                    end=tick+max(end-tick,8 if voice==4 else 6)
+                events[b][0]=end
         settings=new_settings();setnum(settings,b'synth.sample-rate',RATE);setnum(settings,b'synth.gain',.30)
         setint(settings,b'synth.reverb.active',0);setint(settings,b'synth.chorus.active',0);setint(settings,b'synth.polyphony',512)
         synth=new_synth(settings);fid=sfload(synth,str(SFPATH).encode(),0);assert fid>=0
@@ -181,9 +208,23 @@ for title in TITLES:
                         # build through the final triplet and emphasize the highest chord tone.
                         k=tick//16
                         dynamic=(1,.76,.83,.92,.78,.85,1,.76,.85,.96,.78,.88,.92,.83,.94,1)[k]
+                        if v4:
+                            # Independent phrasing of the high line, the broken
+                            # chords and the three brass pickups. All attacks
+                            # remain at the original score positions.
+                            if voice in (4,5):
+                                dynamic=(.75,.91,1,.69,.88,1,.78,.91,1,.8,.93,1,.85,.77,.84,.93)[k]
+                            elif voice==2:
+                                dynamic=(.95,0,0,.82,0,0,.98,0,0,.86,0,0,.85,.81,.91,1)[k]
+                            elif voice==3:
+                                dynamic=(.93,0,0,0,0,0,.96,0,0,.91,0,0,.82,.74,.85,1)[k]
+                                if e.note>=53:dynamic*=.81
+                            else:
+                                dynamic=(.95,0,0,.73,.81,.92,.97,0,0,.86,0,0,.88,.72,.83,1)[k]
+                            assert dynamic>0
                         if voice in (0,1):
                             highest=max(q.note for t,q in original if t==tick and q.type=='note_on' and q.velocity)
-                            if e.note<highest:dynamic*=.87
+                            if e.note<highest:dynamic*=.78 if v4 else .87
                         velocity=round(velocity*dynamic)
                     assert noteon(synth,0,pitch,velocity)==0
                     covered.add((voice,ix));notes+=1;count_onsets.append((tick,e.note,pitch));mod_epoch=cursor
@@ -227,10 +268,24 @@ for title in TITLES:
         if REVISION==2:add(2,'8:0','lead',.06,.50)
     if title=='Invincible':add(0,'8:7'if REVISION==2 else'3:5','answer',.08 if REVISION==2 else .07,.52,True)
     if title=='BMovie-Chase'and REVISION==2:add(1,'3:6','lead',.08,.50,True)
-    if title=='Level-Completed':add(0,'3:15','sparkle',.065,.54)
+    if title=='Level-Completed' and not v4:add(0,'3:15','sparkle',.065,.54)
     if args.victory:
-        add(2,'3:6','answer',.068,.43,False)
-        add(1,'8:13','harmony',.069,.58,True)
+        if v4:
+            add(2,'3:6','answer',.114,.48,False)
+            add(2,'21:12','harmony',.116,.51,True,shift=-12)
+            add(1,'3:6','lead',.075,.64,False)
+            # At note 60 MM drum 38 plays a complete 976 ms decay.
+            # Double only the final attack, no added rhythm.
+            final=max(t for t,e in parts[2][0] if e.type=='note_on' and e.velocity)
+            hit=render(2,'32:166',key=83)
+            hit[:round(final*spt*RATE)]=0
+            audits[-1].update(audibleDoublings=1,onlyAtTick=final)
+            hit=level(band(hit,1250,11900),.055)
+            buses['drums']+=hit[:,None]*np.sqrt([.42,.58])
+            part_levels.append(dict(bus='drums',patch='32:166',sourceVoice=2,onlyAtTick=final,activeRMS=.055))
+        else:
+            add(2,'3:6','answer',.068,.43,False)
+            add(1,'8:13','harmony',.069,.58,True)
         # Separate the pluck from its sustain, without moving any notes.
         t=np.arange(n)/RATE
         for bus,boost,tau,voice in [('patterns',.26,.023,4),('lead',.18,.042,1)]:
@@ -248,11 +303,16 @@ for title in TITLES:
     else:
         tuba=level(band(render(root,'3:7'),28,2400),.245)
         guitar=render(root,'8:5');guitar+=.25*band(guitar,550,1800);guitar=level(band(guitar,35),.12)
-        bass=level(tuba+guitar,.295)+level(band(render(root,'19:0',subshift),28,105),.075)
-        bass-=.10*band(bass,280,550)
-    if args.victory:
-        bass=level(tuba*.71+guitar*1.5,.30)+level(band(render(root,'19:0',subshift),28,105),.052)
-        bass-=.15*band(bass,230,460)
+        sub=render(root,'19:0',subshift)
+        if v4:
+            bass=level(.43*tuba+1.62*guitar,.265)+level(band(sub,35,105),.046)
+            bass-=.18*band(bass,210,465)
+        elif args.victory:
+            bass=level(tuba*.71+guitar*1.5,.30)+level(band(sub,28,105),.052)
+            bass-=.15*band(bass,230,460)
+        else:
+            bass=level(tuba+guitar,.295)+level(band(sub,28,105),.075)
+            bass-=.10*band(bass,280,550)
     if title=='BMovie-Level':
         # The dedicated low bass enters only at the final third. Its earlier
         # fast riff already supplies the harmonic roots: double that existing
@@ -304,9 +364,14 @@ for title in TITLES:
         # Short stereo Schroeder room: four feedback combs, then two allpasses.
         rt60=.92 if args.victory else .62
         send=.165 if args.victory else .12
+        if v4:rt60,send=.78,.142
         source=dry
         if args.victory:
             source=(mix-.72*buses['bass']*dry_gain-.28*buses['lead']*dry_gain)
+        if v4:
+            # Give the answer and cadence more room than the quick brass.
+            source=dry-dry_gain*(.93*buses['bass']+.56*buses['lead']+.74*buses['drums'])
+            source*=np.interp(np.arange(n)/RATE,[0,2.95,3.04,4.5],[1,1,1.52,1.52])[:,None]
         for channel in range(2):
             x=source[:,channel]*.90+source[:,1-channel]*.10;y=np.zeros(n,np.float64)
             for delay in (.0297,.0371,.0411,.0437):
@@ -323,6 +388,10 @@ for title in TITLES:
         hall={'algorithm':'short stereo feedback-comb/allpass room','predelayMilliseconds':16,'nominalRT60Seconds':rt60,'wetToDryActiveRMS':send,'highpassHz':180,'lowpassHz':5200,'approvedDryTimbresAndLevelPreserved':not args.victory,'dryGainVsV1':None if args.victory else 1.0}
         mix=dry+wet
     if args.victory:
+        if v4:
+            # Round only the highest transients before Nintendo ADPCM.
+            gain=.134/np.sqrt(np.mean(mix**2))
+            mix=.94*np.tanh(mix*(gain/.94))
         mix*=min(.15/np.sqrt(np.mean(mix**2)),.80/abs(mix).max())
         mix[-2205:]*=np.linspace(1.,0.,2205)[:,None]
     assert np.isfinite(mix).all()and abs(mix).max()<.98
@@ -340,7 +409,14 @@ for title in TITLES:
         z=min(n,at+bar);l=band((buses['lead']+buses['answer'])[at:z],1100,4200);b=band((buses['patterns']+buses['harmony']+buses['echo'])[at:z],1100,4200)
         e=float(np.mean(l*l));back=float(np.mean(b*b))
         presence_windows.append({'startSeconds':at/RATE,'leadPresenceVsBacking_dB':float(10*np.log10((e+1e-14)/(back+1e-14))) if e>1e-12 else None})
-    report={'revision':3 if args.victory else REVISION,'completionHall':hall,'presencePerBar':presence_windows,'sourceSequence':ex['sourceSequence'],'sourceMIDISHA256':hashlib.sha256((SOURCE/(title+'-Original.mid')).read_bytes()).hexdigest(),'originalSourceNotes':len(expected),'originalNoteOnsetsCovered':len(covered),'allOriginalNotesRepresented':True,'newComposedMelodiesOrRhythms':0,'MMsamplesOnly':True,'DSAudioUsed':False,'externalSoundFontAudition':True,'nativeGameRecording':False,'gameROMChanged':False,'tempoBPM':mido.tempo2bpm(tempo),'sourceScoreSeconds':seconds,'originalLoop':ex['loop_ticks'],'renderedCycleSeconds':len(pcm)/RATE,'previewSeconds':len(preview)/RATE,'previewLoops':2 if looping else 1,'finiteEndingHasReleaseTail':not looping,'finiteUnusedSequenceWaitTrimmed':not looping,'lastSourceNoteOffSeconds':last_gate*spt,'previewOnlyEndFadeSeconds':.18 if looping else 0,'peak':int(abs(pcm.astype(np.int32)).max()),'RMS':float(np.sqrt(np.mean(pcm.astype(float)**2))),'clippedSamples':0,'partMapping':audits,'partBalance':part_levels,'perSecondRMS':duration_windows,'nativeDSDrumsMappedByActualSampleType':{'DS5':'MM toms 6/8/9','DS10':'MM kick10/snare20','DS19':'MM hi-hat23/open16'},'modulationLimit':('BMovie level voice 0 pitch LFO is approximated as documented; other Nitro LFO controls remain metadata.'if REVISION==2 else ex['modulation_limit'])}
+    report={'revision':4 if v4 else 3 if args.victory else REVISION,'completionHall':hall,'presencePerBar':presence_windows,'sourceSequence':ex['sourceSequence'],'sourceMIDISHA256':hashlib.sha256((SOURCE/(title+'-Original.mid')).read_bytes()).hexdigest(),'originalSourceNotes':len(expected),'originalNoteOnsetsCovered':len(covered),'allOriginalNotesRepresented':True,'newComposedMelodiesOrRhythms':0,'MMsamplesOnly':True,'DSAudioUsed':False,'externalSoundFontAudition':True,'nativeGameRecording':False,'gameROMChanged':False,'tempoBPM':mido.tempo2bpm(tempo),'sourceScoreSeconds':seconds,'originalLoop':ex['loop_ticks'],'renderedCycleSeconds':len(pcm)/RATE,'previewSeconds':len(preview)/RATE,'previewLoops':2 if looping else 1,'finiteEndingHasReleaseTail':not looping,'finiteUnusedSequenceWaitTrimmed':not looping,'lastSourceNoteOffSeconds':last_gate*spt,'previewOnlyEndFadeSeconds':.18 if looping else 0,'peak':int(abs(pcm.astype(np.int32)).max()),'RMS':float(np.sqrt(np.mean(pcm.astype(float)**2))),'clippedSamples':0,'partMapping':audits,'partBalance':part_levels,'perSecondRMS':duration_windows,'nativeDSDrumsMappedByActualSampleType':{'DS5':'MM toms 6/8/9','DS10':'MM kick10/snare20','DS19':'MM hi-hat23/open16'},'modulationLimit':('BMovie level voice 0 pitch LFO is approximated as documented; other Nitro LFO controls remain metadata.'if REVISION==2 else ex['modulation_limit'])}
+    if v4:
+        report.pop('modulationLimit')
+        report.pop('nativeDSDrumsMappedByActualSampleType')
+        report.update(lastChordAtSeconds=round(final*spt,4),lastMelodicGateSeconds=round((final+33)*spt,4),
+                      finalAccent='MM32:166 at key 60, once over the last attack of voice 2',
+                      lowChoir='MM21:12 doubling voice 2 one octave below',
+                      bassGateClearanceTicks=2,sourceTrackCount=len(parts))
     (OUT/(title+'-arrangement.json')).write_text(json.dumps(report,indent=2));all_reports[title]=report
     print(title,'ready:',len(expected),'original notes;',round(len(preview)/RATE,3),'seconds;',int(abs(pcm.astype(np.int32)).max()),'peak',flush=True)
 (OUT/'arrangements.json').write_text(json.dumps(all_reports,indent=2))

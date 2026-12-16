@@ -1,8 +1,8 @@
 # Projekt-Majoras-Merz
 
-[Gesamtpatch für PAL Revision 1](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps) · [Vollständiger Spinnenkampf mit V9 und Siegesfanfare](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Termina-Finale/Termina-Spinne-Finale-720p.mp4) · [Alle Downloads](media/Aktuelle-Downloads.md)
+[Gesamtpatch für PAL Revision 1](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps) · [Vollständiger Spinnenkampf mit Bossmusik V9 und Siegesfanfare V4](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Termina-Finale/Termina-Spinne-Finale-720p.mp4) · [Alle Downloads](media/Aktuelle-Downloads.md)
 
-Die [Vogelspinne in der Termina-Ebene](media/Termina-Finale/README.md) löst sich nach dem letzten Treffer in Todesflammen und Lichtfunken auf. Der Herzcontainer erscheint während der überarbeiteten Siegesfanfare. [Tenna V3](media/Tenna/README.md) ist als separates Paket vorbereitet. Sein Standort und seine Dialoge bleiben offen.
+Die [Vogelspinne in der Termina-Ebene](media/Termina-Finale/README.md) löst sich nach dem letzten Treffer in Todesflammen und Lichtfunken auf. Die Siegesfanfare V4 setzt mit den sichtbaren Flammen ein und klingt über dem Herzcontainer aus. [Tenna V3](media/Tenna/README.md) ist als separates Paket vorbereitet. Sein Standort und seine Dialoge bleiben offen.
 
 [Sechs neu aufgenommene Spielszenen – MP4 direkt herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Projekt-Uebersicht/Sechs-Szenen-Neuaufnahme-V2-720p.mp4). Neue vollständige Ausschnitte mit Spielerkamera und eingebauten Szenenkameras, ohne eingefügte Titeltafeln.
 

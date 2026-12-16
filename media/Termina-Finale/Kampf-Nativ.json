@@ -3,13 +3,13 @@
   "begin": 1353,
   "dead": 3666,
   "nativeHits": 24,
-  "playerDamageFrames": 2694,
+  "playerDamageFrames": 2586,
   "defeatFlag": 1,
-  "minFree": 31248,
+  "minFree": 31328,
   "failedFrames": 0,
-  "videoFrames": 1322,
+  "videoFrames": 1285,
   "recordStart": 540,
-  "endFrame": 4504,
+  "endFrame": 4393,
   "arrowsRemaining": 50,
   "maxHealth": 272,
   "heartCollectedFlag": 1,
@@ -18,9 +18,11 @@
   "guards": 399,
   "dodges": 4,
   "pursuits": 2,
-  "music": 3864,
-  "pickup": 4194,
-  "audioFrames": 3504227,
+  "music": 3738,
+  "flames": 3735,
+  "modelGone": 3852,
+  "pickup": 4083,
+  "audioFrames": 3406111,
   "capture": "Mupen64Plus Next, GLideN64, PAL Rev 1, scripted pad input, private starting save only",
   "normalCamera": true,
   "continuous": true,
@@ -28,41 +30,64 @@
   "gameAudioGainDB": -2,
   "rawSampleRate": 44100,
   "encounterSec": 4.268,
-  "deathSec": 50.61,
-  "cueAudioSec": 54.7427,
-  "heartSec": 61.189,
+  "deathSec": 50.609,
+  "cueAudioSec": 52.21695,
+  "heartSec": 58.964,
+  "firstVisibleFlameFrame": 868,
+  "firstVisibleFlameSec": 52.1719,
+  "cueMinusVisibleFlameMs": 45.0,
+  "firstFlameUpdateSec": 51.992,
+  "bodyHiddenSec": 54.336,
+  "cueMinusFlameUpdateSec": 0.2249,
+  "selectedSfxAtAndAfterDeath": [
+    "3885",
+    "3878"
+  ],
+  "fallingChordTest": {
+    "startAfterFirstFlame": 4.75,
+    "windowSec": 0.25,
+    "thresholdDBFS": -40,
+    "windows": 33,
+    "matchingWindows": 0,
+    "longestRunSec": 0.0,
+    "medianPeakDBFS": [
+      -63.4,
+      -63.0,
+      -63.3
+    ]
+  },
   "measuredCueOnsetAndCorrelation": [
     [
-      54.7425,
-      0.5872
+      52.2167,
+      0.7087
     ],
     [
-      54.7425,
-      0.689
+      52.2168,
+      0.7108
     ],
     [
-      54.7426,
-      0.6625
+      52.2168,
+      0.8792
     ],
     [
-      54.7427,
-      0.845
+      52.2169,
+      0.9916
     ],
     [
-      54.7427,
-      0.7255
+      52.217,
+      0.9891
     ],
     [
-      54.7428,
-      0.7766
+      52.217,
+      0.9913
     ],
     [
-      54.7429,
-      0.7309
+      52.2171,
+      0.9917
     ],
     [
-      54.7429,
-      0.8658
+      52.2172,
+      0.9836
     ]
   ],
   "streams": [
@@ -70,21 +95,24 @@
       "codec_name": "h264",
       "width": 960,
       "height": 720,
-      "r_frame_rate": "103749/6236",
-      "duration": "67.439609",
-      "nb_frames": "1122"
+      "r_frame_rate": "88577/5324",
+      "duration": "65.214898",
+      "nb_frames": "1085"
     },
     {
       "codec_name": "aac",
       "sample_rate": "44100",
       "channels": 2,
       "r_frame_rate": "0/0",
-      "duration": "67.439002",
-      "nb_frames": "2906"
+      "duration": "65.215011",
+      "nb_frames": "2810"
     }
   ],
-  "outputFrames": 1122,
+  "outputFrames": 1085,
   "faststart": true,
   "bossRevision": 9,
-  "sha256": "7ad82969f34e19c3443a1fa0b0d0d19f95d02cf73fcd27628a121bc941e887cc"
+  "sha256": "e1987ffcbbfd7f1c5c0471e1246a1ac72f2300e09e029b6de77e638bf3d21b8f",
+  "excerptStartSec": 45.079422,
+  "excerptPacketsIdentical": true,
+  "excerptSHA256": "412b189653de121c96ea3365afe9927cf1dc171b80e6e8251fa515e7157ffbca"
 }

@@ -91,7 +91,7 @@ def main(src,wav,out):
     romio.repair_checksum(b.r.data)
     (out/'final.z64').write_bytes(b.r.data)
     meta.update(baseSHA256=sha(b.source),targetSHA256=sha(b.r.data),overlayBytes=len(data),victory=music,
-                musicRevision=9,lastModelExclusive=61,freeAt=64,jingleAt=65,rewardVisibleAfter=73,claimAt=145)
+                musicRevision=9,lastModelExclusive=61,freeAt=64,jingleAt=23,firstFlameAt=22,rewardVisibleAfter=73,claimAt=104,jingleRevision=4)
     (out/'build.json').write_text(json.dumps(meta,indent=2)+'\n')
     print(meta['targetSHA256'],len(data),music)
 

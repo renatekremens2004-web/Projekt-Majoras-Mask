@@ -1,9 +1,9 @@
 {
   "baseSHA256": "3b97593184ae2c2b901b0edb348056bfa97d8c69c2d9f5c9821df1221283fee2",
-  "targetSHA256": "9bcbf310823e034fe97ee480a3b0b1d9af3bf02956d41c2a77993ce05f561798",
+  "targetSHA256": "d71f13b1d3286b0cb050a223da4b49b625cdfda9487cc120c60cccb2aa0ebf5c",
   "actor": 86,
   "instanceBytes": 7040,
-  "overlayBytes": 13264,
+  "overlayBytes": 13184,
   "model": {
     "triangles": 2128,
     "textureTiles": 9,
@@ -150,12 +150,14 @@
     "loopCount": 0,
     "sampleRate": 32000,
     "seconds": 4.5,
-    "wavSHA256": "a720de38db886c0c100c43c5457aa2cefca3af02271fe9f8e381b582c9ee4dfd"
+    "wavSHA256": "20a3453a40db3ba76686c643d06ae2929bb10172f4a1d16dc03cdc7c0e98f2f8"
   },
   "musicRevision": 9,
   "lastModelExclusive": 61,
   "freeAt": 64,
-  "jingleAt": 65,
+  "jingleAt": 23,
+  "firstFlameAt": 22,
   "rewardVisibleAfter": 73,
-  "claimAt": 145
+  "claimAt": 104,
+  "jingleRevision": 4
 }

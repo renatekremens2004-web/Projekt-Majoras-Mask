@@ -5,6 +5,7 @@ from fractions import Fraction
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import correlate
+from death_sound import falling_chord
 
 def call(*args):
     return subprocess.check_output(list(map(str,args)))
@@ -55,12 +56,53 @@ for k in range(0,3200,400):
     segments.append([float(round((at+j)/rate-k/1000,4)),float(round(np.corrcoef(r[j:j+len(part)],part)[0,1],4))])
 assert max(t for t,c in segments)-min(t for t,c in segments)<.015 and min(c for t,c in segments)>.38,segments
 start=float(np.median([t for t,c in segments]))
+flames=seconds(end['flames'])
+gone=seconds(end['modelGone'])
+assert 0<start-flames<.30 and gone-start>2, (flames,start,gone)
+# In this fixed controller route, the flame first emerges on the right
+# below the carapace. Use the actual encoded pixels, not the spawn time,
+# to tell whether the opening attack coincides with its appearance.
+first=round(flames*float(fps))-2
+pixels=call('ffmpeg','-v','error','-ss',str((first-.2)/float(fps)),'-i',dest,
+            '-frames:v','12','-vf','crop=240:140:560:360','-pix_fmt','rgb24','-f','rawvideo','-')
+rgb=np.frombuffer(pixels,dtype=np.uint8).reshape(12,140,240,3)
+r,g,b=rgb.transpose(3,0,1,2)
+bright=((r>212)&(g>192)&(b>112)&(b<216)).sum(axis=(1,2))
+visible=np.flatnonzero(bright>160)
+assert len(visible)>1 and visible[0]>0,bright
+fireFrame=first+int(visible[0])
+visibleSec=fireFrame/float(fps)
+assert abs(visibleSec-start)<1/float(fps), (visibleSec,start,bright)
 assert seconds(end['pickup'])-start>4.5
+sfx=[k for f,k in re.findall(r'SFX f=(\d+) id=([0-9a-f]+)',log) if int(f)>=proof['dead']-1]
+assert '3885' in sfx and '3878' in sfx and not {'28d5','28a7','28e1'}.intersection(sfx),sfx
+tail=falling_chord(x,rate,flames)
+assert tail['longestRunSec']<.75,tail
 proof.update(end)
 proof.update(capture='Mupen64Plus Next, GLideN64, PAL Rev 1, scripted pad input, private starting save only',
    normalCamera=True,continuous=True,videoStartVI=offset,gameAudioGainDB=-2,rawSampleRate=rate,
    encounterSec=seconds(proof['begin']),deathSec=seconds(proof['dead']),cueAudioSec=start,heartSec=seconds(end['pickup']),
+   firstVisibleFlameFrame=fireFrame,firstVisibleFlameSec=round(visibleSec,4),
+   cueMinusVisibleFlameMs=round((start-visibleSec)*1000,1),
+   firstFlameUpdateSec=flames,bodyHiddenSec=gone,cueMinusFlameUpdateSec=round(start-flames,4),
+   selectedSfxAtAndAfterDeath=sfx,fallingChordTest=tail,
    measuredCueOnsetAndCorrelation=segments,streams=meta['streams'],outputFrames=frames,faststart=True,
    bossRevision=9,sha256=hashlib.sha256(blob).hexdigest())
+# Quick listening link copied from the preceding keyframe. Verify every
+# compressed video and audio packet against the full recording.
+def packets(path,stream):
+    data=json.loads(call('ffprobe','-v','error','-select_streams',stream,
+                         '-show_packets','-show_entries','packet=pts_time,flags,data_hash',
+                         '-show_data_hash','sha256','-of','json',path))
+    return data['packets']
+clip=out/'Termina-Spinne-Schluss-720p.mp4'
+video=packets(dest,'v')
+key=max(float(p['pts_time']) for p in video if 'K' in p['flags'] and float(p['pts_time'])<proof['deathSec']-.75)
+call('ffmpeg','-v','error','-y','-ss',str(key+.0001),'-i',dest,'-map','0:v','-map','0:a',
+     '-c','copy','-movflags','+faststart',clip)
+for stream,full in [('v',video),('a',packets(dest,'a'))]:
+    part=packets(clip,stream)
+    assert part and [p['data_hash'] for p in part]==[p['data_hash'] for p in full[-len(part):]]
+proof.update(excerptStartSec=key,excerptPacketsIdentical=True,excerptSHA256=hashlib.sha256(clip.read_bytes()).hexdigest())
 (out/'Kampf-Nativ.json').write_text(json.dumps(proof,indent=2)+'\n')
 print(json.dumps(proof,indent=2))

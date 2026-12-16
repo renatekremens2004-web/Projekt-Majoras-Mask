@@ -13,8 +13,12 @@
   "heartClaimSurvivesCycleReset": true,
   "rewindPersistenceCases": 256,
   "existingHighFlagsPreserved": true,
+  "fanfareDuringDissolve": true,
+  "deathEffectsAfterHit": [
+    "0x3878"
+  ],
   "nativeFlames": 20,
-  "nativeMotes": 46,
+  "nativeMotes": 39,
   "modelFreesAfterThreeUpdates": [
     [
       64,

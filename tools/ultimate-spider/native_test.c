@@ -141,7 +141,7 @@ static void run_frame(void) {
  unsigned end=r8(0x801d3da0);
  for(;sound_index!=end;sound_index=(sound_index+1)&255) {
   unsigned e=0x801f6000+20*sound_index,id=r16(e);
-  if(id==0x20ed||id==0x2036||id==0x2837||id==0x28e1||id==0x28a7||id==0x28d5) {
+  if(id==0x20ed||id==0x2036||id==0x2837||id==0x28e1||id==0x28a7||id==0x28d5||id==0x3878||id==0x3885) {
    unsigned gain=r32(e+0x10),pitch=r32(e+0x0c);
    if(n64_pointer(gain)&&n64_pointer(pitch))
     fprintf(stderr,"SFX f=%u id=%04x gain=%.3f pitch=%.3f\n",frame,id,rf(gain),rf(pitch));
@@ -179,7 +179,7 @@ int main(int argc,char **argv){
 
 
  unsigned attacks=0,guards=0,dodges=0,lastDodge=0,lastSwing=0,pursuits=0,prevPhase=0,prevMode=0;
- unsigned oldPhase=99,guardedTicks=0,audioStart=0;
+ unsigned oldPhase=99,guardedTicks=0,audioStart=0,flames=0,lastModel=0,stopped=0;
  unsigned stage=0,at=0,save=0x1e6ef0,npc=0,began=0,dead=0,playerHit=0,hits=0,oldhp=48,reentry=0,collectedAt=0,shotAt=0;unsigned hpStart=0x100;
  for(frame=0;frame<total;frame++){
   unsigned p=frame>120?play():0;buttons=0;stick_x=stick_y=right_x=right_y=0;unsigned scene=p?r16(p+0xa4):0xffff,pl=p?r32(p+0x1ccc):0;
@@ -253,16 +253,19 @@ int main(int argc,char **argv){
      if(age>=20&&age<28)buttons=Z;
      if(age>=30&&age<=37){buttons=Z;stick_x=-19500;}
     }
-    if(phase==9&&age>132)toward(p,pl,rf(npc+0x24),rf(npc+0x2c),28000);
+    if(phase==9&&age>95)toward(p,pl,rf(npc+0x24),rf(npc+0x2c),28000);
     if(phase==7&&frame%54<6)buttons=A;
-    if(phase==6&&age>=65&&!audioStart)audioStart=frame;
+    if(phase==6&&!r32(npc+0x1c4))stopped=1;
+    if(phase==6&&stopped&&r32(npc+0x1c4)&&!audioStart)audioStart=frame;
+    if(phase==6&&age==22&&!flames)flames=frame;
+    if(phase==6&&age==61&&!lastModel)lastModel=frame;
     if(phase!=oldPhase||(phase==6&&frame%15==0)||(phase==9&&frame%30==0)){
       fprintf(stderr,"ROUTE f=%u phase=%u age=%u hp=%u d=%.1f music=%u addr=%x mesh=%x samples=%zu\n",frame,phase,age,hp,dist,r32(npc+0x1c4),r32(0x800a5fe0+0x132ef0+99*16),r32(npc+0x1e8),audio_frames);
       oldPhase=phase;
     }
     prevPhase=phase;prevMode=mode;
     if(collectedAt&&frame>=collectedAt+310){
-      fprintf(stderr,"COMPLETE hits=%u shield=%u guards=%u dodges=%u pursuits=%u music=%u pickup=%u audioFrames=%zu videoFrames=%zu\n",hits,guardedTicks,guards,dodges,pursuits,audioStart,collectedAt,audio_frames,video_frames);
+      fprintf(stderr,"COMPLETE hits=%u shield=%u guards=%u dodges=%u pursuits=%u music=%u flames=%u modelGone=%u pickup=%u audioFrames=%zu videoFrames=%zu\n",hits,guardedTicks,guards,dodges,pursuits,audioStart,flames,lastModel,collectedAt,audio_frames,video_frames);
       break;
     }
    }

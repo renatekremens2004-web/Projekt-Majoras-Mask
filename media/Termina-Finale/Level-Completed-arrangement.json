@@ -1,10 +1,10 @@
 {
-  "revision": 3,
+  "revision": 4,
   "completionHall": {
     "algorithm": "short stereo feedback-comb/allpass room",
     "predelayMilliseconds": 16,
-    "nominalRT60Seconds": 0.92,
-    "wetToDryActiveRMS": 0.165,
+    "nominalRT60Seconds": 0.78,
+    "wetToDryActiveRMS": 0.142,
     "highpassHz": 180,
     "lowpassHz": 5200,
     "approvedDryTimbresAndLevelPreserved": false,
@@ -13,11 +13,11 @@
   "presencePerBar": [
     {
       "startSeconds": 0.0,
-      "leadPresenceVsBacking_dB": 9.54418009789657
+      "leadPresenceVsBacking_dB": 5.308770190322171
     },
     {
       "startSeconds": 2.4,
-      "leadPresenceVsBacking_dB": 7.350340811604383
+      "leadPresenceVsBacking_dB": 8.821439988664837
     }
   ],
   "sourceSequence": "SEQ_level_completed",
@@ -42,7 +42,7 @@
   "lastSourceNoteOffSeconds": 3.1999999999999997,
   "previewOnlyEndFadeSeconds": 0,
   "peak": 26214,
-  "RMS": 3871.178733854941,
+  "RMS": 4618.839063712078,
   "clippedSamples": 0,
   "partMapping": [
     {
@@ -59,7 +59,7 @@
       "pitchedNoteClassesPreserved": true,
       "originalPercussionHitTimesPreserved": false,
       "connectedGateExtensions": 0,
-      "maxAuditionVoices": 5
+      "maxAuditionVoices": 3
     },
     {
       "sourceVoice": 1,
@@ -115,7 +115,7 @@
       "originalDSprograms": [
         13
       ],
-      "MMpatch": "3:15",
+      "MMpatch": "3:12",
       "octaveOrTranspose": 0,
       "drumSourceKey": null,
       "renderedOriginalNoteOnsets": 16,
@@ -124,22 +124,6 @@
       "originalPercussionHitTimesPreserved": false,
       "connectedGateExtensions": 0,
       "maxAuditionVoices": 1
-    },
-    {
-      "sourceVoice": 0,
-      "pitchVibratoApproximation": null,
-      "originalDSprograms": [
-        15
-      ],
-      "MMpatch": "3:15",
-      "octaveOrTranspose": 0,
-      "drumSourceKey": null,
-      "renderedOriginalNoteOnsets": 30,
-      "sourceAttacksPreserved": true,
-      "pitchedNoteClassesPreserved": true,
-      "originalPercussionHitTimesPreserved": false,
-      "connectedGateExtensions": 0,
-      "maxAuditionVoices": 3
     },
     {
       "sourceVoice": 2,
@@ -155,6 +139,22 @@
       "pitchedNoteClassesPreserved": true,
       "originalPercussionHitTimesPreserved": false,
       "connectedGateExtensions": 0,
+      "maxAuditionVoices": 1
+    },
+    {
+      "sourceVoice": 2,
+      "pitchVibratoApproximation": null,
+      "originalDSprograms": [
+        6
+      ],
+      "MMpatch": "21:12",
+      "octaveOrTranspose": -12,
+      "drumSourceKey": null,
+      "renderedOriginalNoteOnsets": 8,
+      "sourceAttacksPreserved": true,
+      "pitchedNoteClassesPreserved": true,
+      "originalPercussionHitTimesPreserved": false,
+      "connectedGateExtensions": 6,
       "maxAuditionVoices": 2
     },
     {
@@ -163,15 +163,33 @@
       "originalDSprograms": [
         22
       ],
-      "MMpatch": "8:13",
+      "MMpatch": "3:6",
       "octaveOrTranspose": 0,
       "drumSourceKey": null,
       "renderedOriginalNoteOnsets": 30,
       "sourceAttacksPreserved": true,
       "pitchedNoteClassesPreserved": true,
       "originalPercussionHitTimesPreserved": false,
-      "connectedGateExtensions": 27,
+      "connectedGateExtensions": 0,
       "maxAuditionVoices": 3
+    },
+    {
+      "sourceVoice": 2,
+      "pitchVibratoApproximation": null,
+      "originalDSprograms": [
+        6
+      ],
+      "MMpatch": "32:166",
+      "octaveOrTranspose": 0,
+      "drumSourceKey": 83,
+      "renderedOriginalNoteOnsets": 2,
+      "sourceAttacksPreserved": true,
+      "pitchedNoteClassesPreserved": false,
+      "originalPercussionHitTimesPreserved": true,
+      "connectedGateExtensions": 0,
+      "maxAuditionVoices": 1,
+      "audibleDoublings": 1,
+      "onlyAtTick": 240
     },
     {
       "sourceVoice": 3,
@@ -187,7 +205,7 @@
       "pitchedNoteClassesPreserved": true,
       "originalPercussionHitTimesPreserved": false,
       "connectedGateExtensions": 0,
-      "maxAuditionVoices": 3
+      "maxAuditionVoices": 2
     },
     {
       "sourceVoice": 3,
@@ -203,7 +221,7 @@
       "pitchedNoteClassesPreserved": true,
       "originalPercussionHitTimesPreserved": false,
       "connectedGateExtensions": 0,
-      "maxAuditionVoices": 3
+      "maxAuditionVoices": 2
     },
     {
       "sourceVoice": 3,
@@ -219,23 +237,7 @@
       "pitchedNoteClassesPreserved": true,
       "originalPercussionHitTimesPreserved": false,
       "connectedGateExtensions": 0,
-      "maxAuditionVoices": 3
-    },
-    {
-      "sourceVoice": 3,
-      "pitchVibratoApproximation": null,
-      "originalDSprograms": [
-        12
-      ],
-      "MMpatch": "19:0",
-      "octaveOrTranspose": -12,
-      "drumSourceKey": null,
-      "renderedOriginalNoteOnsets": 14,
-      "sourceAttacksPreserved": true,
-      "pitchedNoteClassesPreserved": true,
-      "originalPercussionHitTimesPreserved": false,
-      "connectedGateExtensions": 0,
-      "maxAuditionVoices": 3
+      "maxAuditionVoices": 2
     }
   ],
   "partBalance": [
@@ -243,65 +245,72 @@
       "voice": 0,
       "patch": "3:8",
       "bus": "sparkle",
-      "activeRMS": 0.136,
-      "pan": 0.45,
-      "audibleRMS": 0.05904368683695793
+      "activeRMS": 0.084,
+      "pan": 0.56,
+      "audibleRMS": 0.03909503296017647
     },
     {
       "voice": 1,
       "patch": "3:5",
       "bus": "lead",
-      "activeRMS": 0.245,
-      "pan": 0.49,
-      "audibleRMS": 0.1312064379453659
+      "activeRMS": 0.235,
+      "pan": 0.46,
+      "audibleRMS": 0.13399329781532288
     },
     {
       "voice": 2,
       "patch": "3:11",
       "bus": "answer",
-      "activeRMS": 0.232,
-      "pan": 0.52,
-      "audibleRMS": 0.17475587129592896
+      "activeRMS": 0.173,
+      "pan": 0.55,
+      "audibleRMS": 0.13491255044937134
     },
     {
       "voice": 4,
       "patch": "3:14",
       "bus": "patterns",
-      "activeRMS": 0.148,
-      "pan": 0.81,
-      "audibleRMS": 0.08230136334896088
+      "activeRMS": 0.168,
+      "pan": 0.76,
+      "audibleRMS": 0.103757843375206
     },
     {
       "voice": 5,
-      "patch": "3:15",
+      "patch": "3:12",
       "bus": "patterns",
-      "activeRMS": 0.141,
-      "pan": 0.19,
-      "audibleRMS": 0.07296370714902878
-    },
-    {
-      "voice": 0,
-      "patch": "3:15",
-      "bus": "sparkle",
-      "activeRMS": 0.065,
-      "pan": 0.54,
-      "audibleRMS": 0.02910318411886692
+      "activeRMS": 0.142,
+      "pan": 0.23,
+      "audibleRMS": 0.07759484648704529
     },
     {
       "voice": 2,
       "patch": "3:6",
       "bus": "answer",
-      "activeRMS": 0.068,
-      "pan": 0.43,
-      "audibleRMS": 0.04816574603319168
+      "activeRMS": 0.114,
+      "pan": 0.48,
+      "audibleRMS": 0.08163388818502426
+    },
+    {
+      "voice": 2,
+      "patch": "21:12",
+      "bus": "harmony",
+      "activeRMS": 0.116,
+      "pan": 0.51,
+      "audibleRMS": 0.08581333607435226
     },
     {
       "voice": 1,
-      "patch": "8:13",
-      "bus": "harmony",
-      "activeRMS": 0.069,
-      "pan": 0.58,
-      "audibleRMS": 0.04724010452628136
+      "patch": "3:6",
+      "bus": "lead",
+      "activeRMS": 0.075,
+      "pan": 0.64,
+      "audibleRMS": 0.0429302416741848
+    },
+    {
+      "bus": "drums",
+      "patch": "32:166",
+      "sourceVoice": 2,
+      "onlyAtTick": 240,
+      "activeRMS": 0.055
     },
     {
       "rootVoice": 3,
@@ -315,22 +324,22 @@
       ],
       "bassOctaveShift": 0,
       "bus": "bass",
-      "activeRMS": 0.3106125593185425,
+      "activeRMS": 0.2852717339992523,
       "pan": 0.5,
-      "audibleRMS": 0.2583954334259033
+      "audibleRMS": 0.2233918309211731
     }
   ],
   "perSecondRMS": [
-    4758.29208638496,
-    4748.630065030595,
-    3973.2714491653896,
-    2541.5337769854295,
-    1.0299043391722384
+    4962.720383175673,
+    5761.684074131628,
+    4314.491941016111,
+    4422.791705912555,
+    4.512085057335007
   ],
-  "nativeDSDrumsMappedByActualSampleType": {
-    "DS5": "MM toms 6/8/9",
-    "DS10": "MM kick10/snare20",
-    "DS19": "MM hi-hat23/open16"
-  },
-  "modulationLimit": "BMovie level voice 0 pitch LFO is approximated as documented; other Nitro LFO controls remain metadata."
+  "lastChordAtSeconds": 3.0,
+  "lastMelodicGateSeconds": 3.4125,
+  "finalAccent": "MM32:166 at key 60, once over the last attack of voice 2",
+  "lowChoir": "MM21:12 doubling voice 2 one octave below",
+  "bassGateClearanceTicks": 2,
+  "sourceTrackCount": 6
 }

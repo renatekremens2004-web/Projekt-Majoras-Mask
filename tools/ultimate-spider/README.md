@@ -45,9 +45,10 @@ Die Musikwerkzeuge benötigen NumPy, SciPy, mido, ndspy, libfluidsynth und FFmpe
 P=tools/plankton-music
 U=tools/ultimate-spider
 python3 "$P/extract_four_themes.py" ../private.nds ../source
-python3 "$P/mm_samples.py" ../pal.z64 ../samples --fonts 3,8,10,11,19,29,32 --drum-font 32 --drums "$(seq -s, 0 63)"
+python3 "$P/mm_samples.py" ../pal.z64 ../samples --fonts 3,8,10,11,19,21,29,32 --drum-font 32 --drums 16,20,23,36,38
 python3 "$P/mm_soundfont.py" ../samples ../bank
-python3 "$P/spongebob_four_mm.py" ../source ../bank/MM-Auswahl.sf2 ../bank/patches.json ../win --victory
+python3 "$P/spongebob_four_mm.py" ../source ../bank/MM-Auswahl.sf2 ../bank/patches.json ../win --victory-v4
+python3 tools/tenna/compare.py media/Termina-Finale/Level-Completed-MM-V3.mp3 ../win/Level-Completed-MM.wav ../win/match Level-Completed 4
 python3 "$U/victory.py" ../V9.z64 ../win/Level-Completed-MM.wav ../build
 python3 "$U/test_progress.py" ../build
 python3 tools/layton/patch.py ../pal.z64 ../V9.bps ../V9.z64 ../build/final.z64 ../build/Projekt-Aktuell-PAL11.bps
@@ -55,8 +56,21 @@ python3 "$U/check_victory.py" ../pal.z64 ../V9.z64 ../build ../build/Projekt-Akt
 python3 "$U/fixture.py" ../build/final.z64 ../build/start.mmqa 0 --memory-patch
 ```
 
-Der Todesclip läuft über alle 32 Posen. Ab Schritt 22 steigen native Todesflammen auf. In Schritt 61 endet die Darstellung des Körpers. Erst in Schritt 64 werden die fünf Puffer freigegeben. Zwei freie Zeiger in der Instrumententabelle von Font 11 adressieren die neuen Programme 12 und 13. Die Musik V9 verwendet unverändert 10 und 11. Die neue Fanfare beginnt bei 65, hat zwei einmalige VADPCM-Kanäle und keinen Sequenzsprung. Das Herz erscheint kurz nach Beginn der Fanfare. Ab Schritt 145 kann Link es nehmen.
+## Timing der Fanfare V4
+
+Beim letzten Treffer blendet das Spiel die Bossmusik aus und spielt den Todeslaut der Spinne. In Schritt 14 folgt einmal der kurze Effekt `0x3878`. Der frühere Aufpralleffekt `0x28D5` erzeugte einen lang anhaltenden, absinkenden Dreiklang. Die neue Sterbesequenz ruft ihn nicht auf.
+
+Der Todesclip läuft über alle 32 Posen. In Schritt 22 erzeugt das Spiel die erste Flamme, die zunächst hinter der Spinne liegt. In Schritt 23 startet die Fanfare. Der erste hörbare Anschlag fällt nach der Pufferung auf die sichtbaren Flammen. In Schritt 61 endet die Darstellung des Körpers. Erst in Schritt 64 werden die fünf Puffer freigegeben. Die letzten Funken beginnen ab Schritt 65. In Schritt 73 wechselt der Darsteller zum Herzcontainer. Ab Schritt 104 kann Link ihn nehmen.
+
+Die Programme 12 und 13 in Font 11 enthalten die beiden einmalig gespielten VADPCM-Kanäle der Fanfare. Die Musik V9 verwendet unverändert 10 und 11. Die Fanfare dauert 4,5 Sekunden einschließlich Hall. Die Teststeuerung erfasst den Wechsel zur Fanfare am erneuten Aktivieren der Musik. Der MIPS-Test kontrolliert die tatsächlichen Befehle und die Freigabe des Speichers.
 
 Für die Aufnahme `native_test.c` wie in `tools/native-preview` beschrieben kompilieren. In einem leeren Arbeitsordner `native-test ROM 9 1 9300 START.mmqa` starten. Variante 9 richtet vor Kampfbeginn den Spielstand ein. Danach liest die Steuerung die Spielsituation und gibt ausschließlich Controller-Tasten und Stickbewegungen aus. Der Emulator schreibt 960 × 720 bei 50/3 Bildern pro Sekunde und 44.100 Hz Stereo-PCM. Der MIPS-Test, der Zustände künstlich setzt, läuft separat.
 
 Die ungeschnittene Aufnahme wird mit `python3 tools/ultimate-spider/film.py AUFNAHME ../win/Level-Completed-MM.wav AUSGABE` verpackt. Die WAV dient ausschließlich dem Vergleich mit dem AAC-Ton. Bildrate und Länge richten sich nach dem vom Emulator ausgegebenen PCM-Takt. Die ersten 200 Bilder gehören zum Vorlauf. Für den separaten Test der liegengebliebenen Belohnung Variante 7, Aufnahmemodus 0 und 4.100 Schritte verwenden.
+
+
+## Prüfung des Spieltons
+
+`film.py` bestimmt den Jingle-Einsatz anhand von acht Abschnitten der dekodierten AAC-Spur. `death_sound.py` prüft den Abschnitt ab 4,75 Sekunden nach dem ersten Flammeneffekt auf den früheren schwebenden Ton. Das Messfenster ist 250 ms lang. Als Treffer zählen drei gleichzeitig vorhandene Spitzen über −40 dBFS im Bereich von jeweils ±12 Hz um die drei abwärts wandernden Frequenzen. Kurze Einzeltöne wie das normale Aufheben eines Gegenstands können vorkommen. Eine ununterbrochene Folge von mindestens drei Treffern bricht den Filmtest ab.
+
+Der zweite Parameter von `python3 tools/ultimate-spider/death_sound.py VIDEO.mp4 SEKUNDEN` ist der Zeitpunkt der ersten Flammenerzeugung in der jeweiligen MP4. Der ältere Film aus Commit `ec27a6f` hat hier 51.992. Für den neuen Film steht der Wert unter `firstFlameUpdateSec` in [Kampf-Nativ.json](../../media/Termina-Finale/Kampf-Nativ.json).
