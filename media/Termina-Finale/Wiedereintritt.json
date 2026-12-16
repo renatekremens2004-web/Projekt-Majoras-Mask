@@ -1,0 +1,20 @@
+{
+  "variant": 7,
+  "begin": 0,
+  "dead": 0,
+  "nativeHits": 0,
+  "playerDamageFrames": 0,
+  "defeatFlag": 1,
+  "minFree": 28624,
+  "failedFrames": 0,
+  "videoFrames": 0,
+  "recordStart": 540,
+  "endFrame": 3374,
+  "arrowsRemaining": 50,
+  "maxHealth": 272,
+  "heartCollectedFlag": 1,
+  "test": "Separate PAL re-entry, defeated before field entry, heart initially unclaimed",
+  "requestedRenderer": "320x240",
+  "lastPhase": 7,
+  "noDuplicateReward": true
+}

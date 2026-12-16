@@ -4,6 +4,10 @@
 
 Aktuelle Download-Übersicht: [Patch, Musik und bisherige Aufnahmen](../Aktuelle-Downloads.md). Die neue Geisterfassung verwendet Ikana-Instrumente; die Eule sitzt erhöht auf der vorhandenen Statue. Die aktuelle Patrick-Musik ist V6.
 
+## Spinnenfinale
+
+Die [neue Spielaufnahme](../Termina-Finale/README.md) zeigt den vollständigen Kampf mit der Bossmusik V9 und der neuen Fanfare. [Tenna V3](../Tenna/README.md) bleibt separat vorbereitet.
+
 ## Wizrobes fünf Ansagen
 
 Die beiden Kämpfe in Pic Hibernia sowie Burg Ikana, Felsenturmtempel und Verborgener Schrein haben jeweils den vorgegebenen Dialog vor Kampfbeginn. Drei gelieferte Tänze sind auf Wizrobes originales Skelett übertragen; zusätzlich wird sein Originaltanz beschleunigt verwendet. Kamera und Posen blenden wieder in die native Einleitungssequenz zurück. Die Kampflogik und alle vorhandenen Raum-, Modell-, Musik- und Questdaten bleiben erhalten. [Neue Spielaufnahme, Dialog-IDs und Prüfung](../Wizrobe/).

@@ -1,0 +1,90 @@
+{
+  "variant": 9,
+  "begin": 1353,
+  "dead": 3666,
+  "nativeHits": 24,
+  "playerDamageFrames": 2694,
+  "defeatFlag": 1,
+  "minFree": 31248,
+  "failedFrames": 0,
+  "videoFrames": 1322,
+  "recordStart": 540,
+  "endFrame": 4504,
+  "arrowsRemaining": 50,
+  "maxHealth": 272,
+  "heartCollectedFlag": 1,
+  "hits": 24,
+  "shield": 429,
+  "guards": 399,
+  "dodges": 4,
+  "pursuits": 2,
+  "music": 3864,
+  "pickup": 4194,
+  "audioFrames": 3504227,
+  "capture": "Mupen64Plus Next, GLideN64, PAL Rev 1, scripted pad input, private starting save only",
+  "normalCamera": true,
+  "continuous": true,
+  "videoStartVI": 1140,
+  "gameAudioGainDB": -2,
+  "rawSampleRate": 44100,
+  "encounterSec": 4.268,
+  "deathSec": 50.61,
+  "cueAudioSec": 54.7427,
+  "heartSec": 61.189,
+  "measuredCueOnsetAndCorrelation": [
+    [
+      54.7425,
+      0.5872
+    ],
+    [
+      54.7425,
+      0.689
+    ],
+    [
+      54.7426,
+      0.6625
+    ],
+    [
+      54.7427,
+      0.845
+    ],
+    [
+      54.7427,
+      0.7255
+    ],
+    [
+      54.7428,
+      0.7766
+    ],
+    [
+      54.7429,
+      0.7309
+    ],
+    [
+      54.7429,
+      0.8658
+    ]
+  ],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 960,
+      "height": 720,
+      "r_frame_rate": "103749/6236",
+      "duration": "67.439609",
+      "nb_frames": "1122"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "44100",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "duration": "67.439002",
+      "nb_frames": "2906"
+    }
+  ],
+  "outputFrames": 1122,
+  "faststart": true,
+  "bossRevision": 9,
+  "sha256": "7ad82969f34e19c3443a1fa0b0d0d19f95d02cf73fcd27628a121bc941e887cc"
+}

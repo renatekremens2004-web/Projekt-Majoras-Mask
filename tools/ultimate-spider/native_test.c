@@ -200,13 +200,14 @@ int main(int argc,char **argv){
    if(r16(save+0x36)<hpStart)playerHit++;
    if(phase==2&&!began){began=frame;fprintf(stderr,"AMBUSH BEGIN %u\n",frame);}
    if(phase==6&&!dead){dead=frame;fprintf(stderr,"DEFEATED %u flags=%x\n",frame,r8(save+0xf5b));}
+   if(variant!=9){
    if((phase==1&&frame%150<6)||phase==2)buttons=1<<12;
    if(frame>at+150&&phase==1)toward(p,pl,830,1780,23000);
    if((phase==7||phase==9)&&frame%60<8)buttons=1;
    if(phase==9){toward(p,pl,rf(npc+0x24),rf(npc+0x2c),22000);if(frame%60<8)buttons=1;}
    if(phase>=3&&phase<=5){buttons=1<<12;if(variant==0&&phase!=5)toward(p,pl,rf(npc+0x24),rf(npc+0x2c),24000);if(phase==5){buttons=frame%90<12?1<<12:0;toward(p,pl,rf(npc+0x24),rf(npc+0x2c),23000);}
    if(variant==5){float dx=rf(npc+0x24)-rf(pl+0x24),dz=rf(npc+0x2c)-rf(pl+0x2c),dd=dx*dx+dz*dz;if(phase!=5&&dd<330.f*330.f)stick_y=22000;if(began&&frame>began+350&&(!shotAt||frame>shotAt+95)&&((phase==3&&dd>300.f*300.f)||(phase==4&&!r32(npc+0x1b8)&&r32(npc+0x1bc)<12)||(phase==5&&r32(npc+0x1b8))))shotAt=frame;if(shotAt&&frame<shotAt+30)right_x=-32767;else if(phase!=5&&(!shotAt||frame>=shotAt+45))buttons|=1<<11;}else if(variant==3){if(frame<began+2200)buttons|=1<<11;else if(frame%120<12)right_x=-32767;}else if(began&&frame>began+400&&frame%75<6)buttons|=2;}
-   if(variant==9){
+   }else{
     // After the private starting save is loaded this route sends pad input only.
     // Keep Z through the wind-up. Alternate lateral hops with guarding the bite.
     unsigned mode=r32(npc+0x1b8),tick=r32(npc+0x1bc),age=r32(npc+0x1ac);
@@ -247,9 +248,10 @@ int main(int argc,char **argv){
     }
     if(phase==6){
      // Make room for the fall, turn back to watch it and tap Z to centre.
-     if(age<19&&dist<260)toward(p,pl,rf(pl+0x24)-dx,rf(pl+0x2c)-dz,32500);
-     if(age>=19&&age<=25)toward(p,pl,rf(npc+0x24),rf(npc+0x2c),21000);
-     if(age>=26&&age<=31)buttons=Z;
+     if(age<14){buttons=Z;stick_y=28500;}
+     if(age>=14&&age<=19)toward(p,pl,rf(npc+0x24),rf(npc+0x2c),18500);
+     if(age>=20&&age<28)buttons=Z;
+     if(age>=30&&age<=37){buttons=Z;stick_x=-19500;}
     }
     if(phase==9&&age>132)toward(p,pl,rf(npc+0x24),rf(npc+0x2c),28000);
     if(phase==7&&frame%54<6)buttons=A;
@@ -268,7 +270,7 @@ int main(int argc,char **argv){
     char name[64];sprintf(name,"ending-%u.ppm",frame);
     FILE*f=fopen(name,"wb");fprintf(f,"P6\n960 720\n255\n");fwrite(pixels,1,sizeof pixels,f);fclose(f);
    }
-   if(frame%100==0){memory_stats(p);fprintf(stderr,"SPIDER f=%u phase=%u hp=%u anim=%u pos=%.1f %.1f %.1f player=%.1f %.1f %.1f health=%u target=%x flags=%x BGM=%u/%u\n",frame,phase,hp,r32(npc+0x1a8),rf(npc+0x24),rf(npc+0x28),rf(npc+0x2c),rf(pl+0x24),rf(pl+0x28),rf(pl+0x2c),r16(save+0x36),r32(pl+0x730),r8(save+0xf5b),r8(0x801fc910),r8(0x801fc914));if(record!=2&&frame%300==0){FILE*d=fopen("live-ram.bin","wb");fwrite(ram,1,8388608,d);fclose(d);}if(record==1&&(frame%300==0||(phase==2&&frame%15==0))){char name[50];sprintf(name,"shot-%u.ppm",frame);FILE*f=fopen(name,"wb");fprintf(f,"P6\n960 720\n255\n");fwrite(pixels,1,sizeof pixels,f);fclose(f);}}
+   if(frame%100==0){memory_stats(p);fprintf(stderr,"SPIDER f=%u phase=%u hp=%u anim=%u pos=%.1f %.1f %.1f player=%.1f %.1f %.1f health=%u target=%x flags=%x BGM=%u/%u\n",frame,phase,hp,r32(npc+0x1a8),rf(npc+0x24),rf(npc+0x28),rf(npc+0x2c),rf(pl+0x24),rf(pl+0x28),rf(pl+0x2c),r16(save+0x36),r32(pl+0x730),r8(save+0xf5b),r8(0x801fc910),r8(0x801fc914));if(record!=2&&frame%300==0){FILE*d=fopen("live-ram.bin","wb");fwrite(ram,1,8388608,d);fclose(d);}if(record==1&&frame%300==0){char name[50];sprintf(name,"shot-%u.ppm",frame);FILE*f=fopen(name,"wb");fprintf(f,"P6\n960 720\n255\n");fwrite(pixels,1,sizeof pixels,f);fclose(f);}}
    if(variant==2&&began&&frame>began+650&&!reentry){fprintf(stderr,"ABANDON hp=%u flags=%x\n",hp,r8(save+0xf5b));reentry=frame;w16(p+0x1887a,0x1000);w8(p+0x1887f,2);w8(p+0x18875,20);}
    if(variant!=9&&(dead||variant==7)&&collectedAt&&frame>collectedAt+250&&!reentry){reentry=frame;w16(p+0x1887a,0x1000);w8(p+0x1887f,2);w8(p+0x18875,20);}
    if(reentry&&frame>reentry+500){fprintf(stderr,"REENTRY phase=%u hp=%u flags=%x\n",phase,hp,r8(save+0xf5b));if(variant==2&&(hp!=48||(r8(save+0xf5b)&8)))return 33;break;}
