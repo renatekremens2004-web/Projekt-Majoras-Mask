@@ -178,6 +178,8 @@ int main(int argc,char **argv){
 
 
 
+ unsigned attacks=0,guards=0,dodges=0,lastDodge=0,lastSwing=0,pursuits=0,prevPhase=0,prevMode=0;
+ unsigned oldPhase=99,guardedTicks=0,audioStart=0;
  unsigned stage=0,at=0,save=0x1e6ef0,npc=0,began=0,dead=0,playerHit=0,hits=0,oldhp=48,reentry=0,collectedAt=0,shotAt=0;unsigned hpStart=0x100;
  for(frame=0;frame<total;frame++){
   unsigned p=frame>120?play():0;buttons=0;stick_x=stick_y=right_x=right_y=0;unsigned scene=p?r16(p+0xa4):0xffff,pl=p?r32(p+0x1ccc):0;
@@ -204,13 +206,75 @@ int main(int argc,char **argv){
    if(phase==9){toward(p,pl,rf(npc+0x24),rf(npc+0x2c),22000);if(frame%60<8)buttons=1;}
    if(phase>=3&&phase<=5){buttons=1<<12;if(variant==0&&phase!=5)toward(p,pl,rf(npc+0x24),rf(npc+0x2c),24000);if(phase==5){buttons=frame%90<12?1<<12:0;toward(p,pl,rf(npc+0x24),rf(npc+0x2c),23000);}
    if(variant==5){float dx=rf(npc+0x24)-rf(pl+0x24),dz=rf(npc+0x2c)-rf(pl+0x2c),dd=dx*dx+dz*dz;if(phase!=5&&dd<330.f*330.f)stick_y=22000;if(began&&frame>began+350&&(!shotAt||frame>shotAt+95)&&((phase==3&&dd>300.f*300.f)||(phase==4&&!r32(npc+0x1b8)&&r32(npc+0x1bc)<12)||(phase==5&&r32(npc+0x1b8))))shotAt=frame;if(shotAt&&frame<shotAt+30)right_x=-32767;else if(phase!=5&&(!shotAt||frame>=shotAt+45))buttons|=1<<11;}else if(variant==3){if(frame<began+2200)buttons|=1<<11;else if(frame%120<12)right_x=-32767;}else if(began&&frame>began+400&&frame%75<6)buttons|=2;}
-   if(frame%100==0){memory_stats(p);fprintf(stderr,"SPIDER f=%u phase=%u hp=%u anim=%u pos=%.1f %.1f %.1f player=%.1f %.1f %.1f health=%u target=%x flags=%x BGM=%u/%u\n",frame,phase,hp,r32(npc+0x1a8),rf(npc+0x24),rf(npc+0x28),rf(npc+0x2c),rf(pl+0x24),rf(pl+0x28),rf(pl+0x2c),r16(save+0x36),r32(pl+0x730),r8(save+0xf5b),r8(0x801fc910),r8(0x801fc914));if(record!=2&&frame%300==0){FILE*d=fopen("live-ram.bin","wb");fwrite(ram,1,8388608,d);fclose(d);}if(record==1&&frame%300==0){char name[50];sprintf(name,"shot-%u.ppm",frame);FILE*f=fopen(name,"wb");fprintf(f,"P6\n960 720\n255\n");fwrite(pixels,1,sizeof pixels,f);fclose(f);}}
+   if(variant==9){
+    // After the private starting save is loaded this route sends pad input only.
+    // Keep Z through the wind-up. Alternate lateral hops with guarding the bite.
+    unsigned mode=r32(npc+0x1b8),tick=r32(npc+0x1bc),age=r32(npc+0x1ac);
+    float dx=rf(npc+0x24)-rf(pl+0x24),dz=rf(npc+0x2c)-rf(pl+0x2c);
+    float dist=sqrtf(dx*dx+dz*dz);
+    enum {A=1,B=2,R=1<<11,Z=1<<12};
+    buttons=0;stick_x=stick_y=0;
+    if(phase==1){
+     if(frame>at+150)toward(p,pl,830,1780,30500);
+     if(frame<at+160&&frame%150<6)buttons=Z;
+     if(frame>=at+594&&frame<at+615)buttons=Z;
+    }
+    if(phase==2)buttons=Z;
+    if(phase>=3&&phase<=5){
+     buttons=Z;
+     if(phase==5&&prevPhase!=5)pursuits++;
+     if(phase==4&&!mode&&(prevPhase!=4||prevMode))attacks++;
+     if(phase==5){
+      if(dist>240)buttons=0;
+      toward(p,pl,rf(npc+0x24),rf(npc+0x2c),30000);
+     }else{
+      if(dist>100)toward(p,pl,rf(npc+0x24),rf(npc+0x2c),29500);
+      int danger=phase==4&&((!mode&&tick>=16)||(mode&&tick<=10));
+      if(danger&&attacks%3==2&&dist<225&&!mode&&tick>=20&&frame>lastDodge+90){
+       lastDodge=frame;dodges++;fprintf(stderr,"DODGE %u d=%.1f\n",frame,dist);
+      }
+      if(lastDodge&&frame<lastDodge+21){
+       stick_x=dodges&1?30700:-30700;stick_y=0;
+       if(frame<lastDodge+6)buttons|=A;
+      }else if(danger&&attacks%3!=2&&dist<254){
+       stick_x=stick_y=0;buttons|=R;guards++;
+      }
+     }
+     int window=phase==3||phase==5||(phase==4&&((!mode&&tick<10)||(mode&&tick>=11)));
+     if(window&&dist<155&&frame>lastSwing+44&&!(buttons&(A|R))&&frame>lastDodge+30)lastSwing=frame;
+     if(lastSwing&&frame<lastSwing+6)buttons|=B;
+     if(r32(pl+0xa6c)&0x400000)guardedTicks++;
+    }
+    if(phase==6){
+     // Make room for the fall, turn back to watch it and tap Z to centre.
+     if(age<19&&dist<260)toward(p,pl,rf(pl+0x24)-dx,rf(pl+0x2c)-dz,32500);
+     if(age>=19&&age<=25)toward(p,pl,rf(npc+0x24),rf(npc+0x2c),21000);
+     if(age>=26&&age<=31)buttons=Z;
+    }
+    if(phase==9&&age>132)toward(p,pl,rf(npc+0x24),rf(npc+0x2c),28000);
+    if(phase==7&&frame%54<6)buttons=A;
+    if(phase==6&&age>=65&&!audioStart)audioStart=frame;
+    if(phase!=oldPhase||(phase==6&&frame%15==0)||(phase==9&&frame%30==0)){
+      fprintf(stderr,"ROUTE f=%u phase=%u age=%u hp=%u d=%.1f music=%u addr=%x mesh=%x samples=%zu\n",frame,phase,age,hp,dist,r32(npc+0x1c4),r32(0x800a5fe0+0x132ef0+99*16),r32(npc+0x1e8),audio_frames);
+      oldPhase=phase;
+    }
+    prevPhase=phase;prevMode=mode;
+    if(collectedAt&&frame>=collectedAt+310){
+      fprintf(stderr,"COMPLETE hits=%u shield=%u guards=%u dodges=%u pursuits=%u music=%u pickup=%u audioFrames=%zu videoFrames=%zu\n",hits,guardedTicks,guards,dodges,pursuits,audioStart,collectedAt,audio_frames,video_frames);
+      break;
+    }
+   }
+   if(record==1&&dead&&frame%24==0&&frame<dead+480){
+    char name[64];sprintf(name,"ending-%u.ppm",frame);
+    FILE*f=fopen(name,"wb");fprintf(f,"P6\n960 720\n255\n");fwrite(pixels,1,sizeof pixels,f);fclose(f);
+   }
+   if(frame%100==0){memory_stats(p);fprintf(stderr,"SPIDER f=%u phase=%u hp=%u anim=%u pos=%.1f %.1f %.1f player=%.1f %.1f %.1f health=%u target=%x flags=%x BGM=%u/%u\n",frame,phase,hp,r32(npc+0x1a8),rf(npc+0x24),rf(npc+0x28),rf(npc+0x2c),rf(pl+0x24),rf(pl+0x28),rf(pl+0x2c),r16(save+0x36),r32(pl+0x730),r8(save+0xf5b),r8(0x801fc910),r8(0x801fc914));if(record!=2&&frame%300==0){FILE*d=fopen("live-ram.bin","wb");fwrite(ram,1,8388608,d);fclose(d);}if(record==1&&(frame%300==0||(phase==2&&frame%15==0))){char name[50];sprintf(name,"shot-%u.ppm",frame);FILE*f=fopen(name,"wb");fprintf(f,"P6\n960 720\n255\n");fwrite(pixels,1,sizeof pixels,f);fclose(f);}}
    if(variant==2&&began&&frame>began+650&&!reentry){fprintf(stderr,"ABANDON hp=%u flags=%x\n",hp,r8(save+0xf5b));reentry=frame;w16(p+0x1887a,0x1000);w8(p+0x1887f,2);w8(p+0x18875,20);}
-   if((dead||variant==7)&&collectedAt&&frame>collectedAt+250&&!reentry){reentry=frame;w16(p+0x1887a,0x1000);w8(p+0x1887f,2);w8(p+0x18875,20);}
+   if(variant!=9&&(dead||variant==7)&&collectedAt&&frame>collectedAt+250&&!reentry){reentry=frame;w16(p+0x1887a,0x1000);w8(p+0x1887f,2);w8(p+0x18875,20);}
    if(reentry&&frame>reentry+500){fprintf(stderr,"REENTRY phase=%u hp=%u flags=%x\n",phase,hp,r8(save+0xf5b));if(variant==2&&(hp!=48||(r8(save+0xf5b)&8)))return 33;break;}
    if(variant==1&&frame>at+200)break;
   }
   run_frame();
  }
- if(video)pclose(video);if(audio)fclose(audio);FILE*f=fopen("proof.json","w");fprintf(f,"{\"variant\":%u,\"begin\":%u,\"dead\":%u,\"nativeHits\":%u,\"playerDamageFrames\":%u,\"defeatFlag\":%u,\"minFree\":%u,\"failedFrames\":%u,\"videoFrames\":%zu,\"recordStart\":%u,\"endFrame\":%u,\"arrowsRemaining\":%u,\"maxHealth\":%u,\"heartCollectedFlag\":%u}",variant,began,dead,hits,playerHit,(r8(save+0xf5b)&8)!=0,min_free,failed_frames,video_frames,at,frame,r8(save+0xa1),r16(save+0x34),(r32(play()+0x1e74)>>31)&1);fclose(f);if(record!=2){FILE*d=fopen("ram.bin","wb");fwrite(ram,1,8388608,d);fclose(d);}retro_unload_game();retro_deinit();free(data);return !failed_frames?0:10;
+ if(video&&pclose(video))return 12;if(audio)fclose(audio);FILE*f=fopen("proof.json","w");fprintf(f,"{\"variant\":%u,\"begin\":%u,\"dead\":%u,\"nativeHits\":%u,\"playerDamageFrames\":%u,\"defeatFlag\":%u,\"minFree\":%u,\"failedFrames\":%u,\"videoFrames\":%zu,\"recordStart\":%u,\"endFrame\":%u,\"arrowsRemaining\":%u,\"maxHealth\":%u,\"heartCollectedFlag\":%u}",variant,began,dead,hits,playerHit,(r8(save+0xf5b)&8)!=0,min_free,failed_frames,video_frames,at,frame,r8(save+0xa1),r16(save+0x34),(r32(play()+0x1e74)>>31)&1);fclose(f);if(record!=2){FILE*d=fopen("ram.bin","wb");fwrite(ram,1,8388608,d);fclose(d);}retro_unload_game();retro_deinit();free(data);return !failed_frames&&(variant!=9||(dead&&collectedAt&&pursuits&&dodges&&guards))?0:10;
 }

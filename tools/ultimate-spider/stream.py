@@ -4,7 +4,7 @@ from struct import pack,pack_into,unpack_from as u
 import subprocess,wave
 from build_native import append
 
-def prepare(b,wav,out):
+def encode_channels(wav,out):
  out.mkdir(parents=True,exist_ok=True);subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-ac','2','-ar','32000','-c:a','pcm_s16le',str(out/'stereo.wav')],check=True)
  import numpy as np
  with wave.open(str(out/'stereo.wav'),'rb')as w:pcm=np.frombuffer(w.readframes(w.getnframes()),dtype='<i2').reshape(-1,2)
@@ -18,6 +18,10 @@ def prepare(b,wav,out):
   app=chunks[b'APPL'];order,pred=u('>2H',app,18)
   with wave.open(str(dec),'rb')as w:state=pack('>16h',*u('<16h',w.readframes(16)))
   enc.append((chunks[b'SSND'][8:],pack('>2I',order,pred)+app[22:],state))
+ return length,enc
+
+def prepare(b,wav,out):
+ length,enc=encode_channels(wav,out)
  e=0x132a40+11*16;off,n=u('>2I',b.code,e);ab=b.r.entries[3][2];old=bytes(b.r.data[ab+off:ab+off+n]);assert b.code[e+12]==10
  font=bytearray(old[:48]+bytes(16)+old[48:]);seen=set()
  def pos(p):return p+16 if p>=48 else p

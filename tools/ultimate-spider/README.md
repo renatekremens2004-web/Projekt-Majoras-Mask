@@ -34,3 +34,27 @@ V7 setzt `--ensemble` in `prepare_source_bank.py` und Revision 7 im Mixer ein. B
 Bei wenig Plattenplatz schreibt `fixture.py ROM START.mmqa 0 --memory-patch` nur die begrenzten Änderungen für den privaten Teststart. `native-test ROM 3 2 4900 START.mmqa` wendet sie ausschließlich auf seine RAM-Kopie der ROM an und zeichnet den nativen Ton auf; Modus 1 bleibt die vollständige Spielaufnahme. Modelle, Laufzeitcode und Musik der Testkopie werden dabei bytegenau gegen den Produktionsbuild geprüft. Die Produktionsdatei wird nicht verändert.
 
 V9 ergänzt `--low-choir` zusammen mit `--choir`: Quellprogramm 8 erhält einen tieferen MM-Aah-Chor. `--save-choir-controls` im V7-Mixer exportiert zusätzlich die unveränderte tiefe Stimme und rendert den Master weiter. `low_choir_variant.py V7 V8 OUT RENDER_MM SDAT` erzeugt die isolierte Hörfassung; die ersten 27 Sekunden bleiben samplegenau erhalten.
+
+## Finale auf dem V9-Gesamtstand
+
+Die folgenden Schritte benötigen die saubere PAL-Revision 1, den kumulativen V9-Build und den privaten DS-Datenträger. Die Prüfsummen stehen in [preservation.json](../../media/Termina-Finale/preservation.json). Der V9-Patch stammt aus Commit `27f286d`. `build.py` dient weiterhin der historischen Erstinstallation. Für das Update auf V9 nur `victory.py` verwenden. Der ältere Build enthält bereits die Figur, den Kampf und die Musik.
+
+Die Musikwerkzeuge benötigen NumPy, SciPy, mido, ndspy, libfluidsynth und FFmpeg. Die MIPS- und Audio-Werkzeuge verwenden die bisherigen lokalen Installationen von Zig, seq64, sampleconv und Unicorn. Aus dem Repository-Stamm mit privaten Arbeitsdateien außerhalb der Git-Kopie ausführen.
+
+```sh
+P=tools/plankton-music
+U=tools/ultimate-spider
+python3 "$P/extract_four_themes.py" ../private.nds ../source
+python3 "$P/mm_samples.py" ../pal.z64 ../samples --fonts 3,8,10,11,19,29,32 --drum-font 32 --drums "$(seq -s, 0 63)"
+python3 "$P/mm_soundfont.py" ../samples ../bank
+python3 "$P/spongebob_four_mm.py" ../source ../bank/MM-Auswahl.sf2 ../bank/patches.json ../win --victory
+python3 "$U/victory.py" ../V9.z64 ../win/Level-Completed-MM.wav ../build
+python3 "$U/test_progress.py" ../build
+python3 tools/layton/patch.py ../pal.z64 ../V9.bps ../V9.z64 ../build/final.z64 ../build/Projekt-Aktuell-PAL11.bps
+python3 "$U/check_victory.py" ../pal.z64 ../V9.z64 ../build ../build/Projekt-Aktuell-PAL11.bps
+python3 "$U/fixture.py" ../build/final.z64 ../build/start.mmqa 0 --memory-patch
+```
+
+Der Todesclip läuft über alle 32 Posen. Ab Schritt 22 steigen native Todesflammen auf. In Schritt 61 endet die Darstellung des Körpers. Erst in Schritt 64 werden die fünf Puffer freigegeben. Zwei freie Zeiger in der Instrumententabelle von Font 11 adressieren die neuen Programme 12 und 13. Die Musik V9 verwendet unverändert 10 und 11. Die neue Fanfare beginnt bei 65, hat zwei einmalige VADPCM-Kanäle und keinen Sequenzsprung. Das Herz erscheint kurz nach Beginn der Fanfare. Ab Schritt 145 kann Link es nehmen.
+
+Für die Aufnahme `native_test.c` wie in `tools/native-preview` beschrieben kompilieren. In einem leeren Arbeitsordner `native-test ROM 9 1 9300 START.mmqa` starten. Variante 9 richtet vor Kampfbeginn den Spielstand ein. Danach liest die Steuerung die Spielsituation und gibt ausschließlich Controller-Tasten und Stickbewegungen aus. Der Emulator schreibt 960 × 720 bei 50/3 Bildern pro Sekunde und 44.100 Hz Stereo-PCM. Der MIPS-Test, der Zustände künstlich setzt, läuft separat.

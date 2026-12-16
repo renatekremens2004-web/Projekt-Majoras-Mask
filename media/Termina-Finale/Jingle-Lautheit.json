@@ -1,0 +1,22 @@
+{
+  "title": "Level-Completed",
+  "order": [
+    "V2",
+    "V3"
+  ],
+  "previewLUFS": [
+    -18.61,
+    -18.62
+  ],
+  "previewTruePeakDBTP": -5.81,
+  "comparisonLUFS": [
+    -18.78,
+    -18.78
+  ],
+  "perVersionSeconds": 4.5,
+  "gapSeconds": 0.4,
+  "staticGainDB": [
+    -0.010000000000001563,
+    0.0
+  ]
+}

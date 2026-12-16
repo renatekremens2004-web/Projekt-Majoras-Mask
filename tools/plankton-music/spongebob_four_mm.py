@@ -17,7 +17,10 @@ RATE=44100
 parser=argparse.ArgumentParser(description=__doc__)
 for name in ('source','font','patchfile','out'):parser.add_argument(name,type=Path)
 parser.add_argument('--rev2',action='store_true');parser.add_argument('--profile',type=Path)
-args=parser.parse_args();REVISION=2 if args.rev2 else 1
+parser.add_argument('--victory',action='store_true',help='Render the revised one-shot victory cue only')
+args=parser.parse_args()
+if args.victory:args.rev2=True
+REVISION=2 if args.rev2 else 1
 SOURCE,FONT,PATCHFILE,OUT=args.source,args.font,args.patchfile,args.out;OUT.mkdir(parents=True,exist_ok=True)
 PATCHES=json.loads(PATCHFILE.read_text());EXTRACTION=json.loads((SOURCE/'extraction.json').read_text())
 
@@ -100,6 +103,14 @@ if args.profile:
     for name,p in profiles.items():
         CONFIG[name]={int(v):tuple(row)for v,row in p['voices'].items()}
         BASS[name]=tuple(p['bass']);DRUMS[name]={int(v):kind for v,kind in p['drums'].items()}
+if args.victory:
+    TITLES=('Level-Completed',)
+    # The upper triads are a glint above the brass. Leave the centre to
+    # the answering top line and fan out the two matching broken chords.
+    CONFIG['Level-Completed']={
+        0:('3:8','sparkle',.136,.45,False),1:('3:5','lead',.245,.49,False),
+        2:('3:11','answer',.232,.52,True),4:('3:14','patterns',.148,.81,False),
+        5:('3:15','patterns',.141,.19,False)}
 all_reports={}
 for title in TITLES:
     score=mido.MidiFile(SOURCE/(title+'-Original.mid'));ex=EXTRACTION[title]
@@ -164,7 +175,17 @@ for title in TITLES:
             if e.type in('note_on','note_off'):
                 pitch=60 if key is not None else e.note+transpose;assert 0<=pitch<=127
                 if e.type=='note_on'and e.velocity:
-                    velocity=round(127*(e.velocity/127)**(.94 if key is not None else .84));assert noteon(synth,0,pitch,velocity)==0
+                    velocity=round(127*(e.velocity/127)**(.94 if key is not None else .84))
+                    if args.victory:
+                        # Original attacks are all velocity 127. Let the answering phrase
+                        # build through the final triplet and emphasize the highest chord tone.
+                        k=tick//16
+                        dynamic=(1,.76,.83,.92,.78,.85,1,.76,.85,.96,.78,.88,.92,.83,.94,1)[k]
+                        if voice in (0,1):
+                            highest=max(q.note for t,q in original if t==tick and q.type=='note_on' and q.velocity)
+                            if e.note<highest:dynamic*=.87
+                        velocity=round(velocity*dynamic)
+                    assert noteon(synth,0,pitch,velocity)==0
                     covered.add((voice,ix));notes+=1;count_onsets.append((tick,e.note,pitch));mod_epoch=cursor
                 else:noteoff(synth,0,pitch)
             elif e.type=='control_change'and e.control in(7,11,64,101,100,6,38):
@@ -207,6 +228,17 @@ for title in TITLES:
     if title=='Invincible':add(0,'8:7'if REVISION==2 else'3:5','answer',.08 if REVISION==2 else .07,.52,True)
     if title=='BMovie-Chase'and REVISION==2:add(1,'3:6','lead',.08,.50,True)
     if title=='Level-Completed':add(0,'3:15','sparkle',.065,.54)
+    if args.victory:
+        add(2,'3:6','answer',.068,.43,False)
+        add(1,'8:13','harmony',.069,.58,True)
+        # Separate the pluck from its sustain, without moving any notes.
+        t=np.arange(n)/RATE
+        for bus,boost,tau,voice in [('patterns',.26,.023,4),('lead',.18,.042,1)]:
+            accent=np.zeros(n)
+            for tick in sorted({at for at,e in parts[voice][0] if e.type=='note_on' and e.velocity}):
+                j=round(tick*spt*RATE)
+                accent[j:]=np.maximum(accent[j:],np.exp(-(t[j:]-t[j])/tau))
+            buses[bus]*=(.94+boost*accent[:,None])
     root,subshift=BASS[title]
     bass_shift=(profiles[title].get('bassOctave',-12) if args.profile else -12) if REVISION==2 and title!='Level-Completed'else 0
     if REVISION==2 and title!='Level-Completed':
@@ -218,6 +250,9 @@ for title in TITLES:
         guitar=render(root,'8:5');guitar+=.25*band(guitar,550,1800);guitar=level(band(guitar,35),.12)
         bass=level(tuba+guitar,.295)+level(band(render(root,'19:0',subshift),28,105),.075)
         bass-=.10*band(bass,280,550)
+    if args.victory:
+        bass=level(tuba*.71+guitar*1.5,.30)+level(band(render(root,'19:0',subshift),28,105),.052)
+        bass-=.15*band(bass,230,460)
     if title=='BMovie-Level':
         # The dedicated low bass enters only at the final third. Its earlier
         # fast riff already supplies the harmonic roots: double that existing
@@ -267,10 +302,15 @@ for title in TITLES:
         dry=mix.copy();wet=np.zeros_like(dry)
         wavfile.write(OUT/'Level-Completed-MM-Dry.wav',RATE,np.rint(dry*32768).astype('<i2'))
         # Short stereo Schroeder room: four feedback combs, then two allpasses.
+        rt60=.92 if args.victory else .62
+        send=.165 if args.victory else .12
+        source=dry
+        if args.victory:
+            source=(mix-.72*buses['bass']*dry_gain-.28*buses['lead']*dry_gain)
         for channel in range(2):
-            x=dry[:,channel]*.90+dry[:,1-channel]*.10;y=np.zeros(n,np.float64)
+            x=source[:,channel]*.90+source[:,1-channel]*.10;y=np.zeros(n,np.float64)
             for delay in (.0297,.0371,.0411,.0437):
-                d=round(delay*(1.025 if channel else 1)*RATE);g=10**(-3*(d/RATE)/.62)
+                d=round(delay*(1.025 if channel else 1)*RATE);g=10**(-3*(d/RATE)/rt60)
                 aa=np.zeros(d+1);aa[0]=1;aa[d]=-g;bb=np.zeros(d+1);bb[d]=1
                 y+=lfilter(bb,aa,x)/4
             for delay in (.005,.0017):
@@ -279,9 +319,12 @@ for title in TITLES:
             wet[:,channel]=band(y,180,5200)
         predelay=round(.016*RATE);wet=np.vstack([np.zeros((predelay,2),np.float32),wet[:-predelay]])
         audible=round(last_gate*spt*RATE)
-        wet*=.12*np.sqrt(np.mean(dry[:audible]**2))/max(float(np.sqrt(np.mean(wet[:audible]**2))),1e-10)
-        hall={'algorithm':'short stereo feedback-comb/allpass room','predelayMilliseconds':16,'nominalRT60Seconds':.62,'wetToDryActiveRMS':.12,'highpassHz':180,'lowpassHz':5200,'approvedDryTimbresAndLevelPreserved':True,'dryGainVsV1':1.0}
+        wet*=send*np.sqrt(np.mean(dry[:audible]**2))/max(float(np.sqrt(np.mean(wet[:audible]**2))),1e-10)
+        hall={'algorithm':'short stereo feedback-comb/allpass room','predelayMilliseconds':16,'nominalRT60Seconds':rt60,'wetToDryActiveRMS':send,'highpassHz':180,'lowpassHz':5200,'approvedDryTimbresAndLevelPreserved':not args.victory,'dryGainVsV1':None if args.victory else 1.0}
         mix=dry+wet
+    if args.victory:
+        mix*=min(.15/np.sqrt(np.mean(mix**2)),.80/abs(mix).max())
+        mix[-2205:]*=np.linspace(1.,0.,2205)[:,None]
     assert np.isfinite(mix).all()and abs(mix).max()<.98
     pcm=np.rint(mix*32768).astype('<i2');assert abs(pcm.astype(np.int32)).max()<32767
     wavfile.write(OUT/(title+'-MM-One-Loop.wav'if looping else title+'-MM.wav'),RATE,pcm)
@@ -297,7 +340,7 @@ for title in TITLES:
         z=min(n,at+bar);l=band((buses['lead']+buses['answer'])[at:z],1100,4200);b=band((buses['patterns']+buses['harmony']+buses['echo'])[at:z],1100,4200)
         e=float(np.mean(l*l));back=float(np.mean(b*b))
         presence_windows.append({'startSeconds':at/RATE,'leadPresenceVsBacking_dB':float(10*np.log10((e+1e-14)/(back+1e-14))) if e>1e-12 else None})
-    report={'revision':REVISION,'completionHall':hall,'presencePerBar':presence_windows,'sourceSequence':ex['sourceSequence'],'sourceMIDISHA256':hashlib.sha256((SOURCE/(title+'-Original.mid')).read_bytes()).hexdigest(),'originalSourceNotes':len(expected),'originalNoteOnsetsCovered':len(covered),'allOriginalNotesRepresented':True,'newComposedMelodiesOrRhythms':0,'MMsamplesOnly':True,'DSAudioUsed':False,'externalSoundFontAudition':True,'nativeGameRecording':False,'gameROMChanged':False,'tempoBPM':mido.tempo2bpm(tempo),'sourceScoreSeconds':seconds,'originalLoop':ex['loop_ticks'],'renderedCycleSeconds':len(pcm)/RATE,'previewSeconds':len(preview)/RATE,'previewLoops':2 if looping else 1,'finiteEndingHasReleaseTail':not looping,'finiteUnusedSequenceWaitTrimmed':not looping,'lastSourceNoteOffSeconds':last_gate*spt,'previewOnlyEndFadeSeconds':.18 if looping else 0,'peak':int(abs(pcm.astype(np.int32)).max()),'RMS':float(np.sqrt(np.mean(pcm.astype(float)**2))),'clippedSamples':0,'partMapping':audits,'partBalance':part_levels,'perSecondRMS':duration_windows,'nativeDSDrumsMappedByActualSampleType':{'DS5':'MM toms 6/8/9','DS10':'MM kick10/snare20','DS19':'MM hi-hat23/open16'},'modulationLimit':('BMovie level voice 0 pitch LFO is approximated as documented; other Nitro LFO controls remain metadata.'if REVISION==2 else ex['modulation_limit'])}
+    report={'revision':3 if args.victory else REVISION,'completionHall':hall,'presencePerBar':presence_windows,'sourceSequence':ex['sourceSequence'],'sourceMIDISHA256':hashlib.sha256((SOURCE/(title+'-Original.mid')).read_bytes()).hexdigest(),'originalSourceNotes':len(expected),'originalNoteOnsetsCovered':len(covered),'allOriginalNotesRepresented':True,'newComposedMelodiesOrRhythms':0,'MMsamplesOnly':True,'DSAudioUsed':False,'externalSoundFontAudition':True,'nativeGameRecording':False,'gameROMChanged':False,'tempoBPM':mido.tempo2bpm(tempo),'sourceScoreSeconds':seconds,'originalLoop':ex['loop_ticks'],'renderedCycleSeconds':len(pcm)/RATE,'previewSeconds':len(preview)/RATE,'previewLoops':2 if looping else 1,'finiteEndingHasReleaseTail':not looping,'finiteUnusedSequenceWaitTrimmed':not looping,'lastSourceNoteOffSeconds':last_gate*spt,'previewOnlyEndFadeSeconds':.18 if looping else 0,'peak':int(abs(pcm.astype(np.int32)).max()),'RMS':float(np.sqrt(np.mean(pcm.astype(float)**2))),'clippedSamples':0,'partMapping':audits,'partBalance':part_levels,'perSecondRMS':duration_windows,'nativeDSDrumsMappedByActualSampleType':{'DS5':'MM toms 6/8/9','DS10':'MM kick10/snare20','DS19':'MM hi-hat23/open16'},'modulationLimit':('BMovie level voice 0 pitch LFO is approximated as documented; other Nitro LFO controls remain metadata.'if REVISION==2 else ex['modulation_limit'])}
     (OUT/(title+'-arrangement.json')).write_text(json.dumps(report,indent=2));all_reports[title]=report
     print(title,'ready:',len(expected),'original notes;',round(len(preview)/RATE,3),'seconds;',int(abs(pcm.astype(np.int32)).max()),'peak',flush=True)
 (OUT/'arrangements.json').write_text(json.dumps(all_reports,indent=2))

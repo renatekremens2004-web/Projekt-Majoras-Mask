@@ -1,0 +1,24 @@
+{
+  "cleanSHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "previousSHA256": "3b97593184ae2c2b901b0edb348056bfa97d8c69c2d9f5c9821df1221283fee2",
+  "targetSHA256": "9bcbf310823e034fe97ee480a3b0b1d9af3bf02956d41c2a77993ce05f561798",
+  "patchSHA256": "dfefb193c7efcb6e18c3911fc94d4b4a0a9b17901cbebf08163029208411bece",
+  "bytes": 63242962,
+  "cleanROMRoundTripExact": true,
+  "cic6105Verified": true,
+  "dmaCount": 1588,
+  "changedDMA": [
+    0,
+    2,
+    8,
+    49
+  ],
+  "allOtherCartridgeBytesIdentical": true,
+  "fieldListsUnchanged": 10,
+  "bossV9SequenceUnchanged": true,
+  "bossV9ChannelSHA256": [
+    "4cbfdb53bca08b50f0c87f49fd9751dedece7793c3a7b1d9dbb9ca3ca3e38572",
+    "5fe733d3d6528c98226964179a0ccf2be411ade62442fa053b8809f50f97e3e2"
+  ],
+  "victoryLoopCount": 0
+}

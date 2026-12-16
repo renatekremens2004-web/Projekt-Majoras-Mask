@@ -1,0 +1,8 @@
+{
+  "productionSHA256": "9bcbf310823e034fe97ee480a3b0b1d9af3bf02956d41c2a77993ce05f561798",
+  "testedFixtureSHA256": "9e36ac33d74152d2809bf9c47a821f4c300e4a0abbb59e89f5e94a51fa2d6956",
+  "memoryPatchSHA256": "b58263e5b8da8ecb966980fddce2cfdf2c779304e59e00e7682fa8e3e2311787",
+  "memoryPatchBytes": 213604,
+  "nativeRuntimeModelsAndAudioByteExact": true,
+  "productionFileUnmodified": true
+}

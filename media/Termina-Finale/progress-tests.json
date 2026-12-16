@@ -1,0 +1,41 @@
+{
+  "compiledMipsExecuted": true,
+  "randomSamples": 1200,
+  "sampledSpawnFraction": 0.09833333333333333,
+  "guaranteedByEighthEntry": true,
+  "abandonmentLatchesAppearanceAndResetsHP": true,
+  "pendingActorInitialisersPreserved": true,
+  "nativeCollisionHitDeathGate": true,
+  "defeatedGateOnReentry": true,
+  "nativeHeartOfferAndCollectionGate": true,
+  "compiledRetreatAndTurnBack": true,
+  "noBiteColliderDuringRetreat": true,
+  "heartClaimSurvivesCycleReset": true,
+  "rewindPersistenceCases": 256,
+  "existingHighFlagsPreserved": true,
+  "nativeFlames": 20,
+  "nativeMotes": 46,
+  "modelFreesAfterThreeUpdates": [
+    [
+      64,
+      2153250816
+    ],
+    [
+      64,
+      2153275784
+    ],
+    [
+      64,
+      2153313480
+    ],
+    [
+      64,
+      2153360712
+    ],
+    [
+      64,
+      2153342216
+    ]
+  ],
+  "victorySequenceRestoredBeforeHeart": true
+}
