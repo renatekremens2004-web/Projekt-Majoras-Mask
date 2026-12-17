@@ -1,0 +1,22 @@
+{
+  "cleanSHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
+  "baseSHA256": "5bc019aae7bd0f9c2a2712a7211dd19d24ef23700ec370129d6f6e35910dfb2a",
+  "targetSHA256": "0271225b66031d581902ec38d6718456987b24d8bbaea8b6947560dbcbe2fb16",
+  "patchSHA256": "a6dc0fd9211c110e88e2549f9b64ec35ff5f2db37529b4336e6130e4ab5fda50",
+  "bytes": 63337185,
+  "cleanROMRoundTripExact": true,
+  "cic6105Verified": true,
+  "changedDMA": [
+    0,
+    2,
+    49,
+    418
+  ],
+  "dmaCount": 1588,
+  "allOtherCartridgeBytesIdentical": true,
+  "oldDMAPrefixIdentical": true,
+  "originalAudioAndBossDataUnchanged": true,
+  "previewSouthGate": true,
+  "scenePayloadSHA256": "cfc8e0a6bcd5977ebffdef1269ed240356bdf549e43211233d1b379617afdaab",
+  "floorSamples": 1011
+}

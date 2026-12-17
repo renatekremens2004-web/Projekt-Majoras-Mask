@@ -1,0 +1,47 @@
+{
+  "floorTriangles": 208,
+  "wallTriangles": 840,
+  "collisionPolys": 292,
+  "length": 10920,
+  "maxHeight": 3250,
+  "returnZ": [
+    -6300,
+    3780
+  ],
+  "spawn": [
+    0,
+    0,
+    3200
+  ],
+  "eyes": 30,
+  "irisCounts": {
+    "blue": 6,
+    "amber": 6,
+    "green": 6,
+    "violet": 6,
+    "ice": 6
+  },
+  "nearTriangles": 296,
+  "farTriangles": 104,
+  "sourceSHA256": "369c000edc7a12a3426c10e12ab6cee55ab1568607dcb6e77c6850521aecbd8d",
+  "instanceBytes": 4208,
+  "overlayBytes": 9792,
+  "bankBytes": 7424,
+  "baseSHA256": "5bc019aae7bd0f9c2a2712a7211dd19d24ef23700ec370129d6f6e35910dfb2a",
+  "targetSHA256": "a6075dba1286f4f50e290acd4727c80289e24a7d35ab6e13146e5f51dc27efdd",
+  "sceneId": 6,
+  "entrance": 6656,
+  "actorId": 88,
+  "previewSouthGate": false,
+  "roomRange": [
+    102205616,
+    102246496
+  ],
+  "sceneRange": [
+    102246496,
+    102252464
+  ],
+  "dma": 418,
+  "dmaPrefixBytes": 112816,
+  "contentSHA256": "cfc8e0a6bcd5977ebffdef1269ed240356bdf549e43211233d1b379617afdaab"
+}

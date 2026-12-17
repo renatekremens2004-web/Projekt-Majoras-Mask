@@ -1,38 +1,22 @@
 {
   "cleanSHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
-  "targetSHA256": "5bc019aae7bd0f9c2a2712a7211dd19d24ef23700ec370129d6f6e35910dfb2a",
-  "patchSHA256": "07d7d501acef92a29aee4dee8033718c1f35899fc2c9d7a0906efd810f576e74",
-  "bytes": 63279837,
+  "baseSHA256": "5bc019aae7bd0f9c2a2712a7211dd19d24ef23700ec370129d6f6e35910dfb2a",
+  "targetSHA256": "a6075dba1286f4f50e290acd4727c80289e24a7d35ab6e13146e5f51dc27efdd",
+  "patchSHA256": "8da97f3b246d3273a728aaf9be38375c4a0740c878d69e18097d3204dd913870",
+  "bytes": 63337185,
   "cleanROMRoundTripExact": true,
   "cic6105Verified": true,
   "changedDMA": [
     0,
     2,
     49,
-    1565
+    418
   ],
   "dmaCount": 1588,
   "allOtherCartridgeBytesIdentical": true,
-  "fieldListsUnchanged": 10,
-  "giantModelAndWalkUnchanged": true,
-  "overlaySlot": 1565,
-  "originalPrefixByteExact": true,
-  "oldPhysicalBytesPreserved": true,
-  "broodBankByteExact": true,
-  "posePoolBytes": 37632,
-  "broodBankEnd": 31824,
-  "posePoolHeadroom": 5808,
-  "actorInstanceBytes": 7040,
-  "bossV9SequenceUnchanged": true,
-  "bossV9ChannelSHA256": [
-    "4cbfdb53bca08b50f0c87f49fd9751dedece7793c3a7b1d9dbb9ca3ca3e38572",
-    "5fe733d3d6528c98226964179a0ccf2be411ade62442fa053b8809f50f97e3e2"
-  ],
-  "victoryV4SequenceUnchanged": true,
-  "victoryV4ChannelSHA256": [
-    "91947a15b4eaee1dc224be65f21d101727040f91a135c85a71c7d9d5ff02e5c7",
-    "189ef1a4859fe2daf78f11157dce99ae61536e5e5c1619e6747c82372ee1922c"
-  ],
-  "victoryLoopCount": 0,
-  "baseSHA256": "d71f13b1d3286b0cb050a223da4b49b625cdfda9487cc120c60cccb2aa0ebf5c"
+  "oldDMAPrefixIdentical": true,
+  "originalAudioAndBossDataUnchanged": true,
+  "previewSouthGate": false,
+  "scenePayloadSHA256": "cfc8e0a6bcd5977ebffdef1269ed240356bdf549e43211233d1b379617afdaab",
+  "floorSamples": 1011
 }

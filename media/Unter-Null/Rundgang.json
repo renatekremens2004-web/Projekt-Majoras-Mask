@@ -1,0 +1,45 @@
+{
+  "entrance": 6656,
+  "scene": 6,
+  "startVI": 495,
+  "vis": 1485,
+  "videoFrames": 495,
+  "audioFrames": 1312820,
+  "sampleCount": 1485,
+  "minFree": 1366656,
+  "minLargest": 1366656,
+  "maxRoom": 40880,
+  "failedFrames": 0,
+  "missingFrameCallbacks": 0,
+  "maxNodes": 3090,
+  "nodeCapacity": 28979,
+  "waterFrames": 0,
+  "groundedVIs": 1485,
+  "wallVIs": 0,
+  "videoSHA256": "7b29b93f7be7d2b9e2bba85f74910663c15bf91ff6a5c6643b7eee8c5886ca2f",
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 960,
+      "height": 720,
+      "r_frame_rate": "158747/9547",
+      "duration": "29.769161",
+      "nb_frames": "495"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "44100",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "duration": "29.769002",
+      "nb_frames": "1284"
+    }
+  ],
+  "fastStart": true,
+  "firstPersonSec": 5.414,
+  "maxPitchDeg": 63.26,
+  "maxClockOffsetSec": 0.0021,
+  "peakDBFS": -11.4,
+  "zFrom": 3200.0,
+  "zTo": 1901.11
+}
