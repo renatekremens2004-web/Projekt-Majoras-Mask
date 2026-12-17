@@ -1,8 +1,8 @@
 # Unter Null
 
-Anju und Romani stehen am Rand des Wegs. Hinter ihnen wartet der Maskenhändler. Joko und Klaas strecken die Arme aus. Niemand bewegt sich. Erst hinter den beiden sieht Link, wer da noch steht.
+Ran und Romani stehen am Rand des Wegs. Hinter ihnen wartet der Maskenhändler. Joko und Klaas strecken die Arme aus. Niemand bewegt sich. Erst hinter den beiden sieht Link, wer da noch steht.
 
-[Spielaufnahme herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/Unter-Null-720p.mp4) · [„The Place“ als MP3](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/The-Place-MM.mp3) · [Testpatch mit Südtor-Zugang](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/Unter-Null-Suedtor-PAL11.bps) · [Regulärer Gesamtpatch](../Spielstand-Aktuell/README.md)
+[Spielaufnahme herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/Unter-Null-720p.mp4) · [Nur das Finale](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/Unter-Null-Finale-720p.mp4) · [„The Place“ als MP3](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/The-Place-MM.mp3) · [Testpatch mit Südtor-Zugang](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/Unter-Null-Suedtor-PAL11.bps) · [Regulärer Gesamtpatch](../Spielstand-Aktuell/README.md)
 
 ![Link läuft auf dem Schachbrett zwischen roten Felskanten](Schlucht.png)
 
@@ -24,7 +24,7 @@ Zurück in der normalen Ansicht an [Joko und Klaas](Joko-Klaas.png) vorbeigehen.
 <details>
 <summary>Was am Ende passiert</summary>
 
-Vor Link stehen [er selbst, Deku-Link, Goronen-Link und Zora-Link](Vier.png). Taya hört alle vier mit ihrer eigenen Stimme antworten. Erst nach dem letzten Textfenster kommt [Master Hand](Hand.png) aus dem Dunkel. Beim Schlag bricht die Musik ab. Blut spritzt über den Boden und die Herzen leeren sich. Nach der Schwarzblende steht Link mit seiner vorherigen Gesundheit wieder in Süd-Unruh-Stadt. Die Szene überspringt das Game-over-Menü.
+Vor Link stehen [Mr. Incredible, sein eigenes Abbild, Knofensa und Thaddäus](Vier.png). Taya hört alle vier mit ihrer eigenen Stimme antworten. Nach dem letzten Textfenster streift Master Hand durchs Bild. Die Musik reißt ab. Dann [greift die Hand direkt vor die Kamera](Hand.png), zieht die Finger zur Faust und schlägt auf Link ein. Blut spritzt über den Boden und die Herzen leeren sich. Nach der Schwarzblende steht Link mit seiner vorherigen Gesundheit wieder in Süd-Unruh-Stadt. Die Szene überspringt das Game-over-Menü.
 
 </details>
 
@@ -42,4 +42,4 @@ Die [Hörfassung von „The Place“](The-Place-MM.mp3) aus EarthBound enthält 
 
 [Low Poly Eyeball](https://sketchfab.com/3d-models/low-poly-eyeball-82ce133e9b8b4c26a11b48aea473299b) von [BurritoDog](https://sketchfab.com/burritodog), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Aus dem bereitgestellten GLB wurden die Vertexringe für zwei Detailstufen übernommen. Für die N64-Fassung wurden Achsen und Maßstab angepasst, Dreiecke reduziert, Glanzlichter und Schattierung ergänzt sowie Irisfarben, Schweben und Blickbewegungen animiert. Die Quelldatei bleibt privat.
 
-Die neun reglosen Figuren verwenden die Modelle der PAL-Fassung und des bestehenden Projekts. Das bereitgestellte FBX-Modell von Master Hand wurde für die N64-Darstellung mit Vertexfarben und einer eigenen Flugbahn versehen.
+Ran und die drei Verwandlungen verwenden dieselben Modelle wie im übrigen Hack. Die Hand nutzt die Gelenke und Gewichtungen des bereitgestellten FBX-Modells. Die Finger öffnen und schließen sich zeitversetzt. Beim Aufprall federn die Fingerkuppen einzeln nach.

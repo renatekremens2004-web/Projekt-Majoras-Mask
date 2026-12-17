@@ -1,27 +1,25 @@
-"""Run inside Blender: convert the supplied FBX glove into native vertex data."""
+"""Blender import step for a local copy of Master Hand.fbx. Export bind data only."""
 import bpy
 import sys
 import json
-from mathutils import Vector
+
 src,dest=sys.argv[-2:]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=src)
-faces=[]
-for o in bpy.context.scene.objects:
-    if o.type!='MESH': continue
-    for tri in o.data.loop_triangles:
-        face=[]
-        for i in tri.vertices:
-            v=o.data.vertices[i]
-            p=o.matrix_world@v.co
-            n=(o.matrix_world.to_3x3().inverted().transposed()@v.normal).normalized()
-            # Cold top light, deep red bounce and shadow in the seams.
-            top=max(0,n.dot(Vector((-.45,.75,.49))))
-            rim=max(0,n.dot(Vector((.82,.20,-.52))))
-            low=max(0,-n.y)
-            rgb=(96+165*top+100*rim+107*low,88+167*top+52*rim,110+161*top+76*rim)
-            face.append([round(1024*p.x),round(1024*p.y),round(1024*(p.z-.83)),0,0,
-                         *[min(255,round(c)) for c in rgb]])
-        faces.append(face)
-assert len(faces)==496
-with open(dest,'w') as f:json.dump(faces,f)
+# The file also has a detached 13-vertex prop with no skin or parent.
+obj,=[o for o in bpy.context.scene.objects if o.type=='MESH' and o.find_armature()]
+arm=obj.find_armature()
+bones=arm.data.bones
+joints=[{'name':b.name,'parent':bones.find(b.parent.name) if b.parent else -1,
+         'center':list(arm.matrix_world@b.head_local)} for b in bones]
+assert len(joints)==22
+vertices=[]
+for v in obj.data.vertices:
+    weights=[(bones.find(obj.vertex_groups[g.group].name),g.weight) for g in v.groups if g.weight>0]
+    assert weights and min(j for j,w in weights)>=0
+    pos=list(obj.matrix_world@v.co)
+    vertices.append(dict(pos=pos,weights=weights))
+faces=[list(t.vertices) for t in obj.data.loop_triangles]
+assert len(vertices)==241 and len(faces)==474
+with open(dest,'w') as f:
+    json.dump(dict(vertices=vertices,joints=joints,faces=faces),f)

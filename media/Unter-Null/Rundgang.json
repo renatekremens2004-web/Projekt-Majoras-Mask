@@ -6,8 +6,8 @@
   "videoFrames": 890,
   "audioFrames": 2359565,
   "sampleCount": 2325,
-  "minFree": 529280,
-  "minLargest": 529280,
+  "minFree": 378464,
+  "minLargest": 378464,
   "maxRoom": 40880,
   "failedFrames": 0,
   "missingFrameCallbacks": 0,
@@ -23,7 +23,7 @@
   "zeroHealth": true,
   "arrivalCheckVI": 2571,
   "restoredHealth": 80,
-  "videoSHA256": "9b1282b051d08e52755e0ced70a09955ff441abc8b323e7d1e18d4c1c581ffb6",
+  "videoSHA256": "d112e6c12de0c48680d7bf09a62a802b97b0f48a7e5a54ec951fbfda7da43b4c",
   "streams": [
     {
       "codec_name": "h264",
@@ -46,7 +46,10 @@
   "firstPersonSec": 10.164,
   "maxPitchDeg": 63.34,
   "maxClockOffsetSec": 0.0172,
-  "peakDBFS": -1.89,
+  "peakDBFS": -1.45,
   "zFrom": 3200.0,
-  "zTo": 623.85
+  "zTo": 623.85,
+  "excerptSHA256": "911e94a0c40e90ea4e9c26b2f19e5135bf983e2d4c1f35462bc33cf5bf715380",
+  "excerptStartSec": 35.71,
+  "impactSec": 44.908
 }

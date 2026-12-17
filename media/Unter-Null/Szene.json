@@ -20,11 +20,11 @@
   "nearTriangles": 296,
   "farTriangles": 104,
   "sourceSHA256": "369c000edc7a12a3426c10e12ab6cee55ab1568607dcb6e77c6850521aecbd8d",
-  "instanceBytes": 5120,
-  "overlayBytes": 846240,
-  "bankBytes": 839008,
+  "instanceBytes": 21504,
+  "overlayBytes": 980672,
+  "bankBytes": 973520,
   "baseSHA256": "a6075dba1286f4f50e290acd4727c80289e24a7d35ab6e13146e5f51dc27efdd",
-  "targetSHA256": "20c0566e4e06930abe73a4aea564c3787b5a4c2a7d115c441533e6ae3340fd39",
+  "targetSHA256": "dfee0d4804ce7a5635ffb9af532a2c79ee64e91ae74d2ac10e9296b3a8ed7a81",
   "sceneId": 6,
   "entrance": 6656,
   "actorId": 88,
@@ -38,9 +38,9 @@
     102252464
   ],
   "dma": 418,
-  "scenePayloadSHA256": "7ec6f558fa1e0896b64d6c3411e59bfea0e3230046be8227e0b92a9ce9289647",
+  "scenePayloadSHA256": "9ee9a242616d8471dd44589c42812919305d03dcc14c8fde0379d38791b93950",
   "figures": 9,
-  "gloveTriangles": 496,
+  "gloveTriangles": 474,
   "seq": [
     103120160,
     73
@@ -66,5 +66,21 @@
       13
     ]
   ],
-  "audioSampleRate": 32000
+  "audioSampleRate": 32000,
+  "gloveFrames": 73,
+  "gloveJoints": 22,
+  "impactUpdate": 48,
+  "cast": [
+    "Ran",
+    "Romani",
+    "Maskenhändler",
+    "Mr. Incredible",
+    "Link",
+    "Knofensa",
+    "Thaddäus",
+    "Joko",
+    "Klaas"
+  ],
+  "previousCommit": "dde1445",
+  "previousSHA256": "20c0566e4e06930abe73a4aea564c3787b5a4c2a7d115c441533e6ae3340fd39"
 }

@@ -2,27 +2,47 @@
 import numpy as np
 from scipy.spatial.transform import Rotation
 from struct import unpack_from as u, pack, pack_into
-import json
+import lunge
 from install import append, model, wrap_dl
 
 # object, skeleton, idle, left arm, face offsets, world X and Z
 PEOPLE=[
- (0x0e2,0x12618,0x8b6c,2,0xe1e0,0xe6e0,-77,2980),
+ (0x0e2,0x12618,0x8b6c,2,0xe1e0,0xe6e0,-62,2980),
  (0x0b7,0x13928,0x9e58,16,0xffc8,0x12bc8,74,2934),
  (0x1a3,0x202f0,0x201bc,3,0x16ef8,0x17ef8,56,2790),
- (0x14c,0x17a84,0,13,0,0,-130,2170),
+ (0x14c,0x17a84,0,13,0,0,-127,2175),
  (0x011,0x1e244,0,13,0,0x4000,-37,2200),
- (0x154,0xba24,0,13,0,0,31,2200),
- (0x14d,0x12c34,0,13,0,0x4000,109,2170),
+ (0x154,0xba24,0,13,0,0,40,2228),
+ (0x14d,0x12c34,0,13,0,0x4000,104,2195),
 ]
 
 def mtx(d):
     fixed=np.round(d.T.reshape(-1)*65536).astype(np.int64)
     return pack('>16H16H',*((fixed>>16)&65535),*(fixed&65535))
 
-def pose(pal,num,skel,anim,arm,x,z):
-    vr=u('>II',pal.code,0x11d420+8*num)
-    data=pal.r.read(next(j for j,e in enumerate(pal.r.entries) if e[:2]==vr))
+def commands(data,dl,eye):
+    # Project replacements use chained display lists. Ran also calls a small
+    # list through the current expression segment, just like her in-town model.
+    pc=dl&0xffffff
+    visited=set()
+    while pc not in visited:
+        visited.add(pc)
+        w,q=u('>II',data,pc)
+        pc+=8
+        yield w,q
+        if w>>24==0xdf:return
+        if w>>24==0xde:
+            if q>>24==8:q=0x06000000+eye+(q&0xffffff)
+            if q>>24!=6:continue
+            if w==0xde010000:pc=q&0xffffff
+            else:yield from commands(data,q,eye)
+    raise ValueError('cyclic display list')
+
+
+def pose(pal,project,num,skel,anim,arm,x,z,eye):
+    source=project if num in (0x0e2,0x14c,0x154,0x14d) else pal
+    vr=u('>II',source.code,0x11d420+8*num)
+    data=source.r.read(next(j for j,e in enumerate(source.r.entries) if e[:2]==vr))
     pointer,n=u('>IB',data,skel)
     tree=[u('>3hBBI',data,u('>I',data,(pointer&0xffffff)+4*j)[0]&0xffffff) for j in range(n)]
     if not anim:
@@ -34,6 +54,15 @@ def pose(pal,num,skel,anim,arm,x,z):
         frames,indices=u('>II',data,anim+4)
         angles=np.array([[u('>h',data,(frames&0xffffff)+2*v)[0]
                          for v in u('>3H',data,(indices&0xffffff)+6*j)] for j in range(n+1)])
+    if num==0xe2:
+        # Ran's idle frame has a crossed step. Lock the feet underneath
+        # the hips and face the row with the pelvis square to the shoulders.
+        angles[2]=(0,0,16384)
+        angles[9]=0
+        angles[10]=(0,0,-16384)
+        angles[[11,12,14,15]]=0
+        angles[[13,16]]=(0,0,-16384)
+        angles[[5,8]]=0
     mats,dls=[],[]
     def walk(j,p,r):
         if j==255:return
@@ -47,6 +76,11 @@ def pose(pal,num,skel,anim,arm,x,z):
             axis=np.cross(unit,target)
             if np.linalg.norm(axis)>1e-8:
                 rot=Rotation.from_rotvec(axis/np.linalg.norm(axis)*np.arccos(np.clip(unit@target,-1,1))).as_matrix()@rot
+        if j==10 and num in (0x14c,0x14d,0x154):
+            # Aim the fixed stare towards the center aisle. These heads use
+            # different pivots and rest angles from the PAL Link skeleton.
+            pitch,yaw={0x14c:(20,22),0x14d:(8,-22),0x154:(-2,-10)}[num]
+            rot=Rotation.from_euler('xy',[pitch,yaw],degrees=True).as_matrix()@rot
         if dl:
             d=np.eye(4)
             d[:3,:3]=rot*.01
@@ -60,19 +94,22 @@ def pose(pal,num,skel,anim,arm,x,z):
     floor=10000
     cmds=[]
     for j,dl in enumerate(dls):
-        if not dl:continue
+        if not dl or data[dl&0xffffff]==0xdf:continue
         cmds.extend([(0xda380003,0x0d000000+j*64),(0xde000000,dl)])
         index=j
-        for at in range(dl&0xffffff,len(data),8):
-            w,q=u('>II',data,at)
-            if w>>24==0xdf:break
+        for w,q in commands(data,dl,eye):
             if w>>24==0xda and q>>24==13:index=(q&0xffffff)//64
             if w>>24==1 and q>>24==6:
                 for k in range(w>>12&255):
                     v=u('>3h',data,(q&0xffffff)+16*k)
                     floor=min(floor,mats[index][1]@[*v,1])
     assert -125<floor<20
-    for m in mats:m[1,3]-=floor
+    for m in mats:
+        m[1,3]-=floor
+        if num==0x154:
+            origin=np.array([x,0,z])
+            m[:3,:3]*=1.12
+            m[:3,3]=origin+1.12*(m[:3,3]-origin)
     return data,b''.join(map(mtx,mats)),cmds
 
 
@@ -104,7 +141,7 @@ def make(pal,project,glove,seq):
     def row(j,z,base,mat,dl,eye=0,mouth=0,kind=0):
         pack_into('>i7I',buf,32+j*32,z,base,mat,dl,eye,mouth,kind,0)
     for j,(num,skel,anim,arm,eye,mouth,x,z) in enumerate(PEOPLE):
-        data,mat,cmds=pose(pal,num,skel,anim,arm,x,z)
+        data,mat,cmds=pose(pal,project,num,skel,anim,arm,x,z,eye)
         base=append(buf,data,16)
         row(j,z,base,append(buf,mat,16),wrap_dl(buf,cmds),base+eye,base+mouth)
     mesh,bones,lists=duo(project)
@@ -115,9 +152,8 @@ def make(pal,project,glove,seq):
         m[:3,3]=[(-59,59)[j],0,2570]
         row(7+j,2570,base,append(buf,mtx(m),16),dl,palette,0,1)
     empty=append(buf,pack('>II',0xdf000000,0)*4,8)
-    faces=[[tuple(v) for v in tri]for tri in json.loads(glove.read_text())]
-    cmds=[*model.OPA,(0xd7000000,0),model.SHADE,*model.emit_mesh(buf,0x0b000000,faces)]
-    dl=wrap_dl(buf,cmds)
+    dl,index,frames=lunge.bake(buf,glove)
+    pack_into(">2I",buf,24,index,frames)
     pack_into('>4I',buf,0,*seq,empty,dl)
     pack_into(">2I",buf,16,*blood(buf))
     return buf

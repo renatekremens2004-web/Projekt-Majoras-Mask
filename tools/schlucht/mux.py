@@ -71,9 +71,18 @@ def mux(src,out):
                  firstPersonSec=round(int(up[0]['audio'])/rate,3),maxPitchDeg=max(float(s['pitch']) for s in up),
                  maxClockOffsetSec=round(drift,4),peakDBFS=round(20*np.log10(float(abs(decoded).max())),2),
                  zFrom=float(frames[0]['z']),zTo=float(frames[-1]['z']))
+    # A shorter, unbroken excerpt starting before the last two pages.
+    start=(flight-315)/3/float(fps)
+    clip=out/'Unter-Null-Finale-720p.mp4'
+    run('ffmpeg','-v','error','-y','-ss',start,'-i',dest,
+        '-c:v','libx264','-preset','fast','-threads','3','-crf','14',
+        '-pix_fmt','yuv420p','-c:a','aac','-b:a','224k','-movflags','+faststart',clip)
+    run('ffmpeg','-v','error','-xerror','-i',clip,'-f','null','-')
+    stats.update(excerptSHA256=sha256(clip.read_bytes()).hexdigest(),
+                 excerptStartSec=round(start,3),impactSec=round(death/3/float(fps),3))
     (out/'Rundgang.json').write_text(json.dumps(stats,indent=2)+'\n')
     print(stats)
-    for name,vi in [('Schlucht',165),('Augen',720),('Drahtgitter',630),('Joko-Klaas',477),('Vier',1350),('Hand',flight+99)]:
+    for name,vi in [('Schlucht',234),('Augen',720),('Drahtgitter',630),('Joko-Klaas',477),('Vier',1350),('Hand',flight+85)]:
         run('ffmpeg','-v','error','-y','-ss',vi/3/float(fps),'-i',dest,
             '-frames:v','1',out/(name+'.png'))
 

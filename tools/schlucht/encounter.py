@@ -75,7 +75,7 @@ def build(source,clean,eye,glove,wav,out,preview):
     (out/'final.z64').write_bytes(raw)
     info.update(baseSHA256=BASE,targetSHA256=sha(raw),sceneId=SCENE,entrance=0x1a00,
                 previewSouthGate=preview,scenePayloadSHA256=sha(raw[at:tail+len(actor)]),
-                figures=9,gloveTriangles=496,seq=seq,text=0x2fa4)
+                figures=9,gloveTriangles=474,gloveFrames=73,gloveJoints=22,impactUpdate=48,seq=seq,text=0x2fa4)
     (out/'build.json').write_text(json.dumps(info,indent=2)+'\n')
     print(info)
 

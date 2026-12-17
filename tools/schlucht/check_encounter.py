@@ -7,6 +7,35 @@ from encounter import BASE, PAL, sha, Builder, SLOT, SCENE, ACTOR_ENTRY, TABLE, 
 from verify import end, polygon_floor
 
 
+def check_cast(base,actor):
+    # Recover the private cast bank via the PC-relative init stub.
+    bank=16+u('>H',actor,18)[0]
+    assert u('>I',actor,bank+8)[0]==30
+    cast=actor[bank+384:]
+    for row,num in [(0,0xe2),(3,0x14c),(5,0x154),(6,0x14d)]:
+        obj=u('>I',cast,32+row*32+4)[0]
+        vr=u('>II',base.code,0x11d420+8*num)
+        slot=next(j for j,e in enumerate(base.r.entries)if e[:2]==vr)
+        assert cast[obj:obj+vr[1]-vr[0]]==base.r.read(slot)
+    index,stream=u('>II',cast,24)
+    count,last=u('>HH',cast,index)
+    assert 241<=count<=512 and last==72
+    assert max(cast[index+4:index+4+count])<241
+    import numpy as np
+    pos=np.frombuffer(cast,dtype='>i2',offset=stream,count=73*241*4)
+    xyz=pos.reshape(73,241,4)[:,:,:3].astype(float)/16
+    assert len(np.unique(xyz.reshape(73,-1),axis=0))==73
+    # Distances between finger tips are invariant under a rigid transform.
+    # Check that they open and close independently of the flight path.
+    spread=np.linalg.norm(xyz[:,12]-xyz[:,132],axis=1)
+    assert spread[29]>spread[36]+30
+    assert xyz[48,:,1].min()>=1 and xyz[48,:,1].max()<50
+    return dict(poses=len(xyz),vertices=241,cacheVertices=count,
+                openTipSpan=round(float(spread[29]),2),
+                closedTipSpan=round(float(spread[36]),2),
+                matchedProjectObjects=['Ran','Mr. Incredible','Knofensa','Thaddäus'])
+
+
 def verify(clean,base,folder,preview):
     t=Builder((folder/'final.z64').read_bytes())
     meta=json.loads((folder/'build.json').read_text())
@@ -68,7 +97,8 @@ def verify(clean,base,folder,preview):
         assert base.source[cursor:a]==t.source[cursor:a],(hex(cursor),hex(a))
         cursor=max(z,cursor)
     assert base.source[cursor:]==t.source[cursor:]
-    result=dict(cleanSHA256=PAL,baseSHA256=BASE,targetSHA256=sha(t.source),
+    rig=check_cast(base,extra[limit-scene:])
+    result=dict(glove=rig,cleanSHA256=PAL,baseSHA256=BASE,targetSHA256=sha(t.source),
                 patchSHA256=sha(patch),bytes=len(patch),cleanROMRoundTripExact=True,
                 cic6105Verified=True,changedDMA=changed,dmaCount=len(base.r.entries),
                 allOtherCartridgeBytesIdentical=True,oldDMAPrefixIdentical=True,

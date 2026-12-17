@@ -1,7 +1,7 @@
 /* One actor owns the cast, sound and the forced return. All clocks are PAL
  * game updates, never VI or video frames. The dialogue waits for the player. */
 typedef struct { int z; u32 base,mat,dl,eye,mouth,duo,pad; } Figure;
-typedef struct { u32 music,size,empty,hand,pool,spray,pad[2]; Figure cast[9]; } Cast;
+typedef struct { u32 music,size,empty,hand,pool,spray,indices,poses; Figure cast[9]; } Cast;
 typedef struct {
     u32 sequence[4]; u16 font,hp;
     int audio,stage,timer;
@@ -68,11 +68,17 @@ INLINE void encounter(u8 *a,u8 *p,u8 *link,Bank *bank) {
         float dx=AT(float,camera,0x5c)-s->x,dz=AT(float,camera,0x64)-s->z;
         float len=rootf(dx*dx+dz*dz);
         s->dx=len>flt(1)?dx/len:flt(0);s->dz=len>flt(1)?dz/len:flt(1);
-        sound(link,0x281b);
+        /* A distant pass, a quiet gap, then a point-blank attack. */
     }else if(s->stage==2){
-        if(t==27)sound(link,0x28e2);
+        if(t==6)sound(link,0x3929);
+        if(t==12)musicend(s);
+        if(t==23)sound(link,0x38e5);
+        if(t==26)sound(link,0x3930);
+        /* Actor_RequestQuake. Two brief decaying pulses, no camera takeover. */
+        if(t==29)FN(void(*)(void*,int,int),0x800bc4f4)(p,4,5);
+        if(t==43)sound(link,0x28e2);
         if(t==IMPACT){
-            musicend(s);
+            FN(void(*)(void*,int,int),0x800bc4f4)(p,9,8);
             sound(link,0x680b);sound(link,0x3879);sound(link,0x393b);
             s->hp=AT(u16,SAVE,0x36);
             AT(u16,SAVE,0x36)=0;
@@ -103,6 +109,29 @@ INLINE void effect(u8 *a,Cmd **h,int slot,u32 dl,float x,float y,float z,float d
     put(h,0xda380002,PHYS(m));
     put(h,0xde000000,0x0b000000|dl);
     put(h,0xd8380002,64);
+}
+
+/* Expand just the current pose into the inactive F3DEX2 buffer. The triangle
+ * list and vertex-cache map are shared across the entire animation. */
+INLINE void glove(u8 *a,Cmd **h,Cast *c,Ending *s,int t) {
+    u8 *map=(u8*)c+c->indices;
+    int count=AT(u16,map,0);
+    if(t>AT(u16,map,2))return;
+    u32 *pose=(u32*)((u8*)c+c->poses)+t*241*2;
+    u32 *vtx=(u32*)(a+0x1400+0x2000*LOOK(a)->page);
+    for(int j=0;j<count;j++){
+        u32 *v=pose+map[4+j]*2;
+        u32 zc=v[1];
+        u32 rgb=((zc&0x7c00)<<17)|((zc&0x3e0)<<14)|((zc&31)<<11);
+        vtx[4*j]=v[0];
+        vtx[4*j+1]=zc&0xffff0000;
+        vtx[4*j+2]=0;
+        vtx[4*j+3]=rgb|((rgb>>5)&0x07070700)|255;
+    }
+    put(h,0xdb060030,PHYS(vtx));
+    float size=flt(1)/flt(16);
+    effect(a,h,0,c->hand,s->x,flt(0),s->z,s->dx,s->dz,size,size,flt(0),flt(1));
+    put(h,0xdb060030,AT(u32,(u8*)0x801efa00,48));
 }
 
 INLINE void figures(u8 *a,u8 *p,Bank *bank,Cmd **h) {
@@ -138,15 +167,7 @@ INLINE void figures(u8 *a,u8 *p,Bank *bank,Cmd **h) {
     if(s->stage<2)return;
     int t=s->timer;
     float one=flt(1),zero=flt(0);
-    float hscale=flt(103)/flt(1024);
-    float q=t<35?flt(35-t)/flt(35):zero;
-    float d=flt(820)*q*q+flt(46)*(t<41?one:t<IMPACT?flt(IMPACT-t)/flt(7):zero);
-    float x=s->x-d*s->dx+q*flt(145)*s->dz;
-    float z=s->z-d*s->dz-q*flt(145)*s->dx;
-    float drop= t<41?zero:t<IMPACT?flt(t-41)/flt(7):one;
-    float y=flt(89)+flt(72)*q+flt(25)*((t<35)?zero:t<41?flt(t-35)/flt(6):one)-flt(85)*drop*drop;
-    float sn=flt(58)*(one-drop)/flt(100);
-    float cs=rootf(one-sn*sn);
+    float x=s->x,z=s->z;
     if(t>=IMPACT){
         int k=t-IMPACT;
         float radius=flt(k<10?40+7*k:110)/flt(1024);
@@ -156,12 +177,6 @@ INLINE void figures(u8 *a,u8 *p,Bank *bank,Cmd **h) {
             float rise=flt(55+16*k-2*k*k)/flt(1024);
             effect(a,h,2,c->spray,x,one,z,s->dx,s->dz,spread,rise,zero,one);
         }
-        if(k>9)y+=flt((k-9)*(k-9));
-        if(k>24)return;
     }
-    // Come in obliquely so the cuff and thumb separate from the fingers.
-    float turn=(flt(76)+q*flt(17)-drop*flt(24))/flt(100);
-    float forward=rootf(one-turn*turn);
-    effect(a,h,0,c->hand,x,y,z,s->dx*forward-s->dz*turn,s->dz*forward+s->dx*turn,
-           hscale,hscale,sn,cs);
+    glove(a,h,c,s,t);
 }

@@ -1,9 +1,22 @@
 {
+  "glove": {
+    "poses": 73,
+    "vertices": 241,
+    "cacheVertices": 326,
+    "openTipSpan": 135.24,
+    "closedTipSpan": 81.6,
+    "matchedProjectObjects": [
+      "Ran",
+      "Mr. Incredible",
+      "Knofensa",
+      "Thaddäus"
+    ]
+  },
   "cleanSHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
   "baseSHA256": "a6075dba1286f4f50e290acd4727c80289e24a7d35ab6e13146e5f51dc27efdd",
-  "targetSHA256": "20c0566e4e06930abe73a4aea564c3787b5a4c2a7d115c441533e6ae3340fd39",
-  "patchSHA256": "0f034b2c2a6a94b18bb363629dc07ddab9dafbffab23019e7d52cfacedda8ec0",
-  "bytes": 66630378,
+  "targetSHA256": "dfee0d4804ce7a5635ffb9af532a2c79ee64e91ae74d2ac10e9296b3a8ed7a81",
+  "patchSHA256": "25798d96ef0581955bab20f65af52affeaa9e6f1e85d667701885e0515f112e8",
+  "bytes": 66765549,
   "cleanROMRoundTripExact": true,
   "cic6105Verified": true,
   "changedDMA": [
@@ -19,6 +32,6 @@
   "oldDMAPrefixIdentical": true,
   "originalAudioAndBossDataUnchanged": true,
   "previewSouthGate": false,
-  "scenePayloadSHA256": "7ec6f558fa1e0896b64d6c3411e59bfea0e3230046be8227e0b92a9ce9289647",
+  "scenePayloadSHA256": "9ee9a242616d8471dd44589c42812919305d03dcc14c8fde0379d38791b93950",
   "floorSamples": 1011
 }
