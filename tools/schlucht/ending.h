@@ -10,7 +10,9 @@ typedef struct {
 #define ENDING(a) ((Ending*)((a)+0x1080))
 #define CAST(b) ((Cast*)((u8*)(b)+384))
 #define PHYS(addr) ((u32)(addr)&0x1fffffff)
-#define IMPACT 48
+#define HAND_POSE_TICKS 2
+#define IMPACT (48 * HAND_POSE_TICKS)
+#define EXPLORE_TICKS 170
 #define SEQT ((u8*)(0x800a5fe0+0x132ef0+99*16))
 #define FONT ((u8*)(0x800a5fe0+0x132cd0+99*2))
 INLINE void seq(u32 c){FN(void(*)(u32),0x801a9868)(c);}
@@ -37,7 +39,7 @@ INLINE void musicend(Ending *s) {
 INLINE void revive(Ending *s) {
     if(s->hp){ AT(u16,SAVE,0x36)=s->hp; s->hp=0; }
 }
-enum { WAIT_FOR_LOCK, RECOGNITION, OFFER_WARNING, WARNING, ATTACK, RETURN };
+enum { WAIT_FOR_LOCK, RECOGNITION, EXPLORE, OFFER_WARNING, WARNING, ATTACK, RETURN };
 #define RECOGNITION_TEXT 0x2fa4
 #define WARNING_TEXT 0x2fa5
 #define TATL_TEXT(link) AT(s16,link,0xa84)
@@ -59,7 +61,10 @@ INLINE void encounter(u8 *a,u8 *p,u8 *link,Bank *bank) {
             FN(void(*)(void*,int,void*),0x80151df4)(p,RECOGNITION_TEXT,0);
         s->stage=RECOGNITION;s->timer=0;
     }else if(s->stage==RECOGNITION){
-        if(t<18 || busy)return;
+        if(t<12 || busy)return;
+        s->stage=EXPLORE;s->timer=0;
+    }else if(s->stage==EXPLORE){
+        if(t<EXPLORE_TICKS || busy || AT(u8,p,0x18875))return;
         sound(link,0x685d);
         s->stage=OFFER_WARNING;s->timer=0;
     }else if(s->stage==OFFER_WARNING){
@@ -84,7 +89,7 @@ INLINE void encounter(u8 *a,u8 *p,u8 *link,Bank *bank) {
     }else if(s->stage==ATTACK){
         if(t==5)musicend(s);
         if(t==9 && cast->cast[0].pad)starttrack(s,cast->cast[0].pad,cast->cast[1].pad);
-        if(t==29)FN(void(*)(void*,int,int),0x800bc4f4)(p,4,5);
+        if(t==29*HAND_POSE_TICKS)FN(void(*)(void*,int,int),0x800bc4f4)(p,4,5);
         if(t==IMPACT){
             FN(void(*)(void*,int,int),0x800bc4f4)(p,9,8);
             s->hp=AT(u16,SAVE,0x36);
@@ -97,7 +102,7 @@ INLINE void encounter(u8 *a,u8 *p,u8 *link,Bank *bank) {
             AT(u8,p,0x170ea)=235; AT(u8,p,0x170eb)=AT(u8,p,0x170ec)=0;
             AT(u8,p,0x170ed)=180-elapsed*36;
         }
-        if(elapsed>=26){
+        if(elapsed>=50){
             /* Restore on scene teardown, after the fade. */
             AT(u16,p,0x1887a)=0xd810;
             AT(u8,p,0x1887f)=2;AT(u8,p,0x18875)=20;
@@ -123,15 +128,23 @@ INLINE void effect(u8 *a,Cmd **h,int slot,u32 dl,float x,float y,float z,float d
 INLINE void glove(u8 *a,Cmd **h,Cast *c,Ending *s,int t) {
     u8 *map=(u8*)c+c->indices;
     int count=AT(u16,map,0);
-    if(t>AT(u16,map,2))return;
-    u32 *pose=(u32*)((u8*)c+c->poses)+t*241*2;
+    int frame=t/HAND_POSE_TICKS;
+    int last=AT(u16,map,2);
+    if(frame>last)return;
+    int between=(t%HAND_POSE_TICKS)!=0 && frame<last;
+    const s16 *pose=(const s16*)((u8*)c+c->poses)+frame*241*4;
     u32 *vtx=(u32*)(a+0x1400+0x2000*LOOK(a)->page);
     for(int j=0;j<count;j++){
-        u32 *v=pose+map[4+j]*2;
-        u32 zc=v[1];
+        const s16 *v=pose+map[4+j]*4;
+        const s16 *next=v+241*4;
+        s16 x=v[0],y=v[1],z=v[2];
+        if(between){
+            x=(x+next[0])/2;y=(y+next[1])/2;z=(z+next[2])/2;
+        }
+        u32 zc=(u16)v[3];
         u32 rgb=((zc&0x7c00)<<17)|((zc&0x3e0)<<14)|((zc&31)<<11);
-        vtx[4*j]=v[0];
-        vtx[4*j+1]=zc&0xffff0000;
+        vtx[4*j]=(u32)(u16)x<<16|(u16)y;
+        vtx[4*j+1]=(u32)(u16)z<<16;
         vtx[4*j+2]=0;
         u32 tint=((rgb>>1)&0x007f7f00);
         vtx[4*j+3]=(rgb&0xff000000)|tint|255;

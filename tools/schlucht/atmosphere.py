@@ -94,18 +94,31 @@ def replace_dialogue(b):
 
 def bass_sample(out):
     rate = 32000
-    t = np.arange(rate*4) / rate
-    phase = 2*np.pi*(46*t+14*(1-np.exp(-2*t)))
-    swell = np.minimum(t/.43, 1) * np.minimum((4-t)/.55, 1)
-    beat = .8 + .2*np.sin(t*2*np.pi*3.1)
-    hit = np.maximum(0, t-2.34)
-    impact = np.minimum(hit/.025, 1) * np.exp(-6*hit)
-    pcm = swell*beat*(.48*np.sin(phase)+.17*np.sin(phase*2.013)+.07*np.sin(phase*3))
-    pcm += .31*impact*np.sin(2*np.pi*(39*hit+7*(1-np.exp(-9*hit))))
+    duration = 9.0
+    t = np.arange(round(rate*duration)) / rate
+    # Two descending, detuned sub voices. Their close harmonics beat
+    # irregularly as the pitch bends. Add a lower growl audible on TV speakers.
+    f = 34 + 13*np.exp(-.6*t) + 1.8*np.sin(2*np.pi*.31*t)
+    phase = 2*np.pi*np.cumsum(f)/rate
+    drift = 2*np.pi*(1.9*t+.42*np.sin(2*np.pi*.23*t))
+    body = .51*np.sin(phase)+.36*np.sin(phase+drift)
+    growl = (.17*np.sin(2*phase-.8*np.sin(phase+drift))
+             +.075*np.sin(3*phase+.3*np.sin(drift))
+             +.045*np.sin(5*phase+.5*np.sin(drift)))
+    pulse = .76+.24*np.sin(2*np.pi*(1.35*t+.063*t*t))**2
+    ramp = np.clip(t/.72,0,1)*np.clip((duration-t)/1.35,0,1)
+    build = .6+.55*np.exp(-((t-4.9)/1.18)**2)
+    # The second pressure wave drops in pitch on the actual hand impact.
+    # Updates 9 to 96 at 50/3 Hz place contact 5.22 s after the bass starts.
+    hit = np.maximum(0,t-5.22)
+    surge = np.minimum(hit/.04,1)*np.exp(-2.2*hit)
+    strike_phase = 2*np.pi*(29*hit+9*(1-np.exp(-6*hit)))
+    pcm = ramp*pulse*build*(body+growl)
+    pcm += surge*(.78*np.sin(strike_phase)+.19*np.sin(2*strike_phase))
     wav, aif = out/'Masterhand-Bass.wav', out/'bass.aifc'
     with wave.open(str(wav), 'wb') as audio:
         audio.setparams((1, 2, rate, len(pcm), 'NONE', ''))
-        audio.writeframes(np.round(30000*np.tanh(pcm*1.35)).astype('<i2').tobytes())
+        audio.writeframes(np.round(30000*np.tanh(pcm*1.9)).astype('<i2').tobytes())
     subprocess.run([os.environ.get('SAMPLECONV', 'sampleconv'), 'vadpcm', wav, aif], check=True)
     raw = aif.read_bytes()
     chunks = {}
@@ -128,7 +141,7 @@ def install_bass(b, bank, out):
     # Keep the channel and layer addresses stable.
     stream[10:13] = pack('>BH', 0xfb, 13)
     assert stream[31:36].hex() == 'df6cdd00d4' and stream[37:39] == bytes([0xc1,4])
-    stream[32], stream[34], stream[38] = 120, 64, 6
+    stream[32], stream[34], stream[38] = 127, 64, 6
 
     sample, book, samples = bass_sample(out)
     off, size = u('>2I', b.code, FONT)
@@ -190,7 +203,7 @@ def darken_figures(bank):
         3: ((0x0000, 16), (0x0820, 16)),  # Mr. Incredible
     }
     for figure, regions in palettes.items():
-        red_key, bounce = (20, 4) if figure == 0 else (15, 3)
+        red_key, bounce, cool_g, cool_b = (15, 4, 6, 9) if figure == 0 else (15, 3, 11, 13)
         mesh = 384+u('>I', bank, 384+32+figure*32+4)[0]
         for offset, entries in regions:
             for at in range(mesh+offset, mesh+offset+entries*2, 2):
@@ -199,9 +212,18 @@ def darken_figures(bank):
                 # Let bright surfaces catch some red from the floor. Retain
                 # differences in pigment and skin tone in the dark.
                 red = (red_key*r+bounce*max(g,b))//32
-                green = (11*g)//32
-                blue = (13*b)//32
+                green = cool_g*g//32
+                blue = cool_b*b//32
                 pack_into('>H', bank, at, red<<11|green<<6|blue<<1|(value&1))
+
+    # Ran's arms and cuffs use an untextured SHADE display list. Their
+    # baked RGBA colors bypass both the texture palettes and scene lights.
+    ran = 384+u('>I', bank, 384+32+4)[0]
+    for vertex in range(0xe7f0, 0xebf0, 16):
+        at = ran+vertex+12
+        r, g, b, alpha = u('>4B', bank, at)
+        pack_into('>4B', bank, at, (11*r+3*g)//32, 6*g//32, 8*b//32, alpha)
+
 
 
 def persistence(b):

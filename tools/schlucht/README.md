@@ -8,6 +8,9 @@
 Das Werkzeug übernimmt Augen, Figuren, Geometrie, Handanimation und „The Place“
 aus dem veröffentlichten Build. Die Texturpaletten von Ran und Mr. Incredible
 sind für ihre jeweiligen Kopien in der Schlucht abgedunkelt und rötlich eingefärbt.
+Ran bekommt weniger neutrales Fülllicht und behält einen schwachen violetten Anteil,
+damit das Gesicht auch aus der Nähe lesbar bleibt. Die eingebrannten Vertexfarben
+ihrer untexturierten Arme und Ärmel sind ebenfalls an das Rotlicht angepasst.
 Für die Überarbeitung werden keine privaten
 Modell- oder MIDI-Quelldateien benötigt.
 
@@ -15,11 +18,13 @@ Beim Anvisieren von Links regungslosem Abbild erscheint auf Deutsch:
 
 > [Spielername] was ist das?? Warum stehst da du? Warum stehst du da?!
 
-Nach dem Schließen des Fensters meldet sich Taja. C-Oben öffnet „Renn!“.
-Sobald das Fenster geschlossen ist, setzt die Musik aus. Ein eigens erzeugtes
-Bassdröhnen läuft als native N64-Audiosequenz bis zum Abklingen nach dem
-Aufprall. Die beiden Kamerabeben bleiben. In anderen Spielsprachen hat diese
-Begegnung weiterhin keinen eigenen Dialog.
+Nach dem Schließen des ersten Fensters kann man sich gut zehn Sekunden
+umschauen, bevor sich Taja meldet. C-Oben öffnet „Renn!“. Danach läuft die
+Handanimation mit interpolierten Zwischenposen über fast neun Sekunden bis zur
+Rückblende. Eine native Basssequenz mit gegeneinander verstimmten Tiefstimmen,
+ansteigendem Puls und einem separaten Druckstoß zum Aufprall ersetzt die
+Handgeräusche. Die beiden Kamerabeben bleiben. In anderen Spielsprachen hat
+diese Begegnung weiterhin keinen eigenen Dialog.
 
 In der Termina-Ebene legt der erste Besuch nach dem Prolog eine Wartezeit von
 einem bis drei Zeitresets fest. Im ersten fälligen Zyklus hat jeder geeignete
