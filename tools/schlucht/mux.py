@@ -6,6 +6,7 @@ import csv
 import json
 import subprocess
 import sys
+import re
 import numpy as np
 
 
@@ -18,21 +19,36 @@ def mux(src,out):
     stats=json.loads((src/'proof.json').read_text())
     assert stats['entrance']==0x1a00 and stats['scene']==6
     assert stats['failedFrames']==stats['missingFrameCallbacks']==0
-    assert stats['sampleCount']==stats['vis']==stats['groundedVIs']
+    assert stats['sampleCount']==stats['groundedVIs']
+    assert stats['exitScene']==0x6f
+    log=(src/'log').read_text()
+    status=[tuple(map(int,m)) for m in re.findall(
+        r'STATUS t=(\d+) hp=(\d+) cs=\d+ stage=(\d+) tick=(\d+) gameover=(\d+)',log)]
+    assert all(not row[-1] for row in status)
+    talk=next(t-tick*3 for t,h,stage,tick,_ in status if stage==1)
+    flight=next(t-tick*3 for t,h,stage,tick,_ in status if stage==2)
+    death=next(t for t,h,stage,tick,_ in status if h==0 and tick==48 and stage==2)
+    assert 0<talk<flight<death<stats['sampleCount']
+    assert all(not h for t,h,*_ in status if t>=death)
+    exit_vi,hp=map(int,re.search(r'EXIT to=6f vi=(\d+) pos=.* health=(\d+)',log).groups())
+    assert hp==status[0][1] and hp>0 and exit_vi>death
+    stats.update(dialogueVI=talk,handVI=flight,impactVI=death,zeroHealth=True,arrivalCheckVI=exit_vi,restoredHealth=hp)
     assert stats['videoFrames']*3==stats['vis']
     assert stats['audioFrames']*4==(src/'audio.raw').stat().st_size
     with (src/'route.csv').open() as f:
         frames=list(csv.DictReader(f))
-    assert len(frames)==stats['videoFrames']
-    assert all(int(s['vi'])==3*j for j,s in enumerate(frames))
+    # No player/camera pointer during scene teardown. Keep recording the fade.
+    count=stats['videoFrames']
+    missing=set(range(0,stats['vis'],3))-{int(r['vi'])for r in frames}
+    assert len(missing)<25 and all(death<t<exit_vi for t in missing)
     assert frames[0]['mode']==frames[-1]['mode']=='0'
-    assert float(frames[0]['z'])-float(frames[-1]['z'])>1200
+    assert float(frames[0]['z'])-min(float(r['z']) for r in frames if int(r['vi'])<death)>900
     up=[s for s in frames if s['mode']=='6']
     assert max(float(s['pitch']) for s in up)>55
     rate=44100
-    fps=Fraction(len(frames)*rate,stats['audioFrames']).limit_denominator(10000)
+    fps=Fraction(count*rate,stats['audioFrames']).limit_denominator(10000)
     assert 16.5<float(fps)<16.8
-    drift=max(abs(int(row['audio'])-rate*i/float(fps)) for i,row in enumerate(frames))/rate
+    drift=max(abs(int(row['audio'])-rate*int(row['vi'])/3/float(fps)) for row in frames)/rate
     assert drift<.09,drift
     dest=out/'Unter-Null-720p.mp4'
     run('ffmpeg','-v','error','-y','-i',src/'video.mp4','-f','s16le','-ar',rate,
@@ -45,7 +61,7 @@ def mux(src,out):
         'stream=codec_name,width,height,nb_frames,r_frame_rate,duration,sample_rate,channels','-of','json',dest))
     v,a=meta['streams']
     blob=dest.read_bytes()
-    assert v['codec_name']=='h264' and a['codec_name']=='aac' and int(v['nb_frames'])==len(frames)
+    assert v['codec_name']=='h264' and a['codec_name']=='aac' and int(v['nb_frames'])==count
     assert a['channels']==2 and (v['width'],v['height'])==(960,720)
     assert abs(float(a['duration'])-float(v['duration']))<.03
     assert 0<blob.find(b'moov')<blob.find(b'mdat')
@@ -57,7 +73,7 @@ def mux(src,out):
                  zFrom=float(frames[0]['z']),zTo=float(frames[-1]['z']))
     (out/'Rundgang.json').write_text(json.dumps(stats,indent=2)+'\n')
     print(stats)
-    for name,vi in [('Schlucht',150),('Augen',486),('Drahtgitter',312)]:
+    for name,vi in [('Schlucht',165),('Augen',720),('Drahtgitter',630),('Joko-Klaas',477),('Vier',1350),('Hand',flight+99)]:
         run('ffmpeg','-v','error','-y','-ss',vi/3/float(fps),'-i',dest,
             '-frames:v','1',out/(name+'.png'))
 

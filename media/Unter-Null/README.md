@@ -1,8 +1,8 @@
 # Unter Null
 
-Der Boden verschwindet im Schwarz. An den Wänden sieht man nur noch die roten Kanten der Felsplatten. Wenn Link stehen bleibt, verstummen seine Schritte. Über ihm bewegen sich die Augen weiter.
+Anju und Romani stehen am Rand des Wegs. Hinter ihnen wartet der Maskenhändler. Joko und Klaas strecken die Arme aus. Niemand bewegt sich. Erst hinter den beiden sieht Link, wer da noch steht.
 
-[Spielaufnahme herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/Unter-Null-720p.mp4) · [Testpatch mit Südtor-Zugang](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/Unter-Null-Suedtor-PAL11.bps) · [Regulärer Gesamtpatch](../Spielstand-Aktuell/README.md)
+[Spielaufnahme herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/Unter-Null-720p.mp4) · [„The Place“ als MP3](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/The-Place-MM.mp3) · [Testpatch mit Südtor-Zugang](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/Unter-Null-Suedtor-PAL11.bps) · [Regulärer Gesamtpatch](../Spielstand-Aktuell/README.md)
 
 ![Link läuft auf dem Schachbrett zwischen roten Felskanten](Schlucht.png)
 
@@ -15,18 +15,31 @@ Der Boden verschwindet im Schwarz. An den Wänden sieht man nur noch die roten K
 | [Testpatch](Unter-Null-Suedtor-PAL11.bps) | In die Schlucht. Als Mensch mit Schwert durch das Südtor gehen. Falls die Wache den Weg versperrt, zuerst mit ihr sprechen. |
 | [Gesamtpatch](../Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps) | Wie bisher in die Termina-Ebene. Die Schlucht liegt bereits im Spiel. Der versteckte Noclip-Zugang kommt später. |
 
-Zum Umschauen stehen bleiben, **C‑Oben** drücken und den Stick nach hinten ziehen. Die Augen schweben auf verschiedenen Höhen und folgen Link mit leichter Verzögerung. Wer umkehrt oder bis ans andere Ende läuft, kommt wieder in Unruh-Stadt an.
+Die Spielsprache für Tayas Dialog auf **Deutsch** stellen. Zum Umschauen stehen bleiben, **C‑Oben** drücken und den Stick nach hinten ziehen. Die 30 Augen mit fünf Irisfarben folgen Link mit leichter Verzögerung.
 
-![Fünf Irisfarben in der normalen C-Oben-Kamera](Augen.png)
+![Augen über der Schlucht in der normalen C-Oben-Kamera](Augen.png)
 
-## Aufnahme und Tests
+Zurück in der normalen Ansicht an [Joko und Klaas](Joko-Klaas.png) vorbeigehen. Die Textfenster mit **A** bestätigen. Wer umkehrt oder länger wartet, löst die Szene ebenfalls aus.
 
-Die [MP4](Unter-Null-720p.mp4) zeigt einen durchgehenden Durchlauf in Mupen64Plus Next mit GLideN64. Der Teststart wählt den internen Eingang der Schlucht direkt im Gesamtpatch. Anschließend steuert ein Skript Link über reguläre Controller-Eingaben. Bild und Spielton stammen aus derselben Aufnahme. Ab Sekunde 5,4 wechselt die Kamera in die Egoperspektive. Es gibt keine zusätzliche Musikspur.
+<details>
+<summary>Was am Ende passiert</summary>
 
-- [Blick in die Tiefe](Drahtgitter.png) · [Aufnahmeprotokoll](Rundgang.json) · [Geometrie und Augen](Szene.json)
-- [Fünf Wegtests](Wege.json) mit beiden Varianten des Südtors, beiden Rückwegen und der seitlichen Wandkollision
+Vor Link stehen [er selbst, Deku-Link, Goronen-Link und Zora-Link](Vier.png). Taya hört alle vier mit ihrer eigenen Stimme antworten. Erst nach dem letzten Textfenster kommt [Master Hand](Hand.png) aus dem Dunkel. Beim Schlag bricht die Musik ab. Blut spritzt über den Boden und die Herzen leeren sich. Nach der Schwarzblende steht Link mit seiner vorherigen Gesundheit wieder in Süd-Unruh-Stadt. Die Szene überspringt das Game-over-Menü.
+
+</details>
+
+## Spielaufnahme und Musik
+
+Die [53,5 Sekunden lange MP4](Unter-Null-720p.mp4) zeigt den Gesamtpatch in Mupen64Plus Next mit GLideN64. Der Teststart wählt den Eingang der Schlucht direkt. Ab dann steuert ein Skript Link über reguläre Controller-Eingaben. Bild und Ton stammen aus demselben Durchlauf bis zur Rückkehr in die Stadt.
+
+Die [Hörfassung von „The Place“](The-Place-MM.mp3) aus EarthBound enthält beide Stimmen der bereitgestellten MIDI. Die 416 Noteneinsätze, die bewegte Stereoposition und die Lautstärkeverläufe wurden mit Klängen aus Majora’s Mask umgesetzt.
+
+- [Aufnahmeprotokoll](Rundgang.json) · [Szene](Szene.json) · [Drahtgitter](Drahtgitter.png)
+- [Fünf Wegtests](Wege.json) mit beiden Varianten des Südtors, Umkehren, Warten und einem vollständigen Hin- und Rückweg
 - BPS-Prüfungen für den [Gesamtpatch](Pruefung-Gesamtpatch.json) und den [Südtor-Testpatch](Pruefung-Suedtor.json) · [Werkzeuge](../../tools/schlucht/README.md)
 
 ## Modellnachweis
 
 [Low Poly Eyeball](https://sketchfab.com/3d-models/low-poly-eyeball-82ce133e9b8b4c26a11b48aea473299b) von [BurritoDog](https://sketchfab.com/burritodog), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Aus dem bereitgestellten GLB wurden die Vertexringe für zwei Detailstufen übernommen. Für die N64-Fassung wurden Achsen und Maßstab angepasst, Dreiecke reduziert, Glanzlichter und Schattierung ergänzt sowie Irisfarben, Schweben und Blickbewegungen animiert. Die Quelldatei bleibt privat.
+
+Die neun reglosen Figuren verwenden die Modelle der PAL-Fassung und des bestehenden Projekts. Das bereitgestellte FBX-Modell von Master Hand wurde für die N64-Darstellung mit Vertexfarben und einer eigenen Flugbahn versehen.

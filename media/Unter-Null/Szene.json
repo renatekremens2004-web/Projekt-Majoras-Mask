@@ -4,10 +4,6 @@
   "collisionPolys": 292,
   "length": 10920,
   "maxHeight": 3250,
-  "returnZ": [
-    -6300,
-    3780
-  ],
   "spawn": [
     0,
     0,
@@ -24,11 +20,11 @@
   "nearTriangles": 296,
   "farTriangles": 104,
   "sourceSHA256": "369c000edc7a12a3426c10e12ab6cee55ab1568607dcb6e77c6850521aecbd8d",
-  "instanceBytes": 4208,
-  "overlayBytes": 9792,
-  "bankBytes": 7424,
-  "baseSHA256": "5bc019aae7bd0f9c2a2712a7211dd19d24ef23700ec370129d6f6e35910dfb2a",
-  "targetSHA256": "a6075dba1286f4f50e290acd4727c80289e24a7d35ab6e13146e5f51dc27efdd",
+  "instanceBytes": 5120,
+  "overlayBytes": 846240,
+  "bankBytes": 839008,
+  "baseSHA256": "a6075dba1286f4f50e290acd4727c80289e24a7d35ab6e13146e5f51dc27efdd",
+  "targetSHA256": "20c0566e4e06930abe73a4aea564c3787b5a4c2a7d115c441533e6ae3340fd39",
   "sceneId": 6,
   "entrance": 6656,
   "actorId": 88,
@@ -42,6 +38,33 @@
     102252464
   ],
   "dma": 418,
-  "dmaPrefixBytes": 112816,
-  "contentSHA256": "cfc8e0a6bcd5977ebffdef1269ed240356bdf549e43211233d1b379617afdaab"
+  "scenePayloadSHA256": "7ec6f558fa1e0896b64d6c3411e59bfea0e3230046be8227e0b92a9ce9289647",
+  "figures": 9,
+  "gloveTriangles": 496,
+  "seq": [
+    103120160,
+    73
+  ],
+  "text": 12196,
+  "returnEntrance": 55312,
+  "handAfterDialog": true,
+  "playerTriggerZ": 2300,
+  "retreatZ": 3610,
+  "timeoutUpdates": 720,
+  "language": "de",
+  "musicNotes": [
+    208,
+    208
+  ],
+  "musicFonts": [
+    [
+      21,
+      12
+    ],
+    [
+      8,
+      13
+    ]
+  ],
+  "audioSampleRate": 32000
 }

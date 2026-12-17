@@ -4,7 +4,7 @@
 
 [Unter Null im Spiel ansehen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/Unter-Null-720p.mp4) · [Testpatch mit Südtor-Zugang](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/Unter-Null-Suedtor-PAL11.bps)
 
-[Unter Null](media/Unter-Null/README.md) ist eine begehbare Schlucht mit rotem Drahtgitter und 30 schwebenden Augen. Im Gesamtpatch ist der Ort für einen späteren versteckten Zugang vorbereitet. Die separate Testfassung öffnet ihn am Südtor von Unruh-Stadt. Beide Patches setzen das unveränderte PAL-Original in Revision 1 voraus.
+[Unter Null](media/Unter-Null/README.md) liegt unter 30 schwebenden Augen. Neun Figuren stehen reglos auf dem Schachbrett. Taya hört etwas. Die Szene mit „The Place“ lässt sich in der Testfassung durch das Südtor betreten. Im Gesamtpatch bleibt das Tor zur Termina-Ebene offen.
 
 Die [Vogelspinne in der Termina-Ebene](media/Termina-Finale/README.md) hat jetzt 60 Lebenspunkte und eine zusätzliche Kampfphase. Aus ihrem Hinterleib schlüpfen 24 pechschwarze Jungspinnen. Die Siegesfanfare V4 setzt ein, während sich die Mutter in Flammen auflöst. [Tenna V3](media/Tenna/README.md) ist als separates Paket vorbereitet. Sein Standort und seine Dialoge bleiben offen.
 

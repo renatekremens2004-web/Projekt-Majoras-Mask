@@ -21,12 +21,23 @@ INLINE float drift(u32 phase) {
     int a = (phase & 512) ? -1 : 1;
     return flt(a*(65536-d*d))/flt(65536);
 }
+#ifdef ENCOUNTER
+#include "ending.h"
+#endif
 void init(u8 *a,u8 *play,Bank *bank) {
     Look *s=LOOK(a);
     s->tick=s->page=0;
+#ifdef ENCOUNTER
+    for(int i=0;i<sizeof(Ending)/4;i++) ((u32*)ENDING(a))[i]=0;
+#endif
     s->x=s->y=s->z=flt(0);
 }
-void destroy(u8 *a,u8 *play,Bank *bank) {}
+void destroy(u8 *a,u8 *play,Bank *bank) {
+#ifdef ENCOUNTER
+    musicend(ENDING(a));
+    revive(ENDING(a));
+#endif
+}
 void update(u8 *a,u8 *play,Bank *bank) {
     u8 *link=(u8*)AT(u8*,play,0x1ccc);
     if(!link)return;
@@ -36,6 +47,9 @@ void update(u8 *a,u8 *play,Bank *bank) {
     s->y+=(AT(float,link,0x28)+flt(40)-s->y)/n;
     s->z+=(AT(float,link,0x2c)-s->z)/n;
     s->tick++;
+#ifdef ENCOUNTER
+    encounter(a,play,link,bank);
+#endif
 }
 void draw(u8 *a,u8 *play,Bank *bank) {
     Look *s=LOOK(a);
@@ -81,6 +95,9 @@ void draw(u8 *a,u8 *play,Bank *bank) {
         put(head,0xde000000,flt(e->r*29)>distance ? bank->nearDL : bank->farDL);
     }
     if(pushed)put(head,0xd8380002,64);
+#ifdef ENCOUNTER
+    figures(a,play,bank,head);
+#endif
     put(head,0xe7000000,0);
     put(head,0xdb06002c,AT(u32,(u8*)0x801efa00,44));
     FN(void(*)(void*),0x8012c73c)(gfx);

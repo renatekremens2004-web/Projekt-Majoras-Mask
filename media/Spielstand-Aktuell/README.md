@@ -6,7 +6,7 @@ Aktuelle Download-Übersicht: [Patch, Musik und bisherige Aufnahmen](../Aktuelle
 
 ## Unter Null
 
-Die [Schlucht mit 30 schwebenden Augen](../Unter-Null/README.md) ist im Gesamtpatch enthalten. Das Südtor führt weiter zur Termina-Ebene. Zum Erkunden gibt es einen [eigenen Testpatch](../Unter-Null/Unter-Null-Suedtor-PAL11.bps). Eine der beiden Fassungen auf das unveränderte PAL-Original in Revision 1 anwenden.
+In [Unter Null](../Unter-Null/README.md) stehen neun Figuren in T-Pose. Tayas Dialog ist auf Deutsch spielbar. Die [Aufnahme](../Unter-Null/Unter-Null-720p.mp4) zeigt die Begegnung bis zur Rückkehr nach Süd-Unruh-Stadt. Das Südtor führt im Gesamtpatch weiter zur Termina-Ebene. Zum Erkunden gibt es einen [eigenen Testpatch](../Unter-Null/Unter-Null-Suedtor-PAL11.bps). Eine der beiden Fassungen auf das unveränderte PAL-Original in Revision 1 anwenden.
 
 ## Spinnenfinale
 

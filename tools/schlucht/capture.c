@@ -365,7 +365,7 @@ static void boot(unsigned p, unsigned entrance) {
     w16(save + 0x36, 0x50);
     w16(save + 0x6c, 0x11);
     w16(save + 0x3a, 0);
-    if (getenv("ROUTE_ONLY")) {
+    if (getenv("ROUTE_ONLY") || entrance==0x1a00) {
         // The test save has previously seen the Clock Tower opening cutscene
         // and shown the Kokiri sword to the south guard. Never set in-game.
         w8(save + 0xef8 + 59, r8(save + 0xef8 + 59) | 4);
@@ -416,7 +416,10 @@ int main(int argc, char **argv) {
     const char *to = getenv("EXPECT_EXIT");
     unsigned next = to ? strtoul(to, NULL, 0) : 0;
     unsigned arrived = 0;
-    if (to && (record || next >= 0x72 || next == scene))
+    int roundtrip = getenv("GATE_LOOP") != NULL;
+    if (roundtrip && (!to || scene != 0x6f || next != 6 || record || interval))
+        return 64;
+    if (to && (next >= 0x72 || next == scene))
         return 64;
     if (entrance > 0xffff || scene >= 0x72 || !total || total > 360000 || record > 1)
         return 64;
@@ -495,28 +498,38 @@ int main(int argc, char **argv) {
         unsigned t = frame - start;
         if (t == total)
             break;
-        if (!ready && to) {
+        if (ready) {
+            set_pad(t);
+            sample_memory(p);
+        } else if (to) {
             buttons = stick_x = stick_y = right_x = right_y = 0;
             if (p && sc == next && n64_pointer(pl) && !r8(p + 0x18875)) {
-                if (++arrived >= 60) {
-                    fprintf(stderr, "EXIT to=%x vi=%u pos=%.2f,%.2f,%.2f\n", sc, t,
-                            rf(pl + 0x24), rf(pl + 0x28), rf(pl + 0x2c));
-                    break;
+                if (++arrived == 60) {
+                    fprintf(stderr, "EXIT to=%x vi=%u pos=%.2f,%.2f,%.2f health=%d\n", sc, t,
+                            rf(pl + 0x24), rf(pl + 0x28), rf(pl + 0x2c), r16(0x801e6ef0 + 0x36));
+                    if (roundtrip && next == 6) {
+                        scene = 6;
+                        next = 0x6f;
+                        arrived = 0;
+                    } else if (!record && !interval) break;
                 }
             } else {
                 arrived = 0;
             }
-            retro_run();
-            continue;
-        }
-        if (!ready) {
+        } else {
             fprintf(stderr, "Unexpected transition at VI %u, scene=%x\n", t, sc);
             break;
         }
-        set_pad(t);
-        sample_memory(p);
-        if (t % 3 == 0)
-            report(csv, t, p, pl);
+        if (t % 3 == 0) {
+            if (p && n64_pointer(pl)) report(csv, t, p, pl);
+            if (p && sc==6 && n64_pointer(pl)) {
+                unsigned obj=r32(p+0x1cc0);
+                if (t%30==0 || !r16(0x801e6ef0+0x36))
+                    fprintf(stderr,"STATUS t=%u hp=%u cs=%u stage=%d tick=%d gameover=%u\n",
+                            t,r16(0x801e6ef0+0x36),r8(pl+0x394),
+                            n64_pointer(obj)?r32(obj+0x1098):-1,n64_pointer(obj)?r32(obj+0x109c):-1,r8(p+0x17000));
+            }
+        }
         int still = interval && t % interval == 0;
         read_frame = still || (record && t % 3 == 0);
         received = 0;
@@ -554,5 +567,5 @@ int main(int argc, char **argv) {
     retro_unload_game();
     retro_deinit();
     free(data);
-    return start && (to ? arrived >= 60 : frame - start == total) && samples && !failed_frames && !missed ? 0 : 10;
+    return start && (!roundtrip || next == 0x6f) && (to ? arrived >= 60 : frame - start == total) && samples && !failed_frames && !missed ? 0 : 10;
 }

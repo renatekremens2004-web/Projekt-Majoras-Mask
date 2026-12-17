@@ -43,21 +43,23 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def make_overlay(glb, out):
+def make_overlay(glb, out, cast=None):
     obj = out/'gaze.o'
     subprocess.run([os.environ.get('ZIG','/tmp/brundle-zig/ziglang/zig'),'-cc1',
         '-triple','mips-unknown-unknown','-target-cpu','mips2','-target-abi','o32',
         '-mfloat-abi','hard','-target-feature','-soft-float','-target-feature','+noabicalls',
         '-mrelocation-model','static','-emit-obj','-Os','-ffreestanding','-fno-jump-tables',
-        '-o',str(obj),'-x','c',str(HERE/'gaze.c')],check=True)
+        *(['-DENCOUNTER'] if cast else []),'-o',str(obj),'-x','c',str(HERE/'gaze.c')],check=True)
     text, symbols = object_text(obj)
     data = bytearray(160)+text
-    size = 0x170 + 2*64*len(EYES)
+    size = 0x1400 if cast else 0x170 + 2*64*len(EYES)
     profile = pack('>HBBIHHI4I',ACTOR,1,0,0x30,1,0,size,*(BASE_VRAM+j*40 for j in range(4)))
     ts = append(data,profile,16)
     bank = bytearray(12)
     for x,y,z,r,c in EYES:
         bank += pack('>4hI',x,y,z,r,model.IRIS[c])
+    if cast:
+        assert append(bank,cast,16)==384
     rings = model.source_rings(glb)
     near,hi = model.eye(bank,rings,16)
     far,lo = model.eye(bank,rings,8)

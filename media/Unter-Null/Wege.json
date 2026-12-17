@@ -3,135 +3,185 @@
     "test": "Südtor zur Schlucht",
     "version": "Suedtor",
     "input": "return.pad",
-    "xFrom": -279.0,
-    "zFrom": 623.85,
-    "xTo": -255.44,
-    "zTo": 868.88,
+    "arrivals": [
+      {
+        "scene": 6,
+        "vi": 329,
+        "health": 80,
+        "xyz": [
+          0.0,
+          -0.0,
+          3200.0
+        ]
+      }
+    ],
     "entrance": 55312,
     "scene": 111,
     "startVI": 522,
     "vis": 329,
+    "videoFrames": 0,
+    "audioFrames": 0,
     "sampleCount": 108,
-    "minFree": 426592,
-    "minLargest": 404848,
+    "minFree": 426576,
+    "minLargest": 404832,
     "maxRoom": 83504,
     "failedFrames": 0,
+    "missingFrameCallbacks": 0,
     "maxNodes": 3135,
     "nodeCapacity": 28925,
+    "waterFrames": 0,
     "groundedVIs": 108,
     "wallVIs": 0,
-    "targetScene": 6,
-    "arrivalXYZ": [
-      0.0,
-      -0.0,
-      3200.0
-    ]
+    "exitScene": 6
   },
   {
     "test": "Südtor zur Ebene",
     "version": "Gesamtpatch",
     "input": "return.pad",
-    "xFrom": -279.0,
-    "zFrom": 623.85,
-    "xTo": -255.44,
-    "zTo": 868.88,
+    "arrivals": [
+      {
+        "scene": 45,
+        "vi": 375,
+        "health": 80,
+        "xyz": [
+          -412.0,
+          -77.0,
+          1816.0
+        ]
+      }
+    ],
     "entrance": 55312,
     "scene": 111,
     "startVI": 522,
-    "vis": 374,
+    "vis": 375,
+    "videoFrames": 0,
+    "audioFrames": 0,
     "sampleCount": 108,
-    "minFree": 426592,
-    "minLargest": 404848,
+    "minFree": 426576,
+    "minLargest": 404832,
     "maxRoom": 83504,
     "failedFrames": 0,
+    "missingFrameCallbacks": 0,
     "maxNodes": 3135,
     "nodeCapacity": 28925,
+    "waterFrames": 0,
     "groundedVIs": 108,
     "wallVIs": 0,
-    "targetScene": 45,
-    "arrivalXYZ": [
-      -412.0,
-      -77.0,
-      1816.0
-    ]
+    "exitScene": 45
   },
   {
-    "test": "Zurück zum nahen Ausgang",
+    "test": "Umkehren in der Schlucht",
     "version": "Suedtor",
-    "input": "return.pad",
-    "xFrom": 0.0,
-    "zFrom": 3200.0,
-    "xTo": -54.91,
-    "zTo": 3965.55,
+    "input": "backhand.pad",
+    "arrivals": [
+      {
+        "scene": 111,
+        "vi": 1134,
+        "health": 80,
+        "xyz": [
+          -279.0,
+          0.0,
+          623.85
+        ]
+      }
+    ],
     "entrance": 21600,
     "scene": 6,
-    "startVI": 495,
-    "vis": 522,
-    "sampleCount": 276,
-    "minFree": 1366656,
-    "minLargest": 1366656,
+    "startVI": 496,
+    "vis": 1134,
+    "videoFrames": 0,
+    "audioFrames": 0,
+    "sampleCount": 888,
+    "minFree": 529280,
+    "minLargest": 529280,
     "maxRoom": 40880,
     "failedFrames": 0,
+    "missingFrameCallbacks": 0,
     "maxNodes": 3090,
     "nodeCapacity": 28979,
-    "groundedVIs": 276,
+    "waterFrames": 0,
+    "groundedVIs": 888,
     "wallVIs": 0,
-    "targetScene": 111,
-    "arrivalXYZ": [
-      -279.0,
-      0.0,
-      492.0
-    ]
+    "exitScene": 111
   },
   {
-    "test": "Durch die gesamte Schlucht",
+    "test": "Stehen bleiben und Dialog bestätigen",
     "version": "Gesamtpatch",
-    "input": "forward.pad",
-    "xFrom": 0.0,
-    "zFrom": 3200.0,
-    "xTo": 0.0,
-    "zTo": -6486.25,
+    "input": "stayhand.pad",
+    "arrivals": [
+      {
+        "scene": 111,
+        "vi": 3009,
+        "health": 80,
+        "xyz": [
+          -279.0,
+          0.0,
+          623.85
+        ]
+      }
+    ],
     "entrance": 6656,
     "scene": 6,
-    "startVI": 495,
-    "vis": 3765,
-    "sampleCount": 3519,
-    "minFree": 1366656,
-    "minLargest": 1366656,
+    "startVI": 496,
+    "vis": 3009,
+    "videoFrames": 0,
+    "audioFrames": 0,
+    "sampleCount": 2763,
+    "minFree": 529280,
+    "minLargest": 529280,
     "maxRoom": 40880,
     "failedFrames": 0,
+    "missingFrameCallbacks": 0,
     "maxNodes": 3090,
     "nodeCapacity": 28979,
-    "groundedVIs": 3519,
+    "waterFrames": 0,
+    "groundedVIs": 2763,
     "wallVIs": 0,
-    "targetScene": 111,
-    "arrivalXYZ": [
-      -279.0,
-      0.0,
-      492.0
-    ]
+    "exitScene": 111
   },
   {
-    "test": "Kollision mit linker Wand",
-    "version": "Gesamtpatch",
-    "input": "wall.pad",
-    "xFrom": 0.0,
-    "zFrom": 3200.0,
-    "xTo": -328.39,
-    "zTo": 2659.31,
-    "entrance": 6656,
-    "scene": 6,
-    "startVI": 495,
-    "vis": 840,
-    "sampleCount": 840,
-    "minFree": 1366656,
-    "minLargest": 1366656,
-    "maxRoom": 40880,
+    "test": "Südtor, Begegnung und Rückkehr in einem Lauf",
+    "version": "Suedtor",
+    "input": "roundtrip.pad",
+    "arrivals": [
+      {
+        "scene": 6,
+        "vi": 329,
+        "health": 80,
+        "xyz": [
+          0.0,
+          -0.0,
+          3200.0
+        ]
+      },
+      {
+        "scene": 111,
+        "vi": 1614,
+        "health": 80,
+        "xyz": [
+          -279.0,
+          0.0,
+          492.0
+        ]
+      }
+    ],
+    "entrance": 55312,
+    "scene": 111,
+    "startVI": 522,
+    "vis": 1614,
+    "videoFrames": 0,
+    "audioFrames": 0,
+    "sampleCount": 1146,
+    "minFree": 426576,
+    "minLargest": 404832,
+    "maxRoom": 83504,
     "failedFrames": 0,
-    "maxNodes": 3090,
+    "missingFrameCallbacks": 0,
+    "maxNodes": 3135,
     "nodeCapacity": 28979,
-    "groundedVIs": 840,
-    "wallVIs": 417,
-    "targetScene": null
+    "waterFrames": 0,
+    "groundedVIs": 1146,
+    "wallVIs": 0,
+    "exitScene": 111
   }
 ]

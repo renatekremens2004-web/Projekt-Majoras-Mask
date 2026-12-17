@@ -1,14 +1,16 @@
 {
   "cleanSHA256": "f760c811e02b4951873a5919b3a1c84fda68e5042aa5d9f69ee8368ac72b0297",
-  "baseSHA256": "5bc019aae7bd0f9c2a2712a7211dd19d24ef23700ec370129d6f6e35910dfb2a",
-  "targetSHA256": "a6075dba1286f4f50e290acd4727c80289e24a7d35ab6e13146e5f51dc27efdd",
-  "patchSHA256": "8da97f3b246d3273a728aaf9be38375c4a0740c878d69e18097d3204dd913870",
-  "bytes": 63337185,
+  "baseSHA256": "a6075dba1286f4f50e290acd4727c80289e24a7d35ab6e13146e5f51dc27efdd",
+  "targetSHA256": "20c0566e4e06930abe73a4aea564c3787b5a4c2a7d115c441533e6ae3340fd39",
+  "patchSHA256": "0f034b2c2a6a94b18bb363629dc07ddab9dafbffab23019e7d52cfacedda8ec0",
+  "bytes": 66630378,
   "cleanROMRoundTripExact": true,
   "cic6105Verified": true,
   "changedDMA": [
     0,
     2,
+    41,
+    46,
     49,
     418
   ],
@@ -17,6 +19,6 @@
   "oldDMAPrefixIdentical": true,
   "originalAudioAndBossDataUnchanged": true,
   "previewSouthGate": false,
-  "scenePayloadSHA256": "cfc8e0a6bcd5977ebffdef1269ed240356bdf549e43211233d1b379617afdaab",
+  "scenePayloadSHA256": "7ec6f558fa1e0896b64d6c3411e59bfea0e3230046be8227e0b92a9ce9289647",
   "floorSamples": 1011
 }
