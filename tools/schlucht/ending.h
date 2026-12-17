@@ -16,12 +16,12 @@ typedef struct {
 INLINE void seq(u32 c){FN(void(*)(u32),0x801a9868)(c);}
 INLINE void sound(u8*a,int id){FN(void(*)(void*,int),0x800b8c4c)(a,id);}
 INLINE void cacheclear(void){u8*t=(u8*)0x801fafd4;u32 start=AT(u32,t,4),end=start+AT(u32,t,12);if(AT(s16,t,0x1e)==99){AT(s16,t,0x1e)=-1;AT(u32,t,0x14)=AT(u32,t,8)=start;}if(AT(s16,t,0x2a)==99){AT(s16,t,0x2a)=-1;AT(u32,t,0x20)=end;}FN(void(*)(int,int),0x80190298)(99,0);}
-INLINE void startmusic(Cast *i,Ending *s) {
+INLINE void starttrack(Ending *s, u32 address, u32 size) {
     cacheclear();
     for(int j=0;j<4;j++)s->sequence[j]=AT(u32,SEQT,j*4);
     s->font=AT(u16,FONT,0);
     AT(u16,FONT,0)=0x177;
-    AT(u32,SEQT,0)=i->music; AT(u32,SEQT,4)=i->size;
+    AT(u32,SEQT,0)=address; AT(u32,SEQT,4)=size;
     AT(u32,SEQT,8)=0x02020000; AT(u32,SEQT,12)=0;
     s->audio=1; seq(0x100100ff); seq(99);
 }
@@ -37,49 +37,56 @@ INLINE void musicend(Ending *s) {
 INLINE void revive(Ending *s) {
     if(s->hp){ AT(u16,SAVE,0x36)=s->hp; s->hp=0; }
 }
+enum { WAIT_FOR_LOCK, RECOGNITION, OFFER_WARNING, WARNING, ATTACK, RETURN };
+#define RECOGNITION_TEXT 0x2fa4
+#define WARNING_TEXT 0x2fa5
+#define TATL_TEXT(link) AT(s16,link,0xa84)
+#define FOCUS_ACTOR(link) AT(u8*,link,0x730)
+
 INLINE void encounter(u8 *a,u8 *p,u8 *link,Bank *bank) {
     Ending *s=ENDING(a);
+    Cast *cast=CAST(bank);
     int t=++s->timer;
-    if(LOOK(a)->tick==14)startmusic(CAST(bank),s);
+    if(LOOK(a)->tick==14)starttrack(s,cast->music,cast->size);
+    int busy=FN(int(*)(void*),0x801529dc)(p+0x4908);
     u8 *fairy=(u8*)AT(u8*,link,0xa80);
-    if(!s->stage){
-        float z=AT(float,link,0x2c);
-        if(z>flt(2300) && z<flt(3610) && t<720)return;
-        if(FN(int(*)(void*),0x801529dc)(p+0x4908) || AT(u8,p,0x18875))return;
-        if(!FN(int(*)(void*,void*,int),0x800b6fd0)(p,a,7))return;
-        sound(link,0x2925);
+
+    if(s->stage==WAIT_FOR_LOCK){
+        if(FOCUS_ACTOR(link)!=a || busy || AT(u8,p,0x18875))return;
+        AT(u32,a,4)&=~1u;
+        AT(u32,link,0xa6c)|=0x40000000u;
         if(AT(u8,SAVE,0x3f42)==2)
-            FN(void(*)(void*,int,void*),0x80151df4)(p,0x2fa4,0);
-        s->stage=1;s->timer=0;
-    }else if(s->stage==1){
-        if(t==65)sound(link,0x299a);
-        if(fairy && AT(u16,fairy,0)==0x10) {
-            AT(u32,link,0xa70)|=0x100000;
-            AT(float,fairy,0x58)=AT(float,fairy,0x5c)=AT(float,fairy,0x60)=flt(8)/flt(1000);
-            AT(u16,fairy,0x262)&=~8;
-            AT(float,fairy,0x24)=AT(float,link,0x24)+flt(19)+flt(5)*drift(t*143);
-            AT(float,fairy,0x28)=AT(float,link,0x28)+flt(50)+flt(5)*drift(t*126);
-            AT(float,fairy,0x2c)=AT(float,link,0x2c)-flt(12);
+            FN(void(*)(void*,int,void*),0x80151df4)(p,RECOGNITION_TEXT,0);
+        s->stage=RECOGNITION;s->timer=0;
+    }else if(s->stage==RECOGNITION){
+        if(t<18 || busy)return;
+        sound(link,0x685d);
+        s->stage=OFFER_WARNING;s->timer=0;
+    }else if(s->stage==OFFER_WARNING){
+        if(AT(u8,SAVE,0x3f42)==2){
+            if(!fairy)return;
+            if(AT(u8*,link,0xa88)!=fairy || AT(u16,fairy,0x116)!=WARNING_TEXT){
+                TATL_TEXT(link)=WARNING_TEXT;
+                return;
+            }
         }
-        if(t<12 || FN(int(*)(void*),0x801529dc)(p+0x4908))return;
-        s->stage=2;s->timer=0;
+        s->stage=WARNING;s->timer=0;
+    }else if(s->stage==WARNING){
+        if(t<12 || busy || (AT(u32,link,0xa6c)&0x40))return;
+        if(!FN(int(*)(void*,void*,int),0x800b6fd0)(p,a,7))return;
+        TATL_TEXT(link)=0;
+        s->stage=ATTACK;s->timer=0;
         s->x=AT(float,link,0x24);s->z=AT(float,link,0x2c);
         u8 *camera=(u8*)AT(u8*,p,0x800+4*AT(u16,p,0x810));
         float dx=AT(float,camera,0x5c)-s->x,dz=AT(float,camera,0x64)-s->z;
         float len=rootf(dx*dx+dz*dz);
         s->dx=len>flt(1)?dx/len:flt(0);s->dz=len>flt(1)?dz/len:flt(1);
-        /* A distant pass, a quiet gap, then a point-blank attack. */
-    }else if(s->stage==2){
-        if(t==6)sound(link,0x3929);
-        if(t==12)musicend(s);
-        if(t==23)sound(link,0x38e5);
-        if(t==26)sound(link,0x3930);
-        /* Actor_RequestQuake. Two brief decaying pulses, no camera takeover. */
+    }else if(s->stage==ATTACK){
+        if(t==5)musicend(s);
+        if(t==9 && cast->cast[0].pad)starttrack(s,cast->cast[0].pad,cast->cast[1].pad);
         if(t==29)FN(void(*)(void*,int,int),0x800bc4f4)(p,4,5);
-        if(t==43)sound(link,0x28e2);
         if(t==IMPACT){
             FN(void(*)(void*,int,int),0x800bc4f4)(p,9,8);
-            sound(link,0x680b);sound(link,0x3879);sound(link,0x393b);
             s->hp=AT(u16,SAVE,0x36);
             AT(u16,SAVE,0x36)=0;
             AT(float,link,0x5c)=flt(0);
@@ -94,7 +101,7 @@ INLINE void encounter(u8 *a,u8 *p,u8 *link,Bank *bank) {
             /* Restore on scene teardown, after the fade. */
             AT(u16,p,0x1887a)=0xd810;
             AT(u8,p,0x1887f)=2;AT(u8,p,0x18875)=20;
-            s->stage=3;
+            s->stage=RETURN;
         }
     }
 }
@@ -126,7 +133,8 @@ INLINE void glove(u8 *a,Cmd **h,Cast *c,Ending *s,int t) {
         vtx[4*j]=v[0];
         vtx[4*j+1]=zc&0xffff0000;
         vtx[4*j+2]=0;
-        vtx[4*j+3]=rgb|((rgb>>5)&0x07070700)|255;
+        u32 tint=((rgb>>1)&0x007f7f00);
+        vtx[4*j+3]=(rgb&0xff000000)|tint|255;
     }
     put(h,0xdb060030,PHYS(vtx));
     float size=flt(1)/flt(16);
@@ -164,7 +172,7 @@ INLINE void figures(u8 *a,u8 *p,Bank *bank,Cmd **h) {
     }
     for(int j=6;j<14;j++)if(j!=11 && j!=7 && j!=10)
         put(h,0xdb060000+j*4,AT(u32,(u8*)0x801efa00,j*4));
-    if(s->stage<2)return;
+    if(s->stage!=ATTACK && s->stage!=RETURN)return;
     int t=s->timer;
     float one=flt(1),zero=flt(0);
     float x=s->x,z=s->z;

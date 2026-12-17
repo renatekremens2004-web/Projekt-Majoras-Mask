@@ -79,9 +79,9 @@ def make_overlay(glb, out, cast=None):
                         instanceBytes=size,overlayBytes=len(data),bankBytes=len(bank))
 
 
-def make_room():
+def make_room(darker=False):
     room = bytearray(7*8)
-    dl, col, report = model.canyon(room)
+    dl, col, report = model.canyon(room, darker)
     seg = 0x03000000
     display = seg | append(room,pack('>2I',seg|dl,0),8)
     shape = seg | append(room,pack('>BB2xII',0,1,display,display+8))

@@ -2,7 +2,54 @@
 
 [Spielaufnahme, Testzugang und Modellnachweis](../../media/Unter-Null/README.md)
 
-## Eingaben und Werkzeuge
+## Aktuelle Überarbeitung
+
+`atmosphere.py` setzt auf dem kumulativen PAL-Patch von Commit `93d6244` auf.
+Das Werkzeug übernimmt Augen, Figuren, Geometrie, Handanimation und „The Place“
+aus dem veröffentlichten Build. Die Texturpaletten von Ran und Mr. Incredible
+sind für ihre jeweiligen Kopien in der Schlucht abgedunkelt und rötlich eingefärbt.
+Für die Überarbeitung werden keine privaten
+Modell- oder MIDI-Quelldateien benötigt.
+
+Beim Anvisieren von Links regungslosem Abbild erscheint auf Deutsch:
+
+> [Spielername] was ist das?? Warum stehst da du? Warum stehst du da?!
+
+Nach dem Schließen des Fensters meldet sich Taja. C-Oben öffnet „Renn!“.
+Sobald das Fenster geschlossen ist, setzt die Musik aus. Ein eigens erzeugtes
+Bassdröhnen läuft als native N64-Audiosequenz bis zum Abklingen nach dem
+Aufprall. Die beiden Kamerabeben bleiben. In anderen Spielsprachen hat diese
+Begegnung weiterhin keinen eigenen Dialog.
+
+In der Termina-Ebene legt der erste Besuch nach dem Prolog eine Wartezeit von
+einem bis drei Zeitresets fest. Im ersten fälligen Zyklus hat jeder geeignete
+Besuch eine Chance von eins zu drei. Einen Zyklus später löst der nächste
+geeignete Fußweg den Sturz sicher aus. Das Ereignis wartet auf einen längeren
+normalen Fußweg ohne Dialog, Zwischensequenz oder anvisiertes Ziel. Der
+Sturz wird über Links Modellversatz und einen Szenenwechsel dargestellt. Die
+Kollision der Ebene wird dafür nicht geändert. Die erste tatsächliche Wartezeit
+wird verdoppelt und bestimmt dann die Mindestpause zwischen allen weiteren
+Begegnungen. Der Zeitplan wird in einem unbenutzten Szenenflag von Szene
+`0x0F` gespeichert und über das Lied der Zeit erhalten.
+
+Aus dem Repository-Stamm mit NumPy, Zig und dem aus dem MM-Quellbaum gebauten
+`sampleconv` ausführen. Die Pfade zu den Programmen lassen sich über
+`ZIG` und `SAMPLECONV` setzen.
+
+```bash
+git show 93d6244:media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps > vorher.bps
+python3 tools/schlucht/atmosphere.py pal.z64 vorher.bps build/unter-null
+```
+
+Der normale Build behält den regulären Ausgang aus Unruh-Stadt. Die Fassung
+`suedtor` führt zum direkten Test durch dasselbe Tor in die Schlucht.
+
+## Historischer Build aus den Quelldateien
+
+Die Abschnitte ab hier dokumentieren den ursprünglichen Build und seine Tests
+im Checkout von `93d6244`.
+
+### Eingaben und Werkzeuge
 
 Der Szenen-Installer baut auf dem kumulativen Zielstand aus Commit `79a8eef` auf. Die vorige Begegnung aus `dde1445` wird dabei mit allen bisherigen Dialog- und Audiodaten erneut erzeugt. Die ROM und die privaten Quelldateien liegen außerhalb des Checkouts. Die Werkzeuge brauchen Python 3 mit NumPy, SciPy und Mido, Blender 4.3, FFmpeg, die MIPS-Unterstützung von Zig, SEQ64 und sampleconv. Die Pfade für die Audio-Werkzeuge stehen in `place.py` und `../ultimate-spider/stream.py`. Für Zig kann die Umgebungsvariable `ZIG` gesetzt werden.
 

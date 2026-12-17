@@ -111,14 +111,14 @@ def eye(data, rings, segments):
     return seg | wrap_dl(data,dl), len(faces)+len(iris)
 
 
-def floor_texture():
+def floor_texture(darker=False):
     tile = bytearray()
     for j in range(32):
         for i in range(32):
             edge = min(i%16, j%16, 15-i%16, 15-j%16)
             if (i//16) != (j//16):
-                red = (19,22,23,24)[min(edge,3)]
-                color = (red<<11) | (1<<6) | (2<<1) | 1
+                red = ((6, 8, 10, 11) if darker else (19, 22, 23, 24))[min(edge,3)]
+                color = (red<<11) | ((0 if darker else 1)<<6) | ((1 if darker else 2)<<1) | 1
             else:
                 color = 1
             tile.extend(pack('>H',color))
@@ -136,8 +136,8 @@ def wire_texture():
     return pixels
 
 
-def surface(room, faces, wire=False):
-    offset = append(room, wire_texture() if wire else floor_texture(), 16)
+def surface(room, faces, wire=False, darker=False):
+    offset = append(room, wire_texture() if wire else floor_texture(darker), 16)
     dl = [*OPA, (0xE3001001, 0), TEX_SHADE, (0xD7000002,0xffffffff),
           (0xFD900000 if wire else 0xFD100000, 0x03000000 | offset),
           (0xE2001E01,0), (0xF5900000 if wire else 0xF5100000,0x07000000),
@@ -154,7 +154,7 @@ SPAWN = (0,0,3200)
 RETURNS = (FRONT+STEP, BACK-STEP)
 
 
-def canyon(room):
+def canyon(room, darker=False):
     rng = random.Random(4901)
     col = Collision()
     zs = list(range(FRONT, BACK+1, STEP))
@@ -167,6 +167,9 @@ def canyon(room):
         q = p[j:]+p[:j]
         def vertex(v,u,t):
             f = max(0,1-(v[1]/3250)**1.35)
+            if darker:
+                glow = .66 + .34 * math.cos(v[2] * .0018)**2
+                return (*v,u,t,round(177*f*glow),round(5*f),round(12*f))
             return (*v,u,t,round(255*f),round(17*f),round(22*f))
         walls.append((vertex(q[0],0,0),vertex(q[1],2016,0),vertex(q[2],0,2016)))
     def panel(a,b,c,d,collide):
@@ -219,7 +222,7 @@ def canyon(room):
         for j in range(4):
             a,b,c,d=map(ground,(p[j],q[j],q[j+1],p[j+1]))
             floor.extend(((a,b,c),(a,c,d)))
-    mat = [surface(room,floor),surface(room,walls,True)]
+    mat = [surface(room,floor,darker=darker),surface(room,walls,True,darker)]
     dl = wrap_dl(room,[(0xDE000000,0x03000000|loc) for loc in mat]+[SYNC,(0xD7000000,0)])
     return dl, col, dict(floorTriangles=len(floor),wallTriangles=len(walls),
                          collisionPolys=len(col.polygons),length=BACK-FRONT,

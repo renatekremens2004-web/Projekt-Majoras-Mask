@@ -29,6 +29,14 @@ void init(u8 *a,u8 *play,Bank *bank) {
     s->tick=s->page=0;
 #ifdef ENCOUNTER
     for(int i=0;i<sizeof(Ending)/4;i++) ((u32*)ENDING(a))[i]=0;
+    // The visible Link double shares its target with this room actor.
+    AT(u32,a,4)|=1;
+    AT(u8,a,0x1f)=3;
+    AT(u8,a,0x11f)=255;
+    AT(float,a,0x24)=AT(float,a,0x3c)=flt(-37);
+    AT(float,a,0x28)=flt(0);
+    AT(float,a,0x40)=flt(53);
+    AT(float,a,0x2c)=AT(float,a,0x44)=flt(CAST(bank)->cast[4].z);
 #endif
     s->x=s->y=s->z=flt(0);
 }
