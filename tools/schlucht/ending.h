@@ -5,13 +5,16 @@ typedef struct { u32 music,size,empty,hand,pool,spray,indices,poses; Figure cast
 typedef struct {
     u32 sequence[4]; u16 font,hp;
     int audio,stage,timer;
-    float x,z,dx,dz;
+    float x,z,dx,dz,playerX,playerZ;
 } Ending;
 #define ENDING(a) ((Ending*)((a)+0x1080))
 #define CAST(b) ((Cast*)((u8*)(b)+384))
 #define PHYS(addr) ((u32)(addr)&0x1fffffff)
 #define HAND_POSE_TICKS 2
-#define IMPACT (48 * HAND_POSE_TICKS)
+#define STRIKE_START_POSE 24
+#define IMPACT ((48 - STRIKE_START_POSE) * HAND_POSE_TICKS)
+#define CHASE_SURGE 410
+#define CHASE_LIMIT 550
 #define EXPLORE_TICKS 170
 #define SEQT ((u8*)(0x800a5fe0+0x132ef0+99*16))
 #define FONT ((u8*)(0x800a5fe0+0x132cd0+99*2))
@@ -39,7 +42,7 @@ INLINE void musicend(Ending *s) {
 INLINE void revive(Ending *s) {
     if(s->hp){ AT(u16,SAVE,0x36)=s->hp; s->hp=0; }
 }
-enum { WAIT_FOR_LOCK, RECOGNITION, EXPLORE, OFFER_WARNING, WARNING, ATTACK, RETURN };
+enum { WAIT_FOR_LOCK, RECOGNITION, EXPLORE, OFFER_WARNING, WARNING, HUNT, ATTACK, RETURN };
 #define RECOGNITION_TEXT 0x2fa4
 #define WARNING_TEXT 0x2fa5
 #define TATL_TEXT(link) AT(s16,link,0xa84)
@@ -78,18 +81,50 @@ INLINE void encounter(u8 *a,u8 *p,u8 *link,Bank *bank) {
         s->stage=WARNING;s->timer=0;
     }else if(s->stage==WARNING){
         if(t<12 || busy || (AT(u32,link,0xa6c)&0x40))return;
-        if(!FN(int(*)(void*,void*,int),0x800b6fd0)(p,a,7))return;
         TATL_TEXT(link)=0;
-        s->stage=ATTACK;s->timer=0;
-        s->x=AT(float,link,0x24);s->z=AT(float,link,0x2c);
+        s->stage=HUNT;s->timer=0;
+        s->playerX=AT(float,link,0x24);
+        s->playerZ=AT(float,link,0x2c);
         u8 *camera=(u8*)AT(u8*,p,0x800+4*AT(u16,p,0x810));
-        float dx=AT(float,camera,0x5c)-s->x,dz=AT(float,camera,0x64)-s->z;
+        float dir=AT(float,camera,0x64)>s->playerZ ? flt(-1) : flt(1);
+        // Keep the first sighting inside the canyon even near an end wall.
+        if(s->playerZ+dir*flt(1040)>flt(3650) || s->playerZ+dir*flt(1040)<flt(-6250))dir=-dir;
+        s->x=flt(0);s->z=s->playerZ+dir*flt(1040);
+        s->dx=flt(0);s->dz=-dir;
+    }else if(s->stage==HUNT){
+        if(t==45)musicend(s);
+        if(t==53)starttrack(s,cast->cast[0].pad,cast->cast[1].pad);
+        float x=AT(float,link,0x24),z=AT(float,link,0x2c);
+        float dx=x-s->x,dz=z-s->z,dist=rootf(dx*dx+dz*dz);
+        float vx=x-s->playerX,vz=z-s->playerZ;
+        s->playerX=x;s->playerZ=z;
+        if(t<64)return;
+        if(dist>flt(1)){
+            s->dx=dx/dist;s->dz=dz/dist;
+            float pace=flt(21+t/14)/flt(10);
+            if(t>CHASE_SURGE){
+                int remaining=CHASE_LIMIT-t;
+                float surge=dist/flt(remaining>8?remaining:8)+rootf(vx*vx+vz*vz)+flt(1);
+                if(pace<surge)pace=surge;
+            }
+            float stop=flt(t<300?180:60);
+            if(pace>dist-stop)pace=dist-stop;
+            if(pace>flt(0)){s->x+=s->dx*pace;s->z+=s->dz*pace;}
+        }
+        // Only take control on contact. Going back the way Link came,
+        // standing still or changing direction all use the same pursuit.
+        if(t<300 || dist>flt(78) || busy || AT(u8,p,0x18875))return;
+        if(!FN(int(*)(void*,void*,int),0x800b6fd0)(p,a,7))return;
+        s->stage=ATTACK;s->timer=0;
+        s->x=x;s->z=z;
+        u8 *camera=(u8*)AT(u8*,p,0x800+4*AT(u16,p,0x810));
+        dx=AT(float,camera,0x5c)-x;dz=AT(float,camera,0x64)-z;
         float len=rootf(dx*dx+dz*dz);
         s->dx=len>flt(1)?dx/len:flt(0);s->dz=len>flt(1)?dz/len:flt(1);
     }else if(s->stage==ATTACK){
-        if(t==5)musicend(s);
-        if(t==9 && cast->cast[0].pad)starttrack(s,cast->cast[0].pad,cast->cast[1].pad);
-        if(t==29*HAND_POSE_TICKS)FN(void(*)(void*,int,int),0x800bc4f4)(p,4,5);
+        if(t==1)musicend(s);
+        if(t==5 && cast->cast[4].pad)starttrack(s,cast->cast[4].pad,cast->cast[5].pad);
+        if(t==12)FN(void(*)(void*,int,int),0x800bc4f4)(p,4,5);
         if(t==IMPACT){
             FN(void(*)(void*,int,int),0x800bc4f4)(p,9,8);
             s->hp=AT(u16,SAVE,0x36);
@@ -125,7 +160,7 @@ INLINE void effect(u8 *a,Cmd **h,int slot,u32 dl,float x,float y,float z,float d
 
 /* Expand just the current pose into the inactive F3DEX2 buffer. The triangle
  * list and vertex-cache map are shared across the entire animation. */
-INLINE void glove(u8 *a,Cmd **h,Cast *c,Ending *s,int t) {
+INLINE void glove(u8 *a,Cmd **h,Cast *c,Ending *s,int t,float height) {
     u8 *map=(u8*)c+c->indices;
     int count=AT(u16,map,0);
     int frame=t/HAND_POSE_TICKS;
@@ -151,7 +186,7 @@ INLINE void glove(u8 *a,Cmd **h,Cast *c,Ending *s,int t) {
     }
     put(h,0xdb060030,PHYS(vtx));
     float size=flt(1)/flt(16);
-    effect(a,h,0,c->hand,s->x,flt(0),s->z,s->dx,s->dz,size,size,flt(0),flt(1));
+    effect(a,h,0,c->hand,s->x,height,s->z,s->dx,s->dz,size,size,flt(0),flt(1));
     put(h,0xdb060030,AT(u32,(u8*)0x801efa00,48));
 }
 
@@ -161,15 +196,20 @@ INLINE void figures(u8 *a,u8 *p,Bank *bank,Cmd **h) {
     u32 base=PHYS(c);
     Ending *s=ENDING(a);
     put(h,0xdb06002c,base);
-    for(int j=0;j<9;j++){
-        Figure *f=c->cast+j;
+    Figure *extra=(Figure*)((u8*)c+c->cast[2].pad);
+    int extras=c->cast[3].pad;
+    for(int j=0;j<9+extras;j++){
+        Figure *f=j<9?c->cast+j:extra+(j-9);
         if(absf(LOOK(a)->z-flt(f->z))>flt(1380))continue;
         FN(void(*)(void*),0x8012c73c)(gfx);
         put(h,0xe7000000,0);
         put(h,0xfb000000,0x005500ff);
         put(h,0xfa000000,0xffffffff);
         put(h,0xda380002,base+f->mat);
-        if(f->duo){
+        if(f->duo==3){
+            put(h,0xdb06003c,base+f->base);
+            put(h,0xdb060034,base+f->eye);
+        }else if(f->duo){
             put(h,0xdb06002c,base+f->base);
             put(h,0xdb060030,base+f->eye);
         }else{
@@ -179,12 +219,21 @@ INLINE void figures(u8 *a,u8 *p,Bank *bank,Cmd **h) {
             put(h,0xdb060030,base+c->empty);
             put(h,0xdb060034,base+f->mat);
         }
-        put(h,0xde000000,0x0b000000|f->dl);
+        put(h,0xde000000,(f->duo==3?0x0f000000:0x0b000000)|f->dl);
         put(h,0xd8380002,64);
-        if(f->duo)put(h,0xdb06002c,base);
+        if(f->duo==3)put(h,0xdb06003c,AT(u32,(u8*)0x801efa00,60));
+        else if(f->duo)put(h,0xdb06002c,base);
     }
     for(int j=6;j<14;j++)if(j!=11 && j!=7 && j!=10)
         put(h,0xdb060000+j*4,AT(u32,(u8*)0x801efa00,j*4));
+    if(s->stage==HUNT){
+        if(s->timer>=64){
+            int cycle=(s->timer/4)%24;
+            int sway=cycle<=12?cycle:24-cycle;
+            glove(a,h,c,s,54+sway,flt(38)+flt(15)*drift(s->timer*13));
+        }
+        return;
+    }
     if(s->stage!=ATTACK && s->stage!=RETURN)return;
     int t=s->timer;
     float one=flt(1),zero=flt(0);
@@ -199,5 +248,5 @@ INLINE void figures(u8 *a,u8 *p,Bank *bank,Cmd **h) {
             effect(a,h,2,c->spray,x,one,z,s->dx,s->dz,spread,rise,zero,one);
         }
     }
-    glove(a,h,c,s,t);
+    glove(a,h,c,s,t+STRIKE_START_POSE*HAND_POSE_TICKS,flt(0));
 }

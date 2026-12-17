@@ -19,12 +19,19 @@ Beim Anvisieren von Links regungslosem Abbild erscheint auf Deutsch:
 > [Spielername] was ist das?? Warum stehst da du? Warum stehst du da?!
 
 Nach dem Schließen des ersten Fensters kann man sich gut zehn Sekunden
-umschauen, bevor sich Taja meldet. C-Oben öffnet „Renn!“. Danach läuft die
-Handanimation mit interpolierten Zwischenposen über fast neun Sekunden bis zur
-Rückblende. Eine native Basssequenz mit gegeneinander verstimmten Tiefstimmen,
-ansteigendem Puls und einem separaten Druckstoß zum Aufprall ersetzt die
-Handgeräusche. Die beiden Kamerabeben bleiben. In anderen Spielsprachen hat
-diese Begegnung weiterhin keinen eigenen Dialog.
+umschauen, bevor sich Taja meldet. C-Oben öffnet „Renn!“. Danach läuft Link
+normal weiter. Das Bassdröhnen setzt zuerst leise ein und erst danach taucht
+Master Hand auf, ungefähr tausend Welteinheiten entfernt. Sie folgt Links
+Position durch die Schlucht, gewinnt allmählich an Tempo und setzt nach knapp
+25 Sekunden zum Einholen an. Die Steuerung wird erst bei Kontakt
+unterbrochen. Der Schlag und die Rückkehr nach Süd-Unruh-Stadt folgen mit der
+bisherigen Wiederherstellung der Herzen. In anderen Spielsprachen hat diese
+Begegnung weiterhin keinen eigenen Dialog.
+
+Zusätzlich stehen Wario und Wawaluigi beim Eingang, der Grey Visitor bei Ran,
+Cremia vor Joko und Klaas sowie der Postbote beim letzten Teil der Schlucht.
+Die Modelle kommen aus den vorhandenen Projekt- beziehungsweise PAL-Daten.
+Ihre Armstellungen sind statisch. Die Figuren besitzen keine Kollision.
 
 In der Termina-Ebene legt der erste Besuch nach dem Prolog eine Wartezeit von
 einem bis drei Zeitresets fest. Im ersten fälligen Zyklus hat jeder geeignete
@@ -37,7 +44,7 @@ wird verdoppelt und bestimmt dann die Mindestpause zwischen allen weiteren
 Begegnungen. Der Zeitplan wird in einem unbenutzten Szenenflag von Szene
 `0x0F` gespeichert und über das Lied der Zeit erhalten.
 
-Aus dem Repository-Stamm mit NumPy, Zig und dem aus dem MM-Quellbaum gebauten
+Aus dem Repository-Stamm mit NumPy, SciPy, Zig und dem aus dem MM-Quellbaum gebauten
 `sampleconv` ausführen. Die Pfade zu den Programmen lassen sich über
 `ZIG` und `SAMPLECONV` setzen.
 

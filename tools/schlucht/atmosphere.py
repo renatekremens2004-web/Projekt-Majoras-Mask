@@ -13,6 +13,7 @@ from install import (ACTOR, ACTOR_ENTRY, BASE_VRAM, Builder, SCENE, SLOT, SOUTH,
                      TABLE, append, object_text, romio, sha)
 from build import field_headers
 from build_native import get_command, write_scene
+from frozen_cast import install_cast
 from install import make_room
 
 ROOT = Path(__file__).resolve().parent
@@ -92,13 +93,13 @@ def replace_dialogue(b):
     pack_into('>H', b.code, 0xb2c9e, after&65535)
 
 
-def bass_sample(out):
-    rate = 32000
-    duration = 9.0
+def bass_sample(out, strike=False):
+    rate = 16000
+    duration = 6.1 if strike else 38.0
     t = np.arange(round(rate*duration)) / rate
     # Two descending, detuned sub voices. Their close harmonics beat
     # irregularly as the pitch bends. Add a lower growl audible on TV speakers.
-    f = 34 + 13*np.exp(-.6*t) + 1.8*np.sin(2*np.pi*.31*t)
+    f = 33 + 13*np.exp(-.12*t) + 1.8*np.sin(2*np.pi*.21*t)
     phase = 2*np.pi*np.cumsum(f)/rate
     drift = 2*np.pi*(1.9*t+.42*np.sin(2*np.pi*.23*t))
     body = .51*np.sin(phase)+.36*np.sin(phase+drift)
@@ -106,16 +107,19 @@ def bass_sample(out):
              +.075*np.sin(3*phase+.3*np.sin(drift))
              +.045*np.sin(5*phase+.5*np.sin(drift)))
     pulse = .76+.24*np.sin(2*np.pi*(1.35*t+.063*t*t))**2
-    ramp = np.clip(t/.72,0,1)*np.clip((duration-t)/1.35,0,1)
-    build = .6+.55*np.exp(-((t-4.9)/1.18)**2)
-    # The second pressure wave drops in pitch on the actual hand impact.
-    # Updates 9 to 96 at 50/3 Hz place contact 5.22 s after the bass starts.
-    hit = np.maximum(0,t-5.22)
-    surge = np.minimum(hit/.04,1)*np.exp(-2.2*hit)
-    strike_phase = 2*np.pi*(29*hit+9*(1-np.exp(-6*hit)))
+    ramp = np.clip(t/5,0,1)*np.clip((duration-t)/1.8,0,1)
+    build = .40+.55*np.clip(t/27,0,1)+.14*np.sin(t*.59)**2
     pcm = ramp*pulse*build*(body+growl)
-    pcm += surge*(.78*np.sin(strike_phase)+.19*np.sin(2*strike_phase))
-    wav, aif = out/'Masterhand-Bass.wav', out/'bass.aifc'
+    if strike:
+        # The impact follows bass playback by 43 PAL game updates.
+        hit = np.maximum(0,t-2.58)
+        impact = np.minimum(hit/.045,1)*np.exp(-2.2*hit)
+        drop = 2*np.pi*(28*hit + 7*(1-np.exp(-6*hit)))
+        lead = np.clip(t/.22,0,1)*np.clip((duration-t)/1.2,0,1)
+        pcm = lead*.75*pulse*(body+growl)
+        pcm += impact*(.85*np.sin(drop)+.26*np.sin(2*drop))
+    name = 'Masterhand-Treffer' if strike else 'Masterhand-Verfolgung'
+    wav, aif = out/(name+'.wav'), out/(name+'.aifc')
     with wave.open(str(wav), 'wb') as audio:
         audio.setparams((1, 2, rate, len(pcm), 'NONE', ''))
         audio.writeframes(np.round(30000*np.tanh(pcm*1.9)).astype('<i2').tobytes())
@@ -143,7 +147,7 @@ def install_bass(b, bank, out):
     assert stream[31:36].hex() == 'df6cdd00d4' and stream[37:39] == bytes([0xc1,4])
     stream[32], stream[34], stream[38] = 127, 64, 6
 
-    sample, book, samples = bass_sample(out)
+    audio = [bass_sample(out), bass_sample(out, strike=True)]
     off, size = u('>2I', b.code, FONT)
     ab = b.r.entries[3][2]
     base = b.source[ab+off:ab+off+size]
@@ -170,26 +174,31 @@ def install_bass(b, bank, out):
 
     # Reserved zero tail immediately after the released Place stream.
     physical = (music+length+15)&~15
-    payload = bytearray(sample)
-    bo = append(font, book, 16)
-    lo = append(font, pack('>4I', 0, samples, 0, samples), 16)
-    so = append(font, pack('>4I', 0x08000000|len(sample), physical, lo, bo), 16)
-    env = append(font, pack('>6h', 1, 32700, 1000, 32700, -1, 0))
-    ins = append(font, pack('>4BIIfIfIf', 0,0,127,245,env,0,0,so,1.,0,0), 16)
-    pack_into('>I', font, 32, ins)
+    payload = bytearray()
+    for program,(sample, book, samples) in enumerate(audio,6):
+        address = physical+append(payload,sample,16)
+        bo = append(font, book, 16)
+        lo = append(font, pack('>4I', 0, samples, 0, samples), 16)
+        so = append(font, pack('>4I', 0x08000000|len(sample), address, lo, bo), 16)
+        env = append(font, pack('>6h', 1, 32700, 1000, 32700, -1, 0))
+        ins = append(font, pack('>4BIIfIfIf', 0,0,127,245,env,0,0,so,.5,0,0), 16)
+        pack_into('>I', font, 8+program*4, ins)
     font.extend(bytes(-len(font)%16))
     font_at = append(payload, font, 16)
     seq_at = append(payload, stream, 16)
+    stream[38] = 7
+    strike_at = append(payload, stream, 16)
     assert not any(b.source[physical:physical+len(payload)])
     assert all(p in (0,0xffffffff) or (q or p+y-x)<=physical or p>=physical+len(payload)
                for x,y,p,q in b.r.entries)
     b.r.data[physical:physical+len(payload)] = payload
     pack_into('>II', b.code, FONT, physical+font_at-ab, len(font))
-    b.code[FONT+12] = 7
-    # The first two unused cast row padding words are stable across the
-    # released and public rebuild paths.
+    b.code[FONT+12] = 8
+    # Four reserved cast-row words carry the two audio descriptors.
     pack_into('>I', bank, 384+32+28, physical+seq_at)
     pack_into('>I', bank, 384+64+28, len(stream))
+    pack_into('>I', bank, 384+32+4*32+28, physical+strike_at)
+    pack_into('>I', bank, 384+32+5*32+28, len(stream))
     return physical+seq_at
 
 
@@ -276,6 +285,7 @@ def build(b, out):
     replace_dialogue(b)
     bass = install_bass(b, bank, out)
     darken_figures(bank)
+    extra_cast = install_cast(b, bank)
     persist = persistence(b)
     lists = install_field(b)
     normal, _, _ = make_room()
@@ -317,7 +327,7 @@ def build(b, out):
             assert b.code[entry:entry+32] == bytes(32)
         pack_into('>6I', b.code, entry, low, low+len(raw), vram, vram+len(raw), 0, vram+profile)
     return dict(bassSequence=hex(bass), resetMask=hex(persist), fieldActorLists=lists,
-                fieldActor=hex(FIELD_ACTOR), encounterBytes=len(gaze), fieldActorBytes=len(fall))
+                fieldActor=hex(FIELD_ACTOR), encounterBytes=len(gaze), fieldActorBytes=len(fall), extraCastBytes=extra_cast)
 
 
 def main():
