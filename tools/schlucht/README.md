@@ -23,9 +23,9 @@ umschauen, bevor sich Taja meldet. C-Oben öffnet „Renn!“. Danach läuft Lin
 normal weiter. Das Bassdröhnen setzt zuerst leise ein und erst danach taucht
 Master Hand auf, ungefähr tausend Welteinheiten entfernt. Sie folgt Links
 Position durch die Schlucht, gewinnt allmählich an Tempo und setzt nach knapp
-25 Sekunden zum Einholen an. Die Steuerung wird erst bei Kontakt
+17 Sekunden zum Einholen an. Die Steuerung wird erst bei Kontakt
 unterbrochen. Die Hand richtet sich nach Links Position, hebt die Faust über
-ihn und schlägt senkrecht auf diese Stelle. Die Kamera übernimmt die
+ihn und schlägt zügig senkrecht auf diese Stelle. Die Kamera übernimmt die
 normale Perspektive. Bei der Rückkehr nach Süd-Unruh-Stadt werden die Herzen
 wiederhergestellt. In anderen Spielsprachen hat diese
 Begegnung weiterhin keinen eigenen Dialog.
@@ -33,7 +33,10 @@ Begegnung weiterhin keinen eigenen Dialog.
 Wawario aus der Bar am zweiten Tag und Wawaluigi stehen am Eingang. Der
 Grey Visitor steht bei Ran, Cremia vor Joko und Klaas und der Postbote im
 letzten Teil der Schlucht. Sie stehen mit waagerechten Ober- und Unterarmen
-sowie geraderen Beinen in einer statischen T-Pose. Die Figuren besitzen
+und parallelen Beinen in einer statischen T-Pose. Wawario und Wawaluigi
+verwenden die Gelenkachsen ihrer DynOS-Rigs. Ihre eingebrannte Idle-Haltung
+wird aus den Matrizen herausgerechnet. Beim Visitor richtet die neutrale
+Rumpfmatrix Kopf und Beine auf. Die Figuren besitzen
 keine Kollision.
 
 In der Termina-Ebene legt der erste Besuch nach dem Prolog eine Wartezeit von
@@ -41,9 +44,10 @@ einem bis drei Zeitresets fest. Im ersten fälligen Zyklus hat jeder geeignete
 Besuch eine Chance von eins zu drei. Einen Zyklus später löst der nächste
 geeignete Fußweg den Sturz sicher aus. Das Ereignis wartet auf einen längeren
 normalen Fußweg ohne Dialog, Zwischensequenz oder anvisiertes Ziel. Der
-Sturz versetzt Bild und Spielfigur für rund zwei Sekunden unter die Karte.
-Die freie Kamera kippt nach oben, während Boden und Randgeometrie über Link
-vorbeiziehen. Kurze Bildblitze und Rollsprünge begleiten den Durchtritt.
+Sturz hält zuerst Links Pose und das Kamerabild kurz fest und kappt den Ton.
+Dann sinken Bild und Spielfigur für rund zwei Sekunden unter die Karte.
+Boden und Randgeometrie ziehen über Link vorbei. Die Tonkanäle werden beim
+Laden der Schlucht wieder freigegeben.
 Der Wechsel nach Unter Null erfolgt erst am Ende der Fallstrecke. Die
 Kollisionsposition bleibt während der Inszenierung auf dem Boden, damit die
 normale Absturzroutine keinen konkurrierenden Szenenwechsel auslöst. Die erste tatsächliche Wartezeit

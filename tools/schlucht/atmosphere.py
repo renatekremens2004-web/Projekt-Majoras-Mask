@@ -111,8 +111,8 @@ def bass_sample(out, strike=False):
     build = .40+.55*np.clip(t/27,0,1)+.14*np.sin(t*.59)**2
     pcm = ramp*pulse*build*(body+growl)
     if strike:
-        # The impact follows bass playback by 43 PAL game updates.
-        hit = np.maximum(0,t-2.58)
+        # The impact follows bass playback by 27 PAL game updates.
+        hit = np.maximum(0,t-1.62)
         impact = np.minimum(hit/.045,1)*np.exp(-2.2*hit)
         drop = 2*np.pi*(28*hit + 7*(1-np.exp(-6*hit)))
         lead = np.clip(t/.22,0,1)*np.clip((duration-t)/1.2,0,1)
@@ -285,7 +285,7 @@ def build(b, out):
     replace_dialogue(b)
     bass = install_bass(b, bank, out)
     darken_figures(bank)
-    extra_cast = install_cast(b, bank)
+    extra_cast = install_cast(b, bank, out)
     # Recenter the closed fist on its horizontal footprint and its lowest
     # vertex. Keep the existing palm/knuckle normals and colors.
     pose_offset = 384+u('>I',bank,384+28)[0]+38*241*8

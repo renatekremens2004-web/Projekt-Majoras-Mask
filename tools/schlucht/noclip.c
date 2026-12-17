@@ -10,11 +10,13 @@
 #define TRANSITION AT(u8,p,0x18875)
 #define MODEL_Y(link) AT(float,link,0xc4)
 #define FALL_FRAMES 38
+#define HOLD_FRAMES 12
 
 typedef struct {
     int walking, falling, delay, committed;
     float originalOffset, depth, cameraX, cameraZ, scale;
     s16 setting, mode, roll;
+    u16 muted;
 } Fall;
 #define FALL(a) ((Fall*)((a)+0x144))
 
@@ -31,14 +33,22 @@ INLINE u8 *active_camera(u8 *p) {
     return (u8*)AT(u8*,p,0x800+4*AT(u16,p,0x810));
 }
 
+INLINE void freeze_audio(Fall *s,int mute) {
+    // Mute the sequence players as well as the sound-effects and ambience
+    // players. A hard cut here reads as a stalled console.
+    for(u32 player=0;player<5;player++)
+        FN(void(*)(u32),0x801a9868)(0x40010000|(player<<24)|(mute?0:127));
+    s->muted=mute;
+}
+
 INLINE void fall_camera(Fall *s,u8 *p,u8 *link,int frame) {
     u8 *cam=active_camera(p);
     float x=AT(float,link,0x24),y=AT(float,link,0x28)-s->depth,z=AT(float,link,0x2c);
-    int shake=frame<12 ? ((frame&1)?7:-7) : 0;
+    int shake=frame==3 ? -13 : frame==6 ? 8 : 0;
     int tilt=frame<24 ? frame : 24;
     AT(s16,cam,0x142)=0x0a; // FREE0 takes its eye and target from the caller.
     AT(s16,cam,0x144)=0;
-    AT(s16,cam,0x15a)=frame<16 ? shake*128 : -300;
+    AT(s16,cam,0x15a)=frame<0?0:frame<12?shake*48:-300;
     AT(float,cam,0x50)=x; AT(float,cam,0x54)=y+flt(38);
     AT(float,cam,0x58)=z;
     AT(float,cam,0x5c)=AT(float,cam,0x74)=x+s->cameraX+flt(shake);
@@ -49,7 +59,7 @@ INLINE void fall_camera(Fall *s,u8 *p,u8 *link,int frame) {
 
 void init(u8 *a,u8 *p) {
     Fall *s=FALL(a);
-    s->walking=s->falling=s->committed=0;
+    s->walking=s->falling=s->committed=s->muted=0;
     s->delay=38+random_seed(p)%95;
 }
 
@@ -57,6 +67,7 @@ void destroy(u8 *a,u8 *p) {
     Fall *s=FALL(a);
     u8 *link=PLAYER;
     if(link && s->falling && !s->committed)MODEL_Y(link)=s->originalOffset;
+    if(s->muted)freeze_audio(s,0);
 }
 
 void update(u8 *a,u8 *p) {
@@ -76,20 +87,26 @@ void update(u8 *a,u8 *p) {
             AT(s16,cam,0x15e)=0;
             MODEL_Y(link)=s->originalOffset;
             s->falling=0;
+            if(s->muted)freeze_audio(s,0);
             return;
         }
-        int frame=++s->falling;
+        int frame=++s->falling-HOLD_FRAMES;
+        if(frame<=0){
+            // Preserve the last normal camera and player pose during the hold.
+            AT(u16,link,0x118)=2;
+            return;
+        }
         // Drop the model and camera together while the field keeps its real
         // collision position. The native void-out never races the transition.
         int acceleration=frame<26?frame:26;
         s->depth+=flt(3+acceleration);
         fall_camera(s,p,link,frame);
-        if(frame==3 || frame==7 || frame==12){
+        if(frame==2){
             AT(u8,p,0x170e9)=1;
             AT(u8,p,0x170ea)=215;
             AT(u8,p,0x170eb)=235;
             AT(u8,p,0x170ec)=249;
-            AT(u8,p,0x170ed)=frame==7?138:64;
+            AT(u8,p,0x170ed)=50;
         }
         if(frame<FALL_FRAMES)return;
 
@@ -147,4 +164,8 @@ void update(u8 *a,u8 *p) {
     s->depth=flt(0);
     s->originalOffset=MODEL_Y(link);
     s->falling=1;
+    AT(u16,link,0x118)=2;
+    AT(s16,cam,0x142)=0x0a;
+    AT(s16,cam,0x144)=0;
+    freeze_audio(s,1);
 }

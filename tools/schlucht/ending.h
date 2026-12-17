@@ -11,9 +11,9 @@ typedef struct {
 #define CAST(b) ((Cast*)((u8*)(b)+384))
 #define PHYS(addr) ((u32)(addr)&0x1fffffff)
 #define HAND_POSE_TICKS 2
-#define IMPACT 48
-#define CHASE_SURGE 410
-#define CHASE_LIMIT 550
+#define IMPACT 32
+#define CHASE_SURGE 285
+#define CHASE_LIMIT 430
 #define EXPLORE_TICKS 170
 #define SEQT ((u8*)(0x800a5fe0+0x132ef0+99*16))
 #define FONT ((u8*)(0x800a5fe0+0x132cd0+99*2))
@@ -100,19 +100,19 @@ INLINE void encounter(u8 *a,u8 *p,u8 *link,Bank *bank) {
         if(t<64)return;
         if(dist>flt(1)){
             s->dx=dx/dist;s->dz=dz/dist;
-            float pace=flt(21+t/14)/flt(10);
+            float pace=flt(27+t/11)/flt(10);
             if(t>CHASE_SURGE){
                 int remaining=CHASE_LIMIT-t;
                 float surge=dist/flt(remaining>8?remaining:8)+rootf(vx*vx+vz*vz)+flt(1);
                 if(pace<surge)pace=surge;
             }
-            float stop=flt(t<300?180:60);
+            float stop=flt(t<225?180:60);
             if(pace>dist-stop)pace=dist-stop;
             if(pace>flt(0)){s->x+=s->dx*pace;s->z+=s->dz*pace;}
         }
         // Only take control on contact. Going back the way Link came,
         // standing still or changing direction all use the same pursuit.
-        if(t<300 || dist>flt(78) || busy || AT(u8,p,0x18875))return;
+        if(t<225 || dist>flt(78) || busy || AT(u8,p,0x18875))return;
         if(!FN(int(*)(void*,void*,int),0x800b6fd0)(p,a,7))return;
         s->stage=ATTACK;s->timer=0;
         s->playerX=s->x-x;s->playerZ=s->z-z;
@@ -248,13 +248,13 @@ INLINE void figures(u8 *a,u8 *p,Bank *bank,Cmd **h) {
     // Take position above Link in world space, then hit straight down.
     // The camera is free to show the same contact from any direction.
     if(t<82){
-        float approach=t<18?flt(18-t)/flt(18):zero;
+        float approach=t<12?flt(12-t)/flt(12):zero;
         float height;
-        if(t<18)height=flt(65)+flt(t*5);
-        else if(t<35)height=flt(155);
-        else if(t<IMPACT)height=flt(155)*(one-flt((t-35)*(t-35))/flt(169));
-        else if(t<58)height=flt(t-IMPACT);
-        else height=flt(10+(t-58)*(t-58)/3);
+        if(t<12)height=flt(65)+flt(t*7);
+        else if(t<22)height=flt(149);
+        else if(t<IMPACT)height=flt(149)*(one-flt((t-22)*(t-22))/flt(100));
+        else if(t<42)height=flt(t-IMPACT);
+        else height=flt(10+(t-42)*(t-42)/3);
         glove(a,h,c,s,0,s->x+s->playerX*approach,height,s->z+s->playerZ*approach,1);
     }
 }

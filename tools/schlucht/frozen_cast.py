@@ -1,10 +1,13 @@
 """Build the extra stationary cast from assets already in the PAL hack."""
+from pathlib import Path
 from struct import pack_into, unpack_from as u
+import subprocess
 
 import numpy as np
 from scipy.spatial.transform import Rotation
 
 from figures import mtx, pose
+from dynos_pose import frames
 from install import append, wrap_dl
 
 
@@ -66,7 +69,7 @@ def costume_floor(mesh, dl, palette):
         palette[j][1,3] -= floor
 
 
-def costume(b, actor):
+def costume(b, actor, out):
     start, end, vram, _, _, profile = u('>6I', b.code, 0x109b20+32*actor)
     slot = next(i for i, (a,z,*_) in enumerate(b.r.entries) if a<=start<end<=z)
     begin = start-b.r.entries[slot][0]
@@ -85,24 +88,70 @@ def costume(b, actor):
         bones = 16
         assert last==0xe9f0
     mesh = bytearray(overlay[data:data+last])
-    original = [np.eye(4) for _ in range(bones)]
-    palette = original.copy()
-    arm_points = {
-        0x4e: (((5,6,7),((6,59,1),(16.4,55,1),(21,43,12))),
-               ((8,9,10),((-6,59,1),(-16.4,55,1),(-21,45,15)))),
-        0x263: (((4,5,6),((13,55,0),(27,50,0),(31,38,12))),
-                ((7,8,9),((-13,55,0),(-25,40,-2),(-30,29,8)))),
-    }
-    legs = {
-        0x4e: (((11,12,13),((5,34,0),(8,19,0),(9,4,0))),
-               ((14,15,16),((-5,34,0),(-9,20,3),(-10,5,4)))),
-        0x263: (((10,11,12),((11,19,0),(13,12,-2),(14,5,0))),
-                ((13,14,15),((-11,19,0),(-12,13,-2),(-15,5,1)))),
-    }
-    for side,(chain,points) in zip((1,-1),arm_points[actor]):
-        align_chain(palette,chain,np.asarray(points)*16,np.array([side,0.,0.]),original)
-    for chain,points in legs[actor]:
-        align_chain(palette,chain,np.asarray(points)*16,np.array([0.,-1.,0.]),original,True)
+    if actor==0x263:
+        name,source,height = 'wawario','Quellen/wawario_geo.bin',78
+        head,arms,legs = (2,3),((4,5,6),(7,8,9)),((10,11,12),(13,14,15))
+    else:
+        name = 'wawaluigi'
+        source = 'Quellen/Farmer-Lotterie/Wawaluigi/wawaluigi_geo.bin'
+        height = 92
+        head,arms,legs = (2,3,4),((5,6,7),(8,9,10)),((11,12,13),(14,15,16))
+    rig = out/(name+'.bin')
+    rig.write_bytes(subprocess.check_output(
+        ['git','show','93d6244:media/Spielstand-Aktuell/'+source],
+        cwd=Path(__file__).resolve().parents[2]))
+    posed,bind,bottom,top=frames(rig,name)
+    assert len(posed)==len(bind)==bones
+
+    # DynOS supplies the authored axes. Both builds had the same forward
+    # lean baked in from the idle animation. Undo it joint by joint, then
+    # put the shoulders, hips, knees and ankles on symmetric axes.
+    basis=np.array([[0.,0.,1.],[1.,0.,0.],[0.,1.,0.]])
+    positions=np.array([basis@m[:3,3] for _,m in bind])
+    scale=height*16/(top-bottom)
+    normalize=np.diag([scale,scale,scale,1.])
+    normalize[1,3]=-bottom*scale
+    inverse_normalize=np.linalg.inv(normalize)
+    palette=[np.eye(4) for _ in range(bones)]
+
+    def place(j, axes, position):
+        target=np.eye(4)
+        target[:3,:3]=axes*.25
+        target[:3,3]=position
+        palette[j]=normalize@target@np.linalg.inv(posed[j][1])@inverse_normalize
+
+    for j in (0,1,*head):
+        place(j,basis,positions[j])
+
+    for chains,is_arm in ((arms,True),(legs,False)):
+        roots=positions[[chain[0] for chain in chains]]
+        width=np.mean(abs(roots[:,0]))
+        root_y,root_z=roots[:,1:].mean(axis=0)
+        lengths=np.mean([np.linalg.norm(np.diff(positions[list(chain)],axis=0),axis=1)
+                         for chain in chains],axis=0)
+        for side,chain in zip((1,-1),chains):
+            position=np.array([side*width,root_y,root_z])
+            along=np.array([side,0.,0.]) if is_arm else np.array([0.,-1.,0.])
+            for i,j in enumerate(chain):
+                if is_arm:
+                    second=np.array([0.,0.,-1.])
+                    axes=np.column_stack([along,second,np.cross(along,second)])
+                elif i==2:
+                    # In the native shoes Y points toward the sole. Give
+                    # both soles the same plane and point both toes forward.
+                    down=np.array([0.,-1.,0.])
+                    toe_axis=np.array([0.,0.,-side])
+                    axes=np.column_stack([np.cross(down,toe_axis),down,toe_axis])
+                    # The shoe mesh extends outward along its old local
+                    # limb axis. Turn both long axes toward the same +Z.
+                    forward=np.array([[0.,0.,-side],[0.,1.,0.],[side,0.,0.]])
+                    axes=forward@axes
+                else:
+                    toe_axis=np.array([0.,0.,-side])
+                    axes=np.column_stack([along,np.cross(toe_axis,along),toe_axis])
+                place(j,axes,position)
+                if i<len(lengths):
+                    position+=along*lengths[i]
     costume_floor(mesh,dl,palette)
     return mesh, dl, palette
 
@@ -119,13 +168,18 @@ def visitor(b):
     for side, chain in ((-1,(7,8,9,10)),(1,(13,14,15))):
         points = np.array([original[j][:3,3] for j in chain])
         align_chain(palette,chain,points,np.array([side,0.,0.]),original)
-    for thigh,shin in ((1,2),(3,4)):
-        hip,knee = (original[j][:3,3] for j in (thigh,shin))
-        direction = np.array([0.,-1.,0.])
-        tilt = align(knee-hip,direction)
-        straight = transform(tilt,hip,hip)
-        palette[thigh] = straight@original[thigh]
-        palette[shin] = straight@original[shin]
+    upright=original[0][:3,:3].copy()
+    upper_width=np.mean([abs(original[j][0,3]) for j in (1,3)])
+    hip_y,knee_y=[np.mean([original[j][1,3] for j in pair]) for pair in ((1,3),(2,4))]
+    for side,thigh,shin in ((1,1,2),(-1,3,4)):
+        for bone,y in ((thigh,hip_y),(shin,knee_y)):
+            palette[bone]=original[bone].copy()
+            palette[bone][:3,:3]=upright
+            palette[bone][:3,3]=[side*upper_width,y,7.2]
+    palette[12]=original[12].copy()
+    palette[12][:3,:3]=upright
+    palette[12][0,3]=0.
+    palette[12][2,3]=original[11][2,3]
     # The published idle frame is relative to the Visitor's native root.
     # Rebase its lowest boot vertex to the canyon floor.
     mesh = bytearray(obj[:poses])
@@ -156,7 +210,7 @@ def visitor(b):
     return mesh, dl&0xffffff, palette
 
 
-def install_cast(b, bank):
+def install_cast(b, bank, out):
     cast = bytearray(bank[384:])
     rows = append(cast,bytes(5*32),16)
 
@@ -173,10 +227,10 @@ def install_cast(b, bank):
         row(j,z,base,at,dl,matrices,0,kind)
 
     for j,actor,x,z in ((0,0x263,-143,3060),(1,0x4e,135,3060)):
-        data,dl,palette = costume(b,actor)
+        data,dl,palette = costume(b,actor,out)
         add_mesh(j,data,dl,palette,2,1/16,x,z)
     data,dl,palette = visitor(b)
-    add_mesh(2,data,dl,palette,3,.0075,-145,2880,165)
+    add_mesh(2,data,dl,palette,3,.0075,-145,2880,180)
 
     figures = [
         # Object, skeleton, idle, first arm, eye, mouth, X, Z
