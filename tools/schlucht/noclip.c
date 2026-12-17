@@ -9,10 +9,12 @@
 #define PLAYER ((u8*)AT(u8*,p,0x1ccc))
 #define TRANSITION AT(u8,p,0x18875)
 #define MODEL_Y(link) AT(float,link,0xc4)
+#define FALL_FRAMES 38
 
 typedef struct {
     int walking, falling, delay, committed;
-    float originalOffset;
+    float originalOffset, depth, cameraX, cameraZ, scale;
+    s16 setting, mode, roll;
 } Fall;
 #define FALL(a) ((Fall*)((a)+0x144))
 
@@ -23,6 +25,26 @@ INLINE u32 random_seed(u8 *p) {
     seed^=seed>>16;
     seed*=0x7feb352du;
     return seed^(seed>>15);
+}
+
+INLINE u8 *active_camera(u8 *p) {
+    return (u8*)AT(u8*,p,0x800+4*AT(u16,p,0x810));
+}
+
+INLINE void fall_camera(Fall *s,u8 *p,u8 *link,int frame) {
+    u8 *cam=active_camera(p);
+    float x=AT(float,link,0x24),y=AT(float,link,0x28)-s->depth,z=AT(float,link,0x2c);
+    int shake=frame<12 ? ((frame&1)?7:-7) : 0;
+    int tilt=frame<24 ? frame : 24;
+    AT(s16,cam,0x142)=0x0a; // FREE0 takes its eye and target from the caller.
+    AT(s16,cam,0x144)=0;
+    AT(s16,cam,0x15a)=frame<16 ? shake*128 : -300;
+    AT(float,cam,0x50)=x; AT(float,cam,0x54)=y+flt(38);
+    AT(float,cam,0x58)=z;
+    AT(float,cam,0x5c)=AT(float,cam,0x74)=x+s->cameraX+flt(shake);
+    AT(float,cam,0x60)=AT(float,cam,0x78)=y+flt(52-tilt*5);
+    AT(float,cam,0x64)=AT(float,cam,0x7c)=z+s->cameraZ;
+    MODEL_Y(link)=s->originalOffset-s->depth/s->scale;
 }
 
 void init(u8 *a,u8 *p) {
@@ -42,20 +64,34 @@ void update(u8 *a,u8 *p) {
     u8 *link=PLAYER;
     if(!link || AT(u8,SAVE,5))return;
     if(s->committed){
-        MODEL_Y(link)=s->originalOffset-flt(12*12*37);
+        fall_camera(s,p,link,FALL_FRAMES);
         return;
     }
     if(s->falling){
         if(TRANSITION){
+            u8 *cam=active_camera(p);
+            AT(s16,cam,0x142)=s->setting;
+            AT(s16,cam,0x144)=s->mode;
+            AT(s16,cam,0x15a)=s->roll;
+            AT(s16,cam,0x15e)=0;
             MODEL_Y(link)=s->originalOffset;
             s->falling=0;
             return;
         }
         int frame=++s->falling;
-        // Move only the player model through the floor for the short fall.
-        // Leave the native floor and collision state intact for the rest of the map.
-        MODEL_Y(link)=s->originalOffset-flt(frame*frame*37);
-        if(frame<12)return;
+        // Drop the model and camera together while the field keeps its real
+        // collision position. The native void-out never races the transition.
+        int acceleration=frame<26?frame:26;
+        s->depth+=flt(3+acceleration);
+        fall_camera(s,p,link,frame);
+        if(frame==3 || frame==7 || frame==12){
+            AT(u8,p,0x170e9)=1;
+            AT(u8,p,0x170ea)=215;
+            AT(u8,p,0x170eb)=235;
+            AT(u8,p,0x170ec)=249;
+            AT(u8,p,0x170ed)=frame==7?138:64;
+        }
+        if(frame<FALL_FRAMES)return;
 
         u32 state=SCHEDULE;
         u32 cycle=RESET_COUNT;
@@ -97,6 +133,18 @@ void update(u8 *a,u8 *p) {
         return;
     }
     if(!FN(int(*)(void*,void*,int),0x800b6fd0)(p,a,7))return;
+    u8 *cam=active_camera(p);
+    float dx=AT(float,cam,0x5c)-AT(float,link,0x24);
+    float dz=AT(float,cam,0x64)-AT(float,link,0x2c);
+    float length=rootf(dx*dx+dz*dz);
+    s->cameraX=length>flt(1)?dx*flt(188)/length:flt(0);
+    s->cameraZ=length>flt(1)?dz*flt(188)/length:flt(-188);
+    s->setting=AT(s16,cam,0x142);
+    s->mode=AT(s16,cam,0x144);
+    s->roll=AT(s16,cam,0x15a);
+    s->scale=AT(float,link,0x5c);
+    if(s->scale<flt(1)/flt(1000))s->scale=flt(1)/flt(100);
+    s->depth=flt(0);
     s->originalOffset=MODEL_Y(link);
     s->falling=1;
 }

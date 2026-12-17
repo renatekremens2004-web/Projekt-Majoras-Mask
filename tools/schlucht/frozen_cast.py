@@ -24,17 +24,46 @@ def transform(rotation, old_pivot, new_pivot):
     return mat
 
 
-def horizontal_arm(palette, bones, pivots, side, original):
-    direction = np.array([side, 0., 0.])
-    destination = pivots[0].copy()
+def align_chain(palette, bones, pivots, direction, original, neutral_end=False):
+    """Align the upper and lower joints without scaling either limb."""
+    destination = pivots[0].astype(float)
     for i, bone in enumerate(bones):
         origin = pivots[i]
         if i+1<len(pivots):
             step = pivots[i+1]-origin
             rotation = align(step, direction)
+        elif neutral_end:
+            rotation = np.eye(3)
         palette[bone] = transform(rotation, origin, destination)@original[bone]
         if i+1<len(pivots):
             destination += direction*np.linalg.norm(step)
+
+
+def costume_floor(mesh, dl, palette):
+    floor = float('inf')
+
+    def visit(cursor):
+        nonlocal floor
+        bone = 0
+        while True:
+            w,q = u('>2I',mesh,cursor)
+            cursor += 8
+            op = w>>24
+            if op==0xdf:
+                return
+            if op==0xde:
+                visit(q&0xffffff)
+            if op==0xda:
+                bone = (q&0xffffff)//64
+            if op==1:
+                for j in range((w>>12)&255):
+                    point = u('>3h',mesh,(q&0xffffff)+j*16)
+                    floor = min(floor,palette[bone][1]@[*point,1])
+
+    visit(dl)
+    for j in range(len(palette)):
+        palette[j] = palette[j].copy()
+        palette[j][1,3] -= floor
 
 
 def costume(b, actor):
@@ -49,24 +78,32 @@ def costume(b, actor):
         data += info
         assert bones==17 and last==60512
     else:
-        assert u('>I',overlay,info)[0]==info
-        data, dl, last, bones = u('>4I', overlay, info+12)
-        assert bones==13 and last==33344
+        # The Day 2 bartender is Wawario. His model is stored in the
+        # En_Tab replacement, independently of Wario at the ranch.
+        assert actor==0x263 and u('>I',overlay,info)[0]==info
+        data, dl, last = u('>3I', overlay, info+16)
+        bones = 16
+        assert last==0xe9f0
     mesh = bytearray(overlay[data:data+last])
     original = [np.eye(4) for _ in range(bones)]
     palette = original.copy()
-    if actor==0x4e:
-        for side, chain in ((1,(5,6,7)),(-1,(8,9,10))):
-            points = np.array([[6*side,59,1],[16.4*side,55,1],[21*side,43,12]])*16
-            horizontal_arm(palette, chain, points, side, original)
-    else:
-        # The upper and lower arms are already a continuous rigid mesh
-        # at the elbow. Rotate the assembled limb from its shoulder.
-        for side, chain in ((1,(8,9)),(-1,(10,11,12))):
-            pivot = np.array([12*side,41,0])*16
-            rotation = align(np.array([12*side,-8,1]),np.array([side,0,0]))
-            for bone in chain:
-                palette[bone] = transform(rotation,pivot,pivot)
+    arm_points = {
+        0x4e: (((5,6,7),((6,59,1),(16.4,55,1),(21,43,12))),
+               ((8,9,10),((-6,59,1),(-16.4,55,1),(-21,45,15)))),
+        0x263: (((4,5,6),((13,55,0),(27,50,0),(31,38,12))),
+                ((7,8,9),((-13,55,0),(-25,40,-2),(-30,29,8)))),
+    }
+    legs = {
+        0x4e: (((11,12,13),((5,34,0),(8,19,0),(9,4,0))),
+               ((14,15,16),((-5,34,0),(-9,20,3),(-10,5,4)))),
+        0x263: (((10,11,12),((11,19,0),(13,12,-2),(14,5,0))),
+                ((13,14,15),((-11,19,0),(-12,13,-2),(-15,5,1)))),
+    }
+    for side,(chain,points) in zip((1,-1),arm_points[actor]):
+        align_chain(palette,chain,np.asarray(points)*16,np.array([side,0.,0.]),original)
+    for chain,points in legs[actor]:
+        align_chain(palette,chain,np.asarray(points)*16,np.array([0.,-1.,0.]),original,True)
+    costume_floor(mesh,dl,palette)
     return mesh, dl, palette
 
 
@@ -81,7 +118,14 @@ def visitor(b):
     palette = original.copy()
     for side, chain in ((-1,(7,8,9,10)),(1,(13,14,15))):
         points = np.array([original[j][:3,3] for j in chain])
-        horizontal_arm(palette, chain, points, side, original)
+        align_chain(palette,chain,points,np.array([side,0.,0.]),original)
+    for thigh,shin in ((1,2),(3,4)):
+        hip,knee = (original[j][:3,3] for j in (thigh,shin))
+        direction = np.array([0.,-1.,0.])
+        tilt = align(knee-hip,direction)
+        straight = transform(tilt,hip,hip)
+        palette[thigh] = straight@original[thigh]
+        palette[shin] = straight@original[shin]
     # The published idle frame is relative to the Visitor's native root.
     # Rebase its lowest boot vertex to the canyon floor.
     mesh = bytearray(obj[:poses])
@@ -128,7 +172,7 @@ def install_cast(b, bank):
         at = append(cast,mtx(world),16)
         row(j,z,base,at,dl,matrices,0,kind)
 
-    for j,actor,x,z in ((0,0x67,-143,3080),(1,0x4e,135,3080)):
+    for j,actor,x,z in ((0,0x263,-143,3060),(1,0x4e,135,3060)):
         data,dl,palette = costume(b,actor)
         add_mesh(j,data,dl,palette,2,1/16,x,z)
     data,dl,palette = visitor(b)
@@ -140,7 +184,7 @@ def install_cast(b, bank):
         (0x107,0x96e8,0xb09c,8,0x2950,0,-170,2410),  # Postman
     ]
     for j,(obj,skel,anim,arm,eye,mouth,x,z) in enumerate(figures,3):
-        data,mat,cmds = pose(b,b,obj,skel,anim,arm,x,z,eye)
+        data,mat,cmds = pose(b,b,obj,skel,anim,arm,x,z,eye,t_pose=True)
         base = append(cast,data,16)
         row(j,z,base,append(cast,mat,16),wrap_dl(cast,cmds),base+eye,base+mouth,0)
 

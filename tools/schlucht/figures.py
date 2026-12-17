@@ -39,7 +39,7 @@ def commands(data,dl,eye):
     raise ValueError('cyclic display list')
 
 
-def pose(pal,project,num,skel,anim,arm,x,z,eye):
+def pose(pal,project,num,skel,anim,arm,x,z,eye,*,t_pose=False):
     source=project if num in (0x0e2,0x14c,0x154,0x14d) else pal
     vr=u('>II',source.code,0x11d420+8*num)
     data=source.r.read(next(j for j,e in enumerate(source.r.entries) if e[:2]==vr))
@@ -63,16 +63,34 @@ def pose(pal,project,num,skel,anim,arm,x,z,eye):
         angles[[11,12,14,15]]=0
         angles[[13,16]]=(0,0,-16384)
         angles[[5,8]]=0
+    if t_pose:
+        if num==0xa7:
+            angles[2]=(0,0,16384)
+            angles[9]=0
+            legs=(11,12,14,15)
+        else:
+            angles[1,1]=0
+            angles[8]=(0,0,-32768)
+            angles[15]=0
+            legs=(1,2,4,5)
+    else:
+        legs=()
     mats,dls=[],[]
     def walk(j,p,r):
         if j==255:return
         a,b,c,ch,si,dl=tree[j]
         loc=p+r@[a,b,c] if j else np.zeros(3)
         rot=r@Rotation.from_euler('xyz',angles[j+1]*(np.pi/32768)).as_matrix()
-        if arm<=j<arm+6 and (j-arm)%3!=2:
+        is_arm=arm<=j<arm+6
+        if t_pose and is_arm and (j-arm)%3==2:
+            rot=r
+        if (is_arm and (j-arm)%3!=2) or j in legs:
             unit=rot@tree[ch][:3]
             unit/=np.linalg.norm(unit)
-            target=np.array([1.,0,0]) if j<arm+3 else np.array([-1.,0,0])
+            if j in legs:
+                target=np.array([0.,-1.,0.])
+            else:
+                target=np.array([1.,0,0]) if j<arm+3 else np.array([-1.,0,0])
             axis=np.cross(unit,target)
             if np.linalg.norm(axis)>1e-8:
                 rot=Rotation.from_rotvec(axis/np.linalg.norm(axis)*np.arccos(np.clip(unit@target,-1,1))).as_matrix()@rot

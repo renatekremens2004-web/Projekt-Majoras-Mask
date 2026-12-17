@@ -286,6 +286,14 @@ def build(b, out):
     bass = install_bass(b, bank, out)
     darken_figures(bank)
     extra_cast = install_cast(b, bank)
+    # Recenter the closed fist on its horizontal footprint and its lowest
+    # vertex. Keep the existing palm/knuckle normals and colors.
+    pose_offset = 384+u('>I',bank,384+28)[0]+38*241*8
+    fist = np.frombuffer(bank[pose_offset:pose_offset+241*8],dtype='>i2').reshape(241,4).astype(np.int32)
+    lo,hi=fist[:,:3].min(axis=0),fist[:,:3].max(axis=0)
+    fist[:,:3] -= ((lo[0]+hi[0])//2,lo[1],(lo[2]+hi[2])//2)
+    fist_at=append(bank,fist.astype('>i2').tobytes(),16)-384
+    pack_into('>I',bank,384+32+6*32+28,fist_at)
     persist = persistence(b)
     lists = install_field(b)
     normal, _, _ = make_room()
@@ -312,7 +320,7 @@ def build(b, out):
     write_scene(b, SCENE, (scene,actor))
 
     gaze, gaze_profile = compile_overlay(ROOT/'gaze.c', ACTOR, BASE_VRAM, 0x5400, out, bank)
-    fall, fall_profile = compile_overlay(ROOT/'noclip.c', FIELD_ACTOR, FIELD_VRAM, 0x158, out)
+    fall, fall_profile = compile_overlay(ROOT/'noclip.c', FIELD_ACTOR, FIELD_VRAM, 0x170, out)
     tail = phys+actor-start
     end = actor+len(gaze)+len(fall)
     assert end <= min(v for v,*_ in b.r.entries if v>=stop)

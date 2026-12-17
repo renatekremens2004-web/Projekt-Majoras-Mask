@@ -24,22 +24,29 @@ normal weiter. Das Bassdröhnen setzt zuerst leise ein und erst danach taucht
 Master Hand auf, ungefähr tausend Welteinheiten entfernt. Sie folgt Links
 Position durch die Schlucht, gewinnt allmählich an Tempo und setzt nach knapp
 25 Sekunden zum Einholen an. Die Steuerung wird erst bei Kontakt
-unterbrochen. Der Schlag und die Rückkehr nach Süd-Unruh-Stadt folgen mit der
-bisherigen Wiederherstellung der Herzen. In anderen Spielsprachen hat diese
+unterbrochen. Die Hand richtet sich nach Links Position, hebt die Faust über
+ihn und schlägt senkrecht auf diese Stelle. Die Kamera übernimmt die
+normale Perspektive. Bei der Rückkehr nach Süd-Unruh-Stadt werden die Herzen
+wiederhergestellt. In anderen Spielsprachen hat diese
 Begegnung weiterhin keinen eigenen Dialog.
 
-Zusätzlich stehen Wario und Wawaluigi beim Eingang, der Grey Visitor bei Ran,
-Cremia vor Joko und Klaas sowie der Postbote beim letzten Teil der Schlucht.
-Die Modelle kommen aus den vorhandenen Projekt- beziehungsweise PAL-Daten.
-Ihre Armstellungen sind statisch. Die Figuren besitzen keine Kollision.
+Wawario aus der Bar am zweiten Tag und Wawaluigi stehen am Eingang. Der
+Grey Visitor steht bei Ran, Cremia vor Joko und Klaas und der Postbote im
+letzten Teil der Schlucht. Sie stehen mit waagerechten Ober- und Unterarmen
+sowie geraderen Beinen in einer statischen T-Pose. Die Figuren besitzen
+keine Kollision.
 
 In der Termina-Ebene legt der erste Besuch nach dem Prolog eine Wartezeit von
 einem bis drei Zeitresets fest. Im ersten fälligen Zyklus hat jeder geeignete
 Besuch eine Chance von eins zu drei. Einen Zyklus später löst der nächste
 geeignete Fußweg den Sturz sicher aus. Das Ereignis wartet auf einen längeren
 normalen Fußweg ohne Dialog, Zwischensequenz oder anvisiertes Ziel. Der
-Sturz wird über Links Modellversatz und einen Szenenwechsel dargestellt. Die
-Kollision der Ebene wird dafür nicht geändert. Die erste tatsächliche Wartezeit
+Sturz versetzt Bild und Spielfigur für rund zwei Sekunden unter die Karte.
+Die freie Kamera kippt nach oben, während Boden und Randgeometrie über Link
+vorbeiziehen. Kurze Bildblitze und Rollsprünge begleiten den Durchtritt.
+Der Wechsel nach Unter Null erfolgt erst am Ende der Fallstrecke. Die
+Kollisionsposition bleibt während der Inszenierung auf dem Boden, damit die
+normale Absturzroutine keinen konkurrierenden Szenenwechsel auslöst. Die erste tatsächliche Wartezeit
 wird verdoppelt und bestimmt dann die Mindestpause zwischen allen weiteren
 Begegnungen. Der Zeitplan wird in einem unbenutzten Szenenflag von Szene
 `0x0F` gespeichert und über das Lied der Zeit erhalten.

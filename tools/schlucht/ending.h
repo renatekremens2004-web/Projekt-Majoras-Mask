@@ -11,8 +11,7 @@ typedef struct {
 #define CAST(b) ((Cast*)((u8*)(b)+384))
 #define PHYS(addr) ((u32)(addr)&0x1fffffff)
 #define HAND_POSE_TICKS 2
-#define STRIKE_START_POSE 24
-#define IMPACT ((48 - STRIKE_START_POSE) * HAND_POSE_TICKS)
+#define IMPACT 48
 #define CHASE_SURGE 410
 #define CHASE_LIMIT 550
 #define EXPLORE_TICKS 170
@@ -116,11 +115,8 @@ INLINE void encounter(u8 *a,u8 *p,u8 *link,Bank *bank) {
         if(t<300 || dist>flt(78) || busy || AT(u8,p,0x18875))return;
         if(!FN(int(*)(void*,void*,int),0x800b6fd0)(p,a,7))return;
         s->stage=ATTACK;s->timer=0;
+        s->playerX=s->x-x;s->playerZ=s->z-z;
         s->x=x;s->z=z;
-        u8 *camera=(u8*)AT(u8*,p,0x800+4*AT(u16,p,0x810));
-        dx=AT(float,camera,0x5c)-x;dz=AT(float,camera,0x64)-z;
-        float len=rootf(dx*dx+dz*dz);
-        s->dx=len>flt(1)?dx/len:flt(0);s->dz=len>flt(1)?dz/len:flt(1);
     }else if(s->stage==ATTACK){
         if(t==1)musicend(s);
         if(t==5 && cast->cast[4].pad)starttrack(s,cast->cast[4].pad,cast->cast[5].pad);
@@ -160,14 +156,15 @@ INLINE void effect(u8 *a,Cmd **h,int slot,u32 dl,float x,float y,float z,float d
 
 /* Expand just the current pose into the inactive F3DEX2 buffer. The triangle
  * list and vertex-cache map are shared across the entire animation. */
-INLINE void glove(u8 *a,Cmd **h,Cast *c,Ending *s,int t,float height) {
+INLINE void glove(u8 *a,Cmd **h,Cast *c,Ending *s,int t,float x,float height,float z,int fist) {
     u8 *map=(u8*)c+c->indices;
     int count=AT(u16,map,0);
-    int frame=t/HAND_POSE_TICKS;
+    int frame=fist?38:t/HAND_POSE_TICKS;
     int last=AT(u16,map,2);
     if(frame>last)return;
-    int between=(t%HAND_POSE_TICKS)!=0 && frame<last;
+    int between=!fist && (t%HAND_POSE_TICKS)!=0 && frame<last;
     const s16 *pose=(const s16*)((u8*)c+c->poses)+frame*241*4;
+    if(fist)pose=(const s16*)((u8*)c+c->cast[6].pad);
     u32 *vtx=(u32*)(a+0x1400+0x2000*LOOK(a)->page);
     for(int j=0;j<count;j++){
         const s16 *v=pose+map[4+j]*4;
@@ -186,7 +183,7 @@ INLINE void glove(u8 *a,Cmd **h,Cast *c,Ending *s,int t,float height) {
     }
     put(h,0xdb060030,PHYS(vtx));
     float size=flt(1)/flt(16);
-    effect(a,h,0,c->hand,s->x,height,s->z,s->dx,s->dz,size,size,flt(0),flt(1));
+    effect(a,h,0,c->hand,x,height,z,s->dx,s->dz,size,size,flt(0),flt(1));
     put(h,0xdb060030,AT(u32,(u8*)0x801efa00,48));
 }
 
@@ -230,7 +227,7 @@ INLINE void figures(u8 *a,u8 *p,Bank *bank,Cmd **h) {
         if(s->timer>=64){
             int cycle=(s->timer/4)%24;
             int sway=cycle<=12?cycle:24-cycle;
-            glove(a,h,c,s,54+sway,flt(38)+flt(15)*drift(s->timer*13));
+            glove(a,h,c,s,54+sway,s->x,flt(38)+flt(15)*drift(s->timer*13),s->z,0);
         }
         return;
     }
@@ -248,5 +245,16 @@ INLINE void figures(u8 *a,u8 *p,Bank *bank,Cmd **h) {
             effect(a,h,2,c->spray,x,one,z,s->dx,s->dz,spread,rise,zero,one);
         }
     }
-    glove(a,h,c,s,t+STRIKE_START_POSE*HAND_POSE_TICKS,flt(0));
+    // Take position above Link in world space, then hit straight down.
+    // The camera is free to show the same contact from any direction.
+    if(t<82){
+        float approach=t<18?flt(18-t)/flt(18):zero;
+        float height;
+        if(t<18)height=flt(65)+flt(t*5);
+        else if(t<35)height=flt(155);
+        else if(t<IMPACT)height=flt(155)*(one-flt((t-35)*(t-35))/flt(169));
+        else if(t<58)height=flt(t-IMPACT);
+        else height=flt(10+(t-58)*(t-58)/3);
+        glove(a,h,c,s,0,s->x+s->playerX*approach,height,s->z+s->playerZ*approach,1);
+    }
 }
