@@ -1,0 +1,28 @@
+{
+  "Projekt-Aktuell-PT-PAL11": {
+    "changedDMA": [
+      2,
+      41,
+      46,
+      49,
+      1343,
+      1344
+    ],
+    "sha256": "5cd67e3c48c4c69ee38853bc607d53fb42c7e2a3184d445b138253397d8c8c5b",
+    "target": "8037748ccc05d03d750232c9535967926c6e6267fb583aaf82f35bbb5b0f288d",
+    "roundtrip": true
+  },
+  "PT-Zora-Halle-Test-PAL11": {
+    "changedDMA": [
+      2,
+      41,
+      46,
+      49,
+      1343,
+      1344
+    ],
+    "sha256": "2405928ec9c58ea993493380630bc30f44f8d0c52437764f49bbf03fbc30abf9",
+    "target": "4a5f25c248958ab847b7e36bd80b3480f31de7a8780f312447a8cbf9b1b94dd9",
+    "roundtrip": true
+  }
+}
