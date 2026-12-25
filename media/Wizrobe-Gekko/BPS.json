@@ -1,0 +1,32 @@
+{
+  "Projekt-Aktuell-Wizrobe-Gekko-PAL11.bps": {
+    "sha256": "e8f8dad56786d1dab58a545df4336896de40842c5579f4f8f984e9b7c56d4d44",
+    "result": "0a00defe0093d044e0351301d786422670692d8637b0ad2f2405ce504583147e",
+    "changedDMA": [
+      2,
+      8,
+      41,
+      46,
+      49,
+      1390,
+      1396
+    ],
+    "exactRoundtrip": true,
+    "cic6105": true
+  },
+  "Wizrobe-Gekko-Suedtor-PAL11.bps": {
+    "sha256": "8225a462db440c86e150f95b5c5948ae4ef49c8c50f6bc17e130983b1db76a64",
+    "result": "3b35da35cee5e07d495d5b6c921317c6be2dbc8195b8b5fd28c3d630ac375308",
+    "changedDMA": [
+      2,
+      8,
+      41,
+      46,
+      49,
+      1390,
+      1396
+    ],
+    "exactRoundtrip": true,
+    "cic6105": true
+  }
+}

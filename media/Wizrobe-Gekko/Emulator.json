@@ -1,0 +1,47 @@
+{
+  "first": {
+    "owlAlreadySeen": false,
+    "startsVI": {
+      "0": 0,
+      "1": 1836,
+      "2": 3885,
+      "3": 3915,
+      "4": 4170,
+      "5": 4926,
+      "9": 4974
+    },
+    "deathVI": 4761,
+    "flamesVI": 4896,
+    "hits": 14,
+    "resumed": true,
+    "prematureClear": false,
+    "frames": 1775,
+    "audio": 4707286,
+    "memory": "MEMORY samples=178 minFree=519104 minLargest=519104 arenaFailures=0 objectOverflowFrames=0 maxObjectsBytes=1529200 objectCapacity=1638400"
+  },
+  "priorOwl": {
+    "owlAlreadySeen": true,
+    "startsVI": {
+      "1": 0,
+      "2": 468,
+      "3": 498,
+      "4": 753,
+      "5": 1509,
+      "9": 1557
+    },
+    "deathVI": 1344,
+    "flamesVI": 1479,
+    "hits": 14,
+    "resumed": true,
+    "prematureClear": false,
+    "frames": 636,
+    "audio": 1686625,
+    "memory": "MEMORY samples=64 minFree=519104 minLargest=519104 arenaFailures=0 objectOverflowFrames=0 maxObjectsBytes=1529200 objectCapacity=1638400"
+  },
+  "video": {
+    "duration": 73.53,
+    "guestAt": 47.59,
+    "continuous": true,
+    "fixture": "South Gate entrance with initial Gekko hit staged before the owl speech. Controller input thereafter."
+  }
+}
