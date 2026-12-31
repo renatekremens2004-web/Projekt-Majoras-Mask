@@ -1,5 +1,9 @@
 # Projekt-Majoras-Merz
 
+**[Aktueller Gesamtpatch mit Impus Pimpus und Huli Guri](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Zauberer-PAL11.bps)** · Auf eine unveränderte PAL-ROM Revision 1 (.z64) anwenden.
+
+## Frühere Downloads
+
 [Gesamtpatch für PAL Revision 1](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps) · [Vollständiger Spinnenkampf mit Brutphase](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Termina-Finale/Termina-Spinne-Finale-720p.mp4) · [Alle Downloads](media/Aktuelle-Downloads.md)
 
 [Unter Null im Spiel ansehen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/Unter-Null-720p.mp4) · [Testpatch mit Südtor-Zugang](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Unter-Null/Unter-Null-Suedtor-PAL11.bps)
