@@ -1,12 +1,16 @@
 # Projekt-Majoras-Merz
 
-**[Gesamtpatch mit aktualisiertem Bomber-Notizbuch herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Notizbuch-PAL11.bps)**
+**[Gesamtpatch mit Dr. Wright als Bürgermeister herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Dr-Wright-PAL11.bps)**
 
-Den Patch einmal auf eine unveränderte europäische ROM von Majora’s Mask, Revision 1 (NZSP 01, `.z64`), anwenden und im Spiel Deutsch wählen. Die bisherigen Änderungen sind enthalten. Die CRC32 der Eingabe ist `E2E6823D`, die der fertigen ROM `4ECE93CB`.
+Den Patch einmal auf eine unveränderte europäische ROM von Majora’s Mask, Revision 1 (NZSP 01, `.z64`), anwenden und im Spiel Deutsch wählen. Die bisherigen Änderungen sind enthalten. Die CRC32 der Eingabe ist `E2E6823D`, die der fertigen ROM `66D67CB2`.
+
+Dr. Wright leitet jetzt die [Sitzung im Bürgermeisterbüro](media/Dr-Wright/Sitzung.png). Im [Bomber-Notizbuch](media/Dr-Wright/Notizbuch.png) findet ihr sein Porträt und den Eintrag „Wrights Dank“. Die Maske der Liebenden beendet weiterhin den Streit. Als Dank bekommt ihr ein Herzteil.
 
 [Robbies Weg durch den Gasthof](media/Robbie-Resetti/Gasthof.mp4) · [Guru-Gurus Drehorgel](media/Robbie-Resetti/Drehorgel.mp4) · [Spielzeiten und Bilder aus dem Notizbuch](media/Robbie-Resetti/README.md)
 
 ## Frühere Downloads
+
+[Gesamtpatch mit aktualisiertem Bomber-Notizbuch herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Notizbuch-PAL11.bps)
 
 [Vorheriger Stand mit Robbie Rotten und Mr. Resetti](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Robbie-Resetti-PAL11.bps)
 
