@@ -1,12 +1,14 @@
 # Projekt-Majoras-Merz
 
-**[Gesamtpatch mit Robbie Rotten und Mr. Resetti herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Robbie-Resetti-PAL11.bps)**
+**[Gesamtpatch mit aktualisiertem Bomber-Notizbuch herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Notizbuch-PAL11.bps)**
 
-Den Patch einmal auf eine unveränderte europäische ROM von Majora’s Mask, Revision 1 (NZSP 01, `.z64`), anwenden und im Spiel Deutsch wählen. Die bisherigen Änderungen sind enthalten. Die CRC32 der Eingabe ist `E2E6823D`, die der fertigen ROM `700E0279`.
+Den Patch einmal auf eine unveränderte europäische ROM von Majora’s Mask, Revision 1 (NZSP 01, `.z64`), anwenden und im Spiel Deutsch wählen. Die bisherigen Änderungen sind enthalten. Die CRC32 der Eingabe ist `E2E6823D`, die der fertigen ROM `4ECE93CB`.
 
 [Robbies Weg durch den Gasthof](media/Robbie-Resetti/Gasthof.mp4) · [Guru-Gurus Drehorgel](media/Robbie-Resetti/Drehorgel.mp4) · [Spielzeiten und Bilder aus dem Notizbuch](media/Robbie-Resetti/README.md)
 
 ## Frühere Downloads
+
+[Vorheriger Stand mit Robbie Rotten und Mr. Resetti](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Robbie-Resetti-PAL11.bps)
 
 **[Früherer Gesamtpatch mit Impus Pimpus und Huli Guri](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Zauberer-PAL11.bps)**
 

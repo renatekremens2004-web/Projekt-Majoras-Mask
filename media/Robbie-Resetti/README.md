@@ -1,6 +1,6 @@
 # Robbie Rotten und Mr. Resetti in Unruhstadt
 
-[Gesamtpatch für PAL Revision 1 herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Robbie-Resetti-PAL11.bps)
+[Gesamtpatch für PAL Revision 1 herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Notizbuch-PAL11.bps)
 
 ## Wo ist Robbie?
 
@@ -22,9 +22,31 @@ Die beiden Emulatoraufnahmen zeigen getrennte Durchläufe. Für die Aufnahmen wu
 
 ## Notizbuch
 
-Wer das Notizbuch besitzt und mit Robbie spricht, bekommt seinen Eintrag. Gespräche am Gerüst in der ersten Nacht, in der Lotterie, beim Bombenkauf und am letzten Abend schalten vier Termine frei.
+### Guru-Guru
 
-[Robbies Porträt](Robbie-Notizbuch.png) · [Lotterie](Robbie-Lotterie.png) · [Waluigi und Wario](Waluigi-und-Wario.png)
+| Wann | Wo | Was schaltet die Notiz frei? |
+| --- | --- | --- |
+| Erste Nacht | [Waschplatz](Guru-Maske.png) | Guru-Gurus Geschichte anhören und die Bremer-Maske bekommen. |
+| Zweiter Tag ab 14 Uhr | [Gasthof](Guru-Gasthof.png) | Beim WC bleiben, bis er die Orgel wieder spielt und sich über den Klang beschwert. |
+| Zweite Nacht | [Waschplatz](Guru-Waschplatz.png) | Mit ihm über die kaputte Orgel sprechen. Das geht auch ohne Maske. |
+
+### Robbie Rotten
+
+[Robbies Porträt](Robbie-Notizbuch.png) erscheint beim ersten Gespräch mit ihm, wenn Link das Buch hat. Sieben der neun Termine stammen aus Gesprächen mit Robbie. Man trifft ihn in der Kanalisation, am Gerüst, im Gasthof, in der [Lotterie](Robbie-Lotterie.png), in der Milchbar und am letzten Tag wieder in der Kanalisation und am Gerüst. Die beiden übrigen Hinweise bekommt Link am zweiten Tag vom Zimmermann und am letzten Tag vom Bombenverkäufer.
+
+### Die alte Dame und der Bombenladen
+
+In der ersten Nacht überfällt Bomb Voyage die alte Dame in Nord-Unruhstadt gegen 00:30 Uhr. Wer ihren Sack rettet, kann am zweiten Tag die große Bombentasche im Bombenladen kaufen. Wer die Spur von Bomb Voyage mit Conan bis Ikana verfolgen will, lässt ihn in diesem Durchlauf mit dem Sack entkommen.
+
+Am dritten Tag stehen die alte Dame und ihr Sohn vor leeren Regalen. Hat Link [den Sack gerettet](Bombensack-gerettet.png), erinnert sie sich daran und erzählt dann, [was mit der Ware passiert ist](Laden-leer.png). Wer mit ihr spricht, bekommt [ihren zweiten Eintrag](Bombenladen.png). Der erste bleibt der Rettung des Bombensacks vorbehalten.
+
+Robbie will das Feuerwerk verhindern und räumt dafür den Laden aus. Das passiert unabhängig vom Überfall und von früheren Begegnungen mit ihm. Tagsüber verkauft er in der Kanalisation zehn Bomben für zehn Rubine. Die Bombentasche muss noch Platz für zehn Bomben haben.
+
+### Weitere Einträge
+
+Bei Ran steht das Küchentreffen um 23:30 Uhr. Romani bittet um Schutz für die Kühe um 02:30 Uhr. Die Milchfahrt mit den Aliens als Verfolgern bleibt bei Cremia. [Waluigi und Wario](Waluigi-und-Wario.png) behalten die Pferderennen.
+
+Ein vorhandener Spielstand behält die bisherigen Einträge. Neue Notizen schalten sich beim nächsten passenden Gespräch oder Ereignis frei. Die Bilder stammen aus einzelnen Emulatorläufen mit vorgegebener Startzeit und Position.
 
 ## Mr. Resetti
 
