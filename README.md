@@ -1,8 +1,12 @@
 # Projekt-Majoras-Merz
 
-**[Gesamtpatch mit Dr. Wright als Bürgermeister herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Dr-Wright-PAL11.bps)**
+**[Gesamtpatch mit Kermit, Robin und den Ikana-Brüdern herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Kermit-PAL11.bps)**
 
-Den Patch einmal auf eine unveränderte europäische ROM von Majora’s Mask, Revision 1 (NZSP 01, `.z64`), anwenden und im Spiel Deutsch wählen. Die bisherigen Änderungen sind enthalten. Die CRC32 der Eingabe ist `E2E6823D`, die der fertigen ROM `66D67CB2`.
+Den Patch einmal auf eine unveränderte europäische ROM von Majora’s Mask, Revision 1 (NZSP 01, `.z64`), anwenden und im Spiel Deutsch wählen. Die bisherigen Änderungen sind enthalten. Die CRC32 der Eingabe ist `E2E6823D`, die der fertigen ROM `609306D7`.
+
+[Rathausdebatte mit Bob](media/Spielstand-Aktuell/Buergermeister-Diskussion.mp4) · [Papyrus und Sans in Ikana](media/Spielstand-Aktuell/Ikana.mp4) · [Kermit und Robin bei Raumlicht](media/Spielstand-Aktuell/Licht.mp4)
+
+Der Gesamtpatch enthält auch Bobs Nachtschicht und das kompaktere Conan-Modell. Kermit und die drei Robins nutzen das Licht ihrer Umgebung. Wer bereits die Version mit dem kleineren Kopf (CRC32 `454DD721`) spielt, kann stattdessen nur das [Lichtupdate](media/Spielstand-Aktuell/Kermit-Licht.bps) anwenden.
 
 Dr. Wright leitet jetzt die [Sitzung im Bürgermeisterbüro](media/Dr-Wright/Sitzung.png). Im [Bomber-Notizbuch](media/Dr-Wright/Notizbuch.png) findet ihr sein Porträt und den Eintrag „Wrights Dank“. Die Maske der Liebenden beendet weiterhin den Streit. Als Dank bekommt ihr ein Herzteil.
 
