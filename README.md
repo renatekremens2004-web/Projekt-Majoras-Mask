@@ -1,8 +1,14 @@
 # Projekt-Majoras-Merz
 
-**[Aktueller Gesamtpatch mit Impus Pimpus und Huli Guri](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Zauberer-PAL11.bps)** · Auf eine unveränderte PAL-ROM Revision 1 (.z64) anwenden.
+**[Gesamtpatch mit Robbie Rotten und Mr. Resetti herunterladen](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Robbie-Resetti-PAL11.bps)**
+
+Den Patch einmal auf eine unveränderte europäische ROM von Majora’s Mask, Revision 1 (NZSP 01, `.z64`), anwenden und im Spiel Deutsch wählen. Die bisherigen Änderungen sind enthalten. Die CRC32 der Eingabe ist `E2E6823D`, die der fertigen ROM `700E0279`.
+
+[Robbies Weg durch den Gasthof](media/Robbie-Resetti/Gasthof.mp4) · [Guru-Gurus Drehorgel](media/Robbie-Resetti/Drehorgel.mp4) · [Spielzeiten und Bilder aus dem Notizbuch](media/Robbie-Resetti/README.md)
 
 ## Frühere Downloads
+
+**[Früherer Gesamtpatch mit Impus Pimpus und Huli Guri](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Zauberer-PAL11.bps)**
 
 [Gesamtpatch für PAL Revision 1](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Spielstand-Aktuell/Projekt-Aktuell-PAL11.bps) · [Vollständiger Spinnenkampf mit Brutphase](https://raw.githubusercontent.com/renatekremens2004-web/Projekt-Majoras-Mask/main/media/Termina-Finale/Termina-Spinne-Finale-720p.mp4) · [Alle Downloads](media/Aktuelle-Downloads.md)
 
@@ -122,7 +128,7 @@ Uhris Gang und seine Gesprächsbewegungen stammen aus der europäischen Diddy-Ko
 
 [Test 67 (BPS)](patches/Bomber-Notizbuch-Test67.bps) zeigt Ran und Conan mit überarbeiteten Porträts im Notizbuch.
 
-[Test 66 (BPS)](patches/Bomber-Notizbuch-Test66.bps) zeigt Waluigi und Wawaluigi freigestellt nebeneinander. [Bilder aller Einträge des dritten Jongleurs](patches/Bomber-Notizbuch-Dritter-Jongleur-Alle-Eintraege-Test66.png).
+Im [aktuellen Notizbuch](media/Robbie-Resetti/Waluigi-und-Wario.png) sind Waluigi und Wario die Pferdetrainer. Der ältere [Test 66 (BPS)](patches/Bomber-Notizbuch-Test66.bps) zeigt noch Waluigi und Wawaluigi. [Bilder aller Einträge des dritten Jongleurs](patches/Bomber-Notizbuch-Dritter-Jongleur-Alle-Eintraege-Test66.png).
 
 [Test 65 (BPS)](patches/Bomber-Notizbuch-Test65.bps) ergänzt eine 21. Personenzeile. Nach dem ersten Gespräch mit dem dritten Jongleur zeigt sie seine Aufenthalte am Waschplatz, in der Milchbar und in der großen Suite sowie das Wiedersehen mit seinen Brüdern nach Hilfe am ersten Abend. Das Notizbuch führt Ran, Conan und die beiden Rennbahn-Brüder Waluigi und Wawaluigi mit neuen Porträts. In den Spieltexten heißt Anju überall Ran. In den Gesprächen über Kafei ist von Shinichi die Rede.
 
